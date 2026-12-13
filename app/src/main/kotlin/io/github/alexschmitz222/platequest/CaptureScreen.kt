@@ -1,0 +1,147 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+package io.github.alexschmitz222.platequest
+
+import android.text.format.DateUtils
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.dp
+import io.github.alexschmitz222.platequest.core.Region
+
+/** "Erfassen": type or say a plate, see where it comes from. */
+@Composable
+fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
+    var text by rememberSaveable { mutableStateOf("") }
+    var sheet: Pair<Region, String>? by remember { mutableStateOf(null) }
+    val country = vm.selected
+    Column(modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        CountryRow(vm)
+        Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            if (country == null) { Text(stringResource(R.string.no_packs)); return@Column }
+            if (!country.hasRegions) {
+                CountryOnly(vm)
+            } else {
+                val submit = { vm.enter(text); text = "" }
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        text, { text = it }, Modifier.weight(1f),
+                        placeholder = { Text(stringResource(R.string.plate_hint)) },
+                        leadingIcon = { SymbolIcon(R.drawable.ic_magnify, null) },
+                        singleLine = true,
+                        shape = MaterialTheme.shapes.extraLarge,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = { if (text.isNotBlank()) submit() }),
+                    )
+                    FilledIconButton(submit, enabled = text.isNotBlank()) {
+                        SymbolIcon(R.drawable.ic_check, stringResource(R.string.add))
+                    }
+                }
+                when (val o = vm.outcome) {
+                    is Outcome.Added -> ResultCard(vm, o.region)
+                    is Outcome.Missing -> Text(
+                        stringResource(R.string.not_found, o.input),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                    is Outcome.Choose -> ElevatedCard(shape = MaterialTheme.shapes.large) {
+                        Column(Modifier.padding(vertical = 8.dp)) {
+                            Text(stringResource(R.string.pick_one), Modifier.padding(16.dp, 8.dp), style = MaterialTheme.typography.titleMedium)
+                            o.options.forEach { r ->
+                                ListItem(
+                                    headlineContent = { Text(r.name) },
+                                    supportingContent = r.state?.let { { Text(it) } },
+                                    leadingContent = { CodeBadge(r.code, false) },
+                                    modifier = Modifier.clickable { vm.choose(r) },
+                                )
+                            }
+                        }
+                    }
+                    null -> {}
+                }
+            }
+            RecentFinds(vm) { region, code -> sheet = region to code }
+        }
+    }
+    sheet?.let { (region, code) ->
+        vm.countries.firstOrNull { it.code == code }?.let { c -> RegionSheet(vm, c, region) { sheet = null } }
+    }
+}
+
+@Composable
+private fun CountryOnly(vm: AtlasViewModel) {
+    val country = vm.selected ?: return
+    val seen = vm.atlas.isFound(country.code, null)
+    ElevatedCard(shape = MaterialTheme.shapes.large) {
+        Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text(flag(country.code), style = MaterialTheme.typography.displayMedium)
+            Text(country.name, style = MaterialTheme.typography.headlineSmall)
+            FilledTonalButton({ vm.markCountry() }) {
+                SymbolIcon(R.drawable.ic_check_circle, null, size = 18.dp)
+                Text(stringResource(if (seen) R.string.seen_again else R.string.mark_seen), Modifier.padding(start = 8.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun ResultCard(vm: AtlasViewModel, region: Region) {
+    val country = vm.selected ?: return
+    ElevatedCard(shape = MaterialTheme.shapes.large) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            RegionMap(region, vm.geo(country))
+            Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                CodeBadge(region.code, true, large = true)
+                RegionFacts(region, Modifier.weight(1f))
+                IconButton({ vm.toggle(region) }) { SymbolIcon(R.drawable.ic_undo, stringResource(R.string.remove_seen)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RecentFinds(vm: AtlasViewModel, onOpen: (Region, String) -> Unit) {
+    val recent = vm.recent(5)
+    if (recent.isEmpty()) return
+    Text(stringResource(R.string.recent), style = MaterialTheme.typography.titleMedium)
+    Column(Modifier.fillMaxWidth()) {
+        recent.forEach { find ->
+            val region = find.region
+            ListItem(
+                headlineContent = { Text(region?.name ?: find.country.name) },
+                supportingContent = {
+                    Text(DateUtils.getRelativeTimeSpanString(find.millis, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString())
+                },
+                leadingContent = {
+                    if (region != null) CodeBadge(region.code, true)
+                    else Text(flag(find.country.code), style = MaterialTheme.typography.headlineMedium)
+                },
+                trailingContent = { Text(find.country.code, color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                modifier = Modifier.clickable(enabled = region != null) { region?.let { onOpen(it, find.country.code) } },
+            )
+        }
+    }
+}

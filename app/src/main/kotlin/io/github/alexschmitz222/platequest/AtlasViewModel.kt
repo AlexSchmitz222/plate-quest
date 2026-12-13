@@ -1,0 +1,137 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+package io.github.alexschmitz222.platequest
+
+import android.app.Application
+import android.content.res.Resources
+import android.net.Uri
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.AndroidViewModel
+import io.github.alexschmitz222.platequest.core.Atlas
+import io.github.alexschmitz222.platequest.core.AtlasExport
+import io.github.alexschmitz222.platequest.core.Country
+import io.github.alexschmitz222.platequest.core.GeoPack
+import io.github.alexschmitz222.platequest.core.ParseResult
+import io.github.alexschmitz222.platequest.core.PlateParser
+import io.github.alexschmitz222.platequest.core.Region
+import java.util.Locale
+
+/** A sighting resolved to its country and (unless the country has no regions) region. */
+data class RecentFind(val country: Country, val region: Region?, val millis: Long)
+
+/** What the entry field last produced. */
+sealed interface Outcome {
+    data class Added(val region: Region) : Outcome
+    data class Choose(val options: List<Region>) : Outcome
+    data class Missing(val input: String) : Outcome
+}
+
+class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
+    private val store = AtlasStore(app)
+    val packs = store.loadPacks()
+    // Codes overlap between countries (BE is Beckum and Bern), so each country has its own parser.
+    private val parsers: Map<String, PlateParser> = packs.associate { it.code to PlateParser(it.toCountry("en").regions) }
+
+    /** Language chosen in the app, or null for the system language. */
+    var language: String? by mutableStateOf(store.language); private set
+    var countries: List<Country> by mutableStateOf(packs.map { it.toCountry(languageCode()) }); private set
+
+    private val geoCache = mutableMapOf<String, GeoPack?>()
+
+    /** Offline map data of a country, loaded on first use; null if the country has none yet. */
+    fun geo(country: Country): GeoPack? = geoCache.getOrPut(country.code) { store.loadGeo(country.code) }
+
+    var atlas: Atlas by mutableStateOf(store.load()); private set
+    var outcome: Outcome? by mutableStateOf(null); private set
+    /** Result of the last backup action, as a string resource. */
+    var notice: Int? by mutableStateOf(null); private set
+    var defaultCode: String? by mutableStateOf(store.defaultCountry); private set
+    var themeMode: ThemeMode by mutableStateOf(ThemeMode.of(store.themeMode)); private set
+    var dynamicColors: Boolean by mutableStateOf(store.dynamicColors); private set
+    private var selectedCode: String? by mutableStateOf(defaultCode ?: countries.firstOrNull()?.code)
+    val selected: Country? get() = countries.firstOrNull { it.code == selectedCode }
+
+    private fun languageCode() = language ?: systemLocale().language
+
+    fun chooseLanguage(code: String?) {
+        language = code
+        store.language = code
+        countries = packs.map { it.toCountry(languageCode()) }
+    }
+
+    /** The start country; choosing the current one again clears it. */
+    fun toggleDefault(country: Country) {
+        defaultCode = if (defaultCode == country.code) null else country.code
+        store.defaultCountry = defaultCode
+    }
+
+    fun select(country: Country) { selectedCode = country.code; outcome = null }
+
+    fun enter(text: String) {
+        val country = selected ?: return
+        outcome = when (val r = parsers.getValue(country.code).parse(text)) {
+            is ParseResult.Match -> { mark(country, r.region); Outcome.Added(r.region) }
+            is ParseResult.Ambiguous -> Outcome.Choose(r.candidates)
+            is ParseResult.NotFound -> Outcome.Missing(r.input)
+        }
+    }
+
+    fun choose(region: Region) {
+        val country = selected ?: return
+        mark(country, region); outcome = Outcome.Added(region)
+    }
+
+    /** A country without regions (NL, BE) is collected as a whole. */
+    fun markCountry() {
+        val country = selected ?: return
+        atlas = atlas.markCountry(country, System.currentTimeMillis())
+        store.save(atlas)
+    }
+
+    /** Marks a region as seen or, if it was found already, removes it again (mistaken entry). */
+    fun toggle(region: Region, country: Country? = selected) {
+        country ?: return
+        if (atlas.isFound(country.code, region.code)) {
+            atlas = atlas.unmark(country.code, region.code)
+            store.save(atlas)
+            if ((outcome as? Outcome.Added)?.region == region) outcome = null
+        } else mark(country, region)
+    }
+
+    private fun mark(country: Country, region: Region) {
+        atlas = atlas.mark(country, region, System.currentTimeMillis())
+        store.save(atlas)
+    }
+
+    fun exportTo(uri: Uri) {
+        notice = runCatching {
+            app.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(AtlasExport.export(atlas).toByteArray()) }
+        }.fold({ R.string.export_done }, { R.string.export_failed })
+    }
+
+    /** Merges a backup into the collection; nothing is lost. */
+    fun importFrom(uri: Uri) {
+        notice = runCatching {
+            val text = app.contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() }
+            atlas = atlas.merge(AtlasExport.import(text))
+            store.save(atlas)
+        }.fold({ R.string.import_done }, { R.string.import_failed })
+    }
+
+    fun chooseTheme(mode: ThemeMode) { themeMode = mode; store.themeMode = mode.key }
+
+    fun chooseDynamicColors(on: Boolean) { dynamicColors = on; store.dynamicColors = on }
+
+    /** The latest finds across all countries, newest first. */
+    fun recent(limit: Int): List<RecentFind> = atlas.all.asReversed().mapNotNull { s ->
+        val country = countries.firstOrNull { it.code == s.countryCode } ?: return@mapNotNull null
+        val region = country.regions.firstOrNull { it.code == s.regionCode }
+        if (s.regionCode != null && region == null) null else RecentFind(country, region, s.firstSeenMillis)
+    }.take(limit)
+
+    fun dismissNotice() { notice = null }
+}
+
+/** The system language, whatever the app currently forces on its own context. */
+fun systemLocale(): Locale = Resources.getSystem().configuration.locales[0]

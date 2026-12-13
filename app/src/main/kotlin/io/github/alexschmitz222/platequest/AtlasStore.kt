@@ -42,4 +42,14 @@ class AtlasStore(private val context: Context) {
     var language: String?
         get() = preferences.getString("language", null)
         set(value) = preferences.edit().putString("language", value).apply()
+
+    /** `system`, `light` or `dark`. */
+    var themeMode: String
+        get() = preferences.getString("theme", "system") ?: "system"
+        set(value) = preferences.edit().putString("theme", value).apply()
+
+    /** Use the colours of the wallpaper (Android 12 and newer) instead of the app's own palette. */
+    var dynamicColors: Boolean
+        get() = preferences.getBoolean("dynamic", false)
+        set(value) = preferences.edit().putBoolean("dynamic", value).apply()
 }

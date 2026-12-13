@@ -1,0 +1,223 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+
+package io.github.alexschmitz222.platequest
+
+import android.app.Activity
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
+import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+
+/** Page frame with a back arrow. */
+@Composable
+private fun Page(
+    @StringRes title: Int,
+    onBack: () -> Unit,
+    snackbar: SnackbarHostState? = null,
+    content: @Composable (PaddingValues) -> Unit,
+) = Scaffold(
+    topBar = {
+        TopAppBar(
+            title = { Text(stringResource(title)) },
+            navigationIcon = { IconButton(onBack) { SymbolIcon(R.drawable.ic_arrow_left, stringResource(R.string.back)) } },
+        )
+    },
+    snackbarHost = { snackbar?.let { SnackbarHost(it) } },
+    content = content,
+)
+
+@Composable
+private fun SectionTitle(@StringRes text: Int) =
+    Text(
+        stringResource(text),
+        Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 4.dp),
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.primary,
+    )
+
+@Composable
+private fun LinkRow(@DrawableRes icon: Int, @StringRes title: Int, onClick: () -> Unit) = ListItem(
+    headlineContent = { Text(stringResource(title)) },
+    leadingContent = { SymbolIcon(icon, null) },
+    trailingContent = { SymbolIcon(R.drawable.ic_chevron_right, null) },
+    modifier = Modifier.clickable(onClick = onClick),
+)
+
+/** "Einstellungen": appearance, language, start country and the way to the other pages. */
+@Composable
+fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, onLicences: () -> Unit) {
+    val activity = LocalContext.current as? Activity
+    Page(R.string.settings, onBack) { padding ->
+        LazyColumn(Modifier.padding(padding)) {
+            item { SectionTitle(R.string.appearance) }
+            item {
+                val modes = listOf(
+                    Triple(ThemeMode.SYSTEM, R.drawable.ic_theme_light_dark, R.string.theme_system),
+                    Triple(ThemeMode.LIGHT, R.drawable.ic_white_balance_sunny, R.string.theme_light),
+                    Triple(ThemeMode.DARK, R.drawable.ic_weather_night, R.string.theme_dark),
+                )
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+                    modes.forEachIndexed { i, (mode, icon, label) ->
+                        SegmentedButton(
+                            selected = vm.themeMode == mode,
+                            onClick = { vm.chooseTheme(mode) },
+                            shape = SegmentedButtonDefaults.itemShape(i, modes.size),
+                            icon = { SymbolIcon(icon, null, size = 18.dp) },
+                        ) { Text(stringResource(label)) }
+                    }
+                }
+            }
+            item {
+                val supported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.dynamic_colors)) },
+                    supportingContent = { Text(stringResource(if (supported) R.string.dynamic_colors_hint else R.string.dynamic_unsupported)) },
+                    leadingContent = { SymbolIcon(R.drawable.ic_palette_swatch, null) },
+                    trailingContent = { Switch(vm.dynamicColors && supported, vm::chooseDynamicColors, enabled = supported) },
+                )
+            }
+            item { SectionTitle(R.string.language_label) }
+            item {
+                val options = listOf<Pair<String?, Int>>(null to R.string.language_system, "de" to R.string.language_de, "en" to R.string.language_en)
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+                    options.forEachIndexed { i, (code, label) ->
+                        SegmentedButton(
+                            selected = vm.language == code,
+                            onClick = { vm.chooseLanguage(code); activity?.recreate() },
+                            shape = SegmentedButtonDefaults.itemShape(i, options.size),
+                            icon = { if (i == 0) SymbolIcon(R.drawable.ic_translate, null, size = 18.dp) },
+                        ) { Text(stringResource(label)) }
+                    }
+                }
+            }
+            item { SectionTitle(R.string.start_country) }
+            item {
+                FlowRow(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    vm.countries.forEach { c ->
+                        FilterChip(vm.defaultCode == c.code, { vm.toggleDefault(c) }, label = { Text(flag(c.code) + "  " + c.code) })
+                    }
+                }
+            }
+            item { SectionTitle(R.string.data) }
+            item { LinkRow(R.drawable.ic_backup_restore, R.string.import_export, onBackup) }
+            item { LinkRow(R.drawable.ic_scale_balance, R.string.licences, onLicences) }
+            item {
+                val context = LocalContext.current
+                val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.app_name)) },
+                    supportingContent = { Text(stringResource(R.string.version, version)) },
+                    leadingContent = { SymbolIcon(R.drawable.ic_information_outline, null) },
+                )
+            }
+        }
+    }
+}
+
+/** "Import / Export": the only way data leaves the app, or comes back. */
+@Composable
+fun BackupPage(vm: AtlasViewModel, onBack: () -> Unit) {
+    val snackbar = remember { SnackbarHostState() }
+    val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri -> uri?.let(vm::exportTo) }
+    val import = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::importFrom) }
+    val notice = vm.notice?.let { stringResource(it) }
+    LaunchedEffect(notice) {
+        notice?.let { snackbar.showSnackbar(it); vm.dismissNotice() }
+    }
+    Page(R.string.import_export, onBack, snackbar) { padding ->
+        Column(Modifier.padding(padding).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            ElevatedCard(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large) {
+                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        SymbolIcon(R.drawable.ic_export, null)
+                        Text(stringResource(R.string.export_title), style = MaterialTheme.typography.titleMedium)
+                    }
+                    Text(stringResource(R.string.export_text), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Button({ export.launch("plate-quest-backup.json") }) { Text(stringResource(R.string.export_button)) }
+                }
+            }
+            ElevatedCard(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large) {
+                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        SymbolIcon(R.drawable.ic_import, null)
+                        Text(stringResource(R.string.import_title), style = MaterialTheme.typography.titleMedium)
+                    }
+                    Text(stringResource(R.string.import_text), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    FilledTonalButton({ import.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) {
+                        Text(stringResource(R.string.import_button))
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** "Lizenzen": the app's own licences and the source and licence of every data set. */
+@Composable
+fun LicencesPage(vm: AtlasViewModel, onBack: () -> Unit) {
+    Page(R.string.licences, onBack) { padding ->
+        LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            item {
+                ElevatedCard(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large) {
+                    Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.licence_app), style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+            items(vm.packs, key = { it.code }) { pack ->
+                val country = vm.countries.first { it.code == pack.code }
+                ElevatedCard(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large) {
+                    Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(flag(pack.code) + "  " + country.name, style = MaterialTheme.typography.titleMedium)
+                        Text(pack.source, style = MaterialTheme.typography.bodyMedium)
+                        Text(pack.license, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        vm.geo(country)?.let { Text(it.attribution, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    }
+                }
+            }
+            item {
+                ElevatedCard(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large) {
+                    Text(stringResource(R.string.licence_icons), Modifier.padding(20.dp), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+    }
+}

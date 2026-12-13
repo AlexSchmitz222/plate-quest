@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Redesign in Material 3: three tabs (Capture, Collection, Progress), rounded shapes, icon
+  buttons, less text. Themes System/Light/Dark and optional dynamic colours. Dedicated pages for
+  settings, import/export and licences.
+
 ### Added
 
 - Project skeleton with the platform-independent `core` module.

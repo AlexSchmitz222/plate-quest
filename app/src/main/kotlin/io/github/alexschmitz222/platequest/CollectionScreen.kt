@@ -1,0 +1,139 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+@file:OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
+
+package io.github.alexschmitz222.platequest
+
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import io.github.alexschmitz222.platequest.core.Region
+import io.github.alexschmitz222.platequest.core.byState
+
+private enum class Filter { ALL, FOUND, MISSING }
+
+/** "Sammlung": every code of the country, as a list by state or as the atlas map. */
+@Composable
+fun CollectionScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
+    var mapMode by rememberSaveable { mutableStateOf(false) }
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        CountryRow(vm)
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+            listOf(false to (R.drawable.ic_format_list_bulleted to R.string.list_view), true to (R.drawable.ic_map to R.string.map_view))
+                .forEachIndexed { i, (map, labelled) ->
+                    SegmentedButton(
+                        selected = mapMode == map,
+                        onClick = { mapMode = map },
+                        shape = SegmentedButtonDefaults.itemShape(i, 2),
+                        icon = { SymbolIcon(labelled.first, null, size = 18.dp) },
+                    ) { Text(stringResource(labelled.second)) }
+                }
+        }
+        if (mapMode) AtlasMap(vm) else RegionList(vm)
+    }
+}
+
+@Composable
+private fun AtlasMap(vm: AtlasViewModel) {
+    val country = vm.selected ?: return
+    val geo = vm.geo(country)
+    if (geo == null) {
+        Text(stringResource(R.string.no_map), Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        return
+    }
+    val found = vm.atlas.all.filter { it.countryCode == country.code }.mapNotNull { it.regionCode }.toSet()
+    val scene = remember(geo, found) { io.github.alexschmitz222.platequest.core.MapScenes.atlas(geo, found) }
+    val p = vm.atlas.progress(country)
+    ElevatedCard(Modifier.padding(horizontal = 16.dp), shape = MaterialTheme.shapes.large) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.progress_format, p.found, p.total), style = MaterialTheme.typography.titleLarge)
+            MapCanvas(scene, stringResource(R.string.map_of, country.name))
+            Text(geo.attribution, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun RegionList(vm: AtlasViewModel) {
+    val country = vm.selected ?: return
+    var filter by rememberSaveable { mutableIntStateOf(0) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var sheet: Region? by remember { mutableStateOf(null) }
+    val groups = remember(vm.atlas, country) { vm.atlas.byState(country) }
+    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+            query, { query = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            placeholder = { Text(stringResource(R.string.search_regions)) },
+            leadingIcon = { SymbolIcon(R.drawable.ic_magnify, null) },
+            trailingIcon = {
+                if (query.isNotEmpty()) androidx.compose.material3.IconButton({ query = "" }) { SymbolIcon(R.drawable.ic_close, stringResource(R.string.clear)) }
+            },
+            singleLine = true, shape = MaterialTheme.shapes.extraLarge,
+        )
+        Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(R.string.filter_all, R.string.filter_found, R.string.filter_missing).forEachIndexed { i, label ->
+                FilterChip(filter == i, { filter = i }, label = { Text(stringResource(label)) })
+            }
+        }
+        LazyColumn(Modifier.fillMaxSize()) {
+            groups.forEach { g ->
+                val entries = g.entries.filter { e ->
+                    (filter == Filter.ALL.ordinal || (filter == Filter.FOUND.ordinal) == e.found) &&
+                        (filter != Filter.MISSING.ordinal || !e.region.bonus) &&
+                        (query.isBlank() || e.region.code.contains(query, true) || e.region.name.contains(query, true) ||
+                            e.region.origin?.contains(query, true) == true)
+                }
+                if (entries.isEmpty()) return@forEach
+                stickyHeader(key = "h-${g.state}") {
+                    Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
+                        val p = g.progress
+                        Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(g.state ?: stringResource(R.string.other), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                            if (p.total > 0) Text(stringResource(R.string.progress_format, p.found, p.total), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+                items(entries, key = { "${g.state}-${it.region.code}" }) { e ->
+                    ListItem(
+                        headlineContent = { Text(e.region.name) },
+                        supportingContent = e.region.origin?.let { { Text(it) } },
+                        leadingContent = { CodeBadge(e.region.code, e.found) },
+                        trailingContent = if (e.found) { { SymbolIcon(R.drawable.ic_check_circle, null, tint = MaterialTheme.colorScheme.primary) } } else null,
+                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
+                        modifier = Modifier.clickable { sheet = e.region },
+                    )
+                }
+            }
+        }
+    }
+    sheet?.let { RegionSheet(vm, country, it) { sheet = null } }
+}

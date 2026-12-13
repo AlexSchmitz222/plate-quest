@@ -1,0 +1,83 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+package io.github.alexschmitz222.platequest
+
+import android.os.Build
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+
+enum class ThemeMode(val key: String) {
+    SYSTEM("system"), LIGHT("light"), DARK("dark");
+
+    companion object {
+        fun of(key: String) = entries.firstOrNull { it.key == key } ?: SYSTEM
+    }
+}
+
+/** Palette derived from the logo colour #2190A4. */
+private val LightColors = lightColorScheme(
+    primary = Color(0xFF006780), onPrimary = Color.White,
+    primaryContainer = Color(0xFFB8EAFF), onPrimaryContainer = Color(0xFF001F29),
+    secondary = Color(0xFF4C616B), onSecondary = Color.White,
+    secondaryContainer = Color(0xFFCFE6F1), onSecondaryContainer = Color(0xFF081E27),
+    tertiary = Color(0xFF5C5B7D), onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFE2DFFF), onTertiaryContainer = Color(0xFF191836),
+    background = Color(0xFFF6FAFD), onBackground = Color(0xFF171C1F),
+    surface = Color(0xFFF6FAFD), onSurface = Color(0xFF171C1F),
+    surfaceVariant = Color(0xFFDCE4E9), onSurfaceVariant = Color(0xFF40484C),
+    outline = Color(0xFF70787D), outlineVariant = Color(0xFFC0C8CD),
+    surfaceContainerLowest = Color.White, surfaceContainerLow = Color(0xFFF0F4F8),
+    surfaceContainer = Color(0xFFEAEEF2), surfaceContainerHigh = Color(0xFFE4E9EC),
+    surfaceContainerHighest = Color(0xFFDFE3E7),
+)
+
+private val DarkColors = darkColorScheme(
+    primary = Color(0xFF5FD4FD), onPrimary = Color(0xFF003545),
+    primaryContainer = Color(0xFF004D62), onPrimaryContainer = Color(0xFFB8EAFF),
+    secondary = Color(0xFFB3CAD5), onSecondary = Color(0xFF1E333C),
+    secondaryContainer = Color(0xFF344A53), onSecondaryContainer = Color(0xFFCFE6F1),
+    tertiary = Color(0xFFC4C2EA), onTertiary = Color(0xFF2D2D4D),
+    tertiaryContainer = Color(0xFF444364), onTertiaryContainer = Color(0xFFE2DFFF),
+    background = Color(0xFF0F1417), onBackground = Color(0xFFDEE3E7),
+    surface = Color(0xFF0F1417), onSurface = Color(0xFFDEE3E7),
+    surfaceVariant = Color(0xFF40484C), onSurfaceVariant = Color(0xFFC0C8CD),
+    outline = Color(0xFF8A9296), outlineVariant = Color(0xFF40484C),
+    surfaceContainerLowest = Color(0xFF0A0F12), surfaceContainerLow = Color(0xFF171C1F),
+    surfaceContainer = Color(0xFF1B2023), surfaceContainerHigh = Color(0xFF252B2E),
+    surfaceContainerHighest = Color(0xFF303539),
+)
+
+private val RoundedShapes = Shapes(
+    extraSmall = RoundedCornerShape(8.dp),
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(24.dp),
+    extraLarge = RoundedCornerShape(32.dp),
+)
+
+/** Light, dark or system theme; with [dynamic] the wallpaper colours on Android 12 and newer. */
+@Composable
+fun PlateQuestTheme(mode: ThemeMode, dynamic: Boolean, content: @Composable () -> Unit) {
+    val dark = when (mode) {
+        ThemeMode.SYSTEM -> isSystemInDarkTheme()
+        ThemeMode.LIGHT -> false
+        ThemeMode.DARK -> true
+    }
+    val context = LocalContext.current
+    val colors = when {
+        dynamic && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+            if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        dark -> DarkColors
+        else -> LightColors
+    }
+    MaterialTheme(colorScheme = colors, shapes = RoundedShapes, content = content)
+}

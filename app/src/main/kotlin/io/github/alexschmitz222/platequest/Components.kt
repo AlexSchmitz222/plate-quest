@@ -1,0 +1,176 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+@file:OptIn(ExperimentalMaterial3Api::class)
+
+package io.github.alexschmitz222.platequest
+
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import io.github.alexschmitz222.platequest.core.Country
+import io.github.alexschmitz222.platequest.core.GeoPack
+import io.github.alexschmitz222.platequest.core.MapScenes
+import io.github.alexschmitz222.platequest.core.Region
+
+/** A Material Design Icon from `res/drawable`. */
+@Composable
+fun SymbolIcon(
+    @DrawableRes id: Int,
+    description: String?,
+    modifier: Modifier = Modifier,
+    size: Dp = 24.dp,
+    tint: Color = LocalContentColor.current,
+) = Icon(painterResource(id), description, modifier.size(size), tint)
+
+/** Regional indicator letters of a country code make its flag emoji: DE -> 🇩🇪. */
+fun flag(code: String): String =
+    code.uppercase().filter { it in 'A'..'Z' }.map { String(Character.toChars(0x1F1E6 + (it - 'A'))) }.joinToString("")
+
+/** The countries as a row of chips; the selection is shared by all three main screens. */
+@Composable
+fun CountryRow(vm: AtlasViewModel, modifier: Modifier = Modifier) {
+    LazyRow(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(horizontal = 16.dp)) {
+        items(vm.countries, key = { it.code }) { c ->
+            FilterChip(
+                selected = c.code == vm.selected?.code,
+                onClick = { vm.select(c) },
+                label = { Text(flag(c.code) + "  " + c.code) },
+            )
+        }
+    }
+}
+
+/** The code in a rounded tile, the way it is stamped on a plate. */
+@Composable
+fun CodeBadge(code: String, found: Boolean, modifier: Modifier = Modifier, large: Boolean = false) {
+    Surface(
+        modifier.widthIn(min = if (large) 64.dp else 48.dp),
+        shape = RoundedCornerShape(if (large) 16.dp else 12.dp),
+        color = if (found) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = if (found) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+    ) {
+        Text(
+            code,
+            Modifier.padding(horizontal = 10.dp, vertical = if (large) 14.dp else 8.dp),
+            style = if (large) MaterialTheme.typography.titleLarge else MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            overflow = TextOverflow.Clip,
+        )
+    }
+}
+
+/** The origin town with the code letters in bold: KÖThen. */
+@Composable
+fun OriginText(region: Region, modifier: Modifier = Modifier) {
+    val town = region.origin ?: return
+    val marked = region.originHighlight().toSet()
+    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        SymbolIcon(R.drawable.ic_city, stringResource(R.string.origin_label), size = 20.dp)
+        Text(buildAnnotatedString {
+            town.forEachIndexed { i, ch ->
+                if (i in marked) withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(ch.uppercaseChar()) } else append(ch)
+            }
+        }, style = MaterialTheme.typography.titleMedium)
+    }
+}
+
+/** Map of a region (district polygon and origin marker) in a rounded frame, if the country has maps. */
+@Composable
+fun RegionMap(region: Region, geo: GeoPack?, modifier: Modifier = Modifier) {
+    val scene = remember(geo, region.code) { geo?.let { MapScenes.forRegion(it, region.code) } } ?: return
+    Column(modifier) {
+        MapCanvas(scene, stringResource(R.string.map_of, region.name), Modifier.clip(MaterialTheme.shapes.large))
+        Text(
+            geo!!.attribution,
+            Modifier.padding(start = 8.dp, top = 4.dp),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+/** Name, state and origin of a region, below the map. */
+@Composable
+fun RegionFacts(region: Region, modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(region.name, style = MaterialTheme.typography.headlineSmall)
+        region.state?.let {
+            AssistChip(
+                onClick = {},
+                label = { Text(it) },
+                leadingIcon = { SymbolIcon(R.drawable.ic_map_marker_outline, null, size = 18.dp) },
+            )
+        }
+        OriginText(region)
+    }
+}
+
+/** Details of one region with the action to mark or remove it. */
+@Composable
+fun RegionSheet(vm: AtlasViewModel, country: Country, region: Region, onClose: () -> Unit) {
+    val found = vm.atlas.isFound(country.code, region.code)
+    ModalBottomSheet(onDismissRequest = onClose) {
+        Column(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            RegionMap(region, vm.geo(country))
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                CodeBadge(region.code, found, large = true)
+                Text(region.name, style = MaterialTheme.typography.headlineSmall)
+            }
+            region.state?.let {
+                AssistChip(onClick = {}, label = { Text(it) }, leadingIcon = { SymbolIcon(R.drawable.ic_map_marker_outline, null, size = 18.dp) })
+            }
+            OriginText(region)
+            if (found) {
+                FilledTonalButton({ vm.toggle(region, country) }, Modifier.fillMaxWidth()) {
+                    SymbolIcon(R.drawable.ic_delete_outline, null, size = 18.dp)
+                    Text(stringResource(R.string.remove_seen), Modifier.padding(start = 8.dp))
+                }
+            } else {
+                Button({ vm.toggle(region, country) }, Modifier.fillMaxWidth()) {
+                    SymbolIcon(R.drawable.ic_check, null, size = 18.dp)
+                    Text(stringResource(R.string.mark_seen), Modifier.padding(start = 8.dp))
+                }
+            }
+        }
+    }
+}
