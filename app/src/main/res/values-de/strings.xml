@@ -95,4 +95,6 @@
     <string name="show_all">Alle anzeigen</string>
     <string name="show_less">Weniger anzeigen</string>
     <string name="share_find">Als Bild teilen</string>
+    <string name="speak">Sprechen</string>
+    <string name="speak_prompt">Kennzeichen sagen, z. B. „Martha Anton Berta“</string>
 </resources>

@@ -14,6 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- A note, the last sighting and a counter per find, shown in the detail sheet.
+- Tap a district on the atlas map to open its details.
+- Statistics (countries, sightings, finds this week, most seen) and achievements in the Progress tab.
+- Share a find as a picture (map, code, name, origin, date) through the system share sheet.
+- Voice input through the system speech recogniser; spelled-out letters work, several recogniser
+  alternatives are tried.
+- Backups now also carry the last sighting and the note; older backups still import.
+
 - Project skeleton with the platform-independent `core` module.
 - `PlateParser`: recognises the origin code from plates ("M AB 123", "MAB123"), place names
   ("Landkreis Miesbach") and spelled-out letters ("Martha Anton Berta 12").

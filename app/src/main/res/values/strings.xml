@@ -95,4 +95,6 @@
     <string name="show_all">Show all</string>
     <string name="show_less">Show less</string>
     <string name="share_find">Share as picture</string>
+    <string name="speak">Speak</string>
+    <string name="speak_prompt">Say a plate, e.g. “Martha Anton Berta”</string>
 </resources>

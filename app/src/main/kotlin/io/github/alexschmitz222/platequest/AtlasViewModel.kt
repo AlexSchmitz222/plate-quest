@@ -77,6 +77,23 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /**
+     * Takes the alternatives of a speech recogniser: the first one that names exactly one origin
+     * wins, otherwise the first ambiguous one is offered, otherwise the best guess is "not found".
+     */
+    fun enterSpoken(candidates: List<String>) {
+        val country = selected ?: return
+        val parser = parsers.getValue(country.code)
+        val results = candidates.map { it to parser.parse(it) }
+        val match = results.firstNotNullOfOrNull { (_, r) -> r as? ParseResult.Match }
+        val ambiguous = results.firstNotNullOfOrNull { (_, r) -> r as? ParseResult.Ambiguous }
+        outcome = when {
+            match != null -> { mark(country, match.region); Outcome.Added(match.region) }
+            ambiguous != null -> Outcome.Choose(ambiguous.candidates)
+            else -> Outcome.Missing(candidates.firstOrNull().orEmpty())
+        }
+    }
+
     fun choose(region: Region) {
         val country = selected ?: return
         mark(country, region); outcome = Outcome.Added(region)

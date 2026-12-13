@@ -6,8 +6,16 @@
 road, track your progress per country and region, and enter finds by voice through Android
 Auto while driving. Fully offline: no account, no backend, no internet permission.
 
+## Features
+
+- **Capture**: type or say a plate, a code or a place name and see where it comes from, with a map.
+- **Collection**: all codes by state, as a list or as a tappable map; a date, a counter and a note
+  per find; share a find as a picture.
+- **Progress**: per country, statistics and achievements.
+- Light, dark and dynamic colours; German and English; JSON backup that merges when imported.
+
 Status: early development. The platform-independent core (`core/`) and a first app screen
-(`app/`) exist; packs for DE, AT, CH and FR are included; NL, BE and Android Auto are still missing.
+(`app/`) exist; packs for DE, AT, CH, FR, NL and BE are included; Android Auto is still missing.
 
 ## Data sources
 

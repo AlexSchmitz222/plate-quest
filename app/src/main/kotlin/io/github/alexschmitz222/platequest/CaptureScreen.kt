@@ -1,7 +1,13 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package io.github.alexschmitz222.platequest
 
+import android.app.Activity
+import android.content.Intent
+import android.speech.RecognizerIntent
 import android.text.format.DateUtils
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -47,11 +53,32 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                 CountryOnly(vm)
             } else {
                 val submit = { vm.enter(text); text = "" }
+                val context = LocalContext.current
+                val speech = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+                    val spoken = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+                    if (result.resultCode == Activity.RESULT_OK && !spoken.isNullOrEmpty()) vm.enterSpoken(spoken)
+                }
+                val speechIntent = remember {
+                    Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                        putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                        putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+                        putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
+                    }
+                }
+                val canSpeak = remember { speechIntent.resolveActivity(context.packageManager) != null }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         text, { text = it }, Modifier.weight(1f),
                         placeholder = { Text(stringResource(R.string.plate_hint)) },
                         leadingIcon = { SymbolIcon(R.drawable.ic_magnify, null) },
+                        trailingIcon = if (canSpeak) {
+                            {
+                                IconButton({
+                                    speechIntent.putExtra(RecognizerIntent.EXTRA_PROMPT, context.getString(R.string.speak_prompt))
+                                    speech.launch(speechIntent)
+                                }) { SymbolIcon(R.drawable.ic_microphone, stringResource(R.string.speak)) }
+                            }
+                        } else null,
                         singleLine = true,
                         shape = MaterialTheme.shapes.extraLarge,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
