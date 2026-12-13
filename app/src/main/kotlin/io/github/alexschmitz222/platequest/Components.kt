@@ -28,7 +28,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -167,6 +169,12 @@ fun RegionSheet(vm: AtlasViewModel, country: Country, region: Region, onClose: (
             OriginText(region)
             if (found) {
                 vm.atlas.sighting(country.code, region.code)?.let { SightingDetails(it) { note -> vm.setNote(country, region, note) } }
+                val context = LocalContext.current
+                val title = stringResource(R.string.share_find)
+                OutlinedButton({ shareFind(context, vm, country, region, title) }, Modifier.fillMaxWidth()) {
+                    SymbolIcon(R.drawable.ic_share_variant_outline, null, size = 18.dp)
+                    Text(title, Modifier.padding(start = 8.dp))
+                }
                 FilledTonalButton({ vm.toggle(region, country) }, Modifier.fillMaxWidth()) {
                     SymbolIcon(R.drawable.ic_delete_outline, null, size = 18.dp)
                     Text(stringResource(R.string.remove_seen), Modifier.padding(start = 8.dp))
@@ -204,4 +212,10 @@ private fun SightingDetails(sighting: Sighting, onNote: (String) -> Unit) {
             shape = MaterialTheme.shapes.large,
         )
     }
+}
+
+private fun shareFind(context: android.content.Context, vm: AtlasViewModel, country: Country, region: Region, title: String) {
+    val first = vm.atlas.sighting(country.code, region.code)?.firstSeenMillis
+    val date = first?.let { java.text.DateFormat.getDateInstance(java.text.DateFormat.LONG).format(it) }
+    ShareImage.share(context, country, region, vm.geo(country), date, title)
 }

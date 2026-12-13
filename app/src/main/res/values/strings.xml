@@ -94,4 +94,5 @@
     </plurals>
     <string name="show_all">Show all</string>
     <string name="show_less">Show less</string>
+    <string name="share_find">Share as picture</string>
 </resources>
