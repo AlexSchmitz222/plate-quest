@@ -24,5 +24,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Licence changed from GPL-2.0-or-later to CC BY-NC 4.0 (attribution, non-commercial).
+- Licence changed from GPL-2.0-or-later to PolyForm Noncommercial 1.0.0 for the code and
+  CC BY-NC 4.0 for data, texts and logo (attribution, non-commercial).
 - New logo: a European plate with EU band and origin code instead of the plain plate.

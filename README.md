@@ -20,12 +20,13 @@ tools/build.sh debug   # tests and debug APK
 
 ## License
 
-Copyright (c) 2026 Alex Schmitz. Licensed under [CC BY-NC 4.0](LICENSE): you may share and
-adapt everything in this repository for non-commercial purposes if you give credit. The
-launcher icon and logo are drawn in the style of the Material Design Icons by
-[Pictogrammers](https://pictogrammers.com/library/mdi/) (Apache-2.0). Country packs state
-their own sources and licences.
+Copyright (c) 2026 Alex Schmitz.
 
-Note: CC BY-NC is not an open-source licence (it is not OSI-approved) and Creative Commons
-does not recommend it for software; it was chosen deliberately for the non-commercial
-requirement.
+- Code: [PolyForm Noncommercial 1.0.0](LICENSE). Free for any non-commercial use, credit is
+  required (see the `Required Notice` line).
+- Country packs, texts, logo and other content: [CC BY-NC 4.0](LICENSE-DATA). Free to share
+  and adapt for non-commercial purposes with attribution. Packs state their own sources.
+- The launcher icon and logo are drawn in the style of the Material Design Icons by
+  [Pictogrammers](https://pictogrammers.com/library/mdi/) (Apache-2.0).
+
+Both licences are non-commercial and therefore not open-source licences in the OSI sense.

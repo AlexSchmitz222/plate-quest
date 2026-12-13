@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: CC-BY-NC-4.0
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 # Usage: tools/build.sh [test|debug]
 set -euo pipefail
 cd "$(dirname "$0")/.."

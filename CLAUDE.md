@@ -7,9 +7,10 @@ translated on purpose, unlike the extensions). Application ID
 
 ## Decisions
 
-- Licence: CC BY-NC 4.0 for everything (code, data, logo), chosen for attribution plus
-  non-commercial use; this deliberately deviates from the GPL-2.0-or-later rule in the global
-  instructions. Files derived from Pictogrammers icons keep `Apache-2.0` in their SPDX line.
+- Licence: code under PolyForm Noncommercial 1.0.0 (`LICENSE`, SPDX `PolyForm-Noncommercial-1.0.0`),
+  data, texts (`strings.xml`) and logo under CC BY-NC 4.0 (`LICENSE-DATA`, SPDX `CC-BY-NC-4.0`).
+  Chosen for attribution plus non-commercial use; deliberately deviates from the GPL-2.0-or-later
+  rule in the global instructions. Files derived from Pictogrammers icons keep `Apache-2.0`.
   Country packs state their sources; only sources that allow redistribution under CC BY-NC
   (public domain, CC0, CC BY, Etalab) may be used.
 
