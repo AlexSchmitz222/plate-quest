@@ -104,6 +104,11 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         store.save(atlas)
     }
 
+    fun setNote(country: Country, region: Region, note: String) {
+        atlas = atlas.setNote(country.code, region.code, note)
+        store.save(atlas)
+    }
+
     fun exportTo(uri: Uri) {
         notice = runCatching {
             app.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(AtlasExport.export(atlas).toByteArray()) }

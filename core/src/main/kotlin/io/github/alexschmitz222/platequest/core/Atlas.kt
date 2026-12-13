@@ -1,8 +1,18 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package io.github.alexschmitz222.platequest.core
 
-/** One spotted origin. [regionCode] is `null` for a country without regions. */
-data class Sighting(val countryCode: String, val regionCode: String?, val firstSeenMillis: Long, val count: Int = 1)
+/**
+ * One spotted origin. [regionCode] is `null` for a country without regions. [note] is free text of
+ * the user (e.g. where the plate was seen); empty if there is none.
+ */
+data class Sighting(
+    val countryCode: String,
+    val regionCode: String?,
+    val firstSeenMillis: Long,
+    val count: Int = 1,
+    val lastSeenMillis: Long = firstSeenMillis,
+    val note: String = "",
+)
 
 /**
  * Collected versus collectable within one country. [bonus] counts found retired and special
@@ -35,6 +45,15 @@ class Atlas private constructor(private val sightings: Map<Pair<String, String?>
     fun unmark(countryCode: String, regionCode: String?): Atlas =
         Atlas(sightings - (countryCode to regionCode))
 
+    /** Sets the note of a found region; a blank note clears it. Does nothing if it is not found. */
+    fun setNote(countryCode: String, regionCode: String?, note: String): Atlas {
+        val key = countryCode to regionCode
+        val old = sightings[key] ?: return this
+        return Atlas(sightings + (key to old.copy(note = note.trim())))
+    }
+
+    fun sighting(countryCode: String, regionCode: String?): Sighting? = sightings[countryCode to regionCode]
+
     fun isFound(countryCode: String, regionCode: String?): Boolean = (countryCode to regionCode) in sightings
 
     fun progress(country: Country): Progress {
@@ -62,6 +81,8 @@ class Atlas private constructor(private val sightings: Map<Pair<String, String?>
             result[key] = if (mine == null) theirs else mine.copy(
                 firstSeenMillis = minOf(mine.firstSeenMillis, theirs.firstSeenMillis),
                 count = maxOf(mine.count, theirs.count),
+                lastSeenMillis = maxOf(mine.lastSeenMillis, theirs.lastSeenMillis),
+                note = mine.note.ifBlank { theirs.note },
             )
         }
         return Atlas(result)
@@ -70,7 +91,7 @@ class Atlas private constructor(private val sightings: Map<Pair<String, String?>
     private fun add(countryCode: String, regionCode: String?, nowMillis: Long): Atlas {
         val key = countryCode to regionCode
         val old = sightings[key]
-        val next = old?.copy(count = old.count + 1) ?: Sighting(countryCode, regionCode, nowMillis)
+        val next = old?.copy(count = old.count + 1, lastSeenMillis = maxOf(old.lastSeenMillis, nowMillis)) ?: Sighting(countryCode, regionCode, nowMillis)
         return Atlas(sightings + (key to next))
     }
 

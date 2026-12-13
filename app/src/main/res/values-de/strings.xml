@@ -59,4 +59,7 @@
     <string name="import_text">Ein Backup mit der Sammlung zusammenführen. Nichts geht verloren.</string>
     <string name="overall">von %1$d gefunden</string>
     <string name="seen_again">Erneut gesehen</string>
+    <string name="seen_times">%d-mal gesehen</string>
+    <string name="last_seen">Zuletzt gesehen: %s</string>
+    <string name="note">Notiz (z. B. wo du es gesehen hast)</string>
 </resources>

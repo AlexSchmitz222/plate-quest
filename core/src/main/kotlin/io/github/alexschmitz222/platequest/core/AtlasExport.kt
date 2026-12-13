@@ -12,7 +12,8 @@ object AtlasExport {
             "version" to VERSION,
             "sightings" to atlas.all.map {
                 mapOf("country" to it.countryCode, "region" to it.regionCode,
-                    "firstSeen" to it.firstSeenMillis, "count" to it.count)
+                    "firstSeen" to it.firstSeenMillis, "count" to it.count,
+                    "lastSeen" to it.lastSeenMillis, "note" to it.note)
             },
         ),
         indent = 2,
@@ -26,11 +27,14 @@ object AtlasExport {
         val list = root["sightings"] as? List<*> ?: throw JsonException("missing sightings")
         return Atlas.of(list.map {
             val m = it as? Map<*, *> ?: throw JsonException("sighting must be an object")
+            val first = (m["firstSeen"] as? Double)?.toLong() ?: throw JsonException("missing firstSeen")
             Sighting(
                 m["country"] as? String ?: throw JsonException("missing country"),
                 m["region"] as? String,
-                (m["firstSeen"] as? Double)?.toLong() ?: throw JsonException("missing firstSeen"),
+                first,
                 (m["count"] as? Double)?.toInt()?.takeIf { c -> c >= 1 } ?: throw JsonException("invalid count"),
+                (m["lastSeen"] as? Double)?.toLong()?.coerceAtLeast(first) ?: first,
+                m["note"] as? String ?: "",
             )
         })
     }

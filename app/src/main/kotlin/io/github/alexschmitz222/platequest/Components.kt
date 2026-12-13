@@ -29,7 +29,12 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.material3.OutlinedTextField
+import io.github.alexschmitz222.platequest.core.Sighting
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -161,6 +166,7 @@ fun RegionSheet(vm: AtlasViewModel, country: Country, region: Region, onClose: (
             }
             OriginText(region)
             if (found) {
+                vm.atlas.sighting(country.code, region.code)?.let { SightingDetails(it) { note -> vm.setNote(country, region, note) } }
                 FilledTonalButton({ vm.toggle(region, country) }, Modifier.fillMaxWidth()) {
                     SymbolIcon(R.drawable.ic_delete_outline, null, size = 18.dp)
                     Text(stringResource(R.string.remove_seen), Modifier.padding(start = 8.dp))
@@ -172,5 +178,30 @@ fun RegionSheet(vm: AtlasViewModel, country: Country, region: Region, onClose: (
                 }
             }
         }
+    }
+}
+
+/** Count, first and last date and the user's note of one find. */
+@Composable
+private fun SightingDetails(sighting: Sighting, onNote: (String) -> Unit) {
+    val format = remember { java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM) }
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            AssistChip({}, label = { Text(stringResource(R.string.seen_times, sighting.count)) },
+                leadingIcon = { SymbolIcon(R.drawable.ic_check_circle, null, size = 18.dp) })
+            AssistChip({}, label = { Text(format.format(sighting.firstSeenMillis)) },
+                leadingIcon = { SymbolIcon(R.drawable.ic_history, null, size = 18.dp) })
+        }
+        if (sighting.count > 1 && format.format(sighting.lastSeenMillis) != format.format(sighting.firstSeenMillis)) {
+            Text(stringResource(R.string.last_seen, format.format(sighting.lastSeenMillis)),
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        var text by remember(sighting.countryCode, sighting.regionCode) { mutableStateOf(sighting.note) }
+        OutlinedTextField(
+            text, { text = it; onNote(it) }, Modifier.fillMaxWidth(),
+            label = { Text(stringResource(R.string.note)) },
+            leadingIcon = { SymbolIcon(R.drawable.ic_file_document_outline, null) },
+            shape = MaterialTheme.shapes.large,
+        )
     }
 }

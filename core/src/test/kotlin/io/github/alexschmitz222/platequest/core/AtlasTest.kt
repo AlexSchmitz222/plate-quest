@@ -18,7 +18,7 @@ class AtlasTest {
     @Test fun `marking counts once per region`() {
         val c = Atlas().mark(de, m, 10).mark(de, m, 20)
         assertEquals(Progress(1, 2), c.progress(de))
-        assertEquals(Sighting("DE", "M", 10, 2), c.all.single())
+        assertEquals(Sighting("DE", "M", 10, 2, 20), c.all.single())
     }
 
     @Test fun `complete when all found`() {
@@ -98,5 +98,33 @@ class AtlasMergeTest {
         val sighting = merged.all.single { it.regionCode == "M" }
         assertEquals(50L, sighting.firstSeenMillis)
         assertEquals(2, sighting.count)
+    }
+}
+
+class AtlasNoteTest {
+    private val m = Region("M", "München")
+    private val de = Country("DE", "Germany", listOf(m))
+
+    @Test fun `note is kept, trimmed and cleared when blank`() {
+        val a = Atlas().mark(de, m, 1).setNote("DE", "M", "  A8 near Munich ")
+        assertEquals("A8 near Munich", a.sighting("DE", "M")?.note)
+        assertEquals("", a.setNote("DE", "M", "  ").sighting("DE", "M")?.note)
+    }
+
+    @Test fun `note of a region that is not found is ignored`() =
+        assertEquals(null, Atlas().setNote("DE", "M", "x").sighting("DE", "M"))
+
+    @Test fun `export keeps last seen and note, old exports still load`() {
+        val a = Atlas().mark(de, m, 5).mark(de, m, 9).setNote("DE", "M", "Autobahn")
+        assertEquals(a.all, AtlasExport.import(AtlasExport.export(a)).all)
+        val old = """{"format":"plate-quest-atlas","version":1,"sightings":[{"country":"DE","region":"M","firstSeen":5,"count":2}]}"""
+        assertEquals(Sighting("DE", "M", 5, 2, 5, ""), AtlasExport.import(old).all.single())
+    }
+
+    @Test fun `merge keeps the latest sighting and any note`() {
+        val a = Atlas().mark(de, m, 5)
+        val b = Atlas().mark(de, m, 50).setNote("DE", "M", "hello")
+        val s = a.merge(b).sighting("DE", "M")!!
+        assertEquals(50L, s.lastSeenMillis); assertEquals("hello", s.note)
     }
 }
