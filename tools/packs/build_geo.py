@@ -75,6 +75,9 @@ def main() -> int:
         shapes = {f["properties"]["g_id"]: (f["properties"]["g_name"], geo.polygons(f["geometry"], digits))
                   for f in features if not f["properties"]["g_id"].startswith("9") or f["properties"]["g_id"] == "900"}
         codes = {c: [str(i)] for c, i in AT_CODES.items() if c in regions}
+        for special in ("WD", "WK"):  # diplomats and consuls in Vienna: the city
+            if special in regions and "W" in codes:
+                codes[special] = codes["W"]
         attribution, lat = "© Statistik Austria, CC BY 4.0; simplified", 47.5
         for code, ids in codes.items():
             state = AT_STATES[ids[0][0]]
@@ -93,10 +96,12 @@ def main() -> int:
     skipped = sorted(set(regions) - set(codes))
     unused = sorted(set(shapes) - {i for ids in codes.values() for i in ids})
     print(f"codes without a shape: {skipped}; shapes without a code: {unused}", file=sys.stderr)
+    # Special plates that stand for the whole country (army, diplomats, ...) have no place on a map.
+    missing = [c for c in skipped if not regions[c].get("special")]
     if country == "fr":
-        problems += [f"{c}: no shape" for c in skipped if not c.startswith("97")]
+        problems += [f"{c}: no shape" for c in missing if not c.startswith("97")]
     else:
-        problems += [f"{c}: no shape" for c in skipped]
+        problems += [f"{c}: no shape" for c in missing]
     simplified = geo.simplify_shapes(shapes, args.epsilon, math.cos(math.radians(lat)))
     out = common.geo_path(country)
     geo.write_geo(out, country.upper(), attribution, SCALE, shapes, simplified, codes, {})
