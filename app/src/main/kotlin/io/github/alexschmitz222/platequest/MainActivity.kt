@@ -18,6 +18,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Tab
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Text
@@ -29,6 +30,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -68,7 +70,14 @@ class AtlasViewModel(app: Application) : AndroidViewModel(app) {
 
     var atlas: Atlas by mutableStateOf(store.load()); private set
     var outcome: Outcome? by mutableStateOf(null); private set
-    var selected: Country? by mutableStateOf(countries.firstOrNull()); private set
+    var defaultCode: String? by mutableStateOf(store.defaultCountry); private set
+    var selected: Country? by mutableStateOf(countries.firstOrNull { it.code == defaultCode } ?: countries.firstOrNull())
+        private set
+
+    fun setDefault(country: Country, on: Boolean) {
+        defaultCode = if (on) country.code else null
+        store.defaultCountry = defaultCode
+    }
 
     fun select(country: Country) { selected = country; outcome = null }
 
@@ -148,6 +157,12 @@ private fun HomeScreen(vm: AtlasViewModel = viewModel()) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             vm.countries.forEach { c ->
                 FilterChip(selected = c == vm.selected, onClick = { vm.select(c) }, label = { Text(c.code) })
+            }
+        }
+        vm.selected?.let { c ->
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.default_country), Modifier.weight(1f))
+                Switch(checked = vm.defaultCode == c.code, onCheckedChange = { vm.setDefault(c, it) })
             }
         }
         PrimaryTabRow(selectedTabIndex = tab) {

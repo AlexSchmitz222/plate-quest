@@ -15,4 +15,5 @@
     <string name="tab_atlas">Atlas</string>
     <string name="no_map">No map for this country yet.</string>
     <string name="map_of">Map of %1$s</string>
+    <string name="default_country">Start with this country</string>
 </resources>

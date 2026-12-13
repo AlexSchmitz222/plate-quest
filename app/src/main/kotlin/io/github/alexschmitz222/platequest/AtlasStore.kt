@@ -30,4 +30,11 @@ class AtlasStore(private val context: Context) {
     fun loadGeo(countryCode: String): GeoPack? = runCatching {
         context.assets.open("geo/${countryCode.lowercase()}.json").use { GeoPack.parse(it.readBytes().decodeToString()) }
     }.getOrNull()
+
+    /** Code of the country shown at start, or null if the user has not chosen one. */
+    var defaultCountry: String?
+        get() = preferences.getString("default_country", null)
+        set(value) = preferences.edit().putString("default_country", value).apply()
+
+    private val preferences get() = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
 }
