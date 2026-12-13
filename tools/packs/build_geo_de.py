@@ -36,7 +36,7 @@ DISTRICTS = {"BRB": ["12051"], "BÜS": ["08335"], "DON": ["09779"], "FB": ["0644
 
 
 def features(layer: str, extra: str = "") -> list[dict]:
-    url = f"{WFS}&typeNames=vg250:vg250_{layer}&propertyName=gen,ars,gf,geom{extra}"
+    url = f"{WFS}&typeNames=vg250:vg250_{layer}&propertyName=gen,ars,ags,gf,geom{extra}"
     return [f for f in json.loads(common.fetch(url, timeout=600))["features"] if f["properties"]["gf"] == 4]
 
 
@@ -74,6 +74,8 @@ def main() -> int:
     codes, problems = {}, []
     for region in pack["regions"]:
         code = region["code"]
+        if region.get("special"):  # special plates are no places
+            continue
         ids = DISTRICTS.get(code) or sorted({d["ars"] for d in geo_districts.of(region)})
         ids = [i for i in ids if i in shapes]
         if not ids:
@@ -87,14 +89,18 @@ def main() -> int:
     wanted = sorted({r["originId"] for r in pack["regions"] if r.get("originId")})
     points = {}
     if wanted:
+        # The 12 digit key (ARS) of a town differs between VG250 and VG250-EW when a municipal
+        # association changes (Schmölln); the 8 digit AGS = ARS[:5] + ARS[-3:] stays the same.
+        ags = lambda ars: ars[:5] + ars[-3:]  # noqa: E731
         towns = {}
-        for i in range(0, len(wanted), 25):  # keep the request URL short
-            cql = urllib.parse.quote("ars IN (" + ",".join(f"'{a}'" for a in wanted[i:i + 25]) + ")")
-            towns |= {f["properties"]["ars"]: geo.polygons(f["geometry"]) for f in features("gem", "&cql_filter=" + cql)}
+        wanted_ags = sorted({ags(a) for a in wanted})
+        for i in range(0, len(wanted_ags), 25):  # keep the request URL short
+            cql = urllib.parse.quote("ags IN (" + ",".join(f"'{a}'" for a in wanted_ags[i:i + 25]) + ")")
+            towns |= {f["properties"]["ags"]: geo.polygons(f["geometry"]) for f in features("gem", "&cql_filter=" + cql)}
         for region in pack["regions"]:
             ars = region.get("originId")
-            if ars in towns:
-                x, y = centroid(max(towns[ars], key=lambda p: len(p[0]))[:1])
+            if ars and ags(ars) in towns:
+                x, y = centroid(max(towns[ags(ars)], key=lambda p: len(p[0]))[:1])
                 points[region["code"]] = [round(x * SCALE), round(y * SCALE)]
             elif ars:
                 problems.append(f"{region['code']}: origin town {ars} not found")
