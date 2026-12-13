@@ -12,21 +12,18 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import common  # noqa: E402
 
-COUNTRIES = {
-    "nl": {"en": "Netherlands", "de": "Niederlande", "fr": "Pays-Bas"},
-    "be": {"en": "Belgium", "de": "Belgien", "fr": "Belgique"},
-}
+COUNTRIES = {"nl": ("nl", "Nederland"), "be": ("nl", "België")}  # code: (language, name)
 
 
 def main() -> int:
-    for code, names in COUNTRIES.items():
+    for code, (language, name) in COUNTRIES.items():
         pack = {
-            "code": code.upper(), "name": names,
+            "code": code.upper(), "language": language, "name": name,
             "source": "Collected as a whole: plates of this country carry no regional code",
             "license": "CC-BY-NC-4.0",
             "regions": [],
         }
-        common.write_pack(common.PACKS / f"{code}.json", pack, [])
+        common.write_pack(common.pack_path(code), pack, [])
     return 0
 
 

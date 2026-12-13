@@ -64,6 +64,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   in the Netherlands, red characters in Belgium) and the collected part underlined.
 - A short explanation of how a plate is built for every country (collapsible, German and English),
   open by default for the Netherlands and Belgium, where it also tells why there is only one entry.
+- Data layout: one folder per country (`assets/countries/<code>/` with `pack.json` and `geo.json`)
+  and one file per app language (`assets/i18n/<language>.json`), so a new language does not touch the
+  country packs; the sample plates are data in the pack.
 - Codes shared by two states (BK) are listed in both states.
 - List tab: all codes of the selected country grouped by state with progress per state, found
   ones marked, optionally only the missing ones. Bonus codes follow the regular ones of a state.

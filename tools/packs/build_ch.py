@@ -21,7 +21,7 @@ URL = "https://www.agvchapp.bfs.admin.ch/api/communes/snapshot?date={}"
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, default=common.PACKS / "ch.json")
+    ap.add_argument("--out", type=Path, default=common.pack_path("ch"))
     ap.add_argument("--date", default="01-01-2026", help="snapshot date, DD-MM-YYYY")
     ap.add_argument("--no-wikidata", action="store_true")
     args = ap.parse_args()
@@ -38,7 +38,7 @@ def main() -> int:
                        {b["code"]["value"].strip().upper() for b in rows})
     pack = {
         "code": "CH",
-        "name": {"en": "Switzerland", "de": "Schweiz", "fr": "Suisse"},
+        "language": "de", "name": "Schweiz",
         "source": f"Bundesamt für Statistik (BFS), Amtliches Gemeindeverzeichnis der Schweiz, Stand "
                   f"{args.date}; the canton abbreviations are the plate codes",
         "license": "CC-BY-NC-4.0 (source: open government data, attribution required)",

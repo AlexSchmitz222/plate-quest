@@ -58,7 +58,7 @@ def read_state(page: str) -> list[tuple[str, str]]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, default=common.PACKS / "at.json")
+    ap.add_argument("--out", type=Path, default=common.pack_path("at"))
     ap.add_argument("--no-wikidata", action="store_true")
     args = ap.parse_args()
 
@@ -76,7 +76,7 @@ def main() -> int:
         common.compare("Austria", {r["code"] for r in regions}, {b["code"]["value"].strip().upper() for b in rows})
     pack = {
         "code": "AT",
-        "name": {"en": "Austria", "de": "Österreich"},
+        "language": "de", "name": "Österreich",
         "source": "oesterreich.gv.at, Abkürzungen auf österreichischen Kennzeichentafeln (Bundeskanzleramt), "
                   "CC BY 4.0",
         "license": "CC-BY-NC-4.0 (source: CC BY 4.0, attribution required)",

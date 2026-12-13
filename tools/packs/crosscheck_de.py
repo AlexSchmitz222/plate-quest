@@ -20,7 +20,7 @@ URL = "https://berlinonline.github.io/berlin-legacy-datasets/data/kfz-kennz-d.cs
 
 
 def main() -> int:
-    pack = json.loads((common.PACKS / "de.json").read_text(encoding="utf-8"))
+    pack = json.loads((common.pack_path("de")).read_text(encoding="utf-8"))
     mine = {r["code"]: r for r in pack["regions"] if not r.get("special")}
     rows = list(csv.reader(io.StringIO(common.fetch(URL).decode("utf-8"))))[1:]
     old = {r[0]: (r[1], r[2]) for r in rows if len(r) == 3}

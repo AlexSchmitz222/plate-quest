@@ -174,7 +174,7 @@ class Districts:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--pack", type=Path, default=common.PACKS / "de.json")
+    ap.add_argument("--pack", type=Path, default=common.pack_path("de"))
     ap.add_argument("--leaflet", type=Path)
     args = ap.parse_args()
 

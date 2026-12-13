@@ -8,7 +8,7 @@ import kotlin.test.assertTrue
 
 /** Checks the shipped German pack (built by `tools/packs/build_de.py`) for structural errors. */
 class GermanPackTest {
-    private val pack = CountryPack.parse(File("../app/src/main/assets/packs/de.json").readText())
+    private val pack = CountryPack.parse(File("../app/src/main/assets/countries/de/pack.json").readText())
     private fun codes(length: Int) = pack.regions.count { !it.bonus && it.code.length == length }
 
     @Test fun `has the number of codes the KBA states`() {
@@ -86,14 +86,14 @@ class GermanPackTest {
     }
 
     @Test fun `special plates and states are translated into English`() {
-        val en = pack.toCountry("en").regions.associateBy { it.code }
+        val en = pack.toCountry("en", ShippedAssets.texts).regions.associateBy { it.code }
         assertEquals("Diplomats: USA", en.getValue("0-17").name)
         assertEquals("Nationwide", en.getValue("Y").stateLabel)
         assertEquals("Bavaria", en.getValue("M").stateLabel)  // regular places use the same state name
         assertEquals("Bavaria", en.getValue("BYL").stateLabel)
         assertEquals("Federal Armed Forces", en.getValue("Y").name)
         assertEquals(listOf("Baden-Württemberg", "Saxony-Anhalt"), en.getValue("BK").states)
-        assertEquals("Bundeswehr", pack.toCountry("de").regions.single { it.code == "Y" }.name)
+        assertEquals("Bundeswehr", pack.toCountry("de", ShippedAssets.texts).regions.single { it.code == "Y" }.name)
         // every special plate has an English name that differs from the German one
         assertEquals(emptyList(), pack.regions.filter { it.special && en.getValue(it.code).name == it.name }.map { it.code })
     }

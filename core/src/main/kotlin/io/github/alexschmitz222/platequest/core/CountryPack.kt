@@ -2,39 +2,43 @@
 package io.github.alexschmitz222.platequest.core
 
 /**
- * A country pack as stored in the JSON assets:
- * `{"code":"DE","name":{"en":"Germany","de":"Deutschland"},"source":"...","license":"...",
- *   "regions":[{"code":"MB","name":"Miesbach"},{"code":"AL","name":"Altena","retired":true},{"code":"Y","name":"Bundeswehr","special":true}]}`;
- * a region may also carry `"state"` (one) or `"states"` (a list, for codes shared by several states)
- * and `"origin"` (see [Region]).
- * [name] maps a language tag to the country name; [regions] may be empty or omitted.
- * The region texts are in the language of the country; an optional
- * `"translations":{"en":{"names":{"BD":"Federal bodies"},"states":{"Bundesweit":"Nationwide"}}}`
- * gives other languages the names of regions (by code) and states.
- * `"description":{"en":"...","de":"..."}` explains how a plate of the country is built.
+ * The raw data of one country, as stored in `assets/countries/<code>/pack.json` (the offline map is
+ * `geo.json` next to it):
+ * `{"code":"DE","language":"de","name":"Deutschland","source":"...","license":"...",
+ *   "plate":{...},"regions":[{"code":"MB","name":"Miesbach"},{"code":"AL","name":"Altena","retired":true},
+ *   {"code":"Y","name":"Bundeswehr","special":true}]}`.
+ * Everything in the pack is in the country's own [language]; texts for other app languages come from
+ * [LanguageTexts], so adding a language does not touch the packs. A region may carry `"state"` (one)
+ * or `"states"` (a list, for codes shared by several states) and `"origin"` (see [Region]); [plate]
+ * is the sample plate ([PlateSample]). [regions] may be empty (NL, BE).
  */
 data class CountryPack(
     val code: String,
-    val names: Map<String, String>,
+    val language: String,
+    val name: String,
     val source: String,
     val license: String,
     val regions: List<Region>,
-    val translations: Map<String, Translation> = emptyMap(),
-    val descriptions: Map<String, String> = emptyMap(),
+    val plate: PlateSample? = null,
 ) {
-    /** Texts of one language: region names by code, state names by their original name. */
-    data class Translation(val names: Map<String, String>, val states: Map<String, String>)
-
-    /** The name in [language], else English, else the code. */
-    fun displayName(language: String): String = names[language] ?: names["en"] ?: code
-
-    fun toCountry(language: String): Country {
-        val description = descriptions[language] ?: descriptions["en"]
-        val t = translations[language] ?: return Country(code, displayName(language), regions, description)
+    /**
+     * The country in the app [language]: name, description, region and state names come from the texts of
+     * that language, else from English, else from the pack itself. A country shows its own language
+     * as written in the pack (plus any text the language file adds, such as the description).
+     */
+    fun toCountry(language: String, texts: Map<String, LanguageTexts> = emptyMap()): Country {
+        val own = language == this.language
+        val chain = (if (own) listOf(language) else listOf(language, "en")).mapNotNull { texts[it]?.countries?.get(code) }
+        val names = chain.map { it.names }
+        val states = chain.map { it.states }
+        fun <T> first(get: (CountryTexts) -> T?): T? = chain.firstNotNullOfOrNull(get)
         val translated = regions.map { r ->
-            r.copy(name = t.names[r.code] ?: r.name, states = r.states.map { t.states[it] ?: it })
+            r.copy(
+                name = names.firstNotNullOfOrNull { it[r.code] } ?: r.name,
+                states = r.states.map { s -> states.firstNotNullOfOrNull { it[s] } ?: s },
+            )
         }
-        return Country(code, displayName(language), translated, description)
+        return Country(code, first { it.name } ?: name, translated, first { it.description }, plate)
     }
 
     companion object {
@@ -42,9 +46,6 @@ data class CountryPack(
             val root = Json.parse(text) as? Map<*, *> ?: throw JsonException("pack must be an object")
             fun string(map: Map<*, *>, key: String): String =
                 (map[key] as? String)?.takeIf { it.isNotBlank() } ?: throw JsonException("missing \"$key\"")
-            val names = (root["name"] as? Map<*, *>)?.entries
-                ?.associate { (k, v) -> k as String to (v as? String ?: throw JsonException("invalid name")) }
-                ?: throw JsonException("missing \"name\"")
             fun states(r: Map<*, *>): List<String> {
                 val list = (r["states"] as? List<*>)?.map { it as? String ?: throw JsonException("invalid states") }
                     ?: listOfNotNull(r["state"] as? String)
@@ -60,13 +61,29 @@ data class CountryPack(
             }
             val dup = regions.groupBy { it.code }.filterValues { it.size > 1 }.keys
             if (dup.isNotEmpty()) throw JsonException("duplicate region codes: ${dup.joinToString()}")
-            fun strings(value: Any?): Map<String, String> = (value as? Map<*, *>).orEmpty().entries
-                .associate { (k, v) -> k as String to (v as? String ?: throw JsonException("invalid translation")) }
-            val translations = (root["translations"] as? Map<*, *>).orEmpty().entries.associate { (language, value) ->
-                val map = value as? Map<*, *> ?: throw JsonException("invalid translations")
-                language as String to Translation(strings(map["names"]), strings(map["states"]))
+            return CountryPack(
+                string(root, "code"), string(root, "language"), string(root, "name"), string(root, "source"),
+                string(root, "license"), regions, (root["plate"] as? Map<*, *>)?.let(::plate),
+            )
+        }
+
+        private fun plate(map: Map<*, *>): PlateSample {
+            fun string(key: String) = (map[key] as? String)?.takeIf { it.isNotBlank() }
+            val parts = (map["parts"] as? List<*> ?: throw JsonException("plate needs parts")).map {
+                val p = it as? Map<*, *> ?: throw JsonException("plate part must be an object")
+                val kind = when (p["type"] as? String ?: "text") {
+                    "text" -> PlatePart.Kind.TEXT
+                    "seals" -> PlatePart.Kind.SEALS
+                    "crest" -> PlatePart.Kind.CREST
+                    else -> throw JsonException("unknown plate part")
+                }
+                PlatePart(kind, p["text"] as? String ?: "", p["collected"] == true)
             }
-            return CountryPack(string(root, "code"), names, string(root, "source"), string(root, "license"), regions, translations, strings(root["description"]))
+            return PlateSample(
+                string("background") ?: throw JsonException("plate needs a background"),
+                string("ink") ?: throw JsonException("plate needs an ink colour"),
+                string("eu"), parts, string("territorial"),
+            )
         }
     }
 }

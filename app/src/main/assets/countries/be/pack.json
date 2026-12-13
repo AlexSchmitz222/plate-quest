@@ -1,0 +1,18 @@
+{
+ "code": "BE",
+ "language": "nl",
+ "name": "België",
+ "source": "Collected as a whole: plates of this country carry no regional code",
+ "license": "CC-BY-NC-4.0",
+ "plate": {
+  "background": "#FFFFFF",
+  "ink": "#C8102E",
+  "eu": "B",
+  "parts": [
+   {
+    "text": "1-ABC-123"
+   }
+  ]
+ },
+ "regions": []
+}

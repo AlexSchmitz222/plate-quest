@@ -32,7 +32,7 @@ def cog_csv(kind: str, year: str) -> tuple[str, str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, default=common.PACKS / "fr.json")
+    ap.add_argument("--out", type=Path, default=common.pack_path("fr"))
     ap.add_argument("--year", default="2026")
     ap.add_argument("--no-wikidata", action="store_true")
     args = ap.parse_args()
@@ -51,7 +51,7 @@ def main() -> int:
         common.compare("France", {r["code"] for r in regions}, {b["code"]["value"].strip().upper() for b in found})
     pack = {
         "code": "FR",
-        "name": {"en": "France", "de": "Frankreich", "fr": "France"},
+        "language": "fr", "name": "France",
         "source": f"INSEE, Code officiel géographique, {title}, Licence Ouverte 2.0 (Etalab)",
         "license": "CC-BY-NC-4.0 (source: Licence Ouverte 2.0, attribution required)",
         "regions": sorted(regions, key=lambda r: (len(r["code"]), r["code"])),

@@ -9,7 +9,17 @@ import urllib.request
 from pathlib import Path
 
 UA = {"User-Agent": "plate-data-check/0.1"}
-PACKS = Path("app/src/main/assets/packs")
+COUNTRIES = Path("app/src/main/assets/countries")
+I18N = Path("app/src/main/assets/i18n")
+
+
+def pack_path(code: str) -> Path:
+    """The raw data of a country: assets/countries/<code>/pack.json (the offline map is geo.json next to it)."""
+    return COUNTRIES / code.lower() / "pack.json"
+
+
+def geo_path(code: str) -> Path:
+    return COUNTRIES / code.lower() / "geo.json"
 
 
 def fetch(url: str, timeout: int = 120) -> bytes:
@@ -58,6 +68,11 @@ def write_pack(out: Path, pack: dict, problems: list[str]) -> int:
     for problem in problems:
         print("PROBLEM:", problem, file=sys.stderr)
     out.parent.mkdir(parents=True, exist_ok=True)
+    if out.exists():  # data that is written by hand stays when a pack is built again
+        old = json.loads(out.read_text(encoding="utf-8"))
+        for key in ("plate",):
+            if key in old and key not in pack:
+                pack[key] = old[key]
     out.write_text(json.dumps(pack, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"written {out} ({len(pack['regions'])} regions)", file=sys.stderr)
     return 1 if problems else 0

@@ -36,31 +36,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.alexschmitz222.platequest.core.Country
+import io.github.alexschmitz222.platequest.core.PlatePart
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
-
-/** What a plate is made of, from left to right. */
-private sealed interface Part {
-    /** Characters; the [collected] part is what the app collects (underlined). */
-    data class Chars(val text: String, val collected: Boolean = false) : Part
-
-    /** The seals of a German plate: state coat of arms above the registration stamp. */
-    data object Seals : Part
-
-    /** A coat of arms, drawn as a plain shield (the real ones differ per state and canton). */
-    data object Crest : Part
-}
-
-/** One sample plate: colours, the blue strip at the left or right and the parts in between. */
-private class PlateStyle(
-    val background: Color,
-    val ink: Color,
-    val euLetters: String?,
-    val parts: List<Part>,
-    /** French plates: region logo and département number in a band at the right. */
-    val territorial: String? = null,
-)
 
 private val White = Color(0xFFFFFFFF)
 private val Yellow = Color(0xFFF7C600)
@@ -69,47 +48,32 @@ private val Ink = Color(0xFF1B1B1B)
 private val Red = Color(0xFFC8102E)
 private val Marker = Color(0xFFFFB300)
 
-/** A sample for the country (the code is the one the description explains), or null for none. */
-private fun styleOf(code: String): PlateStyle? = when (code) {
-    "DE" -> PlateStyle(White, Ink, "D", listOf(Part.Chars("MB", true), Part.Seals, Part.Chars("AB 1234")))
-    "AT" -> PlateStyle(White, Ink, "A", listOf(Part.Chars("KG", true), Part.Crest, Part.Chars("123 AB")))
-    "CH" -> PlateStyle(White, Ink, null, listOf(Part.Chars("ZH", true), Part.Crest, Part.Chars("123456")))
-    "FR" -> PlateStyle(White, Ink, "F", listOf(Part.Chars("AB-123-CD")), territorial = "75")
-    "NL" -> PlateStyle(Yellow, Ink, "NL", listOf(Part.Chars("12-AB-34")))
-    "BE" -> PlateStyle(White, Red, "B", listOf(Part.Chars("1-ABC-123")))
-    else -> null
-}
-
-/** The only part that is collected, as text for the screen reader and the caption. */
-private fun collectedOf(style: PlateStyle): String? =
-    style.territorial ?: style.parts.filterIsInstance<Part.Chars>().firstOrNull { it.collected }?.text
-
-/** A drawn sample plate of the country, with the collected part marked. Nothing if there is no sample. */
+/** A drawn sample plate of the country (its `plate` in the pack), with the collected part marked. */
 @Composable
 fun PlatePreview(country: Country, modifier: Modifier = Modifier) {
-    val style = styleOf(country.code) ?: return
-    val collected = collectedOf(style)
-    val sample = style.parts.filterIsInstance<Part.Chars>().joinToString(" ") { it.text } +
-        (style.territorial?.let { " $it" } ?: "")
+    val plate = country.plate ?: return
+    val background = Color(android.graphics.Color.parseColor(plate.background))
+    val ink = Color(android.graphics.Color.parseColor(plate.ink))
+    val collected = plate.collected
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(
             Modifier
                 .height(64.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(style.background)
+                .background(background)
                 .border(2.dp, Ink, RoundedCornerShape(8.dp))
-                .clearAndSetSemantics { contentDescription = sample },
+                .clearAndSetSemantics { contentDescription = plate.text },
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            style.euLetters?.let { EuStrip(it) }
+            plate.euLetters?.let { EuStrip(it) }
             Row(
                 Modifier.padding(horizontal = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                style.parts.forEach { PartView(it, style.ink) }
+                plate.parts.forEach { PartView(it, ink) }
             }
-            style.territorial?.let { TerritorialBand(it) }
+            plate.territorial?.let { TerritorialBand(it) }
         }
         if (collected != null) {
             Text(
@@ -122,19 +86,19 @@ fun PlatePreview(country: Country, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun PartView(part: Part, ink: Color) {
-    when (part) {
-        is Part.Chars -> Text(
+private fun PartView(part: PlatePart, ink: Color) {
+    when (part.kind) {
+        PlatePart.Kind.TEXT -> Text(
             part.text,
             Modifier.then(if (part.collected) Modifier.drawBehind { underline() } else Modifier),
             color = ink, fontSize = 28.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif,
             textAlign = TextAlign.Center, maxLines = 1,
         )
-        Part.Seals -> Column(Modifier.height(48.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        PlatePart.Kind.SEALS -> Column(Modifier.height(48.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Disc(Color(0xFFB0B0B0), 22.dp)
             Disc(Color(0xFFC8102E), 22.dp)
         }
-        Part.Crest -> Crest(Modifier.size(width = 28.dp, height = 34.dp))
+        PlatePart.Kind.CREST -> Crest(Modifier.size(width = 28.dp, height = 34.dp))
     }
 }
 

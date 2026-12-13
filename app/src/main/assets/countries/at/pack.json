@@ -1,11 +1,26 @@
 {
  "code": "AT",
- "name": {
-  "en": "Austria",
-  "de": "Österreich"
- },
+ "language": "de",
+ "name": "Österreich",
  "source": "oesterreich.gv.at, Abkürzungen auf österreichischen Kennzeichentafeln (Bundeskanzleramt), CC BY 4.0 | Special plates: oesterreich.gv.at, Sonderkennzeichen (§ 26 KDV), CC BY 4.0",
  "license": "CC-BY-NC-4.0 (source: CC BY 4.0, attribution required)",
+ "plate": {
+  "background": "#FFFFFF",
+  "ink": "#1B1B1B",
+  "eu": "A",
+  "parts": [
+   {
+    "text": "KG",
+    "collected": true
+   },
+   {
+    "type": "crest"
+   },
+   {
+    "text": "123 AB"
+   }
+  ]
+ },
  "regions": [
   {
    "code": "AM",
@@ -593,43 +608,5 @@
    "special": true,
    "state": "Wien"
   }
- ],
- "translations": {
-  "en": {
-   "names": {
-    "A": "Federal bodies (Federal President, National Council, federal government and others)",
-    "N": "Lower Austria: state bodies",
-    "O": "Upper Austria: state bodies",
-    "ST": "Styria: state bodies",
-    "V": "Vorarlberg: state bodies",
-    "BD": "Federal bus service",
-    "BH": "Federal Army",
-    "BP": "Federal Police",
-    "FV": "Tax administration",
-    "FW": "Fire brigade",
-    "JW": "Prison service",
-    "PT": "Post",
-    "CD": "Diplomatic corps and international organisations",
-    "CC": "Consular corps (career consuls)",
-    "WD": "Diplomats in Vienna",
-    "WK": "Consular corps in Vienna"
-   },
-   "states": {
-    "Bundesweit": "Nationwide",
-    "Burgenland": "Burgenland",
-    "Kärnten": "Carinthia",
-    "Niederösterreich": "Lower Austria",
-    "Oberösterreich": "Upper Austria",
-    "Salzburg": "Salzburg",
-    "Steiermark": "Styria",
-    "Tirol": "Tyrol",
-    "Vorarlberg": "Vorarlberg",
-    "Wien": "Vienna"
-   }
-  }
- },
- "description": {
-  "en": "An Austrian plate starts with the code of the district (Bezirk) or statutory city where the vehicle is registered (e.g. W for Vienna, KG for Klosterneuburg). Then follow the coat of arms of the state and a serial combination of digits and letters. The district code is what you collect. Plates of federal bodies, the army, police and diplomats count as a bonus.",
-  "de": "Ein österreichisches Kennzeichen beginnt mit dem Kürzel des Bezirks oder der Stadt mit eigenem Statut, in der das Fahrzeug zugelassen ist (z. B. W für Wien, KG für Klosterneuburg). Danach folgen das Wappen des Bundeslandes und eine fortlaufende Kombination aus Ziffern und Buchstaben. Gesammelt wird das Bezirkskürzel. Kennzeichen von Bundesstellen, Bundesheer, Polizei und Diplomaten zählen als Bonus."
- }
+ ]
 }

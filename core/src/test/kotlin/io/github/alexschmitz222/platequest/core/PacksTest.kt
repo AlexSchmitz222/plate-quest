@@ -8,7 +8,7 @@ import kotlin.test.assertTrue
 
 /** Structural checks of every shipped pack (built by `tools/packs/build_*.py`). */
 class PacksTest {
-    private fun load(name: String) = CountryPack.parse(File("../app/src/main/assets/packs/$name.json").readText())
+    private fun load(name: String) = CountryPack.parse(File("../app/src/main/assets/countries/$name/pack.json").readText())
     private val packs = listOf("de", "at", "ch", "fr").associateWith(::load)
 
     @Test fun `every pack states source and licence and has unique codes`() {
@@ -54,8 +54,9 @@ class PacksTest {
             val atlas = Atlas().markCountry(country, 1)
             assertEquals(Progress(1, 1), atlas.progress(country), name)
         }
-        assertEquals("Niederlande", load("nl").displayName("de"))
-        assertEquals("Belgium", load("be").displayName("en"))
+        assertEquals("Niederlande", load("nl").toCountry("de", ShippedAssets.texts).name)
+        assertEquals("Belgium", load("be").toCountry("en", ShippedAssets.texts).name)
+        assertEquals("België", load("be").toCountry("nl", ShippedAssets.texts).name)
     }
 
     @Test fun `codes overlap between countries, so parsers are per country`() {
@@ -64,13 +65,39 @@ class PacksTest {
         assertTrue("BE" in shared)
     }
 
-    @Test fun `every country explains its plates in every language`() {
-        for (name in listOf("de", "at", "ch", "fr", "nl", "be")) {
-            val pack = load(name)
+    @Test fun `every country has a sample plate and a description and name in every shipped language`() {
+        assertEquals(listOf("at", "be", "ch", "de", "fr", "nl"), ShippedAssets.countryCodes)
+        for ((name, pack) in ShippedAssets.packs) {
+            assertTrue(pack.plate != null && pack.plate.parts.isNotEmpty(), name)
             for (language in listOf("en", "de")) {
-                assertTrue(pack.descriptions[language].orEmpty().length > 80, "$name $language")
-                assertEquals(pack.descriptions[language], pack.toCountry(language).description, "$name $language")
+                val country = pack.toCountry(language, ShippedAssets.texts)
+                assertTrue(country.description.orEmpty().length > 80, "$name $language description")
+                assertTrue(country.name.isNotBlank(), "$name $language name")
             }
+        }
+    }
+
+    @Test fun `every language file only mentions codes and states of the packs`() {
+        for ((language, texts) in ShippedAssets.texts) {
+            for ((country, t) in texts.countries) {
+                val pack = ShippedAssets.packs.values.single { it.code == country }
+                val codes = pack.regions.map { it.code }.toSet()
+                val states = pack.regions.flatMap { it.states }.toSet()
+                assertEquals(emptySet(), t.names.keys - codes, "$language $country names")
+                assertEquals(emptySet(), t.states.keys - states, "$language $country states")
+            }
+        }
+    }
+
+    @Test fun `English covers the special plates and states of countries whose texts are not English`() {
+        // English is the fallback for every other language, so it has to be complete
+        for (pack in ShippedAssets.packs.values.filter { it.regions.isNotEmpty() }) {
+            val en = ShippedAssets.texts.getValue("en").countries.getValue(pack.code)
+            val special = pack.regions.filter { it.special }.map { it.code }
+            assertEquals(emptyList(), special.filter { it !in en.names }, "${pack.code} names")
+            // a state with a special plate must be translated, or its group would split in English
+            val groups = pack.regions.filter { it.special }.flatMap { it.states }.toSet()
+            assertEquals(emptyList(), groups.filter { it !in en.states }, "${pack.code} states")
         }
     }
 }

@@ -23,6 +23,9 @@ import urllib.request
 from pathlib import Path
 from html import unescape
 
+sys.path.insert(0, str(Path(__file__).parent))
+import common  # noqa: E402
+
 KBA_URL = ("https://www.kba.de/SharedDocs/Downloads/DE/Presse/"
            "kfz_kennzeichenliste_faltblatt.pdf?__blob=publicationFile")
 UA = {"User-Agent": "plate-data-check/0.1"}
@@ -143,7 +146,7 @@ def wikidata_codes() -> set[str]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", type=Path)
-    ap.add_argument("--out", type=Path, default=Path("app/src/main/assets/packs/de.json"))
+    ap.add_argument("--out", type=Path, default=common.pack_path("de"))
     ap.add_argument("--no-wikidata", action="store_true")
     args = ap.parse_args()
 
@@ -184,7 +187,7 @@ def main() -> int:
         print("PROBLEM:", p, file=sys.stderr)
     pack = {
         "code": "DE",
-        "name": {"en": "Germany", "de": "Deutschland"},
+        "language": "de", "name": "Deutschland",
         "source": (f"Kraftfahrt-Bundesamt, Kfz-Kennzeichen und auslaufende Kennzeichen in Deutschland, "
                    f"Stand {stand} (source: Verkehrsblatt), reproduced with attribution"),
         "license": "CC-BY-NC-4.0 (KBA permits reproduction with attribution)",

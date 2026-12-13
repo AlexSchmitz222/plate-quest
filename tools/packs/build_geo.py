@@ -64,7 +64,7 @@ def main() -> int:
     ap.add_argument("--source", type=Path, help="a previously downloaded GeoJSON file")
     args = ap.parse_args()
     country = args.country
-    pack = json.loads((common.PACKS / f"{country}.json").read_text(encoding="utf-8"))
+    pack = json.loads((common.pack_path(country)).read_text(encoding="utf-8"))
     regions = {r["code"]: r for r in pack["regions"]}
     features = load(country, args.source)["features"]
     problems = []
@@ -98,7 +98,7 @@ def main() -> int:
     else:
         problems += [f"{c}: no shape" for c in skipped]
     simplified = geo.simplify_shapes(shapes, args.epsilon, math.cos(math.radians(lat)))
-    out = Path(f"app/src/main/assets/geo/{country}.json")
+    out = common.geo_path(country)
     geo.write_geo(out, country.upper(), attribution, SCALE, shapes, simplified, codes, {})
     for p in problems:
         print("PROBLEM:", p, file=sys.stderr)

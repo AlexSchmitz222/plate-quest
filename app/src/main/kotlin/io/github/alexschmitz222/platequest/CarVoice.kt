@@ -100,7 +100,7 @@ object CarVoice {
         val packs = store.loadPacks()
         val pack = packs.firstOrNull { it.code == store.defaultCountry } ?: packs.firstOrNull()
             ?: return ctx.getString(R.string.no_packs)
-        val country = pack.toCountry(language)
+        val country = pack.toCountry(language, store.loadTexts())
         if (!country.hasRegions) {
             store.save(store.load().markCountry(country, System.currentTimeMillis()))
             return ctx.getString(R.string.car_country, country.name)

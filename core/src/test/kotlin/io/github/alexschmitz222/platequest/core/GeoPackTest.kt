@@ -71,8 +71,8 @@ class GeoPackTest {
 }
 
 class GermanGeoTest {
-    private val geo = GeoPack.parse(File("../app/src/main/assets/geo/de.json").readText())
-    private val pack = CountryPack.parse(File("../app/src/main/assets/packs/de.json").readText())
+    private val geo = GeoPack.parse(File("../app/src/main/assets/countries/de/geo.json").readText())
+    private val pack = CountryPack.parse(File("../app/src/main/assets/countries/de/pack.json").readText())
 
     @Test fun `all 401 districts are there`() = assertEquals(401, geo.districts.size)
 
@@ -102,8 +102,8 @@ class GermanGeoTest {
 }
 
 class OtherGeoTest {
-    private fun geo(code: String) = GeoPack.parse(File("../app/src/main/assets/geo/$code.json").readText())
-    private fun pack(code: String) = CountryPack.parse(File("../app/src/main/assets/packs/$code.json").readText())
+    private fun geo(code: String) = GeoPack.parse(File("../app/src/main/assets/countries/$code/geo.json").readText())
+    private fun pack(code: String) = CountryPack.parse(File("../app/src/main/assets/countries/$code/pack.json").readText())
 
     @Test fun `every Austrian and Swiss code has a shape`() {
         for (c in listOf("at", "ch")) {

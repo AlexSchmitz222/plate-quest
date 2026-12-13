@@ -1,12 +1,20 @@
 {
  "code": "FR",
- "name": {
-  "en": "France",
-  "de": "Frankreich",
-  "fr": "France"
- },
+ "language": "fr",
+ "name": "France",
  "source": "INSEE, Code officiel géographique, Millésime 2026 : Liste des départements au 01/01/2026, Licence Ouverte 2.0 (Etalab)",
  "license": "CC-BY-NC-4.0 (source: Licence Ouverte 2.0, attribution required)",
+ "plate": {
+  "background": "#FFFFFF",
+  "ink": "#1B1B1B",
+  "eu": "F",
+  "parts": [
+   {
+    "text": "AB-123-CD"
+   }
+  ],
+  "territorial": "75"
+ },
  "regions": [
   {
    "code": "01",
@@ -513,9 +521,5 @@
    "name": "Mayotte",
    "state": "Mayotte"
   }
- ],
- "description": {
-  "en": "Since 2009 French plates look like AB-123-CD. The letters and digits are issued in a fixed sequence and say nothing about where the car is registered. Next to them sits the territorial identifier: the logo of a region and the number of one of its départements, which the owner may choose freely. You collect these département numbers (e.g. 75 for Paris). Older plates (123 ABC 75) end in the département number.",
-  "de": "Seit 2009 sehen französische Kennzeichen so aus: AB-123-CD. Buchstaben und Ziffern werden der Reihe nach vergeben und sagen nichts darüber, wo das Auto zugelassen ist. Daneben steht die Gebietskennung: das Logo einer Region und die Nummer eines ihrer Départements, die der Halter frei wählen darf. Gesammelt werden diese Département-Nummern (z. B. 75 für Paris). Ältere Kennzeichen (123 ABC 75) enden mit der Département-Nummer."
- }
+ ]
 }

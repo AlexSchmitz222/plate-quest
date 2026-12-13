@@ -1,0 +1,18 @@
+{
+ "code": "NL",
+ "language": "nl",
+ "name": "Nederland",
+ "source": "Collected as a whole: plates of this country carry no regional code",
+ "license": "CC-BY-NC-4.0",
+ "plate": {
+  "background": "#F7C600",
+  "ink": "#1B1B1B",
+  "eu": "NL",
+  "parts": [
+   {
+    "text": "12-AB-34"
+   }
+  ]
+ },
+ "regions": []
+}

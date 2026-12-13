@@ -30,7 +30,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import common  # noqa: E402
-import special_en  # noqa: E402
 
 DE_URL = "https://www.gesetze-im-internet.de/fzv_2023/anlage_2.html"
 DIPLOMATS_URL = "https://berlinonline.github.io/berlin-legacy-datasets/data/kfz-kennz-diplomat.csv"
@@ -145,7 +144,7 @@ def main() -> int:
     args = ap.parse_args()
     problems = []
     for country, spec in SPECIALS.items():
-        path = common.PACKS / f"{country}.json"
+        path = common.pack_path(country)
         pack = json.loads(path.read_text(encoding="utf-8"))
         regions = [r for r in pack["regions"] if not r.get("special")]
         regular = {r["code"] for r in regions}
@@ -166,31 +165,16 @@ def main() -> int:
             problems += [f"de: {c} duplicated" for c in sorted(clash)]
         pack["regions"] = regions + [{"code": c, "name": n, "special": True, "state": state_of(c, n)}
                                      for c, n in spec["regions"] + extra]
-        english = {"de": special_en.DE_NAMES, "at": special_en.AT_NAMES}[country]
-        names_en = {}
+        # English is the fallback of every language: it has to name every special plate and its state
+        en = json.loads((common.I18N / "en.json").read_text(encoding="utf-8"))["countries"].get(country.upper(), {})
         for r in pack["regions"]:
-            if not r.get("special"):
-                continue
-            if r["code"].startswith("0-") and r["name"].startswith("Diplomaten: "):
-                land = r["name"].removeprefix("Diplomaten: ")
-                if land not in special_en.COUNTRIES:
-                    problems.append(f"de: no English name for {land}")
-                    continue
-                names_en[r["code"]] = f"Diplomats: {special_en.COUNTRIES[land]}"
-            elif r["code"] in english:
-                names_en[r["code"]] = english[r["code"]]
-            else:
-                problems.append(f"{country}: no English name for {r['code']}")
-        # all of them, or the groups would split
-        used = {s for r in pack["regions"] for s in (r.get("states") or [r.get("state")]) if s}
-        states_en = {}
-        for state in sorted(used):
-            if state in special_en.STATES:
-                states_en[state] = special_en.STATES[state]
-            else:
-                problems.append(f"{country}: no English name for the state {state}")
-        pack["translations"] = {"en": {"names": names_en, "states": states_en}}
+            if r.get("special") and r["code"] not in en.get("names", {}):
+                problems.append(f"{country}: no English name for {r['code']} in assets/i18n/en.json")
+        for state in {s for r in pack["regions"] if r.get("special") for s in (r.get("states") or [r.get("state")]) if s}:
+            if state not in en.get("states", {}):
+                problems.append(f"{country}: no English name for the state {state} in assets/i18n/en.json")
         note = spec["note"] + (f" | {DIPLOMATS_NOTE}" if country == "de" else "")
+        pack.pop("translations", None)
         pack["source"] = re.sub(r" \| Diplomatic codes:[^|]*?(?= \||$)", "", pack["source"])
         if " | Special plates:" in pack["source"]:  # keep what other scripts appended after it
             pack["source"] = re.sub(r" \| Special plates:[^|]*?(?= \||$)", lambda _: f" | {note}", pack["source"])

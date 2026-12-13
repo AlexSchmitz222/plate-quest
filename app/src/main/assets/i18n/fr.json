@@ -1,0 +1,17 @@
+{
+ "language": "fr",
+ "countries": {
+  "BE": {
+   "name": "Belgique"
+  },
+  "CH": {
+   "name": "Suisse"
+  },
+  "FR": {
+   "name": "France"
+  },
+  "NL": {
+   "name": "Pays-Bas"
+  }
+ }
+}

@@ -31,12 +31,13 @@ sealed interface Outcome {
 class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     private val store = AtlasStore(app)
     val packs = store.loadPacks()
+    private val texts = store.loadTexts()
     // Codes overlap between countries (BE is Beckum and Bern), so each country has its own parser.
     private val parsers: Map<String, PlateParser> = packs.associate { it.code to PlateParser(it.regions) }
 
     /** Language chosen in the app, or null for the system language. */
     var language: String? by mutableStateOf(store.language); private set
-    var countries: List<Country> by mutableStateOf(packs.map { it.toCountry(languageCode()) }); private set
+    var countries: List<Country> by mutableStateOf(packs.map { it.toCountry(languageCode(), texts) }); private set
 
     private val geoCache = mutableMapOf<String, GeoPack?>()
 
@@ -58,7 +59,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     fun chooseLanguage(code: String?) {
         language = code
         store.language = code
-        countries = packs.map { it.toCountry(languageCode()) }
+        countries = packs.map { it.toCountry(languageCode(), texts) }
     }
 
     /** The start country; choosing the current one again clears it. */
@@ -173,7 +174,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     fun importFrom(uri: Uri) {
         notice = runCatching {
             val text = app.contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() }
-            val result = AtlasImport.read(text, countries.ifEmpty { packs.map { it.toCountry(languageCode()) } })
+            val result = AtlasImport.read(text, countries.ifEmpty { packs.map { it.toCountry(languageCode(), texts) } })
             atlas = atlas.merge(result.atlas)
             store.save(atlas)
             result

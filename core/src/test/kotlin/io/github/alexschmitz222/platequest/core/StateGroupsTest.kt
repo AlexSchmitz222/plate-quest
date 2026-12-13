@@ -39,7 +39,7 @@ class StateGroupsTest {
 
     @Test fun `every region of the real packs lands in a group, a shared code in two`() {
         for (name in listOf("de", "at", "ch", "fr")) {
-            val pack = CountryPack.parse(File("../app/src/main/assets/packs/$name.json").readText())
+            val pack = CountryPack.parse(File("../app/src/main/assets/countries/$name/pack.json").readText())
             val country = pack.toCountry("de")
             val groups = Atlas().byState(country)
             val shared = country.regions.sumOf { maxOf(it.states.size - 1, 0) }
