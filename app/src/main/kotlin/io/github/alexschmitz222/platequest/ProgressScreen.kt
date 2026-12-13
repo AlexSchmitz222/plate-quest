@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package io.github.alexschmitz222.platequest
 
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -61,7 +62,7 @@ fun ProgressScreen(vm: AtlasViewModel, onOpen: (Country) -> Unit, modifier: Modi
                             trackColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.5f),
                         )
                         Text(
-                            "${if (total == 0) 0 else found * 100 / total}%",
+                            "%.1f%%".format(LocalConfiguration.current.locales[0], if (total == 0) 0.0 else found * 100.0 / total),
                             style = MaterialTheme.typography.titleLarge,
                         )
                     }
