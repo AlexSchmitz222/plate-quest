@@ -20,6 +20,10 @@ feature is an optional map of saved places that is off until you turn it on.
 - Import of collections from the “License Plate Collection” app, next to the app's own backup.
 - Light, dark and dynamic colours; German and English; JSON backup that merges when imported.
 
+Android Auto, tested with the Desktop Head Unit (German interface):
+
+<img src="docs/screenshots/car/01-home.png" alt="Android Auto: countries with progress" width="480">
+
 Status: early development. The platform-independent core (`core/`) and a first app screen
 (`app/`) exist; packs for DE, AT, CH, FR, NL and BE are included.
 

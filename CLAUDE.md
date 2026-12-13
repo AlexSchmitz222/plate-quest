@@ -47,8 +47,11 @@ the extension `build.sh`) does not apply here.
   towards a country's total. Special codes that equal a regular code (B, HB, HH, BN, W, ...) stay
   regular places. No special plates for CH and FR yet: no official source could be fetched.
 - Data must be right: every pack states its source, cross-checked where a second source exists.
-- Android Auto: voice reply notification plus read-only car screens are built; the car screens
-  could not be tested (no real Android Auto / head unit server available).
+- Android Auto: voice reply notification plus read-only car screens are built. The car home screen
+  was checked with the Desktop Head Unit (DHU) against Android Auto 18.3 on the `pq_test` emulator
+  (Developer settings: Unknown sources on, head unit server, `adb forward tcp:5277 tcp:5277`);
+  the other car screens and the voice reply in the car are still unchecked. The emulator needs
+  `-gpu swiftshader_indirect`; the DHU console only understands `screenshot <file>`.
 - Origin towns: only the BMVI leaflet (2017) and Wikidata seats of dissolved districts are
   accepted sources; about 380 current German codes have none yet.
 
