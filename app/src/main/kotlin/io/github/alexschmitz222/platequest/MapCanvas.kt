@@ -29,7 +29,7 @@ import io.github.alexschmitz222.platequest.core.ShapeRole
  * example one with a tile base map below) can draw the same scene.
  */
 @Composable
-fun MapCanvas(scene: MapScene, description: String, modifier: Modifier = Modifier, onTap: ((SceneShape) -> Unit)? = null) {
+fun MapCanvas(scene: MapScene, description: String, modifier: Modifier = Modifier, borders: Boolean = true, onTap: ((SceneShape) -> Unit)? = null) {
     val colors = MaterialTheme.colorScheme
     val fill = mapOf(
         ShapeRole.HIGHLIGHT to colors.primary,
@@ -65,7 +65,8 @@ fun MapCanvas(scene: MapScene, description: String, modifier: Modifier = Modifie
         scale(w, w, pivot = Offset.Zero) {
             for ((role, path) in paths) {
                 drawPath(path, fill.getValue(role))
-                drawPath(path, colors.outline.copy(alpha = 0.6f), style = Stroke(width = 0.8.dp.toPx() / w))
+                // Without borders the strokes take the fill colour, so only the outer contour is left.
+                drawPath(path, if (borders) colors.outline.copy(alpha = 0.6f) else fill.getValue(role), style = Stroke(width = 0.8.dp.toPx() / w))
             }
         }
         if (marker != null) {

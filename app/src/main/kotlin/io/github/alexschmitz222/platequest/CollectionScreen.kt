@@ -7,6 +7,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
@@ -206,7 +207,7 @@ private fun RegionThumb(geo: GeoPack, region: Region) {
         val scenes = io.github.alexschmitz222.platequest.core.MapScenes
         scenes.outline(geo, region.code) ?: if (region.special && !region.retired) scenes.outline(geo, null) else null
     } ?: return
-    Box(Modifier.size(56.dp).clip(MaterialTheme.shapes.small)) {
-        MapCanvas(scene, stringResource(R.string.map_of, region.name))
+    Box(Modifier.size(56.dp).clip(MaterialTheme.shapes.extraSmall).border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.extraSmall)) {
+        MapCanvas(scene, stringResource(R.string.map_of, region.name), borders = false)
     }
 }
