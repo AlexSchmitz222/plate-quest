@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: CC-BY-NC-4.0
 package io.github.alexschmitz222.platequest.core
 
 /** One spotted origin. [regionCode] is `null` for a country without regions. */

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: CC-BY-NC-4.0
 // Shared configuration lives in the modules; the root project only aggregates them.
 plugins {
     id("com.android.application") version "9.5.3" apply false

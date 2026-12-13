@@ -7,6 +7,12 @@ translated on purpose, unlike the extensions). Application ID
 
 ## Decisions
 
+- Licence: CC BY-NC 4.0 for everything (code, data, logo), chosen for attribution plus
+  non-commercial use; this deliberately deviates from the GPL-2.0-or-later rule in the global
+  instructions. Files derived from Pictogrammers icons keep `Apache-2.0` in their SPDX line.
+  Country packs state their sources; only sources that allow redistribution under CC BY-NC
+  (public domain, CC0, CC BY, Etalab) may be used.
+
 - Fully offline, no INTERNET permission, no analytics, no cloud backup (JSON export only).
 - minSdk 29 (Android 10). Languages: system default, German, English (in-app switch).
 - Country packs as JSON assets: DE, AT, CH, FR regional; NL and BE only as a country

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: CC-BY-NC-4.0
 package io.github.alexschmitz222.platequest.core
 
 /** The only way data leaves the app: a JSON file the user saves, and can load again. */

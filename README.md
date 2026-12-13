@@ -20,5 +20,12 @@ tools/build.sh debug   # tests and debug APK
 
 ## License
 
-GPL-2.0-or-later, see [LICENSE](LICENSE). The logo is drawn in the style of the Material
-Design Icons by [Pictogrammers](https://pictogrammers.com/library/mdi/) (Apache-2.0).
+Copyright (c) 2026 Alex Schmitz. Licensed under [CC BY-NC 4.0](LICENSE): you may share and
+adapt everything in this repository for non-commercial purposes if you give credit. The
+launcher icon and logo are drawn in the style of the Material Design Icons by
+[Pictogrammers](https://pictogrammers.com/library/mdi/) (Apache-2.0). Country packs state
+their own sources and licences.
+
+Note: CC BY-NC is not an open-source licence (it is not OSI-approved) and Creative Commons
+does not recommend it for software; it was chosen deliberately for the non-commercial
+requirement.
