@@ -27,12 +27,23 @@ class StateGroupsTest {
         assertEquals(Progress(1, 2, 1), bayern.progress)
     }
 
-    @Test fun `every region of the real packs lands in exactly one group`() {
+    @Test fun `a code of two states is listed in both`() {
+        val bk = Region("BK", "Börde", state = "Baden-Württemberg / Sachsen-Anhalt")
+        val country = Country("DE", "Germany", listOf(bk, m))
+        val atlas = Atlas().mark(country, bk, 1)
+        val groups = atlas.byState(country)
+        assertEquals(listOf("Baden-Württemberg", "Bayern", "Sachsen-Anhalt"), groups.map { it.state })
+        assertEquals(Progress(1, 1, 0), groups.single { it.state == "Sachsen-Anhalt" }.progress)
+        assertEquals(Progress(1, 1, 0), groups.single { it.state == "Baden-Württemberg" }.progress)
+    }
+
+    @Test fun `every region of the real packs lands in a group, a shared code in two`() {
         for (name in listOf("de", "at", "ch", "fr")) {
             val pack = CountryPack.parse(File("../app/src/main/assets/packs/$name.json").readText())
             val country = pack.toCountry("de")
             val groups = Atlas().byState(country)
-            assertEquals(country.regions.size, groups.sumOf { it.entries.size }, name)
+            val shared = country.regions.count { it.state?.contains(" / ") == true }
+            assertEquals(country.regions.size + shared, groups.sumOf { it.entries.size }, name)
         }
     }
 }

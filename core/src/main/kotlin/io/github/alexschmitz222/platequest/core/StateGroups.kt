@@ -20,6 +20,8 @@ data class StateGroup(val state: String?, val entries: List<Entry>) {
         )
 }
 
+private const val STATE_SEPARATOR = " / "
+
 /**
  * Groups the regions of [country] by state for a browsable list. States are sorted by name;
  * states that only hold bonus entries ("Bundesweit" = nationwide) and the group without a state
@@ -27,7 +29,10 @@ data class StateGroup(val state: String?, val entries: List<Entry>) {
  */
 fun Atlas.byState(country: Country, locale: Locale = Locale.GERMAN): List<StateGroup> {
     val collator = Collator.getInstance(locale)
-    val groups = country.regions.groupBy { it.state }.map { (state, regions) ->
+    // A code shared by two states ("Baden-Württemberg / Sachsen-Anhalt") is listed in both.
+    val byState = country.regions.flatMap { r -> (r.state?.split(STATE_SEPARATOR) ?: listOf(null)).map { it to r } }
+        .groupBy({ it.first }, { it.second })
+    val groups = byState.map { (state, regions) ->
         val entries = regions.map { Entry(it, isFound(country.code, it.code)) }
         StateGroup(state, entries.filterNot { it.region.bonus } + entries.filter { it.region.bonus })
     }
