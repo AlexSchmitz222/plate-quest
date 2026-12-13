@@ -40,6 +40,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.draw.rotate
+import io.github.alexschmitz222.platequest.core.Country
 import io.github.alexschmitz222.platequest.core.Region
 import io.github.alexschmitz222.platequest.core.byState
 
@@ -51,6 +53,7 @@ fun CollectionScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     var mapMode by rememberSaveable { mutableStateOf(false) }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         CountryRow(vm)
+        vm.selected?.let { PlateInfo(it) }
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
             listOf(false to (R.drawable.ic_format_list_bulleted to R.string.list_view), true to (R.drawable.ic_map to R.string.map_view))
                 .forEachIndexed { i, (map, labelled) ->
@@ -63,6 +66,26 @@ fun CollectionScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                 }
         }
         if (mapMode) AtlasMap(vm) else RegionList(vm)
+    }
+}
+
+/** How a plate of the country is built; open by default where there is nothing to browse (NL, BE). */
+@Composable
+private fun PlateInfo(country: Country) {
+    val text = country.description ?: return
+    var open by rememberSaveable(country.code) { mutableStateOf(!country.hasRegions) }
+    ElevatedCard(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp).clickable { open = !open },
+        shape = MaterialTheme.shapes.large,
+    ) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                SymbolIcon(R.drawable.ic_information_outline, null)
+                Text(stringResource(R.string.plate_info_title), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+                SymbolIcon(R.drawable.ic_chevron_right, null, Modifier.rotate(if (open) 90f else 0f))
+            }
+            if (open) Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
 

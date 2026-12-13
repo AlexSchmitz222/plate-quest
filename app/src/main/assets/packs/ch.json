@@ -112,5 +112,9 @@
    "code": "ZH",
    "name": "Zürich"
   }
- ]
+ ],
+ "description": {
+  "en": "A Swiss plate shows the two-letter abbreviation of the canton that issued it, followed by a number of up to six digits (ZH 123456). The canton abbreviations are the codes you collect here.",
+  "de": "Ein Schweizer Kontrollschild zeigt das Kürzel des Kantons, der es ausgegeben hat, und eine Nummer mit bis zu sechs Ziffern (ZH 123456). Gesammelt werden hier die Kantonskürzel."
+ }
 }

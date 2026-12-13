@@ -63,4 +63,14 @@ class PacksTest {
             packs.getValue("ch").regions.map { it.code }.toSet()
         assertTrue("BE" in shared)
     }
+
+    @Test fun `every country explains its plates in every language`() {
+        for (name in listOf("de", "at", "ch", "fr", "nl", "be")) {
+            val pack = load(name)
+            for (language in listOf("en", "de")) {
+                assertTrue(pack.descriptions[language].orEmpty().length > 80, "$name $language")
+                assertEquals(pack.descriptions[language], pack.toCountry(language).description, "$name $language")
+            }
+        }
+    }
 }

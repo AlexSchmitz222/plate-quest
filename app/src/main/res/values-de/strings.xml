@@ -130,4 +130,5 @@
     <string name="online_maps_hint">Standardmäßig aus. Zeigt eine Karte gespeicherter Orte von OpenStreetMap. Der Kartenserver sieht dann, welche Gegend du ansiehst, und deine IP-Adresse.</string>
     <string name="online_map_failed">Die Karte konnte nicht geladen werden.</string>
     <string name="car_more">Weitere: %1$d</string>
+    <string name="plate_info_title">So sind Kennzeichen aufgebaut</string>
 </resources>

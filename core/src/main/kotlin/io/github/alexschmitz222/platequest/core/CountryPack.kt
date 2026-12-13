@@ -11,6 +11,7 @@ package io.github.alexschmitz222.platequest.core
  * The region texts are in the language of the country; an optional
  * `"translations":{"en":{"names":{"BD":"Federal bodies"},"states":{"Bundesweit":"Nationwide"}}}`
  * gives other languages the names of regions (by code) and states.
+ * `"description":{"en":"...","de":"..."}` explains how a plate of the country is built.
  */
 data class CountryPack(
     val code: String,
@@ -19,6 +20,7 @@ data class CountryPack(
     val license: String,
     val regions: List<Region>,
     val translations: Map<String, Translation> = emptyMap(),
+    val descriptions: Map<String, String> = emptyMap(),
 ) {
     /** Texts of one language: region names by code, state names by their original name. */
     data class Translation(val names: Map<String, String>, val states: Map<String, String>)
@@ -27,11 +29,12 @@ data class CountryPack(
     fun displayName(language: String): String = names[language] ?: names["en"] ?: code
 
     fun toCountry(language: String): Country {
-        val t = translations[language] ?: return Country(code, displayName(language), regions)
+        val description = descriptions[language] ?: descriptions["en"]
+        val t = translations[language] ?: return Country(code, displayName(language), regions, description)
         val translated = regions.map { r ->
             r.copy(name = t.names[r.code] ?: r.name, states = r.states.map { t.states[it] ?: it })
         }
-        return Country(code, displayName(language), translated)
+        return Country(code, displayName(language), translated, description)
     }
 
     companion object {
@@ -63,7 +66,7 @@ data class CountryPack(
                 val map = value as? Map<*, *> ?: throw JsonException("invalid translations")
                 language as String to Translation(strings(map["names"]), strings(map["states"]))
             }
-            return CountryPack(string(root, "code"), names, string(root, "source"), string(root, "license"), regions, translations)
+            return CountryPack(string(root, "code"), names, string(root, "source"), string(root, "license"), regions, translations, strings(root["description"]))
         }
     }
 }

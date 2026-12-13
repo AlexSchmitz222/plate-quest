@@ -627,5 +627,9 @@
     "Wien": "Vienna"
    }
   }
+ },
+ "description": {
+  "en": "An Austrian plate starts with the code of the district (Bezirk) or statutory city where the vehicle is registered (e.g. W for Vienna, KG for Klosterneuburg). Then follow the coat of arms of the state and a serial combination of digits and letters. The district code is what you collect. Plates of federal bodies, the army, police and diplomats count as a bonus.",
+  "de": "Ein österreichisches Kennzeichen beginnt mit dem Kürzel des Bezirks oder der Stadt mit eigenem Statut, in der das Fahrzeug zugelassen ist (z. B. W für Wien, KG für Klosterneuburg). Danach folgen das Wappen des Bundeslandes und eine fortlaufende Kombination aus Ziffern und Buchstaben. Gesammelt wird das Bezirkskürzel. Kennzeichen von Bundesstellen, Bundesheer, Polizei und Diplomaten zählen als Bonus."
  }
 }

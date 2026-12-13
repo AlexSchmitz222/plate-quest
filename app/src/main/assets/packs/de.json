@@ -5934,5 +5934,9 @@
     "Thüringen": "Thuringia"
    }
   }
+ },
+ "description": {
+  "en": "A German plate starts with the code of the district or city where the vehicle is registered (one to three letters, e.g. M for Munich, MB for Miesbach). Next come the plaque with the state's coat of arms and the seal of the registration office, then one or two letters and up to four digits (M AB 1234). The code is what you collect: it stands for the district, not for the single car. Plates of federal and state bodies, the army and diplomats count as a bonus.",
+  "de": "Ein deutsches Kennzeichen beginnt mit dem Unterscheidungszeichen des Landkreises oder der Stadt, in der das Fahrzeug zugelassen ist (ein bis drei Buchstaben, z. B. M für München, MB für Miesbach). Danach folgen die Plakette mit Landeswappen und Siegel der Zulassungsbehörde und ein bis zwei Buchstaben mit bis zu vier Ziffern (M AB 1234). Gesammelt wird das Unterscheidungszeichen: Es steht für den Kreis, nicht für das einzelne Auto. Kennzeichen von Bund, Ländern, Bundeswehr und Diplomaten zählen als Bonus."
  }
 }
