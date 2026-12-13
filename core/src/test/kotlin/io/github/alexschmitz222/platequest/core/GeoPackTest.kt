@@ -114,7 +114,7 @@ class OtherGeoTest {
 
     @Test fun `every metropolitan French department has a shape, overseas ones have none`() {
         val g = geo("fr")
-        val missing = pack("fr").regions.filter { g.districtsOf(it.code).isEmpty() }.map { it.code }
+        val missing = pack("fr").regions.filter { !it.special && g.districtsOf(it.code).isEmpty() }.map { it.code }
         assertEquals(listOf("971", "972", "973", "974", "976"), missing)
         assertEquals(96, g.districts.size)
     }

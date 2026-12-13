@@ -43,6 +43,10 @@ LEADERS_SOURCE = dict(
     id="maintainer", name="Maintainer's knowledge from a previous plate collecting app",
     license="Facts only; not independently verified", covers="0-1 to 0-4 (federal president, chancellor, foreign minister, first state secretary)")
 AT_URL = "https://www.oesterreich.gv.at/de/themen/mobilitaet/kfz/5/1/Seite.061411"
+CH_URL = "https://de.wikipedia.org/wiki/Kontrollschild_(Schweiz)"
+FR_URL = "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Frankreich)"
+# What a country calls "all over the country" in its pack language
+NATIONWIDE = {"de": "Bundesweit", "at": "Bundesweit", "ch": "Schweizweit", "fr": "National"}
 
 SPECIALS = {
     "de": {
@@ -102,12 +106,41 @@ SPECIALS = {
             ("WK", "Konsularkorps in Wien"),
         ],
     },
+    "ch": {
+        "url": CH_URL,
+        "source": dict(
+            id="wikipedia-ch", name="Wikipedia: Kontrollschild (Schweiz)", license="CC BY-SA 4.0",
+            covers="Special plate types (military, diplomatic, consular, garage); the article cites the VFBF ordinance",
+            url=CH_URL, version="revision 272764271"),
+        "regions": [
+            ("M", "Militärfahrzeuge (Armee, Grenzwachtkorps u. a.)"),
+            ("CD", "Diplomatisches Korps und internationale Organisationen"),
+            ("CC", "Konsularisches Korps"),
+            ("AT", "Verwaltungs- und technisches Personal von Vertretungen"),
+            ("U", "Garagen- und Händlerschilder"),
+        ],
+    },
+    "fr": {
+        "url": FR_URL,
+        "source": dict(
+            id="wikipedia-fr", name="Wikipedia: Kfz-Kennzeichen (Frankreich)", license="CC BY-SA 4.0",
+            covers="Special plate series (dealer, provisional, diplomatic and consular)", url=FR_URL,
+            version="revision 273007176"),
+        "regions": [
+            ("W", "Plaques de garage (essais et démonstrations)"),
+            ("WW", "Plaques provisoires"),
+            ("CMD", "Corps diplomatique, chef de mission"),
+            ("CD", "Corps diplomatique"),
+            ("C", "Corps consulaire"),
+            ("K", "Personnel des missions et des organisations internationales"),
+        ],
+    },
 }
 
 
 # Codes the source names inside a cell or a sentence, not as a cell of their own
 # ("0, B oder BN"; "Abkürzung "WD" für Fahrzeuge von Wiener Diplomaten").
-LOOSE = {"de": {"0"}, "at": {"WD", "WK"}}
+LOOSE = {"de": {"0"}, "at": {"WD", "WK"}, "ch": {"M", "CD", "CC", "AT", "U"}, "fr": {"W", "WW", "CMD", "CD", "C", "K"}}
 
 
 def page_codes(url: str, loose: set[str]) -> set[str]:
@@ -143,11 +176,11 @@ def diplomats() -> list[tuple[str, str]]:
     return out
 
 
-def state_of(code: str, name: str) -> str:
+def state_of(code: str, name: str, country: str = "de") -> str:
     """The "district" of a special plate: its state if it belongs to one, otherwise nationwide."""
     if ":" in name:  # "Brandenburg: Landesregierung, ..."
         return name.split(":")[0]
-    return "Wien" if code in ("WD", "WK") else "Bundesweit"
+    return "Wien" if code in ("WD", "WK") else NATIONWIDE[country]
 
 
 def main() -> int:
@@ -194,7 +227,7 @@ def main() -> int:
         leaders = {c for c, _ in STATE_LEADERS} if country == "de" else set()
         kfz_new = kfz_codes if country == "de" and not args.offline else set()
         diplomat_codes = {c for c, _ in extra} - leaders - (wikipedia_codes if country == "de" else set())
-        pack["regions"] = regions + [{"code": c, "name": n, "special": True, "state": state_of(c, n)}
+        pack["regions"] = regions + [{"code": c, "name": n, "special": True, "state": state_of(c, n, country)}
                                      for c, n in spec["regions"] + extra]
         for r in pack["regions"]:
             if r["code"] in kfz_new or (country == "de" and r["code"] in confirmed and r["code"] in leaders):

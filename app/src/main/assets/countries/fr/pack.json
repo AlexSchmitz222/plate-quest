@@ -10,6 +10,14 @@
    "license": "Licence Ouverte 2.0 (Etalab)",
    "covers": "Département codes (the plate codes) and names",
    "url": "https://www.data.gouv.fr/api/1/datasets/58c984b088ee386cdb1261f3/"
+  },
+  {
+   "id": "wikipedia-fr",
+   "name": "Wikipedia: Kfz-Kennzeichen (Frankreich)",
+   "license": "CC BY-SA 4.0",
+   "covers": "Special plate series (dealer, provisional, diplomatic and consular)",
+   "url": "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Frankreich)",
+   "version": "revision 273007176"
   }
  ],
  "plate": {
@@ -37,6 +45,7 @@
   "la-reunion": "La Réunion",
   "martinique": "Martinique",
   "mayotte": "Mayotte",
+  "nationwide": "National",
   "normandie": "Normandie",
   "nouvelle-aquitaine": "Nouvelle-Aquitaine",
   "occitanie": "Occitanie",
@@ -548,6 +557,60 @@
    "code": "976",
    "name": "Mayotte",
    "state": "mayotte"
+  },
+  {
+   "code": "W",
+   "name": "Plaques de garage (essais et démonstrations)",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-fr"
+   ]
+  },
+  {
+   "code": "WW",
+   "name": "Plaques provisoires",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-fr"
+   ]
+  },
+  {
+   "code": "CMD",
+   "name": "Corps diplomatique, chef de mission",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-fr"
+   ]
+  },
+  {
+   "code": "CD",
+   "name": "Corps diplomatique",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-fr"
+   ]
+  },
+  {
+   "code": "C",
+   "name": "Corps consulaire",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-fr"
+   ]
+  },
+  {
+   "code": "K",
+   "name": "Personnel des missions et des organisations internationales",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-fr"
+   ]
   }
  ]
 }

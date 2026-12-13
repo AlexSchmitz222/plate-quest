@@ -67,7 +67,7 @@ def check(regions: list[dict]) -> list[str]:
 
 
 # The groups that are no real state get fixed keys; every other state key is made from its name once.
-STATE_KEYS = {"Bundesweit": "nationwide", "Diplomaten": "diplomats"}
+STATE_KEYS = {"Bundesweit": "nationwide", "Schweizweit": "nationwide", "National": "nationwide", "Diplomaten": "diplomats"}
 
 
 def state_key(name: str) -> str:
@@ -155,8 +155,8 @@ def normalise_sources(pack: dict) -> None:
         assert not pack["regions"], "a pack with regions needs sources"
         pack.pop("sources", None)
         pack.pop("defaultSources", None)
-    elif pack.get("defaultSources") == [pack["sources"][0]["id"]]:
-        pack.pop("defaultSources")
+    elif pack.get("defaultSources") in ([], [pack["sources"][0]["id"]]):
+        pack.pop("defaultSources")  # the first source is the default
     for key in [k for k in PACK_KEYS if k in pack]:
         pack[key] = pack.pop(key)
 

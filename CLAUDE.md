@@ -64,10 +64,12 @@ the extension `build.sh`) does not apply here.
 - Retired codes and special plates (army, police, diplomats, from FZV / oesterreich.gv.at) are
   bonus entries: `retired` / `special` in the pack, `Region.bonus` in the code; they never count
   towards a country's total. Special codes that equal a regular code (B, HB, HH, BN, W, ...) stay
-  regular places. No special plates for CH and FR yet: no official source could be fetched.
-  German diplomatic codes `0-<code>` come from the Berlin open data list (CC BY, status 2012;
-  Wikipedia is CC BY-SA and not usable). Texts of special plates and group names are translated
-  through the pack's `translations` (`tools/packs/special_en.py`); `add_specials.py` fails when an
+  regular places. CH and FR have a few special plate series (military, diplomatic, garage, provisional) from Wikipedia
+  (CC BY-SA); no official source could be fetched.
+  German diplomatic codes `0-<code>` come from the Berlin open data list (CC BY, status 2012) and,
+  for codes it lacks, from the German Wikipedia (CC BY-SA, `diplomats_wikipedia.py`); the numbered
+  BD plates and 0-1 to 0-4 also come from Wikipedia (`bd_wikipedia.py`). Texts of special plates and
+  group names are translated in `assets/i18n/<language>.json`; `add_specials.py` fails when an
   English text is missing.
 - A region has `states` (list in the pack: `"state": "Bayern"` for one, `"states": [...]` for a code
   shared across states such as BK); `stateLabel` joins them for display and `byState` lists the

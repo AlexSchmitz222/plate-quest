@@ -11,6 +11,14 @@
    "covers": "Canton names; the canton abbreviations are the plate codes",
    "url": "https://www.agvchapp.bfs.admin.ch",
    "version": "Stand 01-01-2026"
+  },
+  {
+   "id": "wikipedia-ch",
+   "name": "Wikipedia: Kontrollschild (Schweiz)",
+   "license": "CC BY-SA 4.0",
+   "covers": "Special plate types (military, diplomatic, consular, garage); the article cites the VFBF ordinance",
+   "url": "https://de.wikipedia.org/wiki/Kontrollschild_(Schweiz)",
+   "version": "revision 272764271"
   }
  ],
  "plate": {
@@ -28,6 +36,9 @@
     "text": "123456"
    }
   ]
+ },
+ "states": {
+  "nationwide": "Schweizweit"
  },
  "regions": [
   {
@@ -133,6 +144,51 @@
   {
    "code": "ZH",
    "name": "Zürich"
+  },
+  {
+   "code": "M",
+   "name": "Militärfahrzeuge (Armee, Grenzwachtkorps u. a.)",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-ch"
+   ]
+  },
+  {
+   "code": "CD",
+   "name": "Diplomatisches Korps und internationale Organisationen",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-ch"
+   ]
+  },
+  {
+   "code": "CC",
+   "name": "Konsularisches Korps",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-ch"
+   ]
+  },
+  {
+   "code": "AT",
+   "name": "Verwaltungs- und technisches Personal von Vertretungen",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-ch"
+   ]
+  },
+  {
+   "code": "U",
+   "name": "Garagen- und Händlerschilder",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-ch"
+   ]
   }
  ]
 }

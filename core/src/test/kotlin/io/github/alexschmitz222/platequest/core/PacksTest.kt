@@ -37,16 +37,16 @@ class PacksTest {
 
     @Test fun `switzerland has the 26 cantons`() {
         val ch = packs.getValue("ch")
-        assertEquals(26, ch.regions.size)
-        assertTrue(ch.regions.all { it.code.length == 2 })
+        assertEquals(26, ch.regions.count { !it.special })
+        assertTrue(ch.regions.filter { !it.special }.all { it.code.length == 2 })
         assertEquals("Zürich", ch.regions.single { it.code == "ZH" }.name)
     }
 
     @Test fun `france has 101 departements`() {
         val fr = packs.getValue("fr")
-        assertEquals(101, fr.regions.size)
+        assertEquals(101, fr.regions.count { !it.special })
         assertEquals(setOf("2A", "2B", "971", "972", "973", "974", "976"),
-            fr.regions.map { it.code }.filter { !it.all(Char::isDigit) || it.length == 3 }.toSet())
+            fr.regions.filter { !it.special }.map { it.code }.filter { !it.all(Char::isDigit) || it.length == 3 }.toSet())
         assertEquals("Paris", fr.regions.single { it.code == "75" }.name)
     }
 
@@ -102,5 +102,13 @@ class PacksTest {
             val groups = pack.regions.filter { it.special }.flatMap { it.states }.toSet()
             assertEquals(emptyList(), groups.filter { it !in en.states }, "${pack.code} states")
         }
+    }
+
+    @Test fun `switzerland and france have special plate series from their own source`() {
+        val ch = packs.getValue("ch").regions.filter { it.special }
+        val fr = packs.getValue("fr").regions.filter { it.special }
+        assertEquals(setOf("M", "CD", "CC", "AT", "U"), ch.map { it.code }.toSet())
+        assertEquals(setOf("W", "WW", "CMD", "CD", "C", "K"), fr.map { it.code }.toSet())
+        assertTrue(ch.all { it.sources == listOf("wikipedia-ch") } && fr.all { it.sources == listOf("wikipedia-fr") })
     }
 }

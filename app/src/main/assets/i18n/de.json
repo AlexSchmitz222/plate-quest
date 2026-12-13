@@ -19,7 +19,18 @@
   },
   "FR": {
    "name": "Frankreich",
-   "description": "Seit 2009 sehen französische Kennzeichen so aus: AB-123-CD. Buchstaben und Ziffern werden der Reihe nach vergeben und sagen nichts darüber, wo das Auto zugelassen ist. Daneben steht die Gebietskennung: das Logo einer Region und die Nummer eines ihrer Départements, die der Halter frei wählen darf. Gesammelt werden diese Département-Nummern (z. B. 75 für Paris). Ältere Kennzeichen (123 ABC 75) enden mit der Département-Nummer."
+   "description": "Seit 2009 sehen französische Kennzeichen so aus: AB-123-CD. Buchstaben und Ziffern werden der Reihe nach vergeben und sagen nichts darüber, wo das Auto zugelassen ist. Daneben steht die Gebietskennung: das Logo einer Region und die Nummer eines ihrer Départements, die der Halter frei wählen darf. Gesammelt werden diese Département-Nummern (z. B. 75 für Paris). Ältere Kennzeichen (123 ABC 75) enden mit der Département-Nummer.",
+   "names": {
+    "W": "Garagenkennzeichen (Test- und Vorführfahrten)",
+    "WW": "Vorläufige Kennzeichen",
+    "CMD": "Diplomatisches Korps, Missionschef",
+    "CD": "Diplomatisches Korps",
+    "C": "Konsularisches Korps",
+    "K": "Personal von Vertretungen und internationalen Organisationen"
+   },
+   "states": {
+    "nationwide": "Landesweit"
+   }
   },
   "NL": {
    "name": "Niederlande",
