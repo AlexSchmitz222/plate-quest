@@ -1,0 +1,403 @@
+{
+ "code": "AT",
+ "name": {
+  "en": "Austria",
+  "de": "Österreich"
+ },
+ "source": "oesterreich.gv.at, Abkürzungen auf österreichischen Kennzeichentafeln (Bundeskanzleramt), CC BY 4.0",
+ "license": "CC-BY-NC-4.0 (source: CC BY 4.0, attribution required)",
+ "regions": [
+  {
+   "code": "AM",
+   "name": "Amstetten"
+  },
+  {
+   "code": "B",
+   "name": "Bregenz"
+  },
+  {
+   "code": "BA",
+   "name": "Bad Aussee, Altaussee, Grundlsee und Bad Mitterndorf"
+  },
+  {
+   "code": "BL",
+   "name": "Bruck an der Leitha"
+  },
+  {
+   "code": "BM",
+   "name": "Bruck-Mürzzuschlag"
+  },
+  {
+   "code": "BN",
+   "name": "Baden"
+  },
+  {
+   "code": "BR",
+   "name": "Braunau"
+  },
+  {
+   "code": "BZ",
+   "name": "Bludenz"
+  },
+  {
+   "code": "DL",
+   "name": "Deutschlandsberg"
+  },
+  {
+   "code": "DO",
+   "name": "Dornbirn"
+  },
+  {
+   "code": "E",
+   "name": "Eisenstadt – Stadt"
+  },
+  {
+   "code": "EF",
+   "name": "Eferding"
+  },
+  {
+   "code": "EU",
+   "name": "Eisenstadt/Umgebung"
+  },
+  {
+   "code": "FE",
+   "name": "Feldkirchen"
+  },
+  {
+   "code": "FK",
+   "name": "Feldkirch"
+  },
+  {
+   "code": "FR",
+   "name": "Freistadt"
+  },
+  {
+   "code": "G",
+   "name": "Graz"
+  },
+  {
+   "code": "GB",
+   "name": "Gröbming"
+  },
+  {
+   "code": "GD",
+   "name": "Gmünd"
+  },
+  {
+   "code": "GF",
+   "name": "Gänserndorf"
+  },
+  {
+   "code": "GM",
+   "name": "Gmunden"
+  },
+  {
+   "code": "GR",
+   "name": "Grieskirchen"
+  },
+  {
+   "code": "GS",
+   "name": "Güssing"
+  },
+  {
+   "code": "GU",
+   "name": "Graz/Umgebung"
+  },
+  {
+   "code": "HA",
+   "name": "Hallein"
+  },
+  {
+   "code": "HE",
+   "name": "Hermagor"
+  },
+  {
+   "code": "HF",
+   "name": "Hartberg-Fürstenfeld"
+  },
+  {
+   "code": "HL",
+   "name": "Hollabrunn"
+  },
+  {
+   "code": "HO",
+   "name": "Horn"
+  },
+  {
+   "code": "I",
+   "name": "Innsbruck – Stadt"
+  },
+  {
+   "code": "IL",
+   "name": "Innsbruck/Land"
+  },
+  {
+   "code": "IM",
+   "name": "Imst"
+  },
+  {
+   "code": "JE",
+   "name": "Jennersdorf"
+  },
+  {
+   "code": "JO",
+   "name": "St. Johann im Pongau"
+  },
+  {
+   "code": "K",
+   "name": "Klagenfurt – Stadt"
+  },
+  {
+   "code": "KB",
+   "name": "Kitzbühel"
+  },
+  {
+   "code": "KG",
+   "name": "Klosterneuburg"
+  },
+  {
+   "code": "KI",
+   "name": "Kirchdorf an der Krems"
+  },
+  {
+   "code": "KL",
+   "name": "Klagenfurt/Land"
+  },
+  {
+   "code": "KO",
+   "name": "Korneuburg"
+  },
+  {
+   "code": "KR",
+   "name": "Krems/Land"
+  },
+  {
+   "code": "KS",
+   "name": "Krems an der Donau – Stadt"
+  },
+  {
+   "code": "KU",
+   "name": "Kufstein"
+  },
+  {
+   "code": "L",
+   "name": "Linz – Stadt"
+  },
+  {
+   "code": "LA",
+   "name": "Landeck"
+  },
+  {
+   "code": "LB",
+   "name": "Leibnitz"
+  },
+  {
+   "code": "LE",
+   "name": "Leoben – Stadt"
+  },
+  {
+   "code": "LF",
+   "name": "Lilienfeld"
+  },
+  {
+   "code": "LI",
+   "name": "Liezen"
+  },
+  {
+   "code": "LL",
+   "name": "Linz/Land"
+  },
+  {
+   "code": "LN",
+   "name": "Leoben"
+  },
+  {
+   "code": "LZ",
+   "name": "Lienz"
+  },
+  {
+   "code": "MA",
+   "name": "Mattersburg"
+  },
+  {
+   "code": "MD",
+   "name": "Mödling"
+  },
+  {
+   "code": "ME",
+   "name": "Melk"
+  },
+  {
+   "code": "MI",
+   "name": "Mistelbach"
+  },
+  {
+   "code": "MT",
+   "name": "Murtal"
+  },
+  {
+   "code": "MU",
+   "name": "Murau"
+  },
+  {
+   "code": "ND",
+   "name": "Neusiedl am See"
+  },
+  {
+   "code": "NK",
+   "name": "Neunkirchen"
+  },
+  {
+   "code": "OP",
+   "name": "Oberpullendorf"
+  },
+  {
+   "code": "OW",
+   "name": "Oberwart"
+  },
+  {
+   "code": "P",
+   "name": "St. Pölten – Stadt"
+  },
+  {
+   "code": "PE",
+   "name": "Perg"
+  },
+  {
+   "code": "PL",
+   "name": "St. Pölten/Land"
+  },
+  {
+   "code": "RE",
+   "name": "Reutte"
+  },
+  {
+   "code": "RI",
+   "name": "Ried im Innkreis"
+  },
+  {
+   "code": "RO",
+   "name": "Rohrbach"
+  },
+  {
+   "code": "S",
+   "name": "Salzburg – Stadt"
+  },
+  {
+   "code": "SB",
+   "name": "Scheibbs"
+  },
+  {
+   "code": "SD",
+   "name": "Schärding"
+  },
+  {
+   "code": "SE",
+   "name": "Steyr/Land"
+  },
+  {
+   "code": "SL",
+   "name": "Salzburg/Land"
+  },
+  {
+   "code": "SO",
+   "name": "Südoststeiermark"
+  },
+  {
+   "code": "SP",
+   "name": "Spittal an der Drau"
+  },
+  {
+   "code": "SR",
+   "name": "Steyr – Stadt"
+  },
+  {
+   "code": "SV",
+   "name": "St. Veit an der Glan"
+  },
+  {
+   "code": "SW",
+   "name": "Schwechat"
+  },
+  {
+   "code": "SZ",
+   "name": "Schwaz"
+  },
+  {
+   "code": "TA",
+   "name": "Tamsweg"
+  },
+  {
+   "code": "TU",
+   "name": "Tulln"
+  },
+  {
+   "code": "UU",
+   "name": "Urfahr/Umgebung"
+  },
+  {
+   "code": "VB",
+   "name": "Vöcklabruck"
+  },
+  {
+   "code": "VI",
+   "name": "Villach"
+  },
+  {
+   "code": "VK",
+   "name": "Völkermarkt"
+  },
+  {
+   "code": "VL",
+   "name": "Villach/Land"
+  },
+  {
+   "code": "VO",
+   "name": "Voitsberg"
+  },
+  {
+   "code": "W",
+   "name": "Wien"
+  },
+  {
+   "code": "WB",
+   "name": "Wiener Neustadt/Land"
+  },
+  {
+   "code": "WE",
+   "name": "Wels – Stadt"
+  },
+  {
+   "code": "WL",
+   "name": "Wels/Land"
+  },
+  {
+   "code": "WN",
+   "name": "Wiener Neustadt – Stadt"
+  },
+  {
+   "code": "WO",
+   "name": "Wolfsberg"
+  },
+  {
+   "code": "WT",
+   "name": "Waidhofen an der Thaya"
+  },
+  {
+   "code": "WY",
+   "name": "Waidhofen an der Ybbs"
+  },
+  {
+   "code": "WZ",
+   "name": "Weiz"
+  },
+  {
+   "code": "ZE",
+   "name": "Zell am See"
+  },
+  {
+   "code": "ZT",
+   "name": "Zwettl"
+  }
+ ]
+}

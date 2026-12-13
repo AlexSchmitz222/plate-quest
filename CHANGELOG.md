@@ -30,6 +30,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   collected, but count as a bonus, not towards a country's progress. The German pack now
   contains the 53 expiring codes of the KBA leaflet.
 
+- Country packs for Austria (98 codes, oesterreich.gv.at, CC BY 4.0), Switzerland (26 cantons, BFS)
+  and France (101 départements, INSEE, Licence Ouverte), each built by `tools/packs/build_<country>.py`
+  and cross-checked against Wikidata.
+- Plate codes made of digits (France): a number alone, or at the end of an old plate ("123 ABC 75").
+- Country selection on the home screen: codes overlap between countries (BE is Beckum and Bern),
+  so each country is parsed on its own.
+
+### Fixed
+
+- Five parser tests were silently skipped because they returned a value; they run now.
+
 ### Changed
 
 - Licence changed from GPL-2.0-or-later to PolyForm Noncommercial 1.0.0 for the code and

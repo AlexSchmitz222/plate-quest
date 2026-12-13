@@ -9,4 +9,5 @@
     <string name="found_region">Gefunden: %1$s (%2$s)</string>
     <string name="pick_one">Welches davon?</string>
     <string name="progress_format">%1$d von %2$d</string>
+    <string name="bonus_format">+%1$d auslaufend</string>
 </resources>

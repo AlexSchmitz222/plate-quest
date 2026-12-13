@@ -7,7 +7,7 @@ road, track your progress per country and region, and enter finds by voice throu
 Auto while driving. Fully offline: no account, no backend, no internet permission.
 
 Status: early development. The platform-independent core (`core/`) and a first app screen
-(`app/`) exist; the German country pack is included; other countries and Android Auto are still missing.
+(`app/`) exist; packs for DE, AT, CH and FR are included; NL, BE and Android Auto are still missing.
 
 ## Data sources
 
@@ -16,6 +16,13 @@ Status: early development. The platform-independent core (`core/`) and a first a
   with attribution. Current codes count towards progress; expiring codes (still seen on old cars) are
   recognised and count as a bonus.
 
+- Austria: oesterreich.gv.at, *Abkürzungen auf österreichischen Kennzeichentafeln* (Bundeskanzleramt),
+  CC BY 4.0.
+- Switzerland: Federal Statistical Office (BFS), official commune register; the canton abbreviations
+  are the plate codes. Open government data, attribution required.
+- France: INSEE, Code officiel géographique (list of départements), Licence Ouverte 2.0 (Etalab).
+  French plates show the département number in the regional band.
+
 ## Development
 
 Needs JDK 21 and the Android SDK (platform 37.2).
@@ -23,7 +30,7 @@ Needs JDK 21 and the Android SDK (platform 37.2).
 ```
 tools/build.sh test    # unit tests of the core
 tools/build.sh debug   # tests and debug APK
-python3 tools/packs/build_de.py   # rebuild the German pack (needs pdftotext)
+python3 tools/packs/build_de.py   # rebuild a country pack (de needs pdftotext; also at, ch, fr)
 ```
 
 ## License

@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+package io.github.alexschmitz222.platequest.core
+
+import java.io.File
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+/** Structural checks of every shipped pack (built by `tools/packs/build_*.py`). */
+class PacksTest {
+    private fun load(name: String) = CountryPack.parse(File("../app/src/main/assets/packs/$name.json").readText())
+    private val packs = listOf("de", "at", "ch", "fr").associateWith(::load)
+
+    @Test fun `every pack states source and licence and has unique codes`() {
+        for ((name, pack) in packs) {
+            assertTrue(pack.source.isNotBlank() && pack.license.startsWith("CC-BY-NC-4.0"), name)
+            assertEquals(pack.regions.size, pack.regions.map { it.code }.toSet().size, name)
+            assertTrue(pack.regions.none { it.name.isBlank() }, name)
+        }
+    }
+
+    @Test fun `austria`() {
+        val at = packs.getValue("at")
+        assertEquals(98, at.regions.size)
+        assertEquals("Wien", at.regions.single { it.code == "W" }.name)
+        assertEquals("Bad Aussee", at.regions.single { it.code == "BA" }.name.substringBefore(","))
+    }
+
+    @Test fun `switzerland has the 26 cantons`() {
+        val ch = packs.getValue("ch")
+        assertEquals(26, ch.regions.size)
+        assertTrue(ch.regions.all { it.code.length == 2 })
+        assertEquals("Zürich", ch.regions.single { it.code == "ZH" }.name)
+    }
+
+    @Test fun `france has 101 departements`() {
+        val fr = packs.getValue("fr")
+        assertEquals(101, fr.regions.size)
+        assertEquals(setOf("2A", "2B", "971", "972", "973", "974", "976"),
+            fr.regions.map { it.code }.filter { !it.all(Char::isDigit) || it.length == 3 }.toSet())
+        assertEquals("Paris", fr.regions.single { it.code == "75" }.name)
+    }
+
+    @Test fun `codes overlap between countries, so parsers are per country`() {
+        val shared = packs.getValue("de").regions.map { it.code }.toSet() intersect
+            packs.getValue("ch").regions.map { it.code }.toSet()
+        assertTrue("BE" in shared)
+    }
+}

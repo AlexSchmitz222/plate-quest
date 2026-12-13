@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -38,8 +39,8 @@ import java.util.Locale
 
 /** What the entry field last produced. */
 sealed interface Outcome {
-    data class Added(val country: Country, val region: Region) : Outcome
-    data class Choose(val options: List<Pair<Country, Region>>) : Outcome
+    data class Added(val region: Region) : Outcome
+    data class Choose(val options: List<Region>) : Outcome
     data class Missing(val input: String) : Outcome
 }
 
@@ -47,26 +48,31 @@ class AtlasViewModel(app: Application) : AndroidViewModel(app) {
     private val store = AtlasStore(app)
     private val language = Locale.getDefault().language
     val countries: List<Country> = store.loadPacks().map { it.toCountry(language) }
-    private val owner: Map<Region, Country> = countries.flatMap { c -> c.regions.map { it to c } }.toMap()
-    private val parser = PlateParser(countries.flatMap { it.regions })
+    // Codes overlap between countries (BE is Beckum and Bern), so each country has its own parser.
+    private val parsers: Map<String, PlateParser> = countries.associate { it.code to PlateParser(it.regions) }
 
     var atlas: Atlas by mutableStateOf(store.load()); private set
     var outcome: Outcome? by mutableStateOf(null); private set
+    var selected: Country? by mutableStateOf(countries.firstOrNull()); private set
+
+    fun select(country: Country) { selected = country; outcome = null }
 
     fun enter(text: String) {
-        outcome = when (val r = parser.parse(text)) {
-            is ParseResult.Match -> { mark(r.region); Outcome.Added(owner.getValue(r.region), r.region) }
-            is ParseResult.Ambiguous -> Outcome.Choose(r.candidates.map { owner.getValue(it) to it })
+        val country = selected ?: return
+        outcome = when (val r = parsers.getValue(country.code).parse(text)) {
+            is ParseResult.Match -> { mark(country, r.region); Outcome.Added(r.region) }
+            is ParseResult.Ambiguous -> Outcome.Choose(r.candidates)
             is ParseResult.NotFound -> Outcome.Missing(r.input)
         }
     }
 
-    fun choose(country: Country, region: Region) {
-        mark(region); outcome = Outcome.Added(country, region)
+    fun choose(region: Region) {
+        val country = selected ?: return
+        mark(country, region); outcome = Outcome.Added(region)
     }
 
-    private fun mark(region: Region) {
-        atlas = atlas.mark(owner.getValue(region), region, System.currentTimeMillis())
+    private fun mark(country: Country, region: Region) {
+        atlas = atlas.mark(country, region, System.currentTimeMillis())
         store.save(atlas)
     }
 }
@@ -83,15 +89,20 @@ private fun HomeScreen(vm: AtlasViewModel = viewModel()) {
     var text by rememberSaveable { mutableStateOf("") }
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            vm.countries.forEach { c ->
+                FilterChip(selected = c == vm.selected, onClick = { vm.select(c) }, label = { Text(c.code) })
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(text, { text = it }, Modifier.weight(1f), label = { Text(stringResource(R.string.plate_hint)) }, singleLine = true)
-            Button({ vm.enter(text); text = "" }, enabled = text.isNotBlank()) { Text(stringResource(R.string.add)) }
+            Button({ vm.enter(text); text = "" }, enabled = text.isNotBlank() && vm.selected != null) { Text(stringResource(R.string.add)) }
         }
         when (val o = vm.outcome) {
             is Outcome.Added -> Text(stringResource(R.string.found_region, o.region.name, o.region.code))
             is Outcome.Missing -> Text(stringResource(R.string.not_found, o.input))
             is Outcome.Choose -> Column {
                 Text(stringResource(R.string.pick_one))
-                o.options.forEach { (c, r) -> TextButton({ vm.choose(c, r) }) { Text("${r.code} – ${r.name} (${c.code})") } }
+                o.options.forEach { r -> TextButton({ vm.choose(r) }) { Text("${r.code} – ${r.name}") } }
             }
             null -> {}
         }
@@ -102,7 +113,8 @@ private fun HomeScreen(vm: AtlasViewModel = viewModel()) {
                 Column(Modifier.fillMaxWidth()) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Text(country.name, style = MaterialTheme.typography.titleMedium)
-                        Text(stringResource(R.string.progress_format, p.found, p.total))
+                        val bonus = if (p.bonus > 0) " " + stringResource(R.string.bonus_format, p.bonus) else ""
+                        Text(stringResource(R.string.progress_format, p.found, p.total) + bonus)
                     }
                     LinearProgressIndicator(progress = { p.fraction.toFloat() }, modifier = Modifier.fillMaxWidth())
                 }

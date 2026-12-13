@@ -36,8 +36,9 @@ class PlateParserTest {
 
     @Test fun `exact code beats run together reading`() = assertEquals(ab, match("AB123"))
 
-    @Test fun `separated first token must be a code`() =
+    @Test fun `separated first token must be a code`() {
         assertIs<ParseResult.NotFound>(parser.parse("ZZ AB 123"))
+    }
 
     @Test fun `place name`() = assertEquals(m, match("München"))
     @Test fun `place name without umlaut`() = assertEquals(m, match("Munchen"))
@@ -54,9 +55,9 @@ class PlateParserTest {
 
     @Test fun `spelled out with umlaut word`() = assertEquals(gue, match("Gustav Übermut 3"))
 
-    @Test fun `unknown`() = assertIs<ParseResult.NotFound>(parser.parse("Atlantis"))
-    @Test fun `blank`() = assertIs<ParseResult.NotFound>(parser.parse("  "))
-    @Test fun `digits only`() = assertIs<ParseResult.NotFound>(parser.parse("123"))
+    @Test fun `unknown`() { assertIs<ParseResult.NotFound>(parser.parse("Atlantis")) }
+    @Test fun `blank`() { assertIs<ParseResult.NotFound>(parser.parse("  ")) }
+    @Test fun `digits only`() { assertIs<ParseResult.NotFound>(parser.parse("123")) }
 }
 
 class PlateParserRetiredTest {
@@ -73,4 +74,20 @@ class PlateParserRetiredTest {
 
     @Test fun `current code beats retired one for the same place name`() =
         assertEquals(eich, (parser.parse("Eichstätt") as ParseResult.Match).region)
+}
+
+class PlateParserNumericTest {
+    private val paris = Region("75", "Paris")
+    private val corse = Region("2A", "Corse-du-Sud")
+    private val guyane = Region("973", "Guyane")
+    private val parser = PlateParser(listOf(paris, corse, guyane))
+
+    private fun match(input: String) = (parser.parse(input) as? ParseResult.Match)?.region
+
+    @Test fun `number alone`() = assertEquals(paris, match("75"))
+    @Test fun `alphanumeric code alone`() = assertEquals(corse, match("2a"))
+    @Test fun `three digit code`() = assertEquals(guyane, match("973"))
+    @Test fun `old plate ends in the code`() = assertEquals(paris, match("123 ABC 75"))
+    @Test fun `place name`() = assertEquals(paris, match("Paris"))
+    @Test fun `unknown number`() { assertIs<ParseResult.NotFound>(parser.parse("42")) }
 }

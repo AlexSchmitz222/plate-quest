@@ -28,11 +28,20 @@ class PlateParser(regions: Collection<Region>) {
         val tokens = TOKEN_SPLIT.split(input.trim()).filter { it.isNotEmpty() }
         if (tokens.isEmpty()) return ParseResult.NotFound(input)
 
+        // A single token that is a code of its own, also one with digits ("75", "2A" in France).
+        if (tokens.size == 1) byCode[tokens[0].uppercase(Locale.ROOT)]?.let { return ParseResult.Match(it) }
+
         val spelled = spelledOut(tokens)
         val words = spelled ?: tokens
         val hasDigit = words.any { token -> token.any { it.isDigit() } }
 
-        if (hasDigit || spelled != null) return parsePlate(words, input)
+        if (hasDigit || spelled != null) {
+            val plate = parsePlate(words, input)
+            if (plate !is ParseResult.NotFound) return plate
+            // Plates that end in the code, as old French ones ("123 ABC 75"): codes with digits only.
+            return byCode[words.last().uppercase(Locale.ROOT)]?.takeIf { r -> r.code.any { it.isDigit() } }
+                ?.let { ParseResult.Match(it) } ?: plate
+        }
 
         // Letters only: a whole code first, then a place name, then a code run together.
         val joined = words.joinToString("").uppercase(Locale.ROOT)
