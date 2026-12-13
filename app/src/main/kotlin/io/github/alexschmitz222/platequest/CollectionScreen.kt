@@ -198,10 +198,14 @@ private fun RegionList(vm: AtlasViewModel) {
     sheet?.let { RegionSheet(vm, country, it) { sheet = null } }
 }
 
-/** Small map of a region's district shape for the list rows; nothing for codes without a shape. */
+/** Small map of a region's district shape alone for the list rows; nothing for codes without a shape. */
 @Composable
 private fun RegionThumb(geo: GeoPack, region: Region) {
-    val scene = remember(geo, region.code) { io.github.alexschmitz222.platequest.core.MapScenes.forRegion(geo, region.code, 1.0) } ?: return
+    // Nationwide codes (army, police, diplomats, ...) have no district: show the whole country.
+    val scene = remember(geo, region.code) {
+        val scenes = io.github.alexschmitz222.platequest.core.MapScenes
+        scenes.outline(geo, region.code) ?: if (region.special && !region.retired) scenes.outline(geo, null) else null
+    } ?: return
     Box(Modifier.size(56.dp).clip(MaterialTheme.shapes.small)) {
         MapCanvas(scene, stringResource(R.string.map_of, region.name))
     }

@@ -75,6 +75,20 @@ object MapScenes {
         return MapScene(view.aspect.toFloat(), shapes, marker)
     }
 
+    /**
+     * Only the shape of a plate code, filling the frame, without neighbours or marker (for small
+     * thumbnails). The whole country if [code] is null; null if the code has no shape.
+     */
+    fun outline(geo: GeoPack, code: String?, aspect: Double = 1.0): MapScene? {
+        val own = if (code == null) geo.districts.values.toList() else geo.districtsOf(code)
+        if (own.isEmpty()) return null
+        val bounds = own.map { it.bounds }.reduce(Bounds::union)
+        val projection = EquirectangularProjection((bounds.minLat + bounds.maxLat) / 2)
+        val view = view(bounds, projection, aspect, margin = 0.06, minSpan = 0.0)
+        val shapes = own.map { SceneShape(it.id, ShapeRole.HIGHLIGHT, view.rings(it, projection)) }
+        return MapScene(view.aspect.toFloat(), shapes, null)
+    }
+
     /** The whole country; districts of the collected plate codes are marked as found. */
     fun atlas(geo: GeoPack, foundCodes: Set<String>, aspect: Double? = null): MapScene {
         val all = geo.districts.values
@@ -113,13 +127,13 @@ object MapScenes {
     }
 
     /** A view around [bounds] with the given proportions (height / width); the atlas keeps its own if null. */
-    private fun view(bounds: Bounds, p: MapProjection, aspect: Double?, margin: Double = 0.35): View {
+    private fun view(bounds: Bounds, p: MapProjection, aspect: Double?, margin: Double = 0.35, minSpan: Double = MIN_SPAN_DEGREES): View {
         val minX = p.x(bounds.minLon, bounds.minLat)
         val maxX = p.x(bounds.maxLon, bounds.minLat)
         val minY = p.y(bounds.minLon, bounds.maxLat)
         val maxY = p.y(bounds.minLon, bounds.minLat)
-        var w = maxOf(maxX - minX, MIN_SPAN_DEGREES * if (aspect == null) 0.0 else 1.0)
-        var h = maxOf(maxY - minY, MIN_SPAN_DEGREES * if (aspect == null) 0.0 else 1.0)
+        var w = maxOf(maxX - minX, minSpan * if (aspect == null) 0.0 else 1.0)
+        var h = maxOf(maxY - minY, minSpan * if (aspect == null) 0.0 else 1.0)
         val cx = (minX + maxX) / 2
         val cy = (minY + maxY) / 2
         w *= 1 + 2 * margin
