@@ -53,7 +53,7 @@ def main() -> int:
         "code": "FR",
         "language": "fr", "name": "France",
         "source": f"INSEE, Code officiel géographique, {title}, Licence Ouverte 2.0 (Etalab)",
-        "license": "CC-BY-NC-4.0 (source: Licence Ouverte 2.0, attribution required)",
+        "license": "CC-BY-SA-4.0 (source: Licence Ouverte 2.0, attribution required)",
         "regions": sorted(regions, key=lambda r: (len(r["code"]), r["code"])),
     }
     return common.write_pack(args.out, pack, problems)

@@ -3,7 +3,7 @@
  "language": "de",
  "name": "Deutschland",
  "source": "Kraftfahrt-Bundesamt, Kfz-Kennzeichen und auslaufende Kennzeichen in Deutschland, Stand 2026-04-16 (source: Verkehrsblatt), reproduced with attribution | State and origin towns: © BKG (VG250-EW) dl-de/by-2-0, origin checked against the BMVI leaflet Kleines Verkehrs-ABC (2017) | Special plates: FZV Anlage 2 (BGBl. 2023 I Nr. 199), official work, § 5 UrhG | Diplomatic codes: Senatsverwaltung für Wirtschaft Berlin, Liste der Diplomaten-Kennzeichen in Deutschland (status 2012), CC BY | Further origin towns: Wikidata (CC0), seats of dissolved districts",
- "license": "CC-BY-NC-4.0 (KBA permits reproduction with attribution)",
+ "license": "CC-BY-SA-4.0 (KBA permits reproduction with attribution)",
  "plate": {
   "background": "#FFFFFF",
   "ink": "#1B1B1B",

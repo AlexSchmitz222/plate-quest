@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Data, texts and logo are now licensed under CC BY-SA 4.0 instead of CC BY-NC 4.0, so that
+  sources under CC BY-SA (such as Wikipedia) and CC0 can be used. The code stays under
+  PolyForm Noncommercial 1.0.0. Releases up to 0.1.0 keep the licence they were published under.
+
 ## [0.1.0] - 2026-12-13
 
 ### Changed

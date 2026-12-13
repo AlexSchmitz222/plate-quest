@@ -190,7 +190,7 @@ def main() -> int:
         "language": "de", "name": "Deutschland",
         "source": (f"Kraftfahrt-Bundesamt, Kfz-Kennzeichen und auslaufende Kennzeichen in Deutschland, "
                    f"Stand {stand} (source: Verkehrsblatt), reproduced with attribution"),
-        "license": "CC-BY-NC-4.0 (KBA permits reproduction with attribution)",
+        "license": "CC-BY-SA-4.0 (KBA permits reproduction with attribution)",
         "regions": [{"code": c, "name": n} for c, n, _ in sorted(entries)]
         + [{"code": c, "name": n, "retired": True, "successor": succ} for c, n, succ in sorted(expiring)],
     }

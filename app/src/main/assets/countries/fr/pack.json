@@ -3,7 +3,7 @@
  "language": "fr",
  "name": "France",
  "source": "INSEE, Code officiel géographique, Millésime 2026 : Liste des départements au 01/01/2026, Licence Ouverte 2.0 (Etalab)",
- "license": "CC-BY-NC-4.0 (source: Licence Ouverte 2.0, attribution required)",
+ "license": "CC-BY-SA-4.0 (source: Licence Ouverte 2.0, attribution required)",
  "plate": {
   "background": "#FFFFFF",
   "ink": "#1B1B1B",

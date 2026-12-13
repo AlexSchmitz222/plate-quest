@@ -8,12 +8,17 @@ translated on purpose, unlike the extensions). Application ID
 ## Decisions
 
 - Licence: code under PolyForm Noncommercial 1.0.0 (`LICENSE`, SPDX `PolyForm-Noncommercial-1.0.0`),
-  data, texts (`strings.xml`) and logo under CC BY-NC 4.0 (`LICENSE-DATA`, SPDX `CC-BY-NC-4.0`).
-  Chosen for attribution plus non-commercial use; deliberately deviates from the GPL-2.0-or-later
-  rule in the global instructions. Files derived from Pictogrammers icons keep `Apache-2.0`.
-  Country packs state their sources; only sources that allow redistribution under CC BY-NC
-  (public domain, CC0, CC BY, Etalab) may be used.
-
+  data, texts (`strings.xml`) and logo under CC BY-SA 4.0 (`LICENSE-DATA`, SPDX `CC-BY-SA-4.0`;
+  changed from CC BY-NC 4.0 on 2026-12-14 to be able to use Wikipedia). Deliberately deviates
+  from the GPL-2.0-or-later rule in the global instructions. Files derived from Pictogrammers
+  icons keep `Apache-2.0`. Allowed data sources: public domain, CC0, CC BY, CC BY-SA, Etalab /
+  Licence Ouverte, and official works that allow reproduction with attribution. Not allowed:
+  sources with a non-commercial or no-derivatives clause, and ODbL (OpenStreetMap) because its
+  share-alike is not compatible with CC BY-SA.
+- Provenance: every piece of data must be traceable. The pack states its sources (`source`,
+  `license`); data taken from a different source than the rest of the pack (special plates,
+  diplomats, origin towns, geometry) is named separately, and the app shows all of it under
+  Settings, Licences. Never add data without recording where it comes from.
 - Offline by default, no analytics, no cloud backup (JSON export only). The INTERNET permission
   exists only for the optional online map of saved places (OpenStreetMap tiles, off by default,
   decided 2026-12-13); nothing else may use it.

@@ -20,7 +20,7 @@ def main() -> int:
         pack = {
             "code": code.upper(), "language": language, "name": name,
             "source": "Collected as a whole: plates of this country carry no regional code",
-            "license": "CC-BY-NC-4.0",
+            "license": "CC-BY-SA-4.0",
             "regions": [],
         }
         common.write_pack(common.pack_path(code), pack, [])

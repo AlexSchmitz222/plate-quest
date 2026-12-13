@@ -30,7 +30,7 @@ class GermanPackTest {
 
     @Test fun `source and licence are stated`() {
         assertTrue("Kraftfahrt-Bundesamt" in pack.source)
-        assertTrue(pack.license.startsWith("CC-BY-NC-4.0"))
+        assertTrue(pack.license.startsWith("CC-BY-SA-4.0"))
     }
 
     @Test fun `known codes`() {

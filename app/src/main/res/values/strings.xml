@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- SPDX-License-Identifier: CC-BY-NC-4.0 -->
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <resources>
     <string name="app_name">Plate Quest</string>
     <string name="plate_hint">Plate, code or place</string>
@@ -27,7 +27,7 @@
     <string name="export_failed">The backup could not be saved.</string>
     <string name="import_done">Backup imported and merged with your collection.</string>
     <string name="import_failed">This file is not a known backup.</string>
-    <string name="licence_app">© 2026 Alex Schmitz. Code: PolyForm Noncommercial 1.0.0 (polyformproject.org/licenses/noncommercial/1.0.0). Data, texts and graphics: CC BY-NC 4.0 (creativecommons.org/licenses/by-nc/4.0). Neither is an OSI open source licence.</string>
+    <string name="licence_app">© 2026 Alex Schmitz. Code: PolyForm Noncommercial 1.0.0 (polyformproject.org/licenses/noncommercial/1.0.0). Data, texts and graphics: CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0). The code licence is not an OSI open source licence.</string>
     <string name="licence_icons">The launcher icon is derived from Material Design Icons by Pictogrammers, Apache-2.0.</string>
     <string name="nav_capture">Capture</string>
     <string name="nav_collection">Collection</string>

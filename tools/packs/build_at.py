@@ -79,7 +79,7 @@ def main() -> int:
         "language": "de", "name": "Österreich",
         "source": "oesterreich.gv.at, Abkürzungen auf österreichischen Kennzeichentafeln (Bundeskanzleramt), "
                   "CC BY 4.0",
-        "license": "CC-BY-NC-4.0 (source: CC BY 4.0, attribution required)",
+        "license": "CC-BY-SA-4.0 (source: CC BY 4.0, attribution required)",
         "regions": sorted(regions, key=lambda r: r["code"]),
     }
     return common.write_pack(args.out, pack, problems)

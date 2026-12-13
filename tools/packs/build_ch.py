@@ -41,7 +41,7 @@ def main() -> int:
         "language": "de", "name": "Schweiz",
         "source": f"Bundesamt für Statistik (BFS), Amtliches Gemeindeverzeichnis der Schweiz, Stand "
                   f"{args.date}; the canton abbreviations are the plate codes",
-        "license": "CC-BY-NC-4.0 (source: open government data, attribution required)",
+        "license": "CC-BY-SA-4.0 (source: open government data, attribution required)",
         "regions": sorted(regions, key=lambda r: r["code"]),
     }
     return common.write_pack(args.out, pack, problems)

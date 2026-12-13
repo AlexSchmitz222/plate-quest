@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- SPDX-License-Identifier: CC-BY-NC-4.0 -->
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <resources>
     <string name="app_name">Kennzeichenatlas</string>
     <string name="plate_hint">Kennzeichen, Kürzel oder Ort</string>
@@ -27,7 +27,7 @@
     <string name="export_failed">Das Backup konnte nicht gespeichert werden.</string>
     <string name="import_done">Backup importiert und mit deiner Sammlung zusammengeführt.</string>
     <string name="import_failed">Diese Datei ist kein bekanntes Backup.</string>
-    <string name="licence_app">© 2026 Alex Schmitz. Code: PolyForm Noncommercial 1.0.0 (polyformproject.org/licenses/noncommercial/1.0.0). Daten, Texte und Grafiken: CC BY-NC 4.0 (creativecommons.org/licenses/by-nc/4.0). Beides sind keine OSI-Open-Source-Lizenzen.</string>
+    <string name="licence_app">© 2026 Alex Schmitz. Code: PolyForm Noncommercial 1.0.0 (polyformproject.org/licenses/noncommercial/1.0.0). Daten, Texte und Grafiken: CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0). Die Code-Lizenz ist keine OSI-Open-Source-Lizenz.</string>
     <string name="licence_icons">Das Launcher-Icon ist aus den Material Design Icons von Pictogrammers abgeleitet, Apache-2.0.</string>
     <string name="nav_capture">Erfassen</string>
     <string name="nav_collection">Sammlung</string>

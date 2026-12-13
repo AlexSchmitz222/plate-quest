@@ -86,9 +86,10 @@ Copyright (c) 2026 Alex Schmitz.
 
 - Code: [PolyForm Noncommercial 1.0.0](LICENSE). Free for any non-commercial use, credit is
   required (see the `Required Notice` line).
-- Country packs, texts, logo and other content: [CC BY-NC 4.0](LICENSE-DATA). Free to share
-  and adapt for non-commercial purposes with attribution. Packs state their own sources.
+- Country packs, texts, logo and other content: [CC BY-SA 4.0](LICENSE-DATA). Free to share
+  and adapt, also commercially, with attribution and under the same licence. Packs state their
+  own sources; the app shows them under Settings, Licences.
 - The launcher icon and logo are drawn in the style of the Material Design Icons by
   [Pictogrammers](https://pictogrammers.com/library/mdi/) (Apache-2.0).
 
-Both licences are non-commercial and therefore not open-source licences in the OSI sense.
+The code licence is non-commercial and therefore not an open-source licence in the OSI sense; the data licence is a free content licence.
