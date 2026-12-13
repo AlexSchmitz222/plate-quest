@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.alexschmitz222.platequest.core.Atlas
+import io.github.alexschmitz222.platequest.core.byState
 import io.github.alexschmitz222.platequest.core.Country
 import io.github.alexschmitz222.platequest.core.GeoPack
 import io.github.alexschmitz222.platequest.core.MapScenes
@@ -149,6 +150,39 @@ private fun AtlasTab(vm: AtlasViewModel) {
     }
 }
 
+/** All regions of the selected country grouped by state; found ones are marked. */
+@Composable
+private fun ListTab(vm: AtlasViewModel) {
+    val country = vm.selected ?: return
+    var missingOnly by rememberSaveable { mutableStateOf(false) }
+    val groups = remember(vm.atlas, country) { vm.atlas.byState(country) }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilterChip(missingOnly, { missingOnly = !missingOnly }, label = { Text(stringResource(R.string.missing_only)) })
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            groups.forEach { g ->
+                val entries = if (missingOnly) g.entries.filterNot { it.found || it.region.bonus } else g.entries
+                if (entries.isEmpty()) return@forEach
+                item(key = "state-${g.state}") {
+                    val p = g.progress
+                    val bonus = if (p.bonus > 0) " " + stringResource(R.string.bonus_format, p.bonus) else ""
+                    Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(g.state ?: stringResource(R.string.other), style = MaterialTheme.typography.titleMedium)
+                        Text(if (p.total == 0) "" else stringResource(R.string.progress_format, p.found, p.total) + bonus)
+                    }
+                }
+                items(entries, key = { "${g.state}-${it.region.code}" }) { e ->
+                    val color = if (e.found) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                    Text(
+                        (if (e.found) "✓ " else "   ") + "${e.region.code} – ${e.region.name}",
+                        color = color,
+                        fontWeight = if (e.found) FontWeight.Bold else FontWeight.Normal,
+                    )
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun HomeScreen(vm: AtlasViewModel = viewModel()) {
     var text by rememberSaveable { mutableStateOf("") }
@@ -168,8 +202,10 @@ private fun HomeScreen(vm: AtlasViewModel = viewModel()) {
         PrimaryTabRow(selectedTabIndex = tab) {
             Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.tab_search)) })
             Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.tab_atlas)) })
+            Tab(selected = tab == 2, onClick = { tab = 2 }, text = { Text(stringResource(R.string.tab_list)) })
         }
         if (tab == 1) { AtlasTab(vm); return@Column }
+        if (tab == 2) { ListTab(vm); return@Column }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(text, { text = it }, Modifier.weight(1f), label = { Text(stringResource(R.string.plate_hint)) }, singleLine = true)
             Button({ vm.enter(text); text = "" }, enabled = text.isNotBlank() && vm.selected != null) { Text(stringResource(R.string.add)) }

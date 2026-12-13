@@ -24,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Special plates as a bonus category (does not count towards the total): Germany (FZV Anlage 2:
   Bundeswehr, THW, police, state bodies, diplomats, ...) and Austria (Bundesheer, police,
   diplomats, ... from oesterreich.gv.at). Codes that are also regular ones (B, HB, W, ...) stay places.
+- List tab: all codes of the selected country grouped by state with progress per state, found
+  ones marked, optionally only the missing ones. Bonus codes follow the regular ones of a state.
 - Choosable start country (switch below the country chips, stored on the device).
 - Offline maps for Austria (Statistik Austria, CC BY 4.0), Switzerland (swisstopo) and France
   (IGN ADMIN EXPRESS, Licence Ouverte 2.0). The overseas departments of France have no shape.

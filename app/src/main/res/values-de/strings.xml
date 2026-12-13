@@ -16,4 +16,7 @@
     <string name="no_map">Für dieses Land gibt es noch keine Karte.</string>
     <string name="map_of">Karte von %1$s</string>
     <string name="default_country">Mit diesem Land starten</string>
+    <string name="tab_list">Liste</string>
+    <string name="missing_only">Nur fehlende</string>
+    <string name="other">Sonstige</string>
 </resources>
