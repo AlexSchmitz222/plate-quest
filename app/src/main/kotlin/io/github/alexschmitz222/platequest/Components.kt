@@ -47,6 +47,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
@@ -104,16 +105,17 @@ fun CodeBadge(code: String, found: Boolean, modifier: Modifier = Modifier, large
     }
 }
 
-/** The origin town with the code letters in bold: KÖThen. */
+/** The origin town with the code letters in the accent colour, bold and underlined: Köthen. */
 @Composable
 fun OriginText(region: Region, modifier: Modifier = Modifier) {
     val town = region.origin ?: return
     val marked = region.originHighlight().toSet()
+    val accent = SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold, textDecoration = TextDecoration.Underline)
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         SymbolIcon(R.drawable.ic_city, stringResource(R.string.origin_label), size = 20.dp)
         Text(buildAnnotatedString {
             town.forEachIndexed { i, ch ->
-                if (i in marked) withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(ch.uppercaseChar()) } else append(ch)
+                if (i in marked) withStyle(accent) { append(ch) } else append(ch)
             }
         }, style = MaterialTheme.typography.titleMedium)
     }
