@@ -32,8 +32,6 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     private val store = AtlasStore(app)
     val packs = store.loadPacks()
     private val texts = store.loadTexts()
-    // Codes overlap between countries (BE is Beckum and Bern), so each country has its own parser.
-    private val parsers: Map<String, PlateParser> = packs.associate { it.code to PlateParser(it.regions) }
 
     /** Language chosen in the app, or null for the system language. */
     var language: String? by mutableStateOf(store.language); private set
@@ -52,7 +50,12 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     var themeMode: ThemeMode by mutableStateOf(ThemeMode.of(store.themeMode)); private set
     var dynamicColors: Boolean by mutableStateOf(store.dynamicColors); private set
     private var selectedCode: String? by mutableStateOf(defaultCode ?: countries.firstOrNull()?.code)
+    // Codes overlap between countries (BE is Beckum and Bern), so each country has its own parser.
+    // It knows the names in the app language, in English and as in the pack.
+    private var parsers: Map<String, PlateParser> = buildParsers()
     val selected: Country? get() = countries.firstOrNull { it.code == selectedCode }
+
+    private fun buildParsers() = packs.associate { it.code to PlateParser(it.searchRegions(languageCode(), texts)) }
 
     private fun languageCode() = language ?: systemLocale().language
 
@@ -60,6 +63,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         language = code
         store.language = code
         countries = packs.map { it.toCountry(languageCode(), texts) }
+        parsers = buildParsers()
     }
 
     /** The start country; choosing the current one again clears it. */

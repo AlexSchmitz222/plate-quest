@@ -3,6 +3,7 @@ package io.github.alexschmitz222.platequest
 
 import android.content.Intent
 import android.content.res.Configuration
+import androidx.activity.OnBackPressedCallback
 import androidx.car.app.CarAppService
 import androidx.car.app.CarContext
 import androidx.car.app.Screen
@@ -65,7 +66,20 @@ private class CarData(context: CarContext) {
 private const val RECENT_MAX = 100
 
 private abstract class RefreshingScreen(context: CarContext) : Screen(context) {
+    private val back = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() { page-- }
+    }
+
+    /** The page of a long list that is shown, counted from 0; Back goes one page back first. */
+    protected var page = 0
+        set(value) {
+            field = value
+            back.isEnabled = value > 0
+            invalidate()
+        }
+
     init {
+        carContext.onBackPressedDispatcher.addCallback(this, back)
         lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onResume(owner: LifecycleOwner) = invalidate()
         })
@@ -73,16 +87,18 @@ private abstract class RefreshingScreen(context: CarContext) : Screen(context) {
 
     /**
      * The car shows only a few rows per list ([CarData.limit]): when there are more, the last row
-     * of a full page opens the next page, made by [next].
+     * of a full page shows the next page. Pages stay in the same screen, because the car allows
+     * only a few screens on top of each other; Back goes to the previous page first.
      */
-    protected fun ItemList.Builder.addPaged(d: CarData, rows: List<Row>, page: Int, limit: Int, next: (Int) -> Screen) {
-        val size = if (rows.size <= limit) limit else limit - 1
+    protected fun ItemList.Builder.addPaged(d: CarData, rows: List<Row>, limit: Int) {
+        // At least one row per page, even if the host allows only one.
+        val size = if (rows.size <= limit) limit else (limit - 1).coerceAtLeast(1)
         val from = (page * size).coerceAtMost(rows.size)
         rows.subList(from, (from + size).coerceAtMost(rows.size)).forEach { addItem(it) }
         val left = rows.size - (from + size)
         if (left > 0) {
             addItem(row(d.ctx.getString(R.string.car_more, left)) {
-                carContext.getCarService(ScreenManager::class.java).push(next(page + 1))
+                page++
             })
         }
     }
@@ -104,7 +120,7 @@ private fun row(title: String, text: String? = null, onClick: (() -> Unit)? = nu
         if (onClick != null) { setBrowsable(true); setOnClickListener(onClick) }
     }.build()
 
-private class HomeScreen(context: CarContext, private val page: Int = 0) : RefreshingScreen(context) {
+private class HomeScreen(context: CarContext) : RefreshingScreen(context) {
     override fun onGetTemplate(): Template {
         val d = CarData(carContext)
         val items = ItemList.Builder()
@@ -114,7 +130,7 @@ private class HomeScreen(context: CarContext, private val page: Int = 0) : Refre
             val p = d.atlas.progress(country)
             row(country.name, d.ctx.getString(R.string.progress_format, p.found, p.total)) { push(CountryScreen(carContext, country.code)) }
         }
-        items.addPaged(d, rows, page, d.limit(carContext)) { HomeScreen(carContext, it) }
+        items.addPaged(d, rows, d.limit(carContext))
         return ListTemplate.Builder().setSingleList(items.build())
             .setTitle(d.ctx.getString(R.string.app_name)).setHeaderAction(Action.APP_ICON).build()
     }
@@ -122,7 +138,7 @@ private class HomeScreen(context: CarContext, private val page: Int = 0) : Refre
     private fun push(screen: Screen) = carContext.getCarService(ScreenManager::class.java).push(screen)
 }
 
-private class RecentScreen(context: CarContext, private val page: Int = 0) : RefreshingScreen(context) {
+private class RecentScreen(context: CarContext) : RefreshingScreen(context) {
     override fun onGetTemplate(): Template {
         val d = CarData(carContext)
         return list(d, R.string.car_recent_title) { limit ->
@@ -136,12 +152,12 @@ private class RecentScreen(context: CarContext, private val page: Int = 0) : Ref
                 if (region == null) row(country.name)
                 else row("${region.code}  ${region.name}", listOfNotNull(region.stateLabel, country.name).joinToString(" · "))
             }
-            addPaged(d, rows, page, limit) { RecentScreen(carContext, it) }
+            addPaged(d, rows, limit)
         }
     }
 }
 
-private class CountryScreen(context: CarContext, private val code: String, private val page: Int = 0) : RefreshingScreen(context) {
+private class CountryScreen(context: CarContext, private val code: String) : RefreshingScreen(context) {
     override fun onGetTemplate(): Template {
         val d = CarData(carContext)
         val country = d.country(code)
@@ -163,14 +179,14 @@ private class CountryScreen(context: CarContext, private val code: String, priva
                     carContext.getCarService(ScreenManager::class.java).push(StateScreen(carContext, code, g.state))
                 } else row(name, text)
             }
-            addPaged(d, rows, page, limit) { CountryScreen(carContext, code, it) }
+            addPaged(d, rows, limit)
         }
     }
 }
 
 /** One state: the codes still missing first, then its bonus codes (special plates, retired codes). */
 private class StateScreen(
-    context: CarContext, private val code: String, private val state: String?, private val page: Int = 0,
+    context: CarContext, private val code: String, private val state: String?,
 ) : RefreshingScreen(context) {
     override fun onGetTemplate(): Template {
         val d = CarData(carContext)
@@ -199,7 +215,7 @@ private class StateScreen(
                 val text = listOfNotNull(kind, e.region.origin, if (e.found) d.ctx.getString(R.string.car_collected) else null).joinToString(" · ")
                 row(title(e), text)
             }
-            addPaged(d, rows, page, limit) { StateScreen(carContext, code, state, it) }
+            addPaged(d, rows, limit)
         }
     }
 }

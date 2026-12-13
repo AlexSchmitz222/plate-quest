@@ -18,10 +18,11 @@ sealed interface ParseResult {
 
 /**
  * Turns free text ("M AB 123", "mab123", "Kreis Miesbach", "Martha Anton Berta 12") into a
- * [Region] of the given set. Only the origin code is looked at, the rest of a plate is dropped.
+ * [Region] of the given set. A code may be listed more than once with names in several languages:
+ * all names are searched, the first region with a code is the one returned. Only the origin code is looked at, the rest of a plate is dropped.
  */
 class PlateParser(regions: Collection<Region>) {
-    private val byCode: Map<String, Region> = regions.associateBy { it.code.uppercase(Locale.ROOT) }
+    private val byCode: Map<String, Region> = regions.distinctBy { it.code.uppercase(Locale.ROOT) }.associateBy { it.code.uppercase(Locale.ROOT) }
     private val foldedNames: List<Pair<Region, String>> = regions.map { it to foldName(it.name) }
 
     fun parse(input: String): ParseResult {
@@ -87,7 +88,7 @@ class PlateParser(regions: Collection<Region>) {
             foldedNames.filter { (_, name) -> name.split(' ').toSet().containsAll(queryWords) }.map { it.first }
         }
         // A current code beats a retired or special one for the same place.
-        val hits = found.filterNot { it.bonus }.ifEmpty { found }
+        val hits = found.distinctBy { it.code }.let { all -> all.filterNot { it.bonus }.ifEmpty { all } }
         return when (hits.size) {
             0 -> ParseResult.NotFound(input)
             1 -> ParseResult.Match(hits.single())

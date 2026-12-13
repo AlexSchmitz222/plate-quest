@@ -4,7 +4,7 @@ package io.github.alexschmitz222.platequest.core
 /**
  * All texts of one app language, as stored in `assets/i18n/<language>.json`:
  * `{"language":"en","countries":{"DE":{"name":"Germany","description":"...",
- *   "names":{"BD":"Federal bodies"},"states":{"Bundesweit":"Nationwide"}}}}`.
+ *   "names":{"BD":"Federal bodies"},"states":{"nationwide":"Nationwide"}}}}`.
  * Every entry is optional; what is missing falls back to English and then to the pack's own text
  * (see [CountryPack.toCountry]). A new language is one new file, no pack changes.
  */

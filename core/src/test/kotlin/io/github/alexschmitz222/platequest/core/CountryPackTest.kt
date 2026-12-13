@@ -98,10 +98,11 @@ class CountryPackTest {
         val plate = pack.plate!!
         assertEquals("75", plate.collected)
         assertEquals("AB-123-CD 75", plate.text)
-        val de = CountryPack.parse("""{"code":"DE","language":"de","name":"D","source":"s","license":"l","plate":{"background":"#FFF","ink":"#000",
+        val de = CountryPack.parse("""{"code":"DE","language":"de","name":"D","source":"s","license":"l","plate":{"background":"#FFFFFF","ink":"#000000",
             "parts":[{"text":"MB","collected":true},{"type":"seals"},{"text":"AB 1"}]}}""").plate!!
         assertEquals("MB", de.collected)
         assertEquals(PlatePart.Kind.SEALS, de.parts[1].kind)
-        assertFailsWith<JsonException> { CountryPack.parse("""{"code":"X","language":"x","name":"x","source":"s","license":"l","plate":{"ink":"#000","parts":[]}}""") }
+        assertFailsWith<JsonException> { CountryPack.parse("""{"code":"X","language":"x","name":"x","source":"s","license":"l","plate":{"ink":"#000000","parts":[]}}""") }
+        assertFailsWith<JsonException> { CountryPack.parse("""{"code":"X","language":"x","name":"x","source":"s","license":"l","plate":{"background":"red","ink":"#000000","parts":[{"text":"A"}]}}""") }
     }
 }

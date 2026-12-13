@@ -100,12 +100,13 @@ object CarVoice {
         val packs = store.loadPacks()
         val pack = packs.firstOrNull { it.code == store.defaultCountry } ?: packs.firstOrNull()
             ?: return ctx.getString(R.string.no_packs)
-        val country = pack.toCountry(language, store.loadTexts())
+        val texts = store.loadTexts()
+        val country = pack.toCountry(language, texts)
         if (!country.hasRegions) {
             store.save(store.load().markCountry(country, System.currentTimeMillis()))
             return ctx.getString(R.string.car_country, country.name)
         }
-        return when (val r = PlateParser(pack.regions).parse(text)) {
+        return when (val r = PlateParser(pack.searchRegions(language, texts)).parse(text)) {
             is ParseResult.Match -> {
                 val region = country.regions.first { it.code == r.region.code }
                 val atlas: Atlas = store.load()

@@ -99,4 +99,16 @@ class GermanPackTest {
         // every special plate has an English name that differs from the German one
         assertEquals(emptyList(), german.regions.filter { it.special && en.getValue(it.code).name == it.name }.map { it.code })
     }
+
+    @Test fun `a parser built for the app language also knows English and German names`() {
+        val de = ShippedAssets.packs.getValue("de")
+        val parser = PlateParser(de.searchRegions("en", ShippedAssets.texts))
+        val en = de.toCountry("en", ShippedAssets.texts).regions.first { it.code == "Y" }
+        assertTrue(en.name != "Bundeswehr")
+        val match = parser.parse(en.name) as ParseResult.Match
+        assertEquals("Y", match.region.code)
+        // The result carries the name of the app language, the German input still works.
+        assertEquals(en.name, match.region.name)
+        assertEquals("Y", (parser.parse("Bundeswehr") as ParseResult.Match).region.code)
+    }
 }

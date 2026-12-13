@@ -25,6 +25,13 @@ data class CountryPack(
     val stateNames: Map<String, String> = emptyMap(),
 ) {
     /**
+     * The regions a parser should search: the names in [language] first (what the app shows), then
+     * English, then the pack's own, so that input in any of them is understood.
+     */
+    fun searchRegions(language: String, texts: Map<String, LanguageTexts>): List<Region> =
+        toCountry(language, texts).regions + toCountry("en", texts).regions + regions
+
+    /**
      * The country in the app [language]: name, description, region and state names come from the texts of
      * that language, else from English, else from the pack itself. A country shows its own language
      * as written in the pack (plus any text the language file adds, such as the description).
@@ -76,6 +83,9 @@ data class CountryPack(
 
         private fun plate(map: Map<*, *>): PlateSample {
             fun string(key: String) = (map[key] as? String)?.takeIf { it.isNotBlank() }
+            // Colours are drawn as they are, so only "#rrggbb" is accepted.
+            fun colour(key: String) = string(key)?.takeIf { Regex("#[0-9a-fA-F]{6}").matches(it) }
+                ?: throw JsonException("plate needs a $key colour as #rrggbb")
             val parts = (map["parts"] as? List<*> ?: throw JsonException("plate needs parts")).map {
                 val p = it as? Map<*, *> ?: throw JsonException("plate part must be an object")
                 val kind = when (p["type"] as? String ?: "text") {
@@ -87,8 +97,8 @@ data class CountryPack(
                 PlatePart(kind, p["text"] as? String ?: "", p["collected"] == true)
             }
             return PlateSample(
-                string("background") ?: throw JsonException("plate needs a background"),
-                string("ink") ?: throw JsonException("plate needs an ink colour"),
+                colour("background"),
+                colour("ink"),
                 string("eu"), parts, string("territorial"),
             )
         }
