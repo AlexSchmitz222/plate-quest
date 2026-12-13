@@ -195,7 +195,7 @@ def main() -> int:
         + [{"code": c, "name": n, "retired": True, "successor": succ} for c, n, succ in sorted(expiring)],
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(pack, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    common.dump_pack(args.out, pack)
     print(f"written {args.out}", file=sys.stderr)
     return 1 if problems else 0
 

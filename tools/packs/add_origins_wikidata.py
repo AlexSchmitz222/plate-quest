@@ -49,7 +49,7 @@ def main() -> int:
     if "Wikidata" not in pack["source"]:
         pack["source"] += " | Further origin towns: Wikidata (CC0), seats of dissolved districts"
     print(f"{len(added)} origins added: " + "; ".join(added), file=sys.stderr)
-    args.pack.write_text(json.dumps(pack, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    common.dump_pack(args.pack, pack)
     return 0
 
 

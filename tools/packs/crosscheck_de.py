@@ -25,7 +25,7 @@ def main() -> int:
     rows = list(csv.reader(io.StringIO(common.fetch(URL).decode("utf-8"))))[1:]
     old = {r[0]: (r[1], r[2]) for r in rows if len(r) == 3}
     def states(code):
-        return mine[code].get("states") or ([mine[code]["state"]] if mine[code].get("state") else [])
+        return common.state_names(pack, mine[code])
 
     different = [(c, states(c), old[c][1], old[c][0]) for c in old
                  if c in mine and states(c) and old[c][1] not in states(c)]

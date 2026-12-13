@@ -78,8 +78,8 @@ def main() -> int:
         attribution, lat = "© Statistik Austria, CC BY 4.0; simplified", 47.5
         for code, ids in codes.items():
             state = AT_STATES[ids[0][0]]
-            if regions[code].get("state") != state:
-                problems.append(f"{code}: district lies in {state}, pack says {regions[code].get('state')}")
+            if common.state_names(pack, regions[code]) != [state]:
+                problems.append(f"{code}: district lies in {state}, pack says {common.state_names(pack, regions[code])}")
     elif country == "ch":
         shapes = {f["properties"]["ak"]: (f["properties"]["name"], geo.polygons(f["geometry"], digits)) for f in features}
         codes = {c: [c] for c in regions if c in shapes}

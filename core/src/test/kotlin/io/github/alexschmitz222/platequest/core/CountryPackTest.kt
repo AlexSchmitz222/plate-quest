@@ -33,10 +33,10 @@ class CountryPackTest {
     }
 
     @Test fun `state and origin are read and optional`() {
-        val pack = CountryPack.parse("""{"code":"DE","language":"de","name":"Deutschland","source":"s","license":"l","regions":[
-            {"code":"KÖT","name":"Anhalt-Bitterfeld","state":"Sachsen-Anhalt","origin":"Köthen"},
+        val pack = CountryPack.parse("""{"code":"DE","language":"de","name":"Deutschland","source":"s","license":"l","states":{"sachsen-anhalt":"Sachsen-Anhalt"},"regions":[
+            {"code":"KÖT","name":"Anhalt-Bitterfeld","state":"sachsen-anhalt","origin":"Köthen"},
             {"code":"MB","name":"Miesbach"}]}""")
-        val (koet, mb) = pack.regions
+        val (koet, mb) = pack.toCountry("de").regions
         assertEquals("Sachsen-Anhalt", koet.stateLabel)
         assertEquals("Köthen", koet.origin)
         assertEquals(null, mb.stateLabel)
@@ -52,23 +52,28 @@ class CountryPackTest {
     }
 
     @Test fun `a code can list several states`() {
-        val pack = CountryPack.parse("""{"code":"DE","language":"de","name":"Deutschland","source":"s","license":"l","regions":[
-            {"code":"BK","name":"Börde","states":["Baden-Württemberg","Sachsen-Anhalt"]},
-            {"code":"M","name":"München","state":"Bayern"},{"code":"Z","name":"Zeta","states":[]}]}""")
-        val bk = pack.regions.single { it.code == "BK" }
+        val pack = CountryPack.parse("""{"code":"DE","language":"de","name":"Deutschland","source":"s","license":"l",
+            "states":{"bw":"Baden-Württemberg","st":"Sachsen-Anhalt","by":"Bayern"},"regions":[
+            {"code":"BK","name":"Börde","states":["bw","st"]},
+            {"code":"M","name":"München","state":"by"},{"code":"Z","name":"Zeta","states":[]}]}""")
+        val country = pack.toCountry("de")
+        val bk = country.regions.single { it.code == "BK" }
         assertEquals(listOf("Baden-Württemberg", "Sachsen-Anhalt"), bk.states)
         assertEquals("Baden-Württemberg / Sachsen-Anhalt", bk.stateLabel)
-        assertEquals(listOf("Bayern"), pack.regions.single { it.code == "M" }.states)
-        assertEquals(null, pack.regions.single { it.code == "Z" }.stateLabel)
+        assertEquals(listOf("by"), pack.regions.single { it.code == "M" }.states)  // the pack holds the keys
+        assertEquals(listOf("Bayern"), country.regions.single { it.code == "M" }.states)
+        assertEquals(null, country.regions.single { it.code == "Z" }.stateLabel)
+        assertFailsWith<JsonException> { CountryPack.parse(pack.let { """{"code":"X","language":"de","name":"x","source":"s","license":"l","regions":[{"code":"A","name":"a","state":"nowhere"}]}""" }) }
     }
 
     @Test fun `texts of a language come before English before the pack`() {
-        val pack = CountryPack.parse("""{"code":"DE","language":"de","name":"Deutschland","source":"s","license":"l","regions":[
-            {"code":"Y","name":"Bundeswehr","special":true,"state":"Bundesweit"},{"code":"X","name":"NATO","special":true,"state":"Bundesweit"},
-            {"code":"MB","name":"Miesbach","state":"Bayern"}]}""")
+        val pack = CountryPack.parse("""{"code":"DE","language":"de","name":"Deutschland","source":"s","license":"l",
+            "states":{"nationwide":"Bundesweit","bayern":"Bayern"},"regions":[
+            {"code":"Y","name":"Bundeswehr","special":true,"state":"nationwide"},{"code":"X","name":"NATO","special":true,"state":"nationwide"},
+            {"code":"MB","name":"Miesbach","state":"bayern"}]}""")
         val texts = mapOf(
             "en" to LanguageTexts.parse("""{"language":"en","countries":{"DE":{"name":"Germany","description":"d-en",
-                "names":{"Y":"Armed Forces","X":"NATO HQ"},"states":{"Bundesweit":"Nationwide","Bayern":"Bavaria"}}}}"""),
+                "names":{"Y":"Armed Forces","X":"NATO HQ"},"states":{"nationwide":"Nationwide","bayern":"Bavaria"}}}}"""),
             "fr" to LanguageTexts.parse("""{"language":"fr","countries":{"DE":{"name":"Allemagne","names":{"Y":"Armée"}}}}"""),
             "de" to LanguageTexts.parse("""{"language":"de","countries":{"DE":{"description":"d-de"}}}"""),
         )

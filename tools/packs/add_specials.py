@@ -165,22 +165,22 @@ def main() -> int:
             problems += [f"de: {c} duplicated" for c in sorted(clash)]
         pack["regions"] = regions + [{"code": c, "name": n, "special": True, "state": state_of(c, n)}
                                      for c, n in spec["regions"] + extra]
-        # English is the fallback of every language: it has to name every special plate and its state
+        common.keyify_states(pack)
+        # English is the fallback of every language: it has to name every special plate and its state (by key)
         en = json.loads((common.I18N / "en.json").read_text(encoding="utf-8"))["countries"].get(country.upper(), {})
         for r in pack["regions"]:
             if r.get("special") and r["code"] not in en.get("names", {}):
                 problems.append(f"{country}: no English name for {r['code']} in assets/i18n/en.json")
         for state in {s for r in pack["regions"] if r.get("special") for s in (r.get("states") or [r.get("state")]) if s}:
             if state not in en.get("states", {}):
-                problems.append(f"{country}: no English name for the state {state} in assets/i18n/en.json")
+                problems.append(f"{country}: no English name for the state key {state} in assets/i18n/en.json")
         note = spec["note"] + (f" | {DIPLOMATS_NOTE}" if country == "de" else "")
-        pack.pop("translations", None)
         pack["source"] = re.sub(r" \| Diplomatic codes:[^|]*?(?= \||$)", "", pack["source"])
         if " | Special plates:" in pack["source"]:  # keep what other scripts appended after it
             pack["source"] = re.sub(r" \| Special plates:[^|]*?(?= \||$)", lambda _: f" | {note}", pack["source"])
         else:
             pack["source"] = f"{pack['source']} | {note}"
-        path.write_text(json.dumps(pack, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        common.dump_pack(path, pack)
         print(f"{country}: {len(spec['regions'])} special plates", file=sys.stderr)
     for p in problems:
         print("PROBLEM:", p, file=sys.stderr)

@@ -5,12 +5,14 @@ package io.github.alexschmitz222.platequest.core
  * The raw data of one country, as stored in `assets/countries/<code>/pack.json` (the offline map is
  * `geo.json` next to it):
  * `{"code":"DE","language":"de","name":"Deutschland","source":"...","license":"...",
- *   "plate":{...},"regions":[{"code":"MB","name":"Miesbach"},{"code":"AL","name":"Altena","retired":true},
+ *   "plate":{...},"states":{"bayern":"Bayern","nationwide":"Bundesweit"},"regions":[{"code":"MB","name":"Miesbach"},{"code":"AL","name":"Altena","retired":true},
  *   {"code":"Y","name":"Bundeswehr","special":true}]}`.
  * Everything in the pack is in the country's own [language]; texts for other app languages come from
  * [LanguageTexts], so adding a language does not touch the packs. A region may carry `"state"` (one)
- * or `"states"` (a list, for codes shared by several states) and `"origin"` (see [Region]); [plate]
- * is the sample plate ([PlateSample]). [regions] may be empty (NL, BE).
+ * or `"states"` (a list, for codes shared by several states) and `"origin"` (see [Region]). States are
+ * referred to by a stable key (`bayern`, `nationwide`); [stateNames] gives each key its name in the
+ * pack's language, and the language files translate by the same key. [plate] is the sample plate
+ * ([PlateSample]). [regions] may be empty (NL, BE).
  */
 data class CountryPack(
     val code: String,
@@ -20,6 +22,7 @@ data class CountryPack(
     val license: String,
     val regions: List<Region>,
     val plate: PlateSample? = null,
+    val stateNames: Map<String, String> = emptyMap(),
 ) {
     /**
      * The country in the app [language]: name, description, region and state names come from the texts of
@@ -35,7 +38,7 @@ data class CountryPack(
         val translated = regions.map { r ->
             r.copy(
                 name = names.firstNotNullOfOrNull { it[r.code] } ?: r.name,
-                states = r.states.map { s -> states.firstNotNullOfOrNull { it[s] } ?: s },
+                states = r.states.map { key -> states.firstNotNullOfOrNull { it[key] } ?: stateNames[key] ?: key },
             )
         }
         return Country(code, first { it.name } ?: name, translated, first { it.description }, plate)
@@ -59,11 +62,15 @@ data class CountryPack(
                     (r["origin"] as? String)?.takeIf { it.isNotBlank() },
                 )
             }
+            val stateNames = (root["states"] as? Map<*, *>).orEmpty().entries
+                .associate { (k, v) -> k as String to (v as? String ?: throw JsonException("invalid state name")) }
+            val unknown = regions.flatMap { it.states }.toSet() - stateNames.keys
+            if (unknown.isNotEmpty()) throw JsonException("states without a name: ${unknown.joinToString()}")
             val dup = regions.groupBy { it.code }.filterValues { it.size > 1 }.keys
             if (dup.isNotEmpty()) throw JsonException("duplicate region codes: ${dup.joinToString()}")
             return CountryPack(
                 string(root, "code"), string(root, "language"), string(root, "name"), string(root, "source"),
-                string(root, "license"), regions, (root["plate"] as? Map<*, *>)?.let(::plate),
+                string(root, "license"), regions, (root["plate"] as? Map<*, *>)?.let(::plate), stateNames,
             )
         }
 

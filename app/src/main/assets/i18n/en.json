@@ -23,16 +23,16 @@
     "WK": "Consular corps in Vienna"
    },
    "states": {
-    "Bundesweit": "Nationwide",
-    "Burgenland": "Burgenland",
-    "Kärnten": "Carinthia",
-    "Niederösterreich": "Lower Austria",
-    "Oberösterreich": "Upper Austria",
-    "Salzburg": "Salzburg",
-    "Steiermark": "Styria",
-    "Tirol": "Tyrol",
-    "Vorarlberg": "Vorarlberg",
-    "Wien": "Vienna"
+    "nationwide": "Nationwide",
+    "burgenland": "Burgenland",
+    "kaernten": "Carinthia",
+    "niederoesterreich": "Lower Austria",
+    "oberoesterreich": "Upper Austria",
+    "salzburg": "Salzburg",
+    "steiermark": "Styria",
+    "tirol": "Tyrol",
+    "vorarlberg": "Vorarlberg",
+    "wien": "Vienna"
    }
   },
   "BE": {
@@ -233,24 +233,24 @@
     "0-201": "Diplomats: North Korea"
    },
    "states": {
-    "Baden-Württemberg": "Baden-Württemberg",
-    "Bayern": "Bavaria",
-    "Berlin": "Berlin",
-    "Brandenburg": "Brandenburg",
-    "Bremen": "Bremen",
-    "Bundesweit": "Nationwide",
-    "Diplomaten": "Diplomats",
-    "Hamburg": "Hamburg",
-    "Hessen": "Hesse",
-    "Mecklenburg-Vorpommern": "Mecklenburg-Western Pomerania",
-    "Niedersachsen": "Lower Saxony",
-    "Nordrhein-Westfalen": "North Rhine-Westphalia",
-    "Rheinland-Pfalz": "Rhineland-Palatinate",
-    "Saarland": "Saarland",
-    "Sachsen": "Saxony",
-    "Sachsen-Anhalt": "Saxony-Anhalt",
-    "Schleswig-Holstein": "Schleswig-Holstein",
-    "Thüringen": "Thuringia"
+    "baden-wuerttemberg": "Baden-Württemberg",
+    "bayern": "Bavaria",
+    "berlin": "Berlin",
+    "brandenburg": "Brandenburg",
+    "bremen": "Bremen",
+    "nationwide": "Nationwide",
+    "diplomats": "Diplomats",
+    "hamburg": "Hamburg",
+    "hessen": "Hesse",
+    "mecklenburg-vorpommern": "Mecklenburg-Western Pomerania",
+    "niedersachsen": "Lower Saxony",
+    "nordrhein-westfalen": "North Rhine-Westphalia",
+    "rheinland-pfalz": "Rhineland-Palatinate",
+    "saarland": "Saarland",
+    "sachsen": "Saxony",
+    "sachsen-anhalt": "Saxony-Anhalt",
+    "schleswig-holstein": "Schleswig-Holstein",
+    "thueringen": "Thuringia"
    }
   },
   "FR": {

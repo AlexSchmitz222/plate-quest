@@ -15,511 +15,531 @@
   ],
   "territorial": "75"
  },
+ "states": {
+  "auvergne-rhone-alpes": "Auvergne-Rhône-Alpes",
+  "bourgogne-franche-comte": "Bourgogne-Franche-Comté",
+  "bretagne": "Bretagne",
+  "centre-val-de-loire": "Centre-Val de Loire",
+  "corse": "Corse",
+  "grand-est": "Grand Est",
+  "guadeloupe": "Guadeloupe",
+  "guyane": "Guyane",
+  "hauts-de-france": "Hauts-de-France",
+  "ile-de-france": "Île-de-France",
+  "la-reunion": "La Réunion",
+  "martinique": "Martinique",
+  "mayotte": "Mayotte",
+  "normandie": "Normandie",
+  "nouvelle-aquitaine": "Nouvelle-Aquitaine",
+  "occitanie": "Occitanie",
+  "pays-de-la-loire": "Pays de la Loire",
+  "provence-alpes-cote-d-azur": "Provence-Alpes-Côte d'Azur"
+ },
  "regions": [
   {
    "code": "01",
    "name": "Ain",
-   "state": "Auvergne-Rhône-Alpes"
+   "state": "auvergne-rhone-alpes"
   },
   {
    "code": "02",
    "name": "Aisne",
-   "state": "Hauts-de-France"
+   "state": "hauts-de-france"
   },
   {
    "code": "03",
    "name": "Allier",
-   "state": "Auvergne-Rhône-Alpes"
+   "state": "auvergne-rhone-alpes"
   },
   {
    "code": "04",
    "name": "Alpes-de-Haute-Provence",
-   "state": "Provence-Alpes-Côte d'Azur"
+   "state": "provence-alpes-cote-d-azur"
   },
   {
    "code": "05",
    "name": "Hautes-Alpes",
-   "state": "Provence-Alpes-Côte d'Azur"
+   "state": "provence-alpes-cote-d-azur"
   },
   {
    "code": "06",
    "name": "Alpes-Maritimes",
-   "state": "Provence-Alpes-Côte d'Azur"
+   "state": "provence-alpes-cote-d-azur"
   },
   {
    "code": "07",
    "name": "Ardèche",
-   "state": "Auvergne-Rhône-Alpes"
+   "state": "auvergne-rhone-alpes"
   },
   {
    "code": "08",
    "name": "Ardennes",
-   "state": "Grand Est"
+   "state": "grand-est"
   },
   {
    "code": "09",
    "name": "Ariège",
-   "state": "Occitanie"
+   "state": "occitanie"
   },
   {
    "code": "10",
    "name": "Aube",
-   "state": "Grand Est"
+   "state": "grand-est"
   },
   {
    "code": "11",
    "name": "Aude",
-   "state": "Occitanie"
+   "state": "occitanie"
   },
   {
    "code": "12",
    "name": "Aveyron",
-   "state": "Occitanie"
+   "state": "occitanie"
   },
   {
    "code": "13",
    "name": "Bouches-du-Rhône",
-   "state": "Provence-Alpes-Côte d'Azur"
+   "state": "provence-alpes-cote-d-azur"
   },
   {
    "code": "14",
    "name": "Calvados",
-   "state": "Normandie"
+   "state": "normandie"
   },
   {
    "code": "15",
    "name": "Cantal",
-   "state": "Auvergne-Rhône-Alpes"
+   "state": "auvergne-rhone-alpes"
   },
   {
    "code": "16",
    "name": "Charente",
-   "state": "Nouvelle-Aquitaine"
+   "state": "nouvelle-aquitaine"
   },
   {
    "code": "17",
    "name": "Charente-Maritime",
-   "state": "Nouvelle-Aquitaine"
+   "state": "nouvelle-aquitaine"
   },
   {
    "code": "18",
    "name": "Cher",
-   "state": "Centre-Val de Loire"
+   "state": "centre-val-de-loire"
   },
   {
    "code": "19",
    "name": "Corrèze",
-   "state": "Nouvelle-Aquitaine"
+   "state": "nouvelle-aquitaine"
   },
   {
    "code": "21",
    "name": "Côte-d'Or",
-   "state": "Bourgogne-Franche-Comté"
+   "state": "bourgogne-franche-comte"
   },
   {
    "code": "22",
    "name": "Côtes-d'Armor",
-   "state": "Bretagne"
+   "state": "bretagne"
   },
   {
    "code": "23",
    "name": "Creuse",
-   "state": "Nouvelle-Aquitaine"
+   "state": "nouvelle-aquitaine"
   },
   {
    "code": "24",
    "name": "Dordogne",
-   "state": "Nouvelle-Aquitaine"
+   "state": "nouvelle-aquitaine"
   },
   {
    "code": "25",
    "name": "Doubs",
-   "state": "Bourgogne-Franche-Comté"
+   "state": "bourgogne-franche-comte"
   },
   {
    "code": "26",
    "name": "Drôme",
-   "state": "Auvergne-Rhône-Alpes"
+   "state": "auvergne-rhone-alpes"
   },
   {
    "code": "27",
    "name": "Eure",
-   "state": "Normandie"
+   "state": "normandie"
   },
   {
    "code": "28",
    "name": "Eure-et-Loir",
-   "state": "Centre-Val de Loire"
+   "state": "centre-val-de-loire"
   },
   {
    "code": "29",
    "name": "Finistère",
-   "state": "Bretagne"
+   "state": "bretagne"
   },
   {
    "code": "2A",
    "name": "Corse-du-Sud",
-   "state": "Corse"
+   "state": "corse"
   },
   {
    "code": "2B",
    "name": "Haute-Corse",
-   "state": "Corse"
+   "state": "corse"
   },
   {
    "code": "30",
    "name": "Gard",
-   "state": "Occitanie"
+   "state": "occitanie"
   },
   {
    "code": "31",
    "name": "Haute-Garonne",
-   "state": "Occitanie"
+   "state": "occitanie"
   },
   {
    "code": "32",
    "name": "Gers",
-   "state": "Occitanie"
+   "state": "occitanie"
   },
   {
    "code": "33",
    "name": "Gironde",
-   "state": "Nouvelle-Aquitaine"
+   "state": "nouvelle-aquitaine"
   },
   {
    "code": "34",
    "name": "Hérault",
-   "state": "Occitanie"
+   "state": "occitanie"
   },
   {
    "code": "35",
    "name": "Ille-et-Vilaine",
-   "state": "Bretagne"
+   "state": "bretagne"
   },
   {
    "code": "36",
    "name": "Indre",
-   "state": "Centre-Val de Loire"
+   "state": "centre-val-de-loire"
   },
   {
    "code": "37",
    "name": "Indre-et-Loire",
-   "state": "Centre-Val de Loire"
+   "state": "centre-val-de-loire"
   },
   {
    "code": "38",
    "name": "Isère",
-   "state": "Auvergne-Rhône-Alpes"
+   "state": "auvergne-rhone-alpes"
   },
   {
    "code": "39",
    "name": "Jura",
-   "state": "Bourgogne-Franche-Comté"
+   "state": "bourgogne-franche-comte"
   },
   {
    "code": "40",
    "name": "Landes",
-   "state": "Nouvelle-Aquitaine"
+   "state": "nouvelle-aquitaine"
   },
   {
    "code": "41",
    "name": "Loir-et-Cher",
-   "state": "Centre-Val de Loire"
+   "state": "centre-val-de-loire"
   },
   {
    "code": "42",
    "name": "Loire",
-   "state": "Auvergne-Rhône-Alpes"
+   "state": "auvergne-rhone-alpes"
   },
   {
    "code": "43",
    "name": "Haute-Loire",
-   "state": "Auvergne-Rhône-Alpes"
+   "state": "auvergne-rhone-alpes"
   },
   {
    "code": "44",
    "name": "Loire-Atlantique",
-   "state": "Pays de la Loire"
+   "state": "pays-de-la-loire"
   },
   {
    "code": "45",
    "name": "Loiret",
-   "state": "Centre-Val de Loire"
+   "state": "centre-val-de-loire"
   },
   {
    "code": "46",
    "name": "Lot",
-   "state": "Occitanie"
+   "state": "occitanie"
   },
   {
    "code": "47",
    "name": "Lot-et-Garonne",
-   "state": "Nouvelle-Aquitaine"
+   "state": "nouvelle-aquitaine"
   },
   {
    "code": "48",
    "name": "Lozère",
-   "state": "Occitanie"
+   "state": "occitanie"
   },
   {
    "code": "49",
    "name": "Maine-et-Loire",
-   "state": "Pays de la Loire"
+   "state": "pays-de-la-loire"
   },
   {
    "code": "50",
    "name": "Manche",
-   "state": "Normandie"
+   "state": "normandie"
   },
   {
    "code": "51",
    "name": "Marne",
-   "state": "Grand Est"
+   "state": "grand-est"
   },
   {
    "code": "52",
    "name": "Haute-Marne",
-   "state": "Grand Est"
+   "state": "grand-est"
   },
   {
    "code": "53",
    "name": "Mayenne",
-   "state": "Pays de la Loire"
+   "state": "pays-de-la-loire"
   },
   {
    "code": "54",
    "name": "Meurthe-et-Moselle",
-   "state": "Grand Est"
+   "state": "grand-est"
   },
   {
    "code": "55",
    "name": "Meuse",
-   "state": "Grand Est"
+   "state": "grand-est"
   },
   {
    "code": "56",
    "name": "Morbihan",
-   "state": "Bretagne"
+   "state": "bretagne"
   },
   {
    "code": "57",
    "name": "Moselle",
-   "state": "Grand Est"
+   "state": "grand-est"
   },
   {
    "code": "58",
    "name": "Nièvre",
-   "state": "Bourgogne-Franche-Comté"
+   "state": "bourgogne-franche-comte"
   },
   {
    "code": "59",
    "name": "Nord",
-   "state": "Hauts-de-France"
+   "state": "hauts-de-france"
   },
   {
    "code": "60",
    "name": "Oise",
-   "state": "Hauts-de-France"
+   "state": "hauts-de-france"
   },
   {
    "code": "61",
    "name": "Orne",
-   "state": "Normandie"
+   "state": "normandie"
   },
   {
    "code": "62",
    "name": "Pas-de-Calais",
-   "state": "Hauts-de-France"
+   "state": "hauts-de-france"
   },
   {
    "code": "63",
    "name": "Puy-de-Dôme",
-   "state": "Auvergne-Rhône-Alpes"
+   "state": "auvergne-rhone-alpes"
   },
   {
    "code": "64",
    "name": "Pyrénées-Atlantiques",
-   "state": "Nouvelle-Aquitaine"
+   "state": "nouvelle-aquitaine"
   },
   {
    "code": "65",
    "name": "Hautes-Pyrénées",
-   "state": "Occitanie"
+   "state": "occitanie"
   },
   {
    "code": "66",
    "name": "Pyrénées-Orientales",
-   "state": "Occitanie"
+   "state": "occitanie"
   },
   {
    "code": "67",
    "name": "Bas-Rhin",
-   "state": "Grand Est"
+   "state": "grand-est"
   },
   {
    "code": "68",
    "name": "Haut-Rhin",
-   "state": "Grand Est"
+   "state": "grand-est"
   },
   {
    "code": "69",
    "name": "Rhône",
-   "state": "Auvergne-Rhône-Alpes"
+   "state": "auvergne-rhone-alpes"
   },
   {
    "code": "70",
    "name": "Haute-Saône",
-   "state": "Bourgogne-Franche-Comté"
+   "state": "bourgogne-franche-comte"
   },
   {
    "code": "71",
    "name": "Saône-et-Loire",
-   "state": "Bourgogne-Franche-Comté"
+   "state": "bourgogne-franche-comte"
   },
   {
    "code": "72",
    "name": "Sarthe",
-   "state": "Pays de la Loire"
+   "state": "pays-de-la-loire"
   },
   {
    "code": "73",
    "name": "Savoie",
-   "state": "Auvergne-Rhône-Alpes"
+   "state": "auvergne-rhone-alpes"
   },
   {
    "code": "74",
    "name": "Haute-Savoie",
-   "state": "Auvergne-Rhône-Alpes"
+   "state": "auvergne-rhone-alpes"
   },
   {
    "code": "75",
    "name": "Paris",
-   "state": "Île-de-France"
+   "state": "ile-de-france"
   },
   {
    "code": "76",
    "name": "Seine-Maritime",
-   "state": "Normandie"
+   "state": "normandie"
   },
   {
    "code": "77",
    "name": "Seine-et-Marne",
-   "state": "Île-de-France"
+   "state": "ile-de-france"
   },
   {
    "code": "78",
    "name": "Yvelines",
-   "state": "Île-de-France"
+   "state": "ile-de-france"
   },
   {
    "code": "79",
    "name": "Deux-Sèvres",
-   "state": "Nouvelle-Aquitaine"
+   "state": "nouvelle-aquitaine"
   },
   {
    "code": "80",
    "name": "Somme",
-   "state": "Hauts-de-France"
+   "state": "hauts-de-france"
   },
   {
    "code": "81",
    "name": "Tarn",
-   "state": "Occitanie"
+   "state": "occitanie"
   },
   {
    "code": "82",
    "name": "Tarn-et-Garonne",
-   "state": "Occitanie"
+   "state": "occitanie"
   },
   {
    "code": "83",
    "name": "Var",
-   "state": "Provence-Alpes-Côte d'Azur"
+   "state": "provence-alpes-cote-d-azur"
   },
   {
    "code": "84",
    "name": "Vaucluse",
-   "state": "Provence-Alpes-Côte d'Azur"
+   "state": "provence-alpes-cote-d-azur"
   },
   {
    "code": "85",
    "name": "Vendée",
-   "state": "Pays de la Loire"
+   "state": "pays-de-la-loire"
   },
   {
    "code": "86",
    "name": "Vienne",
-   "state": "Nouvelle-Aquitaine"
+   "state": "nouvelle-aquitaine"
   },
   {
    "code": "87",
    "name": "Haute-Vienne",
-   "state": "Nouvelle-Aquitaine"
+   "state": "nouvelle-aquitaine"
   },
   {
    "code": "88",
    "name": "Vosges",
-   "state": "Grand Est"
+   "state": "grand-est"
   },
   {
    "code": "89",
    "name": "Yonne",
-   "state": "Bourgogne-Franche-Comté"
+   "state": "bourgogne-franche-comte"
   },
   {
    "code": "90",
    "name": "Territoire de Belfort",
-   "state": "Bourgogne-Franche-Comté"
+   "state": "bourgogne-franche-comte"
   },
   {
    "code": "91",
    "name": "Essonne",
-   "state": "Île-de-France"
+   "state": "ile-de-france"
   },
   {
    "code": "92",
    "name": "Hauts-de-Seine",
-   "state": "Île-de-France"
+   "state": "ile-de-france"
   },
   {
    "code": "93",
    "name": "Seine-Saint-Denis",
-   "state": "Île-de-France"
+   "state": "ile-de-france"
   },
   {
    "code": "94",
    "name": "Val-de-Marne",
-   "state": "Île-de-France"
+   "state": "ile-de-france"
   },
   {
    "code": "95",
    "name": "Val-d'Oise",
-   "state": "Île-de-France"
+   "state": "ile-de-france"
   },
   {
    "code": "971",
    "name": "Guadeloupe",
-   "state": "Guadeloupe"
+   "state": "guadeloupe"
   },
   {
    "code": "972",
    "name": "Martinique",
-   "state": "Martinique"
+   "state": "martinique"
   },
   {
    "code": "973",
    "name": "Guyane",
-   "state": "Guyane"
+   "state": "guyane"
   },
   {
    "code": "974",
    "name": "La Réunion",
-   "state": "La Réunion"
+   "state": "la-reunion"
   },
   {
    "code": "976",
    "name": "Mayotte",
-   "state": "Mayotte"
+   "state": "mayotte"
   }
  ]
 }

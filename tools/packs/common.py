@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Helpers shared by the country pack builders."""
 import json
+import re
 import sys
+import unicodedata
 import time
 import urllib.error
 import urllib.parse
@@ -64,6 +66,59 @@ def check(regions: list[dict]) -> list[str]:
     return problems
 
 
+# The groups that are no real state get fixed keys; every other state key is made from its name once.
+STATE_KEYS = {"Bundesweit": "nationwide", "Diplomaten": "diplomats"}
+
+
+def state_key(name: str) -> str:
+    """A stable key for a state name: "Baden-Württemberg" -> "baden-wuerttemberg"."""
+    text = name.lower().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
+    text = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+
+
+def keyify_states(pack: dict) -> dict:
+    """Regions point to their states by key; the pack's "states" holds the names in its own language.
+
+    Idempotent: values that already are keys stay, names of known keys map to them, a new name gets a new key.
+    """
+    names = dict(pack.get("states", {}))
+    by_name = {v: k for k, v in names.items()}
+
+    def key_of(value: str) -> str:
+        if value in names:
+            return value
+        if value not in by_name:
+            key = STATE_KEYS.get(value) or state_key(value)
+            assert names.get(key, value) == value, f"state key {key} is used for two names"
+            names[key], by_name[value] = value, key
+        return by_name[value]
+
+    for region in pack["regions"]:
+        if region.get("states"):
+            region["states"] = [key_of(v) for v in region["states"]]
+        elif region.get("state"):
+            region["state"] = key_of(region["state"])
+    used = {k for r in pack["regions"] for k in (r.get("states") or [r.get("state")]) if k}
+    regions = pack.pop("regions")
+    pack.pop("states", None)
+    if used:
+        pack["states"] = {k: names[k] for k in sorted(used)}
+    pack["regions"] = regions
+    return pack
+
+
+def state_names(pack: dict, region: dict) -> list[str]:
+    """The state names of a region in the language of the pack."""
+    keys = region.get("states") or ([region["state"]] if region.get("state") else [])
+    return [pack.get("states", {}).get(k, k) for k in keys]
+
+
+def dump_pack(path: Path, pack: dict) -> None:
+    keyify_states(pack)
+    path.write_text(json.dumps(pack, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 def write_pack(out: Path, pack: dict, problems: list[str]) -> int:
     for problem in problems:
         print("PROBLEM:", problem, file=sys.stderr)
@@ -73,6 +128,6 @@ def write_pack(out: Path, pack: dict, problems: list[str]) -> int:
         for key in ("plate",):
             if key in old and key not in pack:
                 pack[key] = old[key]
-    out.write_text(json.dumps(pack, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    dump_pack(out, pack)
     print(f"written {out} ({len(pack['regions'])} regions)", file=sys.stderr)
     return 1 if problems else 0

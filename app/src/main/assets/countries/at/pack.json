@@ -21,592 +21,604 @@
    }
   ]
  },
+ "states": {
+  "burgenland": "Burgenland",
+  "kaernten": "Kärnten",
+  "nationwide": "Bundesweit",
+  "niederoesterreich": "Niederösterreich",
+  "oberoesterreich": "Oberösterreich",
+  "salzburg": "Salzburg",
+  "steiermark": "Steiermark",
+  "tirol": "Tirol",
+  "vorarlberg": "Vorarlberg",
+  "wien": "Wien"
+ },
  "regions": [
   {
    "code": "AM",
    "name": "Amstetten",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "B",
    "name": "Bregenz",
-   "state": "Vorarlberg"
+   "state": "vorarlberg"
   },
   {
    "code": "BA",
    "name": "Bad Aussee, Altaussee, Grundlsee und Bad Mitterndorf",
-   "state": "Steiermark"
+   "state": "steiermark"
   },
   {
    "code": "BL",
    "name": "Bruck an der Leitha",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "BM",
    "name": "Bruck-Mürzzuschlag",
-   "state": "Steiermark"
+   "state": "steiermark"
   },
   {
    "code": "BN",
    "name": "Baden",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "BR",
    "name": "Braunau",
-   "state": "Oberösterreich"
+   "state": "oberoesterreich"
   },
   {
    "code": "BZ",
    "name": "Bludenz",
-   "state": "Vorarlberg"
+   "state": "vorarlberg"
   },
   {
    "code": "DL",
    "name": "Deutschlandsberg",
-   "state": "Steiermark"
+   "state": "steiermark"
   },
   {
    "code": "DO",
    "name": "Dornbirn",
-   "state": "Vorarlberg"
+   "state": "vorarlberg"
   },
   {
    "code": "E",
    "name": "Eisenstadt – Stadt",
-   "state": "Burgenland"
+   "state": "burgenland"
   },
   {
    "code": "EF",
    "name": "Eferding",
-   "state": "Oberösterreich"
+   "state": "oberoesterreich"
   },
   {
    "code": "EU",
    "name": "Eisenstadt/Umgebung",
-   "state": "Burgenland"
+   "state": "burgenland"
   },
   {
    "code": "FE",
    "name": "Feldkirchen",
-   "state": "Kärnten"
+   "state": "kaernten"
   },
   {
    "code": "FK",
    "name": "Feldkirch",
-   "state": "Vorarlberg"
+   "state": "vorarlberg"
   },
   {
    "code": "FR",
    "name": "Freistadt",
-   "state": "Oberösterreich"
+   "state": "oberoesterreich"
   },
   {
    "code": "G",
    "name": "Graz",
-   "state": "Steiermark"
+   "state": "steiermark"
   },
   {
    "code": "GB",
    "name": "Gröbming",
-   "state": "Steiermark"
+   "state": "steiermark"
   },
   {
    "code": "GD",
    "name": "Gmünd",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "GF",
    "name": "Gänserndorf",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "GM",
    "name": "Gmunden",
-   "state": "Oberösterreich"
+   "state": "oberoesterreich"
   },
   {
    "code": "GR",
    "name": "Grieskirchen",
-   "state": "Oberösterreich"
+   "state": "oberoesterreich"
   },
   {
    "code": "GS",
    "name": "Güssing",
-   "state": "Burgenland"
+   "state": "burgenland"
   },
   {
    "code": "GU",
    "name": "Graz/Umgebung",
-   "state": "Steiermark"
+   "state": "steiermark"
   },
   {
    "code": "HA",
    "name": "Hallein",
-   "state": "Salzburg"
+   "state": "salzburg"
   },
   {
    "code": "HE",
    "name": "Hermagor",
-   "state": "Kärnten"
+   "state": "kaernten"
   },
   {
    "code": "HF",
    "name": "Hartberg-Fürstenfeld",
-   "state": "Steiermark"
+   "state": "steiermark"
   },
   {
    "code": "HL",
    "name": "Hollabrunn",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "HO",
    "name": "Horn",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "I",
    "name": "Innsbruck – Stadt",
-   "state": "Tirol"
+   "state": "tirol"
   },
   {
    "code": "IL",
    "name": "Innsbruck/Land",
-   "state": "Tirol"
+   "state": "tirol"
   },
   {
    "code": "IM",
    "name": "Imst",
-   "state": "Tirol"
+   "state": "tirol"
   },
   {
    "code": "JE",
    "name": "Jennersdorf",
-   "state": "Burgenland"
+   "state": "burgenland"
   },
   {
    "code": "JO",
    "name": "St. Johann im Pongau",
-   "state": "Salzburg"
+   "state": "salzburg"
   },
   {
    "code": "K",
    "name": "Klagenfurt – Stadt",
-   "state": "Kärnten"
+   "state": "kaernten"
   },
   {
    "code": "KB",
    "name": "Kitzbühel",
-   "state": "Tirol"
+   "state": "tirol"
   },
   {
    "code": "KG",
    "name": "Klosterneuburg",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "KI",
    "name": "Kirchdorf an der Krems",
-   "state": "Oberösterreich"
+   "state": "oberoesterreich"
   },
   {
    "code": "KL",
    "name": "Klagenfurt/Land",
-   "state": "Kärnten"
+   "state": "kaernten"
   },
   {
    "code": "KO",
    "name": "Korneuburg",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "KR",
    "name": "Krems/Land",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "KS",
    "name": "Krems an der Donau – Stadt",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "KU",
    "name": "Kufstein",
-   "state": "Tirol"
+   "state": "tirol"
   },
   {
    "code": "L",
    "name": "Linz – Stadt",
-   "state": "Oberösterreich"
+   "state": "oberoesterreich"
   },
   {
    "code": "LA",
    "name": "Landeck",
-   "state": "Tirol"
+   "state": "tirol"
   },
   {
    "code": "LB",
    "name": "Leibnitz",
-   "state": "Steiermark"
+   "state": "steiermark"
   },
   {
    "code": "LE",
    "name": "Leoben – Stadt",
-   "state": "Steiermark"
+   "state": "steiermark"
   },
   {
    "code": "LF",
    "name": "Lilienfeld",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "LI",
    "name": "Liezen",
-   "state": "Steiermark"
+   "state": "steiermark"
   },
   {
    "code": "LL",
    "name": "Linz/Land",
-   "state": "Oberösterreich"
+   "state": "oberoesterreich"
   },
   {
    "code": "LN",
    "name": "Leoben",
-   "state": "Steiermark"
+   "state": "steiermark"
   },
   {
    "code": "LZ",
    "name": "Lienz",
-   "state": "Tirol"
+   "state": "tirol"
   },
   {
    "code": "MA",
    "name": "Mattersburg",
-   "state": "Burgenland"
+   "state": "burgenland"
   },
   {
    "code": "MD",
    "name": "Mödling",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "ME",
    "name": "Melk",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "MI",
    "name": "Mistelbach",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "MT",
    "name": "Murtal",
-   "state": "Steiermark"
+   "state": "steiermark"
   },
   {
    "code": "MU",
    "name": "Murau",
-   "state": "Steiermark"
+   "state": "steiermark"
   },
   {
    "code": "ND",
    "name": "Neusiedl am See",
-   "state": "Burgenland"
+   "state": "burgenland"
   },
   {
    "code": "NK",
    "name": "Neunkirchen",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "OP",
    "name": "Oberpullendorf",
-   "state": "Burgenland"
+   "state": "burgenland"
   },
   {
    "code": "OW",
    "name": "Oberwart",
-   "state": "Burgenland"
+   "state": "burgenland"
   },
   {
    "code": "P",
    "name": "St. Pölten – Stadt",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "PE",
    "name": "Perg",
-   "state": "Oberösterreich"
+   "state": "oberoesterreich"
   },
   {
    "code": "PL",
    "name": "St. Pölten/Land",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "RE",
    "name": "Reutte",
-   "state": "Tirol"
+   "state": "tirol"
   },
   {
    "code": "RI",
    "name": "Ried im Innkreis",
-   "state": "Oberösterreich"
+   "state": "oberoesterreich"
   },
   {
    "code": "RO",
    "name": "Rohrbach",
-   "state": "Oberösterreich"
+   "state": "oberoesterreich"
   },
   {
    "code": "S",
    "name": "Salzburg – Stadt",
-   "state": "Salzburg"
+   "state": "salzburg"
   },
   {
    "code": "SB",
    "name": "Scheibbs",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "SD",
    "name": "Schärding",
-   "state": "Oberösterreich"
+   "state": "oberoesterreich"
   },
   {
    "code": "SE",
    "name": "Steyr/Land",
-   "state": "Oberösterreich"
+   "state": "oberoesterreich"
   },
   {
    "code": "SL",
    "name": "Salzburg/Land",
-   "state": "Salzburg"
+   "state": "salzburg"
   },
   {
    "code": "SO",
    "name": "Südoststeiermark",
-   "state": "Steiermark"
+   "state": "steiermark"
   },
   {
    "code": "SP",
    "name": "Spittal an der Drau",
-   "state": "Kärnten"
+   "state": "kaernten"
   },
   {
    "code": "SR",
    "name": "Steyr – Stadt",
-   "state": "Oberösterreich"
+   "state": "oberoesterreich"
   },
   {
    "code": "SV",
    "name": "St. Veit an der Glan",
-   "state": "Kärnten"
+   "state": "kaernten"
   },
   {
    "code": "SW",
    "name": "Schwechat",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "SZ",
    "name": "Schwaz",
-   "state": "Tirol"
+   "state": "tirol"
   },
   {
    "code": "TA",
    "name": "Tamsweg",
-   "state": "Salzburg"
+   "state": "salzburg"
   },
   {
    "code": "TU",
    "name": "Tulln",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "UU",
    "name": "Urfahr/Umgebung",
-   "state": "Oberösterreich"
+   "state": "oberoesterreich"
   },
   {
    "code": "VB",
    "name": "Vöcklabruck",
-   "state": "Oberösterreich"
+   "state": "oberoesterreich"
   },
   {
    "code": "VI",
    "name": "Villach",
-   "state": "Kärnten"
+   "state": "kaernten"
   },
   {
    "code": "VK",
    "name": "Völkermarkt",
-   "state": "Kärnten"
+   "state": "kaernten"
   },
   {
    "code": "VL",
    "name": "Villach/Land",
-   "state": "Kärnten"
+   "state": "kaernten"
   },
   {
    "code": "VO",
    "name": "Voitsberg",
-   "state": "Steiermark"
+   "state": "steiermark"
   },
   {
    "code": "W",
    "name": "Wien",
-   "state": "Wien"
+   "state": "wien"
   },
   {
    "code": "WB",
    "name": "Wiener Neustadt/Land",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "WE",
    "name": "Wels – Stadt",
-   "state": "Oberösterreich"
+   "state": "oberoesterreich"
   },
   {
    "code": "WL",
    "name": "Wels/Land",
-   "state": "Oberösterreich"
+   "state": "oberoesterreich"
   },
   {
    "code": "WN",
    "name": "Wiener Neustadt – Stadt",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "WO",
    "name": "Wolfsberg",
-   "state": "Kärnten"
+   "state": "kaernten"
   },
   {
    "code": "WT",
    "name": "Waidhofen an der Thaya",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "WY",
    "name": "Waidhofen an der Ybbs",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "WZ",
    "name": "Weiz",
-   "state": "Steiermark"
+   "state": "steiermark"
   },
   {
    "code": "ZE",
    "name": "Zell am See",
-   "state": "Salzburg"
+   "state": "salzburg"
   },
   {
    "code": "ZT",
    "name": "Zwettl",
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "A",
    "name": "Bundesorgane (Bundespräsident, Nationalrat, Bundesregierung u. a.)",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "N",
    "name": "Niederösterreich: Landesorgane",
    "special": true,
-   "state": "Niederösterreich"
+   "state": "niederoesterreich"
   },
   {
    "code": "O",
    "name": "Oberösterreich: Landesorgane",
    "special": true,
-   "state": "Oberösterreich"
+   "state": "oberoesterreich"
   },
   {
    "code": "ST",
    "name": "Steiermark: Landesorgane",
    "special": true,
-   "state": "Steiermark"
+   "state": "steiermark"
   },
   {
    "code": "V",
    "name": "Vorarlberg: Landesorgane",
    "special": true,
-   "state": "Vorarlberg"
+   "state": "vorarlberg"
   },
   {
    "code": "BD",
    "name": "Bundesbusdienst",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "BH",
    "name": "Bundesheer",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "BP",
    "name": "Bundespolizei",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "FV",
    "name": "Finanzverwaltung",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "FW",
    "name": "Feuerwehr",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "JW",
    "name": "Justizwache",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "PT",
    "name": "Post",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "CD",
    "name": "Diplomatisches Korps und internationale Organisationen",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "CC",
    "name": "Konsularkorps (Berufskonsuln)",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "WD",
    "name": "Diplomaten in Wien",
    "special": true,
-   "state": "Wien"
+   "state": "wien"
   },
   {
    "code": "WK",
    "name": "Konsularkorps in Wien",
    "special": true,
-   "state": "Wien"
+   "state": "wien"
   }
  ]
 }

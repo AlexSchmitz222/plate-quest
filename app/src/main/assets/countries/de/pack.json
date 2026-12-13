@@ -21,302 +21,322 @@
    }
   ]
  },
+ "states": {
+  "baden-wuerttemberg": "Baden-Württemberg",
+  "bayern": "Bayern",
+  "berlin": "Berlin",
+  "brandenburg": "Brandenburg",
+  "bremen": "Bremen",
+  "diplomats": "Diplomaten",
+  "hamburg": "Hamburg",
+  "hessen": "Hessen",
+  "mecklenburg-vorpommern": "Mecklenburg-Vorpommern",
+  "nationwide": "Bundesweit",
+  "niedersachsen": "Niedersachsen",
+  "nordrhein-westfalen": "Nordrhein-Westfalen",
+  "rheinland-pfalz": "Rheinland-Pfalz",
+  "saarland": "Saarland",
+  "sachsen": "Sachsen",
+  "sachsen-anhalt": "Sachsen-Anhalt",
+  "schleswig-holstein": "Schleswig-Holstein",
+  "thueringen": "Thüringen"
+ },
  "regions": [
   {
    "code": "A",
    "name": "Augsburg",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "AA",
    "name": "Ostalbkreis",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "AB",
    "name": "Aschaffenburg",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "ABG",
    "name": "Altenburger Land",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "ABI",
    "name": "Anhalt-Bitterfeld",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "AC",
    "name": "Aachen",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "AE",
    "name": "Vogtlandkreis",
-   "state": "Sachsen"
+   "state": "sachsen"
   },
   {
    "code": "AH",
    "name": "Borken",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "AIB",
    "name": "München / Rosenheim",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "AIC",
    "name": "Aichach-Friedberg",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "AK",
    "name": "Altenkirchen (Westerwald)",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "ALF",
    "name": "Hildesheim",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "ALZ",
    "name": "Aschaffenburg",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "AM",
    "name": "Amberg, Stadt",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "AN",
    "name": "Ansbach",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "ANA",
    "name": "Erzgebirgskreis",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Annaberg-Buchholz"
   },
   {
    "code": "ANG",
    "name": "Uckermark",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "ANK",
    "name": "Vorpommern-Greifswald",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "AP",
    "name": "Weimarer Land",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "APD",
    "name": "Weimarer Land",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "ARN",
    "name": "Ilm-Kreis",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "ART",
    "name": "Kyffhäuserkreis",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "AS",
    "name": "Amberg-Sulzbach",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "ASL",
    "name": "Salzlandkreis",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Aschersleben"
   },
   {
    "code": "ASZ",
    "name": "Erzgebirgskreis",
-   "state": "Sachsen"
+   "state": "sachsen"
   },
   {
    "code": "AT",
    "name": "Mecklenburgische Seenplatte",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Altentreptow",
    "originId": "130715163004"
   },
   {
    "code": "AU",
    "name": "Erzgebirgskreis",
-   "state": "Sachsen"
+   "state": "sachsen"
   },
   {
    "code": "AUR",
    "name": "Aurich",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "AW",
    "name": "Ahrweiler",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "AZ",
    "name": "Alzey-Worms",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "AZE",
    "name": "Anhalt-Bitterfeld",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "AÖ",
    "name": "Altötting",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "B",
    "name": "Berlin",
-   "state": "Berlin"
+   "state": "berlin"
   },
   {
    "code": "BA",
    "name": "Bamberg",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "BAD",
    "name": "Baden-Baden, Stadt",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "BAR",
    "name": "Barnim",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "BB",
    "name": "Böblingen",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "BBG",
    "name": "Salzlandkreis",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Bernburg",
    "originId": "150890030030"
   },
   {
    "code": "BC",
    "name": "Biberach",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "BCH",
    "name": "Neckar-Odenwald-Kreis",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Buchen",
    "originId": "082250014014"
   },
   {
    "code": "BE",
    "name": "Warendorf",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Beckum",
    "originId": "055700008008"
   },
   {
    "code": "BED",
    "name": "Mittelsachsen",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Brand-Erbisdorf",
    "originId": "145220050050"
   },
   {
    "code": "BEL",
    "name": "Potsdam-Mittelmark",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Bad Belzig",
    "originId": "120690020020"
   },
   {
    "code": "BER",
    "name": "Barnim",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Bernau bei Berlin",
    "originId": "120600020020"
   },
   {
    "code": "BF",
    "name": "Steinfurt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "BGD",
    "name": "Berchtesgadener Land",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Berchtesgaden",
    "originId": "091720116116"
   },
   {
    "code": "BGL",
    "name": "Berchtesgadener Land",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "BH",
    "name": "Ortenaukreis / Rastatt",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Bühl",
    "originId": "082165002007"
   },
   {
    "code": "BI",
    "name": "Bielefeld, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "BID",
    "name": "Marburg-Biedenkopf",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Biedenkopf",
    "originId": "065340004004"
   },
   {
    "code": "BIN",
    "name": "Mainz-Bingen",
-   "state": "Rheinland-Pfalz",
+   "state": "rheinland-pfalz",
    "origin": "Bingen am Rhein",
    "originId": "073390005005"
   },
   {
    "code": "BIR",
    "name": "Birkenfeld",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "BIT",
    "name": "Eifelkreis Bitburg-Prüm",
-   "state": "Rheinland-Pfalz",
+   "state": "rheinland-pfalz",
    "origin": "Bitburg",
    "originId": "072320018018"
   },
   {
    "code": "BIW",
    "name": "Bautzen",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Bischofswerda",
    "originId": "146255207040"
   },
@@ -324,3943 +344,3943 @@
    "code": "BK",
    "name": "Börde / Rems-Murr-Kreis / Schwäbisch Hall",
    "states": [
-    "Baden-Württemberg",
-    "Sachsen-Anhalt"
+    "baden-wuerttemberg",
+    "sachsen-anhalt"
    ]
   },
   {
    "code": "BKS",
    "name": "Bernkastel-Wittlich",
-   "state": "Rheinland-Pfalz",
+   "state": "rheinland-pfalz",
    "origin": "Bernkastel-Kues",
    "originId": "072315001008"
   },
   {
    "code": "BL",
    "name": "Zollernalbkreis",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Balingen",
    "originId": "084175002002"
   },
   {
    "code": "BLB",
    "name": "Siegen-Wittgenstein",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Bad Berleburg",
    "originId": "059700004004"
   },
   {
    "code": "BLK",
    "name": "Burgenlandkreis",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "BM",
    "name": "Rhein-Erft-Kreis",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Bergheim",
    "originId": "053620008008"
   },
   {
    "code": "BN",
    "name": "Bonn, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "BNA",
    "name": "Leipzig",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Borna",
    "originId": "147290050050"
   },
   {
    "code": "BO",
    "name": "Bochum, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "BOG",
    "name": "Straubing-Bogen",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Bogen",
    "originId": "092780118118"
   },
   {
    "code": "BOH",
    "name": "Borken",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Bocholt",
    "originId": "055540008008"
   },
   {
    "code": "BOR",
    "name": "Borken",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "BOT",
    "name": "Bottrop, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "BR",
    "name": "Landkreis Karlsruhe",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Bruchsal",
    "originId": "082155003009"
   },
   {
    "code": "BRA",
    "name": "Wesermarsch",
-   "state": "Niedersachsen",
+   "state": "niedersachsen",
    "origin": "Brake",
    "originId": "034610002002"
   },
   {
    "code": "BRB",
    "name": "Brandenburg, Stadt",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "BRG",
    "name": "Jerichower Land",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Burg",
    "originId": "150860015015"
   },
   {
    "code": "BRK",
    "name": "Bad Kissingen",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Bad Brückenau",
    "originId": "096720113113"
   },
   {
    "code": "BRL",
    "name": "Goslar",
-   "state": "Niedersachsen",
+   "state": "niedersachsen",
    "origin": "Braunlage",
    "originId": "031530016016"
   },
   {
    "code": "BRV",
    "name": "Rotenburg (Wümme)",
-   "state": "Niedersachsen",
+   "state": "niedersachsen",
    "origin": "Bremervörde",
    "originId": "033570008008"
   },
   {
    "code": "BS",
    "name": "Braunschweig, Stadt",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "BSB",
    "name": "Osnabrück",
-   "state": "Niedersachsen",
+   "state": "niedersachsen",
    "origin": "Bersenbrück",
    "originId": "034595402010"
   },
   {
    "code": "BSK",
    "name": "Oder-Spree",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Beeskow",
    "originId": "120670036036"
   },
   {
    "code": "BT",
    "name": "Bayreuth",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "BTF",
    "name": "Anhalt-Bitterfeld",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "BUL",
    "name": "Amberg-Sulzbach / Schwandorf",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Burglengenfeld",
    "originId": "093760119119"
   },
   {
    "code": "BZ",
    "name": "Bautzen",
-   "state": "Sachsen"
+   "state": "sachsen"
   },
   {
    "code": "BÖ",
    "name": "Börde",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "BÜD",
    "name": "Wetteraukreis",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Büdingen",
    "originId": "064400004004"
   },
   {
    "code": "BÜR",
    "name": "Paderborn",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Büren",
    "originId": "057740016016"
   },
   {
    "code": "BÜS",
    "name": "Konstanz, Gemeinde Büsingen am Hochrhein",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "BÜZ",
    "name": "Rostock, Landkreis",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Bützow",
    "originId": "130725252020"
   },
   {
    "code": "C",
    "name": "Chemnitz, Stadt",
-   "state": "Sachsen"
+   "state": "sachsen"
   },
   {
    "code": "CA",
    "name": "Oberspreewald-Lausitz",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Calau",
    "originId": "120660052052"
   },
   {
    "code": "CAS",
    "name": "Recklinghausen",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Castrop-Rauxel",
    "originId": "055620004004"
   },
   {
    "code": "CB",
    "name": "Cottbus, Stadt",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "CE",
    "name": "Celle",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "CHA",
    "name": "Cham",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "CLP",
    "name": "Cloppenburg",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "CLZ",
    "name": "Goslar",
-   "state": "Niedersachsen",
+   "state": "niedersachsen",
    "origin": "Clausthal-Zellerfeld",
    "originId": "031530018018"
   },
   {
    "code": "CO",
    "name": "Zulassungsstelle Coburg, Zweckverband",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "COC",
    "name": "Cochem-Zell",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "COE",
    "name": "Coesfeld",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "CR",
    "name": "Schwäbisch Hall",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Crailsheim",
    "originId": "081275002014"
   },
   {
    "code": "CUX",
    "name": "Cuxhaven",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "CW",
    "name": "Calw",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "D",
    "name": "Düsseldorf, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "DA",
    "name": "Darmstadt",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "DAH",
    "name": "Dachau",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "DAN",
    "name": "Lüchow-Dannenberg",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "DAU",
    "name": "Vulkaneifel",
-   "state": "Rheinland-Pfalz",
+   "state": "rheinland-pfalz",
    "origin": "Daun",
    "originId": "072335001501"
   },
   {
    "code": "DBR",
    "name": "Rostock, Landkreis",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Bad Doberan",
    "originId": "130720006006"
   },
   {
    "code": "DD",
    "name": "Dresden, Stadt",
-   "state": "Sachsen"
+   "state": "sachsen"
   },
   {
    "code": "DE",
    "name": "Dessau-Roßlau, Stadt",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "DEG",
    "name": "Deggendorf",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "DEL",
    "name": "Delmenhorst, Stadt",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "DGF",
    "name": "Dingolfing-Landau",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "DH",
    "name": "Diepholz",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "DI",
    "name": "Darmstadt-Dieburg",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Dieburg",
    "originId": "064320004004"
   },
   {
    "code": "DIL",
    "name": "Lahn-Dill-Kreis",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Dillenburg",
    "originId": "065320006006"
   },
   {
    "code": "DIN",
    "name": "Wesel",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Dinslaken",
    "originId": "051700008008"
   },
   {
    "code": "DIZ",
    "name": "Rhein-Lahn-Kreis",
-   "state": "Rheinland-Pfalz",
+   "state": "rheinland-pfalz",
    "origin": "Diez",
    "originId": "071415003029"
   },
   {
    "code": "DKB",
    "name": "Ansbach",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Dinkelsbühl",
    "originId": "095710136136"
   },
   {
    "code": "DL",
    "name": "Mittelsachsen",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Döbeln",
    "originId": "145220080080"
   },
   {
    "code": "DLG",
    "name": "Dillingen an der Donau",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "DM",
    "name": "Mecklenburgische Seenplatte",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Demmin",
    "originId": "130710029029"
   },
   {
    "code": "DN",
    "name": "Düren",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "DO",
    "name": "Dortmund, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "DON",
    "name": "Donau-Ries in Donauwörth",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Donauwörth"
   },
   {
    "code": "DS",
    "name": "Schwarzwald-Baar-Kreis",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Donaueschingen",
    "originId": "083265001012"
   },
   {
    "code": "DT",
    "name": "Lippe",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "DU",
    "name": "Duisburg, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "DUD",
    "name": "Göttingen",
-   "state": "Niedersachsen",
+   "state": "niedersachsen",
    "origin": "Duderstadt",
    "originId": "031590010010"
   },
   {
    "code": "DW",
    "name": "Sächsische Schweiz-Osterzgebirge",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Dippoldiswalde",
    "originId": "146280060060"
   },
   {
    "code": "DZ",
    "name": "Nordsachsen",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Delitzsch",
    "originId": "147300070070"
   },
   {
    "code": "DÜW",
    "name": "Bad Dürkheim",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "E",
    "name": "Essen, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "EA",
    "name": "Wartburgkreis",
-   "state": "Thüringen",
+   "state": "thueringen",
    "origin": "Eisenach",
    "originId": "160630105105"
   },
   {
    "code": "EB",
    "name": "Nordsachsen",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Eilenburg",
    "originId": "147300110110"
   },
   {
    "code": "EBE",
    "name": "Ebersberg",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "EBN",
    "name": "Haßberge",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Ebern",
    "originId": "096745611130"
   },
   {
    "code": "EBS",
    "name": "Bayreuth / Forchheim / Kulmbach",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Ebermannstadt",
    "originId": "094745420121"
   },
   {
    "code": "ECK",
    "name": "Rendsburg-Eckernförde",
-   "state": "Schleswig-Holstein",
+   "state": "schleswig-holstein",
    "origin": "Eckernförde",
    "originId": "010580043043"
   },
   {
    "code": "ED",
    "name": "Erding",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "EE",
    "name": "Elbe-Elster",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "EF",
    "name": "Erfurt, Stadt",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "EG",
    "name": "Rottal-Inn",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Eggenfelden",
    "originId": "092770116116"
   },
   {
    "code": "EH",
    "name": "Oder-Spree",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Eisenhüttenstadt",
    "originId": "120670120120"
   },
   {
    "code": "EI",
    "name": "Eichstätt",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "EIC",
    "name": "Eichsfeld",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "EIL",
    "name": "Mansfeld-Südharz",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Eisleben",
    "originId": "150870130130"
   },
   {
    "code": "EIN",
    "name": "Northeim",
-   "state": "Niedersachsen",
+   "state": "niedersachsen",
    "origin": "Einbeck",
    "originId": "031550013013"
   },
   {
    "code": "EIS",
    "name": "Saale-Holzland-Kreis",
-   "state": "Thüringen",
+   "state": "thueringen",
    "origin": "Eisenberg",
    "originId": "160745052018"
   },
   {
    "code": "EL",
    "name": "Emsland",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "EM",
    "name": "Emmendingen",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "EMD",
    "name": "Emden, Stadt",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "EMS",
    "name": "Rhein-Lahn-Kreis",
-   "state": "Rheinland-Pfalz",
+   "state": "rheinland-pfalz",
    "origin": "Bad Ems",
    "originId": "071415010006"
   },
   {
    "code": "EN",
    "name": "Ennepe-Ruhr-Kreis",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "ER",
    "name": "Erlangen, Stadt",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "ERB",
    "name": "Odenwaldkreis",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Erbach",
    "originId": "064370006006"
   },
   {
    "code": "ERH",
    "name": "Erlangen-Höchstadt",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "ERK",
    "name": "Heinsberg",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Erkelenz",
    "originId": "053700004004"
   },
   {
    "code": "ERZ",
    "name": "Erzgebirgskreis",
-   "state": "Sachsen"
+   "state": "sachsen"
   },
   {
    "code": "ES",
    "name": "Esslingen",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "ESB",
    "name": "Amberg-Sulzbach / Bayreuth / Neustadt a. d. Waldnaab / Nürnberger Land",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Eschenbach in der Oberpfalz",
    "originId": "093745327117"
   },
   {
    "code": "ESW",
    "name": "Werra-Meißner-Kreis",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Eschwege",
    "originId": "066360003003"
   },
   {
    "code": "EU",
    "name": "Euskirchen",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "EW",
    "name": "Barnim",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Eberswalde",
    "originId": "120600052052"
   },
   {
    "code": "F",
    "name": "Frankfurt/Main, Stadt",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "FB",
    "name": "Wetteraukreis in Friedberg Hessen",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Friedberg"
   },
   {
    "code": "FD",
    "name": "Fulda",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "FDB",
    "name": "Aichach-Friedberg",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Friedberg",
    "originId": "097710130130"
   },
   {
    "code": "FDS",
    "name": "Freudenstadt",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "FEU",
    "name": "Ansbach",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Feuchtwangen",
    "originId": "095710145145"
   },
   {
    "code": "FF",
    "name": "Frankfurt (Oder), Stadt",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "FFB",
    "name": "Fürstenfeldbruck",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "FG",
    "name": "Mittelsachsen",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Freiberg",
    "originId": "145220180180"
   },
   {
    "code": "FI",
    "name": "Elbe-Elster",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Finsterwalde",
    "originId": "120620140140"
   },
   {
    "code": "FKB",
    "name": "Waldeck-Frankenberg",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Frankenberg",
    "originId": "066350011011"
   },
   {
    "code": "FL",
    "name": "Flensburg",
-   "state": "Schleswig-Holstein"
+   "state": "schleswig-holstein"
   },
   {
    "code": "FLÖ",
    "name": "Mittelsachsen",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Flöha",
    "originId": "145220140140"
   },
   {
    "code": "FN",
    "name": "Bodenseekreis",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Friedrichshafen",
    "originId": "084355002016"
   },
   {
    "code": "FO",
    "name": "Forchheim",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "FOR",
    "name": "Spree-Neiße",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Forst",
    "originId": "120710076076"
   },
   {
    "code": "FR",
    "name": "Freiburg im Breisgau, Stadt / Breisgau-Hochschwarzwald",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "FRG",
    "name": "Freyung-Grafenau",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "FRI",
    "name": "Friesland",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "FRW",
    "name": "Märkisch-Oderland",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Bad Freienwalde",
    "originId": "120640044044"
   },
   {
    "code": "FS",
    "name": "Freising / Moosburg",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "FT",
    "name": "Frankenthal (Pfalz), Stadt",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "FTL",
    "name": "Sächsische Schweiz-Osterzgebirge",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Freital",
    "originId": "146280110110"
   },
   {
    "code": "FW",
    "name": "Oder-Spree",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Fürstenwalde/Spree",
    "originId": "120670144144"
   },
   {
    "code": "FZ",
    "name": "Schwalm-Eder-Kreis",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Fritzlar",
    "originId": "066340005005"
   },
   {
    "code": "FÜ",
    "name": "Fürth",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "FÜS",
    "name": "Ostallgäu",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Füssen",
    "originId": "097770129129"
   },
   {
    "code": "G",
    "name": "Gera, Stadt",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "GA",
    "name": "Altmarkkreis Salzwedel",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Gardelegen",
    "originId": "150810135135"
   },
   {
    "code": "GAN",
    "name": "Northeim",
-   "state": "Niedersachsen",
+   "state": "niedersachsen",
    "origin": "Bad Gandersheim",
    "originId": "031550001001"
   },
   {
    "code": "GAP",
    "name": "Garmisch-Partenkirchen",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "GC",
    "name": "Zwickau",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Glauchau",
    "originId": "145240080080"
   },
   {
    "code": "GD",
    "name": "Ostalbkreis",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Schwäbisch Gmünd",
    "originId": "081365007065"
   },
   {
    "code": "GDB",
    "name": "Nordwestmecklenburg",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Gadebusch",
    "originId": "130745452021"
   },
   {
    "code": "GE",
    "name": "Gelsenkirchen, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "GEL",
    "name": "Kleve",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Geldern",
    "originId": "051540012012"
   },
   {
    "code": "GEO",
    "name": "Haßberge / Schweinfurt",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Gerolzhofen",
    "originId": "096785642134"
   },
   {
    "code": "GER",
    "name": "Germersheim",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "GF",
    "name": "Gifhorn",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "GG",
    "name": "Groß-Gerau",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "GHA",
    "name": "Leipzig",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Geithain",
    "originId": "147290150150"
   },
   {
    "code": "GHC",
    "name": "Wittenberg",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Gräfenhainichen",
    "originId": "150910110110"
   },
   {
    "code": "GI",
    "name": "Gießen",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "GK",
    "name": "Heinsberg",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Geilenkirchen",
    "originId": "053700012012"
   },
   {
    "code": "GL",
    "name": "Rheinisch-Bergischer Kreis",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Bergisch Gladbach",
    "originId": "053780004004"
   },
   {
    "code": "GLA",
    "name": "Recklinghausen",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Gladbeck",
    "originId": "055620014014"
   },
   {
    "code": "GM",
    "name": "Oberbergischer Kreis",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Gummersbach",
    "originId": "053740012012"
   },
   {
    "code": "GMN",
    "name": "Vorpommern-Rügen",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Grimmen",
    "originId": "130730035035"
   },
   {
    "code": "GN",
    "name": "Main-Kinzig-Kreis",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Gelnhausen",
    "originId": "064350010010"
   },
   {
    "code": "GNT",
    "name": "Jerichower Land",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Genthin",
    "originId": "150860040040"
   },
   {
    "code": "GOA",
    "name": "Rhein-Hunsrück-Kreis",
-   "state": "Rheinland-Pfalz",
+   "state": "rheinland-pfalz",
    "origin": "Sankt Goar",
    "originId": "071405009133"
   },
   {
    "code": "GOH",
    "name": "Rhein-Lahn-Kreis",
-   "state": "Rheinland-Pfalz",
+   "state": "rheinland-pfalz",
    "origin": "Sankt Goarshausen",
    "originId": "071415009121"
   },
   {
    "code": "GP",
    "name": "Göppingen",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "GR",
    "name": "Görlitz",
-   "state": "Sachsen"
+   "state": "sachsen"
   },
   {
    "code": "GRA",
    "name": "Freyung-Grafenau",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Grafenau",
    "originId": "092720120120"
   },
   {
    "code": "GRH",
    "name": "Meißen",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Großenhain",
    "originId": "146270060060"
   },
   {
    "code": "GRI",
    "name": "Rottal-Inn",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Bad Griesbach im Rottal"
   },
   {
    "code": "GRM",
    "name": "Leipzig",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Grimma",
    "originId": "147290160160"
   },
   {
    "code": "GRZ",
    "name": "Greiz",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "GS",
    "name": "Goslar",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "GT",
    "name": "Gütersloh",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "GTH",
    "name": "Gotha",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "GUB",
    "name": "Spree-Neiße",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Guben",
    "originId": "120710160160"
   },
   {
    "code": "GUN",
    "name": "Weißenburg-Gunzenhausen",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Gunzenhausen",
    "originId": "095770136136"
   },
   {
    "code": "GV",
    "name": "Rhein-Kreis Neuss",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Grevenbroich",
    "originId": "051620008008"
   },
   {
    "code": "GVM",
    "name": "Nordwestmecklenburg",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Grevesmühlen",
    "originId": "130740026026"
   },
   {
    "code": "GW",
    "name": "Vorpommern-Greifswald",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Greifswald",
    "originId": "130750039039"
   },
   {
    "code": "GZ",
    "name": "Günzburg",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "GÖ",
    "name": "Göttingen",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "GÜ",
    "name": "Landkreis Rostock",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Güstrow",
    "originId": "130720043043"
   },
   {
    "code": "H",
    "name": "Hannover",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "HA",
    "name": "Hagen, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "HAB",
    "name": "Bad Kissingen",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Hammelburg",
    "originId": "096720127127"
   },
   {
    "code": "HAL",
    "name": "Halle, Stadt",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "HAM",
    "name": "Hamm, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "HAS",
    "name": "Haßberge",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Haßfurt",
    "originId": "096740147147"
   },
   {
    "code": "HB",
    "name": "Freie Hansestadt Bremen",
-   "state": "Bremen"
+   "state": "bremen"
   },
   {
    "code": "HBN",
    "name": "Hildburghausen",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "HBS",
    "name": "Harz",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Halberstadt",
    "originId": "150850135135"
   },
   {
    "code": "HC",
    "name": "Mittelsachsen",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Hainichen",
    "originId": "145220230230"
   },
   {
    "code": "HCH",
    "name": "Freudenstadt / Zollernalbkreis",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Hechingen",
    "originId": "084175004031"
   },
   {
    "code": "HD",
    "name": "Heidelberg, Stadt / Rhein-Neckar-Kreis",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "HDH",
    "name": "Heidenheim",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "HDL",
    "name": "Börde",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Haldensleben",
    "originId": "150830270270"
   },
   {
    "code": "HE",
    "name": "Helmstedt",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "HEB",
    "name": "Nürnberger Land",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Hersbruck",
    "originId": "095740132132"
   },
   {
    "code": "HEF",
    "name": "Hersfeld-Rotenburg",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "HEI",
    "name": "Dithmarschen",
-   "state": "Schleswig-Holstein",
+   "state": "schleswig-holstein",
    "origin": "Heide",
    "originId": "010510044044"
   },
   {
    "code": "HER",
    "name": "Herne, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "HET",
    "name": "Mansfeld-Südharz",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Hettstedt",
    "originId": "150870220220"
   },
   {
    "code": "HF",
    "name": "Herford",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "HG",
    "name": "Hochtaunuskreis",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Bad Homburg vor der Höhe",
    "originId": "064340001001"
   },
   {
    "code": "HGN",
    "name": "Ludwigslust-Parchim",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Hagenow",
    "originId": "130760060060"
   },
   {
    "code": "HGW",
    "name": "Hansestadt Greifswald",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "HH",
    "name": "Freie und Hansestadt Hamburg",
-   "state": "Hamburg"
+   "state": "hamburg"
   },
   {
    "code": "HHM",
    "name": "Burgenlandkreis",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Hohenmölsen",
    "originId": "150840235235"
   },
   {
    "code": "HI",
    "name": "Hildesheim",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "HIG",
    "name": "Eichsfeld",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "HIP",
    "name": "Roth",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Hilpoltstein",
    "originId": "095760127127"
   },
   {
    "code": "HK",
    "name": "Heidekreis",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "HL",
    "name": "Hansestadt Lübeck",
-   "state": "Schleswig-Holstein"
+   "state": "schleswig-holstein"
   },
   {
    "code": "HM",
    "name": "Hameln-Pyrmont",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "HMÜ",
    "name": "Göttingen",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "HN",
    "name": "Heilbronn",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "HO",
    "name": "Hof",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "HOG",
    "name": "Kassel",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Hofgeismar",
    "originId": "066330013013"
   },
   {
    "code": "HOH",
    "name": "Haßberge",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Hofheim im Unterfranken",
    "originId": "096745612149"
   },
   {
    "code": "HOL",
    "name": "Holzminden",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "HOM",
    "name": "Saarpfalz-Kreis außer Stadt St. Ingbert (IGB)",
-   "state": "Saarland",
+   "state": "saarland",
    "origin": "Homburg",
    "originId": "100450114114"
   },
   {
    "code": "HOR",
    "name": "Freudenstadt",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Horb am Neckar",
    "originId": "082375003040"
   },
   {
    "code": "HOT",
    "name": "Zwickau",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Hohenstein-Ernstthal",
    "originId": "145240120120"
   },
   {
    "code": "HP",
    "name": "Bergstraße",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Heppenheim",
    "originId": "064310011011"
   },
   {
    "code": "HR",
    "name": "Schwalm-Eder-Kreis",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Homberg",
    "originId": "066340009009"
   },
   {
    "code": "HRO",
    "name": "Hansestadt Rostock",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "HS",
    "name": "Heinsberg",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "HSK",
    "name": "Hochsauerlandkreis",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "HST",
    "name": "Hansestadt Stralsund, Stadt",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "HU",
    "name": "Hanau / Main-Kinzig-Kreis",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "HV",
    "name": "Stendal",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Havelberg",
    "originId": "150900225225"
   },
   {
    "code": "HVL",
    "name": "Havelland",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "HWI",
    "name": "Hansestadt Wismar",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "HX",
    "name": "Höxter",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "HY",
    "name": "Bautzen",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Hoyerswerda",
    "originId": "146250240240"
   },
   {
    "code": "HZ",
    "name": "Harz",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "HÖS",
    "name": "Erlangen-Höchstadt",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "IGB",
    "name": "St. Ingbert, Stadt",
-   "state": "Saarland"
+   "state": "saarland"
   },
   {
    "code": "IK",
    "name": "Ilm-Kreis",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "IL",
    "name": "Ilm-Kreis",
-   "state": "Thüringen",
+   "state": "thueringen",
    "origin": "Ilmenau",
    "originId": "160700029029"
   },
   {
    "code": "ILL",
    "name": "Neu-Ulm",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Illertissen",
    "originId": "097750129129"
   },
   {
    "code": "IN",
    "name": "Ingolstadt, Stadt",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "IZ",
    "name": "Steinburg",
-   "state": "Schleswig-Holstein"
+   "state": "schleswig-holstein"
   },
   {
    "code": "J",
    "name": "Jena, Stadt",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "JB",
    "name": "Teltow-Fläming",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Jüterbog",
    "originId": "120720169169"
   },
   {
    "code": "JE",
    "name": "Wittenberg",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Jessen",
    "originId": "150910145145"
   },
   {
    "code": "JL",
    "name": "Jerichower Land",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "JÜL",
    "name": "Düren",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Jülich",
    "originId": "053580024024"
   },
   {
    "code": "K",
    "name": "Köln, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "KA",
    "name": "Karlsruhe",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "KB",
    "name": "Waldeck-Frankenberg",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Korbach",
    "originId": "066350015015"
   },
   {
    "code": "KC",
    "name": "Kronach",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "KE",
    "name": "Kempten (Allgäu), Stadt",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "KEH",
    "name": "Kelheim",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "KEL",
    "name": "Ortenaukreis",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Kehl",
    "originId": "083170057057"
   },
   {
    "code": "KEM",
    "name": "Bayreuth / Tirschenreuth",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Kemnath",
    "originId": "093775348129"
   },
   {
    "code": "KF",
    "name": "Kaufbeuren, Stadt",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "KG",
    "name": "Bad Kissingen",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "KH",
    "name": "Bad Kreuznach",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "KI",
    "name": "Kiel",
-   "state": "Schleswig-Holstein"
+   "state": "schleswig-holstein"
   },
   {
    "code": "KIB",
    "name": "Donnersbergkreis",
-   "state": "Rheinland-Pfalz",
+   "state": "rheinland-pfalz",
    "origin": "Kirchheimbolanden",
    "originId": "073335004039"
   },
   {
    "code": "KK",
    "name": "Viersen",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "KL",
    "name": "Kaiserslautern",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "KLE",
    "name": "Kleve",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "KLZ",
    "name": "Altmarkkreis Salzwedel",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Klötze",
    "originId": "150810280280"
   },
   {
    "code": "KM",
    "name": "Bautzen",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Kamenz",
    "originId": "146250250250"
   },
   {
    "code": "KN",
    "name": "Konstanz",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "KO",
    "name": "Koblenz, Stadt",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "KR",
    "name": "Krefeld, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "KRU",
    "name": "Günzburg",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Krumbach",
    "originId": "097740150150"
   },
   {
    "code": "KS",
    "name": "Kassel",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "KT",
    "name": "Kitzingen",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "KU",
    "name": "Kulmbach",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "KUS",
    "name": "Kusel",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "KW",
    "name": "Dahme-Spreewald",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Königs Wusterhausen",
    "originId": "120610260260"
   },
   {
    "code": "KY",
    "name": "Ostprignitz-Ruppin",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Kyritz",
    "originId": "120680264264"
   },
   {
    "code": "KYF",
    "name": "Kyffhäuserkreis",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "KÖN",
    "name": "Rhön-Grabfeld",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Bad Königshofen im Grabfeld",
    "originId": "096730141141"
   },
   {
    "code": "KÖT",
    "name": "Anhalt-Bitterfeld",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Köthen",
    "originId": "150820180180"
   },
   {
    "code": "KÖZ",
    "name": "Cham",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Bad Kötzting",
    "originId": "093720137137"
   },
   {
    "code": "KÜN",
    "name": "Hohenlohekreis",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Künzelsau",
    "originId": "081265003046"
   },
   {
    "code": "L",
    "name": "Leipzig",
-   "state": "Sachsen"
+   "state": "sachsen"
   },
   {
    "code": "LA",
    "name": "Landshut",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "LAN",
    "name": "Dingolfing-Landau",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Landau an der Isar",
    "originId": "092790122122"
   },
   {
    "code": "LAU",
    "name": "Nürnberger Land",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Lauf an der Pegnitz",
    "originId": "095740138138"
   },
   {
    "code": "LB",
    "name": "Ludwigsburg",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "LBS",
    "name": "Saale-Orla-Kreis",
-   "state": "Thüringen",
+   "state": "thueringen",
    "origin": "Bad Lobenstein",
    "originId": "160750062062"
   },
   {
    "code": "LBZ",
    "name": "Ludwigslust-Parchim",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Lübz",
    "originId": "130765655089"
   },
   {
    "code": "LC",
    "name": "Dahme-Spreewald",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Luckau",
    "originId": "120610320320"
   },
   {
    "code": "LD",
    "name": "Landau in der Pfalz, Stadt",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "LDK",
    "name": "Lahn-Dill-Kreis in Wetzlar, Kreis",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "LDS",
    "name": "Dahme-Spreewald",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "LE",
    "name": "Lippe",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Lemgo",
    "originId": "057660044044"
   },
   {
    "code": "LEO",
    "name": "Böblingen",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Leonberg",
    "originId": "081150028028"
   },
   {
    "code": "LER",
    "name": "Leer",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "LEV",
    "name": "Leverkusen, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "LF",
    "name": "Altötting / Berchtesgadener Land / Traunstein",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Laufen",
    "originId": "091720122122"
   },
   {
    "code": "LG",
    "name": "Lüneburg",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "LH",
    "name": "Coesfeld / Unna",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Lüdinghausen",
    "originId": "055580024024"
   },
   {
    "code": "LI",
    "name": "Lindau (Bodensee)",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "LIB",
    "name": "Elbe-Elster",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Bad Liebenwerda",
    "originId": "120625031024"
   },
   {
    "code": "LIF",
    "name": "Lichtenfels",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "LIP",
    "name": "Lippe",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "LK",
    "name": "Minden-Lübbecke",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Lübbecke",
    "originId": "057700020020"
   },
   {
    "code": "LL",
    "name": "Landsberg am Lech",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "LM",
    "name": "Limburg-Weilburg",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "LN",
    "name": "Dahme-Spreewald",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Lübben",
    "originId": "120610316316"
   },
   {
    "code": "LOS",
    "name": "Oder-Spree",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "LP",
    "name": "Soest",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Lippstadt",
    "originId": "059740028028"
   },
   {
    "code": "LR",
    "name": "Ortenaukreis",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Lahr/Schwarzwald",
    "originId": "083175007065"
   },
   {
    "code": "LRO",
    "name": "Rostock, Landkreis",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "LSZ",
    "name": "Unstrut-Hainich-Kreis",
-   "state": "Thüringen",
+   "state": "thueringen",
    "origin": "Bad Langensalza",
    "originId": "160640003003"
   },
   {
    "code": "LU",
    "name": "Ludwigshafen am Rhein",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "LUK",
    "name": "Teltow-Fläming",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Luckenwalde",
    "originId": "120720232232"
   },
   {
    "code": "LUP",
    "name": "Ludwigslust-Parchim",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "LWL",
    "name": "Ludwigslust-Parchim",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "LÖ",
    "name": "Lörrach",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "LÖB",
    "name": "Görlitz",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Löbau",
    "originId": "146265220290"
   },
   {
    "code": "LÜN",
    "name": "Unna",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Lünen",
    "originId": "059780024024"
   },
   {
    "code": "M",
    "name": "München",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "MA",
    "name": "Mannheim, Stadt",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "MAB",
    "name": "Erzgebirgskreis",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Marienberg",
    "originId": "145210390390"
   },
   {
    "code": "MAI",
    "name": "Kelheim / Landshut",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Mainburg",
    "originId": "092730147147"
   },
   {
    "code": "MAK",
    "name": "Wunsiedel i. Fichtelgebirge",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Marktredwitz",
    "originId": "094790136136"
   },
   {
    "code": "MAL",
    "name": "Landshut / Straubing-Bogen",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "MB",
    "name": "Miesbach",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "MC",
    "name": "Mecklenburgische Seenplatte",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Malchin",
    "originId": "130715153092"
   },
   {
    "code": "MD",
    "name": "Magdeburg, Stadt",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "ME",
    "name": "Mettmann",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "MED",
    "name": "Dithmarschen",
-   "state": "Schleswig-Holstein",
+   "state": "schleswig-holstein",
    "origin": "Meldorf",
    "originId": "010515175074"
   },
   {
    "code": "MEG",
    "name": "Schwalm-Eder-Kreis",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Melsungen",
    "originId": "066340014014"
   },
   {
    "code": "MEI",
    "name": "Meißen",
-   "state": "Sachsen"
+   "state": "sachsen"
   },
   {
    "code": "MEK",
    "name": "Erzgebirgskreis",
-   "state": "Sachsen"
+   "state": "sachsen"
   },
   {
    "code": "MEL",
    "name": "Osnabrück",
-   "state": "Niedersachsen",
+   "state": "niedersachsen",
    "origin": "Melle",
    "originId": "034590024024"
   },
   {
    "code": "MER",
    "name": "Saalekreis",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Merseburg",
    "originId": "150880220220"
   },
   {
    "code": "MET",
    "name": "Rhön-Grabfeld",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Mellrichstadt",
    "originId": "096735633142"
   },
   {
    "code": "MG",
    "name": "Mönchengladbach, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "MGH",
    "name": "Main-Tauber-Kreis",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Bad Mergentheim",
    "originId": "081285001007"
   },
   {
    "code": "MGN",
    "name": "Schmalkalden-Meiningen",
-   "state": "Thüringen",
+   "state": "thueringen",
    "origin": "Meiningen",
    "originId": "160665050042"
   },
   {
    "code": "MH",
    "name": "Mülheim an der Ruhr, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "MHL",
    "name": "Unstrut-Hainich-Kreis",
-   "state": "Thüringen",
+   "state": "thueringen",
    "origin": "Mühlhausen/Thüringen",
    "originId": "160640046046"
   },
   {
    "code": "MI",
    "name": "Minden-Lübbecke",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "MIL",
    "name": "Miltenberg",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "MK",
    "name": "Märkischer Kreis",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "MKK",
    "name": "Main-Kinzig-Kreis",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "ML",
    "name": "Mansfeld-Südharz",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "MM",
    "name": "Memmingen, Stadt",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "MN",
    "name": "Unterallgäu",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Mindelheim",
    "originId": "097780173173"
   },
   {
    "code": "MO",
    "name": "Wesel",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Moers",
    "originId": "051700024024"
   },
   {
    "code": "MOD",
    "name": "Ostallgäu",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Marktoberdorf",
    "originId": "097770151151"
   },
   {
    "code": "MOL",
    "name": "Märkisch-Oderland",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "MON",
    "name": "Aachen / Düren",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Monschau",
    "originId": "053340020020"
   },
   {
    "code": "MOS",
    "name": "Neckar-Odenwald-Kreis",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Mosbach",
    "originId": "082255005058"
   },
   {
    "code": "MQ",
    "name": "Saalekreis",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "MR",
    "name": "Marburg-Biedenkopf",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "MS",
    "name": "Münster, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "MSE",
    "name": "Mecklenburgische Seenplatte",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "MSH",
    "name": "Mansfeld-Südharz",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "MSP",
    "name": "Main-Spessart",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "MST",
    "name": "Mecklenburgische Seenplatte",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "MTK",
    "name": "Main-Taunus-Kreis",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "MTL",
    "name": "Leipzig",
-   "state": "Sachsen"
+   "state": "sachsen"
   },
   {
    "code": "MU",
    "name": "Landkreis München",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "MUC",
    "name": "München, Stadt",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "MW",
    "name": "Mittelsachsen",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Mittweida",
    "originId": "145225119360"
   },
   {
    "code": "MY",
    "name": "Mayen-Koblenz",
-   "state": "Rheinland-Pfalz",
+   "state": "rheinland-pfalz",
    "origin": "Mayen",
    "originId": "071370068068"
   },
   {
    "code": "MYK",
    "name": "Mayen-Koblenz",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "MZ",
    "name": "Mainz",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "MZG",
    "name": "Merzig-Wadern",
-   "state": "Saarland"
+   "state": "saarland"
   },
   {
    "code": "MÜ",
    "name": "Mühldorf am Inn",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "MÜB",
    "name": "Bayreuth / Hof",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Münchberg",
    "originId": "094750154154"
   },
   {
    "code": "MÜL",
    "name": "Breisgau-Hochschwarzwald",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Müllheim im Markgräflerland",
    "originId": "083155012074"
   },
   {
    "code": "MÜR",
    "name": "Mecklenburgische Seenplatte",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "N",
    "name": "Nürnberg Stadt / Nürnberger Land",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "NAB",
    "name": "Amberg-Sulzbach / Schwandorf",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Nabburg",
    "originId": "093765341144"
   },
   {
    "code": "NAI",
    "name": "Hof",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Naila",
    "originId": "094750156156"
   },
   {
    "code": "NAU",
    "name": "Havelland",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Nauen",
    "originId": "120630208208"
   },
   {
    "code": "NB",
    "name": "Neubrandenburg, Stadt",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "ND",
    "name": "Neuburg-Schrobenhausen",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Neuburg an der Donau",
    "originId": "091850149149"
   },
   {
    "code": "NDH",
    "name": "Nordhausen",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "NE",
    "name": "Rhein-Kreis Neuss",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Neuss",
    "originId": "051620024024"
   },
   {
    "code": "NEA",
    "name": "Neustadt an der Aisch-Bad Windsheim",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "NEB",
    "name": "Burgenlandkreis",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Nebra",
    "originId": "150845053360"
   },
   {
    "code": "NEC",
    "name": "Zulassungsstelle Coburg, Zweckverband",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Neustadt b. Coburg",
    "originId": "094730151151"
   },
   {
    "code": "NEN",
    "name": "Schwandorf",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Neunburg vorm Wald",
    "originId": "093760147147"
   },
   {
    "code": "NES",
    "name": "Rhön-Grabfeld",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Bad Neustadt an der Saale",
    "originId": "096730114114"
   },
   {
    "code": "NEU",
    "name": "Breisgau-Hochschwarzwald",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Titisee-Neustadt",
    "originId": "083155017113"
   },
   {
    "code": "NEW",
    "name": "Neustadt an der Waldnaab",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "NF",
    "name": "Nordfriesland",
-   "state": "Schleswig-Holstein"
+   "state": "schleswig-holstein"
   },
   {
    "code": "NH",
    "name": "Sonneberg",
-   "state": "Thüringen",
+   "state": "thueringen",
    "origin": "Neuhaus am Rennweg",
    "originId": "160725051013"
   },
   {
    "code": "NI",
    "name": "Nienburg (Weser)",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "NK",
    "name": "Neunkirchen Saar",
-   "state": "Saarland"
+   "state": "saarland"
   },
   {
    "code": "NM",
    "name": "Neumarkt in der Oberpfalz",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "NMB",
    "name": "Burgenlandkreis",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Naumburg",
    "originId": "150840355355"
   },
   {
    "code": "NMS",
    "name": "Neumünster",
-   "state": "Schleswig-Holstein"
+   "state": "schleswig-holstein"
   },
   {
    "code": "NOH",
    "name": "Grafschaft Bentheim",
-   "state": "Niedersachsen",
+   "state": "niedersachsen",
    "origin": "Nordhorn",
    "originId": "034560015015"
   },
   {
    "code": "NOL",
    "name": "Görlitz",
-   "state": "Sachsen"
+   "state": "sachsen"
   },
   {
    "code": "NOM",
    "name": "Northeim",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "NOR",
    "name": "Aurich",
-   "state": "Niedersachsen",
+   "state": "niedersachsen",
    "origin": "Norden",
    "originId": "034520019019"
   },
   {
    "code": "NP",
    "name": "Ostprignitz-Ruppin",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Neuruppin",
    "originId": "120680320320"
   },
   {
    "code": "NR",
    "name": "Neuwied",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "NT",
    "name": "Esslingen",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Nürtingen",
    "originId": "081165005049"
   },
   {
    "code": "NU",
    "name": "Neu-Ulm",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "NVP",
    "name": "Vorpommern-Rügen",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "NW",
    "name": "Neustadt an der Weinstraße",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "NWM",
    "name": "Nordwestmecklenburg",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "NY",
    "name": "Görlitz",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Niesky",
    "originId": "146260370370"
   },
   {
    "code": "NZ",
    "name": "Mecklenburgische Seenplatte",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Neustrelitz",
    "originId": "130710110110"
   },
   {
    "code": "NÖ",
    "name": "Donau-Ries",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Nördlingen",
    "originId": "097790194194"
   },
   {
    "code": "OA",
    "name": "Oberallgäu",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "OAL",
    "name": "Ostallgäu",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "OB",
    "name": "Oberhausen, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "OBB",
    "name": "Miltenberg",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Obernburg am Main",
    "originId": "096760145145"
   },
   {
    "code": "OBG",
    "name": "Stendal",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Osterburg",
    "originId": "150900415415"
   },
   {
    "code": "OC",
    "name": "Börde",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Oschersleben",
    "originId": "150830415415"
   },
   {
    "code": "OCH",
    "name": "Würzburg",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Ochsenfurt",
    "originId": "096790170170"
   },
   {
    "code": "OD",
    "name": "Stormarn",
-   "state": "Schleswig-Holstein",
+   "state": "schleswig-holstein",
    "origin": "Bad Oldesloe",
    "originId": "010620004004"
   },
   {
    "code": "OE",
    "name": "Olpe",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "OF",
    "name": "Offenbach am Main",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "OG",
    "name": "Ortenaukreis",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Offenburg",
    "originId": "083175010096"
   },
   {
    "code": "OH",
    "name": "Ostholstein",
-   "state": "Schleswig-Holstein"
+   "state": "schleswig-holstein"
   },
   {
    "code": "OHA",
    "name": "Göttingen",
-   "state": "Niedersachsen",
+   "state": "niedersachsen",
    "origin": "Osterode am Harz",
    "originId": "031590026026"
   },
   {
    "code": "OHV",
    "name": "Oberhavel",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "OHZ",
    "name": "Osterholz",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "OK",
    "name": "Börde",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "OL",
    "name": "Oldenburg (Oldenburg)",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "OP",
    "name": "Leverkusen, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "OPR",
    "name": "Ostprignitz-Ruppin",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "OS",
    "name": "Osnabrück",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "OSL",
    "name": "Oberspreewald-Lausitz",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "OTW",
    "name": "Neunkirchen",
-   "state": "Saarland",
+   "state": "saarland",
    "origin": "Ottweiler",
    "originId": "100430115115"
   },
   {
    "code": "OVI",
    "name": "Schwandorf",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Oberviechtach",
    "originId": "093760151151"
   },
   {
    "code": "OVL",
    "name": "Vogtlandkreis",
-   "state": "Sachsen"
+   "state": "sachsen"
   },
   {
    "code": "OVP",
    "name": "Vorpommern-Greifswald",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "OZ",
    "name": "Nordsachsen",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Oschatz",
    "originId": "147300230230"
   },
   {
    "code": "P",
    "name": "Potsdam, Stadt",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "PA",
    "name": "Passau",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "PAF",
    "name": "Pfaffenhofen a. d. Ilm",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "PAN",
    "name": "Rottal-Inn",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Pfarrkirchen",
    "originId": "092770138138"
   },
   {
    "code": "PAR",
    "name": "Kelheim / Neumarkt i. d. Opf.",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Parsberg",
    "originId": "093730151151"
   },
   {
    "code": "PB",
    "name": "Paderborn",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "PCH",
    "name": "Ludwigslust-Parchim",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Parchim",
    "originId": "130760108108"
   },
   {
    "code": "PE",
    "name": "Peine",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "PEG",
    "name": "Bayreuth / Forchheim / Nürnberger Land",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Pegnitz",
    "originId": "094720175175"
   },
   {
    "code": "PF",
    "name": "Pforzheim, Stadt / Enzkreis",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "PI",
    "name": "Pinneberg",
-   "state": "Schleswig-Holstein"
+   "state": "schleswig-holstein"
   },
   {
    "code": "PIR",
    "name": "Sächsische Schweiz-Osterzgebirge",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Pirna",
    "originId": "146285229270"
   },
   {
    "code": "PL",
    "name": "Vogtlandkreis",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Plauen",
    "originId": "145230320320"
   },
   {
    "code": "PLÖ",
    "name": "Plön",
-   "state": "Schleswig-Holstein"
+   "state": "schleswig-holstein"
   },
   {
    "code": "PM",
    "name": "Potsdam-Mittelmark",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "PN",
    "name": "Saale-Orla-Kreis",
-   "state": "Thüringen",
+   "state": "thueringen",
    "origin": "Pößneck",
    "originId": "160750085085"
   },
   {
    "code": "PR",
    "name": "Prignitz",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "PRÜ",
    "name": "Eifelkreis Bitburg-Prüm",
-   "state": "Rheinland-Pfalz",
+   "state": "rheinland-pfalz",
    "origin": "Prüm",
    "originId": "072325006296"
   },
   {
    "code": "PS",
    "name": "Pirmasens, Stadt / Südwestpfalz",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "PW",
    "name": "Vorpommern-Greifswald",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Pasewalk",
    "originId": "130750105105"
   },
   {
    "code": "PZ",
    "name": "Uckermark",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Prenzlau",
    "originId": "120730452452"
   },
   {
    "code": "QFT",
    "name": "Saalekreis",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Querfurt",
    "originId": "150880305305"
   },
   {
    "code": "QLB",
    "name": "Harz",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Quedlinburg",
    "originId": "150850235235"
   },
   {
    "code": "R",
    "name": "Regensburg",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "RA",
    "name": "Rastatt",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "RC",
    "name": "Vogtlandkreis",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Reichenbach im Vogtland",
    "originId": "145235125340"
   },
   {
    "code": "RD",
    "name": "Rendsburg-Eckernförde",
-   "state": "Schleswig-Holstein"
+   "state": "schleswig-holstein"
   },
   {
    "code": "RDG",
    "name": "Vorpommern-Rügen",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Ribnitz-Damgarten",
    "originId": "130735361075"
   },
   {
    "code": "RE",
    "name": "Recklinghausen",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "REG",
    "name": "Regen",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "REH",
    "name": "Hof / Wunsiedel im Fichtelgebirge",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Rehau",
    "originId": "094750162162"
   },
   {
    "code": "REI",
    "name": "Berchtesgadener Land",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Bad Reichenhall",
    "originId": "091720114114"
   },
   {
    "code": "RG",
    "name": "Meißen",
-   "state": "Sachsen"
+   "state": "sachsen"
   },
   {
    "code": "RH",
    "name": "Roth",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "RI",
    "name": "Schaumburg",
-   "state": "Niedersachsen",
+   "state": "niedersachsen",
    "origin": "Rinteln",
    "originId": "032570031031"
   },
   {
    "code": "RID",
    "name": "Kelheim",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Riedenburg",
    "originId": "092730164164"
   },
   {
    "code": "RIE",
    "name": "Meißen",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Riesa",
    "originId": "146270230230"
   },
   {
    "code": "RL",
    "name": "Mittelsachsen",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Rochlitz",
    "originId": "145225126490"
   },
   {
    "code": "RM",
    "name": "Mecklenburgische Seenplatte",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Röbel/Müritz",
    "originId": "130715159124"
   },
   {
    "code": "RN",
    "name": "Havelland",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Rathenow",
    "originId": "120630252252"
   },
   {
    "code": "RO",
    "name": "Rosenheim",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "ROD",
    "name": "Cham / Schwandorf",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Roding",
    "originId": "093720153153"
   },
   {
    "code": "ROF",
    "name": "Hersfeld-Rotenburg",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Rotenburg an der Fulda",
    "originId": "066320018018"
   },
   {
    "code": "ROK",
    "name": "Donnersbergkreis",
-   "state": "Rheinland-Pfalz",
+   "state": "rheinland-pfalz",
    "origin": "Rockenhausen",
    "originId": "073335007502"
   },
   {
    "code": "ROL",
    "name": "Kelheim / Landshut",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Rottenburg an der Laaber",
    "originId": "092740176176"
   },
   {
    "code": "ROS",
    "name": "Rostock, Landkreis",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "ROT",
    "name": "Ansbach",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Rothenburg ob der Tauber",
    "originId": "095710193193"
   },
   {
    "code": "ROW",
    "name": "Rotenburg (Wümme)",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "RP",
    "name": "Rhein-Pfalz-Kreis",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "RS",
    "name": "Remscheid, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "RSL",
    "name": "Dessau-Roßlau, Stadt",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "RT",
    "name": "Reutlingen",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "RU",
    "name": "Saalfeld-Rudolstadt",
-   "state": "Thüringen",
+   "state": "thueringen",
    "origin": "Rudolstadt",
    "originId": "160730076076"
   },
   {
    "code": "RV",
    "name": "Ravensburg",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "RW",
    "name": "Rottweil",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "RZ",
    "name": "Herzogtum Lauenburg",
-   "state": "Schleswig-Holstein",
+   "state": "schleswig-holstein",
    "origin": "Ratzeburg",
    "originId": "010530100100"
   },
   {
    "code": "RÜD",
    "name": "Rheingau-Taunus Kreis",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Rüdesheim am Rhein",
    "originId": "064390013013"
   },
   {
    "code": "RÜG",
    "name": "Vorpommern-Rügen",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "S",
    "name": "Stuttgart, Stadt",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "SAB",
    "name": "Trier-Saarburg",
-   "state": "Rheinland-Pfalz",
+   "state": "rheinland-pfalz",
    "origin": "Saarburg",
    "originId": "072355008118"
   },
   {
    "code": "SAD",
    "name": "Schwandorf",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "SAN",
    "name": "Hof / Kronach / Kulmbach",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Stadtsteinach",
    "originId": "094775435156"
   },
   {
    "code": "SAW",
    "name": "Altmarkkreis Salzwedel",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "SB",
    "name": "Saarbrücken, Stadt und Stadtverband außer Völklingen, Stadt (VK)",
-   "state": "Saarland"
+   "state": "saarland"
   },
   {
    "code": "SBG",
    "name": "Vorpommern-Greifswald",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Strasburg",
    "originId": "130750130130"
   },
   {
    "code": "SBK",
    "name": "Salzlandkreis",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Schönebeck",
    "originId": "150890305305"
   },
   {
    "code": "SC",
    "name": "Schwabach, Stadt",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "SCZ",
    "name": "Saale-Orla-Kreis",
-   "state": "Thüringen",
+   "state": "thueringen",
    "origin": "Schleiz",
    "originId": "160750098098"
   },
   {
    "code": "SDH",
    "name": "Kyffhäuserkreis",
-   "state": "Thüringen",
+   "state": "thueringen",
    "origin": "Sondershausen",
    "originId": "160650067067"
   },
   {
    "code": "SDL",
    "name": "Stendal",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "SDT",
    "name": "Uckermark",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Schwedt/Oder",
    "originId": "120735051532"
   },
   {
    "code": "SE",
    "name": "Segeberg",
-   "state": "Schleswig-Holstein"
+   "state": "schleswig-holstein"
   },
   {
    "code": "SEB",
    "name": "Sächsische Schweiz-Osterzgebirge",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Sebnitz",
    "originId": "146280360360"
   },
   {
    "code": "SEE",
    "name": "Märkisch-Oderland",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Seelow",
    "originId": "120640448448"
   },
   {
    "code": "SEF",
    "name": "Neustadt a. d. Aisch-Bad Windsheim",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Scheinfeld",
    "originId": "095755518161"
   },
   {
    "code": "SEL",
    "name": "Wunsiedel i. Fichtelgebirge",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Selb",
    "originId": "094790152152"
   },
   {
    "code": "SFB",
    "name": "Oberspreewald-Lausitz",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Senftenberg",
    "originId": "120660304304"
   },
   {
    "code": "SFT",
    "name": "Salzlandkreis",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Staßfurt",
    "originId": "150890310310"
   },
   {
    "code": "SG",
    "name": "Solingen, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "SGH",
    "name": "Mansfeld-Südharz",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Sangerhausen",
    "originId": "150870370370"
   },
   {
    "code": "SHA",
    "name": "Schwäbisch Hall",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "SHG",
    "name": "Schaumburg",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "SHK",
    "name": "Saale-Holzland-Kreis",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "SHL",
    "name": "Suhl, Stadt",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "SI",
    "name": "Siegen-Wittgenstein",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "SIG",
    "name": "Sigmaringen",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "SIM",
    "name": "Rhein-Hunsrück-Kreis",
-   "state": "Rheinland-Pfalz",
+   "state": "rheinland-pfalz",
    "origin": "Simmern/Hunsrück",
    "originId": "071405008144"
   },
   {
    "code": "SK",
    "name": "Saalekreis",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "SL",
    "name": "Schleswig-Flensburg",
-   "state": "Schleswig-Holstein"
+   "state": "schleswig-holstein"
   },
   {
    "code": "SLE",
    "name": "Düren / Euskirchen",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Schleiden",
    "originId": "053660036036"
   },
   {
    "code": "SLF",
    "name": "Saalfeld-Rudolstadt",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "SLG",
    "name": "Ravensburg / Sigmaringen",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Bad Saulgau",
    "originId": "084375005100"
   },
   {
    "code": "SLK",
    "name": "Salzlandkreis",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "SLN",
    "name": "Altenburger Land",
-   "state": "Thüringen",
+   "state": "thueringen",
    "origin": "Schmölln",
    "originId": "160775052043"
   },
   {
    "code": "SLS",
    "name": "Saarlouis",
-   "state": "Saarland"
+   "state": "saarland"
   },
   {
    "code": "SLZ",
    "name": "Wartburgkreis",
-   "state": "Thüringen",
+   "state": "thueringen",
    "origin": "Bad Salzungen",
    "originId": "160635051003"
   },
   {
    "code": "SLÜ",
    "name": "Main-Kinzig-Kreis",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Schlüchtern",
    "originId": "064350025025"
   },
   {
    "code": "SM",
    "name": "Schmalkalden-Meiningen",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "SMÜ",
    "name": "Augsburg",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Schwabmünchen",
    "originId": "097720200200"
   },
   {
    "code": "SN",
    "name": "Schwerin, Stadt",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "SO",
    "name": "Soest",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "SOB",
    "name": "Neuburg-Schrobenhausen",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Schrobenhausen",
    "originId": "091850158158"
   },
   {
    "code": "SOG",
    "name": "Weilheim-Schongau",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Schongau",
    "originId": "091900148148"
   },
   {
    "code": "SOK",
    "name": "Saale-Orla-Kreis",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "SON",
    "name": "Sonneberg",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "SP",
    "name": "Speyer, Stadt",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "SPB",
    "name": "Spree-Neiße",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Spremberg",
    "originId": "120710372372"
   },
   {
    "code": "SPN",
    "name": "Spree-Neiße",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "SR",
    "name": "Straubing / Straubing-Bogen",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "SRB",
    "name": "Märkisch-Oderland",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Strausberg",
    "originId": "120640472472"
   },
   {
    "code": "SRO",
    "name": "Saale-Holzland-Kreis",
-   "state": "Thüringen",
+   "state": "thueringen",
    "origin": "Stadtroda",
    "originId": "160745050094"
   },
   {
    "code": "ST",
    "name": "Steinfurt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "STA",
    "name": "Starnberg",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "STB",
    "name": "Ludwigslust-Parchim",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Sternberg",
    "originId": "130765664128"
   },
   {
    "code": "STD",
    "name": "Stade",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "STE",
    "name": "Lichtenfels",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Bad Staffelstein",
    "originId": "094780165165"
   },
   {
    "code": "STL",
    "name": "Erzgebirgskreis",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Stollberg/Erzgeb.",
    "originId": "145215133590"
   },
   {
    "code": "STO",
    "name": "Konstanz / Sigmaringen",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Stockach",
    "originId": "083355006079"
   },
   {
    "code": "SU",
    "name": "Rhein-Sieg-Kreis",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Siegburg",
    "originId": "053820060060"
   },
   {
    "code": "SUL",
    "name": "Amberg-Sulzbach",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Sulzbach-Rosenberg",
    "originId": "093710151151"
   },
   {
    "code": "SW",
    "name": "Schweinfurt",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "SWA",
    "name": "Rheingau-Taunus-Kreis",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Bad Schwalbach",
    "originId": "064390002002"
   },
   {
    "code": "SY",
    "name": "Diepholz",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "SZ",
    "name": "Salzgitter, Stadt",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "SZB",
    "name": "Erzgebirgskreis",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Schwarzenberg/Erzgeb.",
    "originId": "145210550550"
   },
   {
    "code": "SÄK",
    "name": "Waldshut",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Bad Säckingen",
    "originId": "083375005096"
   },
   {
    "code": "SÖM",
    "name": "Sömmerda",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "SÜW",
    "name": "Südliche Weinstraße",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "TBB",
    "name": "Main-Tauber-Kreis",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Tauberbischofsheim",
    "originId": "081285004115"
   },
   {
    "code": "TDO",
    "name": "Nordsachsen",
-   "state": "Sachsen"
+   "state": "sachsen"
   },
   {
    "code": "TE",
    "name": "Steinfurt",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Tecklenburg",
    "originId": "055660088088"
   },
   {
    "code": "TET",
    "name": "Rostock, Landkreis",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Teterow",
    "originId": "130720106106"
   },
   {
    "code": "TF",
    "name": "Teltow-Fläming",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "TG",
    "name": "Nordsachsen",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Torgau",
    "originId": "147305311310"
   },
   {
    "code": "TIR",
    "name": "Tirschenreuth",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "TO",
    "name": "Nordsachsen",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Torgau"
   },
   {
    "code": "TP",
    "name": "Uckermark",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Templin",
    "originId": "120730572572"
   },
   {
    "code": "TR",
    "name": "Trier, Stadt und Trier-Saarburg",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "TS",
    "name": "Traunstein",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "TT",
    "name": "Bodenseekreis",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Tettnang",
    "originId": "084355006057"
   },
   {
    "code": "TUT",
    "name": "Tuttlingen",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "TÖL",
    "name": "Bad Tölz-Wolfratshausen",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "TÜ",
    "name": "Tübingen",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "UE",
    "name": "Uelzen",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "UEM",
    "name": "Vorpommern-Greifswald",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Ueckermünde",
    "originId": "130750136136"
   },
   {
    "code": "UER",
    "name": "Vorpommern-Greifswald",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "UFF",
    "name": "Neustadt a. d. Aisch-Bad Windsheim",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Uffenheim",
    "originId": "095755519168"
   },
   {
    "code": "UH",
    "name": "Unstrut-Hainich-Kreis",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "UL",
    "name": "Ulm, Stadt / Alb-Donaukreis",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "UM",
    "name": "Uckermark",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "UN",
    "name": "Unna",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "USI",
    "name": "Hochtaunuskreis",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Usingen",
    "originId": "064340011011"
   },
   {
    "code": "V",
    "name": "Vogtlandkreis",
-   "state": "Sachsen"
+   "state": "sachsen"
   },
   {
    "code": "VAI",
    "name": "Ludwigsburg",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Vaihingen an der Enz",
    "originId": "081185008073"
   },
   {
    "code": "VB",
    "name": "Vogelsbergkreis",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "VEC",
    "name": "Vechta",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "VER",
    "name": "Verden",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "VG",
    "name": "Vorpommern-Greifswald",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "VIB",
    "name": "Landshut / Rottal-Inn",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Vilsbiburg",
    "originId": "092740184184"
   },
   {
    "code": "VIE",
    "name": "Viersen",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "VIT",
    "name": "Regen",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Viechtach",
    "originId": "092760144144"
   },
   {
    "code": "VK",
    "name": "Völklingen, Stadt",
-   "state": "Saarland"
+   "state": "saarland"
   },
   {
    "code": "VOH",
    "name": "Neustadt a. d. Waldnaab",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Vohenstrauß",
    "originId": "093740162162"
   },
   {
    "code": "VR",
    "name": "Vorpommern-Rügen",
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "VS",
    "name": "Schwarzwald-Baar-Kreis",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Villingen-Schwenningen",
    "originId": "083265004074"
   },
   {
    "code": "W",
    "name": "Wuppertal, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "WA",
    "name": "Waldeck-Frankenberg",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Waldeck",
    "originId": "066350021021"
   },
   {
    "code": "WAF",
    "name": "Warendorf",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "WAK",
    "name": "Wartburgkreis",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "WAN",
    "name": "Herne, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "WAR",
    "name": "Höxter",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Warburg",
    "originId": "057620036036"
   },
   {
    "code": "WAT",
    "name": "Bochum, Stadt",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "WB",
    "name": "Wittenberg",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "WBG",
    "name": "Wolfsburg, Stadt",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "WBS",
    "name": "Eichsfeld",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "WDA",
    "name": "Zwickau",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Werdau",
    "originId": "145240300300"
   },
   {
    "code": "WE",
    "name": "Weimar, Stadt",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "WEL",
    "name": "Limburg-Weilburg",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Weilburg",
    "originId": "065330017017"
   },
   {
    "code": "WEN",
    "name": "Weiden in der Oberpfalz, Stadt",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "WER",
    "name": "Augsburg / Dillingen a. d. Donau",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Wertingen",
    "originId": "097735718182"
   },
   {
    "code": "WES",
    "name": "Wesel",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "WF",
    "name": "Wolfenbüttel",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "WG",
    "name": "Ravensburg",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Wangen im Allgäu",
    "originId": "084365007081"
   },
   {
    "code": "WHV",
    "name": "Wilhelmshaven, Stadt",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "WI",
    "name": "Wiesbaden, Stadt",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "WIL",
    "name": "Bernkastel-Wittlich",
-   "state": "Rheinland-Pfalz",
+   "state": "rheinland-pfalz",
    "origin": "Wittlich",
    "originId": "072310134134"
   },
   {
    "code": "WIS",
    "name": "Nordwestmecklenburg",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Wismar",
    "originId": "130740087087"
   },
   {
    "code": "WIT",
    "name": "Ennepe-Ruhr-Kreis",
-   "state": "Nordrhein-Westfalen",
+   "state": "nordrhein-westfalen",
    "origin": "Witten",
    "originId": "059540036036"
   },
   {
    "code": "WIZ",
    "name": "Werra-Meißner-Kreis",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Witzenhausen",
    "originId": "066360016016"
   },
   {
    "code": "WK",
    "name": "Ostprignitz-Ruppin",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Wittstock/Dosse",
    "originId": "120680468468"
   },
   {
    "code": "WL",
    "name": "Harburg",
-   "state": "Niedersachsen",
+   "state": "niedersachsen",
    "origin": "Winsen (Luhe)",
    "originId": "033530040040"
   },
   {
    "code": "WLG",
    "name": "Vorpommern-Greifswald",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Wolgast",
    "originId": "130755551144"
   },
   {
    "code": "WM",
    "name": "Weilheim-Schongau",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "WMS",
    "name": "Börde",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Wolmirstedt",
    "originId": "150830565565"
   },
   {
    "code": "WN",
    "name": "Rems-Murr-Kreis",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Waiblingen",
    "originId": "081190079079"
   },
   {
    "code": "WND",
    "name": "St. Wendel",
-   "state": "Saarland"
+   "state": "saarland"
   },
   {
    "code": "WO",
    "name": "Worms, Stadt",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "WOB",
    "name": "Wolfsburg, Stadt",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "WOH",
    "name": "Kassel",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Wolfhagen",
    "originId": "066330028028"
   },
   {
    "code": "WOL",
    "name": "Freudenstadt / Ortenaukreis",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Wolfach",
    "originId": "083175013145"
   },
   {
    "code": "WOR",
    "name": "Bad Tölz-Wolfratshausen / München / Starnberg",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Wolfratshausen",
    "originId": "091730147147"
   },
   {
    "code": "WOS",
    "name": "Freyung-Grafenau",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "WR",
    "name": "Harz",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Wernigerode",
    "originId": "150850370370"
   },
   {
    "code": "WRN",
    "name": "Mecklenburgische Seenplatte",
-   "state": "Mecklenburg-Vorpommern",
+   "state": "mecklenburg-vorpommern",
    "origin": "Waren",
    "originId": "130710156156"
   },
   {
    "code": "WS",
    "name": "Mühldorf am Inn / Rosenheim",
-   "state": "Bayern",
+   "state": "bayern",
    "origin": "Wasserburg am Inn",
    "originId": "091870182182"
   },
   {
    "code": "WSF",
    "name": "Burgenlandkreis",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Weißenfels",
    "originId": "150840550550"
   },
   {
    "code": "WST",
    "name": "Ammerland",
-   "state": "Niedersachsen",
+   "state": "niedersachsen",
    "origin": "Westerstede",
    "originId": "034510007007"
   },
   {
    "code": "WSW",
    "name": "Görlitz",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Weißwasser/O. L.",
    "originId": "146265242600"
   },
   {
    "code": "WT",
    "name": "Waldshut",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "WTL",
    "name": "Osnabrück",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "WTM",
    "name": "Wittmund",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "WUG",
    "name": "Weißenburg-Gunzenhausen",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "WUN",
    "name": "Wunsiedel im Fichtelgebirge",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "WUR",
    "name": "Leipzig",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Wurzen",
    "originId": "147290410410"
   },
   {
    "code": "WW",
    "name": "Westerwald",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "WZ",
    "name": "Lahn-Dill-Kreis",
-   "state": "Hessen",
+   "state": "hessen",
    "origin": "Wetzlar",
    "originId": "065320023023"
   },
   {
    "code": "WZL",
    "name": "Börde",
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "WÜ",
    "name": "Würzburg",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "WÜM",
    "name": "Cham",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "Z",
    "name": "Zwickau",
-   "state": "Sachsen"
+   "state": "sachsen"
   },
   {
    "code": "ZE",
    "name": "Anhalt-Bitterfeld",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Zerbst/Anhalt",
    "originId": "150820430430"
   },
   {
    "code": "ZEL",
    "name": "Cochem-Zell",
-   "state": "Rheinland-Pfalz",
+   "state": "rheinland-pfalz",
    "origin": "Zell",
    "originId": "071355005092"
   },
   {
    "code": "ZI",
    "name": "Görlitz",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Zittau",
    "originId": "146260610610"
   },
   {
    "code": "ZIG",
    "name": "Schwalm-Eder-Kreis",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "ZP",
    "name": "Erzgebirgskreis",
-   "state": "Sachsen",
+   "state": "sachsen",
    "origin": "Zschopau",
    "originId": "145215138690"
   },
   {
    "code": "ZR",
    "name": "Greiz",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "ZS",
    "name": "Teltow-Fläming",
-   "state": "Brandenburg",
+   "state": "brandenburg",
    "origin": "Zossen",
    "originId": "120720477477"
   },
   {
    "code": "ZW",
    "name": "Südwestpfalz / Zweibrücken, Stadt",
-   "state": "Rheinland-Pfalz",
+   "state": "rheinland-pfalz",
    "origin": "Zweibrücken"
   },
   {
    "code": "ZZ",
    "name": "Burgenlandkreis",
-   "state": "Sachsen-Anhalt",
+   "state": "sachsen-anhalt",
    "origin": "Zeitz",
    "originId": "150840590590"
   },
   {
    "code": "ÖHR",
    "name": "Hohenlohekreis",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Öhringen",
    "originId": "081265005066"
   },
   {
    "code": "ÜB",
    "name": "Ravensburg / Bodenseekreis / Sigmaringen",
-   "state": "Baden-Württemberg",
+   "state": "baden-wuerttemberg",
    "origin": "Überlingen",
    "originId": "084355007059"
   },
@@ -4269,1475 +4289,1475 @@
    "name": "Altena",
    "retired": true,
    "successor": "Märkischer Kreis",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "ALS",
    "name": "Vogelsbergkreis in Alsfeld Oberhessen",
    "retired": true,
    "successor": "Vogelsbergkreis",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "AR",
    "name": "Arnsberg",
    "retired": true,
    "successor": "Hochsauerlandkreis",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "ASD",
    "name": "Aschendorf-Hümmling in Papenburg-Aschendorf",
    "retired": true,
    "successor": "Emsland",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "BEI",
    "name": "Beilngries",
    "retired": true,
    "successor": "Eichstätt",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "BRI",
    "name": "Brilon",
    "retired": true,
    "successor": "Hochsauerlandkreis",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "BU",
    "name": "Burgdorf",
    "retired": true,
    "successor": "Region Hannover",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "BZA",
    "name": "Bergzabern",
    "retired": true,
    "successor": "Südliche Weinstraße",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "EHI",
    "name": "Ehingen Donau",
    "retired": true,
    "successor": "Alb-Donau-Kreis",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "EIH",
    "name": "Eichstätt",
    "retired": true,
    "successor": "Eichstätt",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "ESA",
    "name": "Eisenach",
    "retired": true,
    "successor": "Wartburgkreis",
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "EUT",
    "name": "Eutin",
    "retired": true,
    "successor": "Ostholstein",
-   "state": "Schleswig-Holstein"
+   "state": "schleswig-holstein"
   },
   {
    "code": "FAL",
    "name": "Fallingbostel",
    "retired": true,
    "successor": "Heidekreis",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "FH",
    "name": "Main-Taunus-Kreis in Frankfurt Main-Höchst",
    "retired": true,
    "successor": "Main-Taunus-Kreis",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "GEM",
    "name": "Gemünden am Main",
    "retired": true,
    "successor": "Main-Spessart",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "GRS",
    "name": "Gransee",
    "retired": true,
    "successor": "Oberhavel",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "HUS",
    "name": "Husum",
    "retired": true,
    "successor": "Nordfriesland",
-   "state": "Schleswig-Holstein"
+   "state": "schleswig-holstein"
   },
   {
    "code": "HW",
    "name": "Halle",
    "retired": true,
    "successor": "Gütersloh",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "HÜN",
    "name": "Hünfeld",
    "retired": true,
    "successor": "Fulda",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "IS",
    "name": "Iserlohn",
    "retired": true,
    "successor": "Märkischer Kreis",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "JEV",
    "name": "Friesland in Jever",
    "retired": true,
    "successor": "Friesland",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "KAR",
    "name": "Main-Spessart in Karlstadt",
    "retired": true,
    "successor": "Main-Spessart",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "LAT",
    "name": "Vogelsbergkreis in Lauterbach Hessen",
    "retired": true,
    "successor": "Vogelsbergkreis",
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "LIN",
    "name": "Lingen in Lingen (Ems)",
    "retired": true,
    "successor": "Emsland",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "LOH",
    "name": "Lohr am Main",
    "retired": true,
    "successor": "Main-Spessart",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "LS",
    "name": "Märkischer Kreis in Lüdenscheid",
    "retired": true,
    "successor": "Märkischer Kreis",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "LÜD",
    "name": "Lüdenscheid",
    "retired": true,
    "successor": "Märkischer Kreis",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "MAR",
    "name": "Marktheidenfeld",
    "retired": true,
    "successor": "Main-Spessart",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "MEP",
    "name": "Meppen",
    "retired": true,
    "successor": "Emsland",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "MES",
    "name": "Hochsauerlandkreis in Meschede",
    "retired": true,
    "successor": "Hochsauerlandkreis",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "MT",
    "name": "Montabaur",
    "retired": true,
    "successor": "Westerwald",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "MÜN",
    "name": "Münsingen Württemberg",
    "retired": true,
    "successor": "Reutlingen",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "NIB",
    "name": "Südtondern in Niebüll Schleswig",
    "retired": true,
    "successor": "Nordfriesland",
-   "state": "Schleswig-Holstein"
+   "state": "schleswig-holstein"
   },
   {
    "code": "NRÜ",
    "name": "Neustadt am Rübenberge",
    "retired": true,
    "successor": "Region Hannover",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "OLD",
    "name": "Oldenburg/Holstein",
    "retired": true,
    "successor": "Ostholstein",
-   "state": "Schleswig-Holstein"
+   "state": "schleswig-holstein"
   },
   {
    "code": "OR",
    "name": "Oranienburg",
    "retired": true,
    "successor": "Oberhavel",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "OTT",
    "name": "Land Hadeln in Otterndorf",
    "retired": true,
    "successor": "Cuxhaven",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "PER",
    "name": "Perleberg",
    "retired": true,
    "successor": "Prignitz",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "PK",
    "name": "Pritzwalk",
    "retired": true,
    "successor": "Prignitz",
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "RY",
    "name": "Rheydt",
    "retired": true,
    "successor": "Stadt Mönchengladbach",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "SF",
    "name": "Oberallgäu",
    "retired": true,
    "successor": "Oberallgäu",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "SFA",
    "name": "Soltau-Fallingbostel",
    "retired": true,
    "successor": "Heidekreis",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "SNH",
    "name": "Sinsheim Elsenz",
    "retired": true,
    "successor": "Rhein-Neckar-Kreis",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "SOL",
    "name": "Soltau",
    "retired": true,
    "successor": "Heidekreis",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "SPR",
    "name": "Springe",
    "retired": true,
    "successor": "Region Hannover",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "STH",
    "name": "Schaumburg-Lippe in Stadthagen",
    "retired": true,
    "successor": "Schaumburg",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "TÖN",
    "name": "Eiderstedt in Tönning Nordseebad",
    "retired": true,
    "successor": "Nordfriesland",
-   "state": "Schleswig-Holstein"
+   "state": "schleswig-holstein"
   },
   {
    "code": "VL",
    "name": "Villingen Schwarzwald",
    "retired": true,
    "successor": "Schwarzwald-Baar-Kreis",
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "VOF",
    "name": "Vilshofen",
    "retired": true,
    "successor": "Passau und Deggendorf",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "WD",
    "name": "Wiedenbrück",
    "retired": true,
    "successor": "Gütersloh",
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "WEB",
    "name": "Oberwesterwaldkreis in Westerburg Westerwald",
    "retired": true,
    "successor": "Westerwald",
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "WEG",
    "name": "Wegscheid",
    "retired": true,
    "successor": "Passau",
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "WEM",
    "name": "Wesermünde in Bremerhaven",
    "retired": true,
    "successor": "Cuxhaven",
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "BD",
    "name": "Bundesorgane (Bundestag, Bundesrat, Bundesregierung, Ministerien, Zoll u. a.)",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "BD 4",
    "name": "Bundesorgane (Zulassungsbehörde Karlsruhe)",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "BD 8",
    "name": "Bundesorgane (Zoll, Offenbach)",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "BD 16",
    "name": "Bundesorgane (Zoll, Offenbach)",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "BG",
    "name": "Bundespolizei, alte Zeichen (nicht mehr zugeteilt, noch gültig)",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "BP",
    "name": "Bundespolizei",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "BW",
    "name": "Wasserstraßen- und Schifffahrtsverwaltung des Bundes",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "THW",
    "name": "Technisches Hilfswerk",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "Y",
    "name": "Bundeswehr",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "X",
    "name": "NATO-Hauptquartiere in Deutschland",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "BBL",
    "name": "Brandenburg: Landesregierung, Landtag und Polizei",
    "special": true,
-   "state": "Brandenburg"
+   "state": "brandenburg"
   },
   {
    "code": "BWL",
    "name": "Baden-Württemberg: Landesregierung, Landtag und Polizei",
    "special": true,
-   "state": "Baden-Württemberg"
+   "state": "baden-wuerttemberg"
   },
   {
    "code": "BYL",
    "name": "Bayern: Landesregierung und Landtag",
    "special": true,
-   "state": "Bayern"
+   "state": "bayern"
   },
   {
    "code": "HEL",
    "name": "Hessen: Landesregierung und Landtag",
    "special": true,
-   "state": "Hessen"
+   "state": "hessen"
   },
   {
    "code": "LSA",
    "name": "Sachsen-Anhalt: Landesregierung, Landtag und Polizei",
    "special": true,
-   "state": "Sachsen-Anhalt"
+   "state": "sachsen-anhalt"
   },
   {
    "code": "LSN",
    "name": "Sachsen: Landesregierung und Landtag",
    "special": true,
-   "state": "Sachsen"
+   "state": "sachsen"
   },
   {
    "code": "MVL",
    "name": "Mecklenburg-Vorpommern: Landesregierung und Landtag",
    "special": true,
-   "state": "Mecklenburg-Vorpommern"
+   "state": "mecklenburg-vorpommern"
   },
   {
    "code": "NL",
    "name": "Niedersachsen: Landesregierung und Landtag",
    "special": true,
-   "state": "Niedersachsen"
+   "state": "niedersachsen"
   },
   {
    "code": "NRW",
    "name": "Nordrhein-Westfalen: Landesregierung, Landtag und Polizei",
    "special": true,
-   "state": "Nordrhein-Westfalen"
+   "state": "nordrhein-westfalen"
   },
   {
    "code": "RPL",
    "name": "Rheinland-Pfalz: Landesregierung, Landtag und Polizei",
    "special": true,
-   "state": "Rheinland-Pfalz"
+   "state": "rheinland-pfalz"
   },
   {
    "code": "SAL",
    "name": "Saarland: Landesregierung, Landtag und Polizei",
    "special": true,
-   "state": "Saarland"
+   "state": "saarland"
   },
   {
    "code": "SH",
    "name": "Schleswig-Holstein: Landesregierung, Landtag und Polizei",
    "special": true,
-   "state": "Schleswig-Holstein"
+   "state": "schleswig-holstein"
   },
   {
    "code": "THL",
    "name": "Thüringen: Landesregierung und Landtag",
    "special": true,
-   "state": "Thüringen"
+   "state": "thueringen"
   },
   {
    "code": "1-1",
    "name": "Präsident des Deutschen Bundestages",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "0-1",
    "name": "Bundespräsident",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "0-2",
    "name": "Bundeskanzler",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "0-3",
    "name": "Außenminister",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "0-4",
    "name": "Erster Staatssekretär im Auswärtigen Amt",
    "special": true,
-   "state": "Bundesweit"
+   "state": "nationwide"
   },
   {
    "code": "0-10",
    "name": "Diplomaten: Vatikanstadt",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-11",
    "name": "Diplomaten: Ägypten",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-12",
    "name": "Diplomaten: Angola",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-13",
    "name": "Diplomaten: Albanien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-14",
    "name": "Diplomaten: Äthiopien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-15",
    "name": "Diplomaten: Afghanistan",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-16",
    "name": "Diplomaten: Algerien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-17",
    "name": "Diplomaten: USA",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-18",
    "name": "Diplomaten: Argentinien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-19",
    "name": "Diplomaten: Australien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-20",
    "name": "Diplomaten: Bangladesh",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-21",
    "name": "Diplomaten: Belgien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-22",
    "name": "Diplomaten: Brunei",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-23",
    "name": "Diplomaten: Bulgarien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-24",
    "name": "Diplomaten: Myanmar",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-25",
    "name": "Diplomaten: Bolivien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-26",
    "name": "Diplomaten: Brasilien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-27",
    "name": "Diplomaten: Burundi",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-28",
    "name": "Diplomaten: Chile",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-29",
    "name": "Diplomaten: China",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-30",
    "name": "Diplomaten: Costa Rica",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-31",
    "name": "Diplomaten: Weißrussland",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-32",
    "name": "Diplomaten: Bosnien und Herzegowina",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-33",
    "name": "Diplomaten: Äquatorialguinea",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-34",
    "name": "Diplomaten: Dänemark",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-35",
    "name": "Diplomaten: Benin",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-36",
    "name": "Diplomaten: Dominikanische Republik",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-37",
    "name": "Diplomaten: Ecuador",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-38",
    "name": "Diplomaten: Elfenbeinküste",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-39",
    "name": "Diplomaten: El Salvador",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-41",
    "name": "Diplomaten: Estland",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-42",
    "name": "Diplomaten: Liechtenstein",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-44",
    "name": "Diplomaten: Finnland",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-45",
    "name": "Diplomaten: Frankreich",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-46",
    "name": "Diplomaten: Gabun",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-47",
    "name": "Diplomaten: Ghana",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-48",
    "name": "Diplomaten: Griechenland",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-49",
    "name": "Diplomaten: Großbritannien und Nordirland",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-50",
    "name": "Diplomaten: Guatemala",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-51",
    "name": "Diplomaten: Guinea",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-52",
    "name": "Diplomaten: Lettland",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-53",
    "name": "Diplomaten: Litauen",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-54",
    "name": "Diplomaten: Haiti",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-55",
    "name": "Diplomaten: Honduras",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-56",
    "name": "Diplomaten: Indien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-57",
    "name": "Diplomaten: Indonesien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-58",
    "name": "Diplomaten: Irak",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-59",
    "name": "Diplomaten: Iran",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-60",
    "name": "Diplomaten: Irland",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-61",
    "name": "Diplomaten: Island",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-62",
    "name": "Diplomaten: Laos",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-63",
    "name": "Diplomaten: Kap Verde",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-64",
    "name": "Diplomaten: Israel",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-65",
    "name": "Diplomaten: Italien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-66",
    "name": "Diplomaten: Jamaika",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-67",
    "name": "Diplomaten: Japan",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-68",
    "name": "Diplomaten: Jemen",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-69",
    "name": "Diplomaten: Jordanien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-70",
    "name": "Diplomaten: Serbien und Montenegro",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-71",
    "name": "Diplomaten: Kuwait",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-72",
    "name": "Diplomaten: Kuba",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-73",
    "name": "Diplomaten: Katar",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-74",
    "name": "Diplomaten: Kamerun",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-75",
    "name": "Diplomaten: Kanada",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-76",
    "name": "Diplomaten: Kenia",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-77",
    "name": "Diplomaten: Kolumbien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-78",
    "name": "Diplomaten: Republik Kongo",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-79",
    "name": "Diplomaten: Süd-Korea",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-80",
    "name": "Diplomaten: Libanon",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-81",
    "name": "Diplomaten: Liberia",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-82",
    "name": "Diplomaten: Libyen",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-83",
    "name": "Diplomaten: Lesotho",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-84",
    "name": "Diplomaten: Luxemburg",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-85",
    "name": "Diplomaten: Madagaskar",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-86",
    "name": "Diplomaten: Malawi",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-87",
    "name": "Diplomaten: Malaysia",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-88",
    "name": "Diplomaten: Mali",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-89",
    "name": "Diplomaten: Marokko",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-90",
    "name": "Diplomaten: Mauretanien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-91",
    "name": "Diplomaten: Mexiko",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-92",
    "name": "Diplomaten: Malta",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-93",
    "name": "Diplomaten: Monaco",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-94",
    "name": "Diplomaten: Nepal",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-95",
    "name": "Diplomaten: Neuseeland",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-96",
    "name": "Diplomaten: Nikaragua",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-97",
    "name": "Diplomaten: Niederlande",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-98",
    "name": "Diplomaten: Niger",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-99",
    "name": "Diplomaten: Nigeria",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-100",
    "name": "Diplomaten: Norwegen",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-101",
    "name": "Diplomaten: Mongolei",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-102",
    "name": "Diplomaten: Mosambik",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-103",
    "name": "Diplomaten: Oman",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-104",
    "name": "Diplomaten: Burkina Faso",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-105",
    "name": "Diplomaten: Österreich",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-106",
    "name": "Diplomaten: Pakistan",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-107",
    "name": "Diplomaten: Panama",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-108",
    "name": "Diplomaten: Paraguay",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-109",
    "name": "Diplomaten: Peru",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-110",
    "name": "Diplomaten: Philippinen",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-111",
    "name": "Diplomaten: Polen",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-112",
    "name": "Diplomaten: Portugal",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-113",
    "name": "Diplomaten: Papua-Neuguinea",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-114",
    "name": "Diplomaten: Namibia",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-115",
    "name": "Diplomaten: Ruanda",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-116",
    "name": "Diplomaten: Rumänien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-117",
    "name": "Diplomaten: Sambia",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-118",
    "name": "Diplomaten: Saudi-Arabien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-119",
    "name": "Diplomaten: Schweden",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-120",
    "name": "Diplomaten: Schweiz",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-121",
    "name": "Diplomaten: Senegal",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-122",
    "name": "Diplomaten: Sierra Leone",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-123",
    "name": "Diplomaten: Singapur",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-124",
    "name": "Diplomaten: Simbabwe",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-125",
    "name": "Diplomaten: Somalia",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-126",
    "name": "Diplomaten: Spanien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-127",
    "name": "Diplomaten: Sri Lanka",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-128",
    "name": "Diplomaten: Sudan",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-129",
    "name": "Diplomaten: Südafrika",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-130",
    "name": "Diplomaten: Syrien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-131",
    "name": "Diplomaten: Tansania",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-132",
    "name": "Diplomaten: Thailand",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-133",
    "name": "Diplomaten: Togo",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-134",
    "name": "Diplomaten: Tonga",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-135",
    "name": "Diplomaten: Tschechien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-136",
    "name": "Diplomaten: Tschad",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-137",
    "name": "Diplomaten: Türkei",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-138",
    "name": "Diplomaten: Tunesien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-139",
    "name": "Diplomaten: Uganda",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-140",
    "name": "Diplomaten: Russland",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-141",
    "name": "Diplomaten: Uruguay",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-142",
    "name": "Diplomaten: Ungarn",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-143",
    "name": "Diplomaten: Ukraine",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-146",
    "name": "Diplomaten: Venezuela",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-147",
    "name": "Diplomaten: Vietnam",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-148",
    "name": "Diplomaten: Vereinigte Arabische Emirate",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-151",
    "name": "Diplomaten: Demokratische Republik Kongo",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-152",
    "name": "Diplomaten: Zentralafrikanische Republik",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-153",
    "name": "Diplomaten: Zypern",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-154",
    "name": "Diplomaten: Kroatien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-155",
    "name": "Diplomaten: Slowenien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-156",
    "name": "Diplomaten: Aserbaidschan",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-157",
    "name": "Diplomaten: Slowakei",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-158",
    "name": "Diplomaten: Kasachstan",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-159",
    "name": "Diplomaten: Mazedonien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-160",
    "name": "Diplomaten: Usbekistan",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-161",
    "name": "Diplomaten: Eritrea",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-162",
    "name": "Diplomaten: Georgien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-163",
    "name": "Diplomaten: Tadschikistan",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-164",
    "name": "Diplomaten: Bahrein",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-165",
    "name": "Diplomaten: Kambodscha",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-166",
    "name": "Diplomaten: Armenien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-167",
    "name": "Diplomaten: Kirgisien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-168",
    "name": "Diplomaten: Moldawien",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-169",
    "name": "Diplomaten: Turkmenistan",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-200",
    "name": "Diplomaten: Mauritius",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   },
   {
    "code": "0-201",
    "name": "Diplomaten: Nordkorea",
    "special": true,
-   "state": "Diplomaten"
+   "state": "diplomats"
   }
  ]
 }

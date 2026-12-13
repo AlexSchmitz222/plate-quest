@@ -224,7 +224,7 @@ def main() -> int:
     print(dict(stats), file=sys.stderr)
     print(f"leaflet origin not found among open data ({len(unconfirmed)}): "
           + "; ".join(f"{c}={o}" for c, o in unconfirmed), file=sys.stderr)
-    args.pack.write_text(json.dumps(pack, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    common.dump_pack(args.pack, pack)
     return 0
 
 

@@ -24,7 +24,7 @@ class PacksTest {
     }
 
     @Test fun `austria`() {
-        val at = packs.getValue("at")
+        val at = packs.getValue("at").toCountry("de")
         assertEquals("Niederösterreich", at.regions.single { it.code == "AM" }.stateLabel)
         assertEquals(98, at.regions.count { !it.special })
         assertEquals(setOf("A", "BH", "CD", "WD"), at.regions.filter { it.special && it.code in setOf("A", "BH", "CD", "WD") }.map { it.code }.toSet())
