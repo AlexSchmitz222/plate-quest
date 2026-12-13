@@ -14,7 +14,9 @@ translated on purpose, unlike the extensions). Application ID
   Country packs state their sources; only sources that allow redistribution under CC BY-NC
   (public domain, CC0, CC BY, Etalab) may be used.
 
-- Fully offline, no INTERNET permission, no analytics, no cloud backup (JSON export only).
+- Offline by default, no analytics, no cloud backup (JSON export only). The INTERNET permission
+  exists only for the optional online map of saved places (OpenStreetMap tiles, off by default,
+  decided 2026-12-13); nothing else may use it.
 - minSdk 29 (Android 10). Languages: system default, German, English (in-app switch).
 - Country packs as JSON assets: DE, AT, CH, FR regional; NL and BE only as a country
   collection (their plates carry no region). Sources and licences are stated in each pack.
@@ -45,6 +47,8 @@ the extension `build.sh`) does not apply here.
   towards a country's total. Special codes that equal a regular code (B, HB, HH, BN, W, ...) stay
   regular places. No special plates for CH and FR yet: no official source could be fetched.
 - Data must be right: every pack states its source, cross-checked where a second source exists.
-- Open: the INTERNET permission for optional online maps (decision pending, keep it out until
-  then); Android Auto; design and feature set review before Android Auto.
+- Android Auto: voice reply notification plus read-only car screens are built; the car screens
+  could not be tested (no real Android Auto / head unit server available).
+- Origin towns: only the BMVI leaflet (2017) and Wikidata seats of dissolved districts are
+  accepted sources; about 380 current German codes have none yet.
 

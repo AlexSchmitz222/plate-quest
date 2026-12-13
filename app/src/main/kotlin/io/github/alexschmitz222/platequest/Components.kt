@@ -169,7 +169,7 @@ fun RegionSheet(vm: AtlasViewModel, country: Country, region: Region, onClose: (
             }
             OriginText(region)
             if (found) {
-                vm.atlas.sighting(country.code, region.code)?.let { SightingDetails(it, vm.rememberLocation, region.code,
+                vm.atlas.sighting(country.code, region.code)?.let { SightingDetails(it, vm.rememberLocation, vm.onlineMaps, region.code,
                     onNote = { note -> vm.setNote(country, region, note) },
                     onSaveHere = { vm.saveLocationHere(country, region) },
                     onClearPlace = { vm.clearLocation(country, region) }) }
@@ -196,7 +196,7 @@ fun RegionSheet(vm: AtlasViewModel, country: Country, region: Region, onClose: (
 /** Count, first and last date and the user's note of one find. */
 @Composable
 private fun SightingDetails(
-    sighting: Sighting, canLocate: Boolean, label: String,
+    sighting: Sighting, canLocate: Boolean, onlineMaps: Boolean, label: String,
     onNote: (String) -> Unit, onSaveHere: () -> Boolean, onClearPlace: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -224,6 +224,7 @@ private fun SightingDetails(
                 )
                 IconButton(onClearPlace) { SymbolIcon(R.drawable.ic_close, stringResource(R.string.remove_place)) }
             }
+            if (onlineMaps) OnlineMap(sighting.latitude!!, sighting.longitude!!)
         } else if (canLocate) {
             val none = stringResource(R.string.place_unknown)
             androidx.compose.material3.TextButton({

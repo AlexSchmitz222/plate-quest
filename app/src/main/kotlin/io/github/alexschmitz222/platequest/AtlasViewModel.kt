@@ -127,6 +127,10 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         store.save(atlas)
     }
 
+    var onlineMaps by mutableStateOf(store.onlineMaps); private set
+
+    fun chooseOnlineMaps(on: Boolean) { onlineMaps = on; store.onlineMaps = on }
+
     var carVoice by mutableStateOf(store.carVoice); private set
 
     fun chooseCarVoice(on: Boolean) {

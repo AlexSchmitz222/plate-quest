@@ -124,4 +124,7 @@
     <string name="car_collected">Gesammelt</string>
     <string name="car_not_yet">Noch nicht</string>
     <string name="car_all_found">Alles gefunden</string>
+    <string name="online_maps">Online-Karten</string>
+    <string name="online_maps_hint">Standardmäßig aus. Zeigt eine Karte gespeicherter Orte von OpenStreetMap. Der Kartenserver sieht dann, welche Gegend du ansiehst, und deine IP-Adresse.</string>
+    <string name="online_map_failed">Die Karte konnte nicht geladen werden.</string>
 </resources>

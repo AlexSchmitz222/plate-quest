@@ -4,7 +4,7 @@
   "en": "Germany",
   "de": "Deutschland"
  },
- "source": "Kraftfahrt-Bundesamt, Kfz-Kennzeichen und auslaufende Kennzeichen in Deutschland, Stand 2026-04-16 (source: Verkehrsblatt), reproduced with attribution | State and origin towns: © BKG (VG250-EW) dl-de/by-2-0, origin checked against the BMVI leaflet Kleines Verkehrs-ABC (2017) | Special plates: FZV Anlage 2 (BGBl. 2023 I Nr. 199), official work, § 5 UrhG",
+ "source": "Kraftfahrt-Bundesamt, Kfz-Kennzeichen und auslaufende Kennzeichen in Deutschland, Stand 2026-04-16 (source: Verkehrsblatt), reproduced with attribution | State and origin towns: © BKG (VG250-EW) dl-de/by-2-0, origin checked against the BMVI leaflet Kleines Verkehrs-ABC (2017) | Special plates: FZV Anlage 2 (BGBl. 2023 I Nr. 199), official work, § 5 UrhG | Further origin towns: Wikidata (CC0), seats of dissolved districts",
  "license": "CC-BY-NC-4.0 (KBA permits reproduction with attribution)",
  "regions": [
   {
@@ -85,7 +85,8 @@
   {
    "code": "ANA",
    "name": "Erzgebirgskreis",
-   "state": "Sachsen"
+   "state": "Sachsen",
+   "origin": "Annaberg-Buchholz"
   },
   {
    "code": "ANG",
@@ -125,7 +126,8 @@
   {
    "code": "ASL",
    "name": "Salzlandkreis",
-   "state": "Sachsen-Anhalt"
+   "state": "Sachsen-Anhalt",
+   "origin": "Aschersleben"
   },
   {
    "code": "ASZ",
@@ -710,7 +712,8 @@
   {
    "code": "DON",
    "name": "Donau-Ries in Donauwörth",
-   "state": "Bayern"
+   "state": "Bayern",
+   "origin": "Donauwörth"
   },
   {
    "code": "DS",
@@ -955,7 +958,8 @@
   {
    "code": "FB",
    "name": "Wetteraukreis in Friedberg Hessen",
-   "state": "Hessen"
+   "state": "Hessen",
+   "origin": "Friedberg"
   },
   {
    "code": "FD",
@@ -1296,7 +1300,8 @@
   {
    "code": "GRI",
    "name": "Rottal-Inn",
-   "state": "Bayern"
+   "state": "Bayern",
+   "origin": "Bad Griesbach im Rottal"
   },
   {
    "code": "GRM",
@@ -3674,7 +3679,8 @@
   {
    "code": "TO",
    "name": "Nordsachsen",
-   "state": "Sachsen"
+   "state": "Sachsen",
+   "origin": "Torgau"
   },
   {
    "code": "TP",
@@ -4216,7 +4222,8 @@
   {
    "code": "ZW",
    "name": "Südwestpfalz / Zweibrücken, Stadt",
-   "state": "Rheinland-Pfalz"
+   "state": "Rheinland-Pfalz",
+   "origin": "Zweibrücken"
   },
   {
    "code": "ZZ",

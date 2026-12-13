@@ -62,4 +62,9 @@ class AtlasStore(private val context: Context) {
     var carVoice: Boolean
         get() = preferences.getBoolean("car_voice", false)
         set(value) = preferences.edit().putBoolean("car_voice", value).apply()
+
+    /** Show a map of saved places from the OpenStreetMap tile server (needs the internet). */
+    var onlineMaps: Boolean
+        get() = preferences.getBoolean("online_maps", false)
+        set(value) = preferences.edit().putBoolean("online_maps", value).apply()
 }

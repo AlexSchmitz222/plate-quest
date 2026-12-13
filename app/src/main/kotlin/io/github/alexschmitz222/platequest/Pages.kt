@@ -133,6 +133,14 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
                 )
             }
             item {
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.online_maps)) },
+                    supportingContent = { Text(stringResource(R.string.online_maps_hint)) },
+                    leadingContent = { SymbolIcon(R.drawable.ic_map, null) },
+                    trailingContent = { Switch(vm.onlineMaps, { vm.chooseOnlineMaps(it) }) },
+                )
+            }
+            item {
                 val context = LocalContext.current
                 val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
                     vm.chooseCarVoice(granted)

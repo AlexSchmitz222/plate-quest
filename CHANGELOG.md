@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-13
+
 ### Changed
 
 - Redesign in Material 3: three tabs (Capture, Collection, Progress), rounded shapes, icon
@@ -14,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Optional online maps (off by default): a small OpenStreetMap map under a find's saved place.
+  This adds the INTERNET permission; nothing is requested while the switch is off.
+- New launcher icon and logo: the plate with a place marker.
+- Seven more origin towns for German codes (seats of dissolved districts, from Wikidata, CC0).
 - Android Auto voice input (optional, off by default): a messaging style notification that the
   car reads out and lets you answer by voice (“Martha Anton Berta”); the reply collects the plate
   and the answer says what was found. Also works on the phone. The app picks up new finds when

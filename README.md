@@ -4,7 +4,8 @@
 
 *German name: Kennzeichenatlas.* Collect the origin codes of licence plates you spot on the
 road, track your progress per country and region, and enter finds by voice through Android
-Auto while driving. Fully offline: no account, no backend, no internet permission.
+Auto while driving. Offline by default: no account, no backend, no analytics; the only network
+feature is an optional map of saved places that is off until you turn it on.
 
 ## Features
 
@@ -12,6 +13,7 @@ Auto while driving. Fully offline: no account, no backend, no internet permissio
 - **Collection**: all codes by state, as a list or as a tappable map; a date, a counter and a note
   per find; share a find as a picture.
 - **Progress**: per country, statistics and achievements.
+- Optional online map of saved places (OpenStreetMap tiles, off by default).
 - Optional places: remember roughly where a plate was spotted (off by default, see Data and privacy).
 - Android Auto: optional voice input through a notification that the car reads out, plus read-only
   screens for progress, missing codes and the latest finds.
@@ -39,7 +41,10 @@ Status: early development. The platform-independent core (`core/`) and a first a
 
 ## Data and privacy
 
-Everything stays on the device; there is no internet permission, no account and no analytics.
+Everything stays on the device; there is no account and no analytics. The app declares the
+internet permission for one optional feature only: *Online maps* (Settings, off by default) shows
+a small OpenStreetMap map of a find's saved place. While it is on, the tile server sees which
+area is shown and the device's IP address; with it off, the app makes no network request.
 The only optional sensitive feature is *Remember where I spot plates* (Settings, off by default):
 once turned on, the app asks for the approximate location permission and stores, with a new find,
 the last position the system already knows, rounded to about 1 km. It never starts location
