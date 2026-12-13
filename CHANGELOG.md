@@ -13,3 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ("Landkreis Miesbach") and spelled-out letters ("Martha Anton Berta 12").
 - `Country` and `Atlas`: immutable collection of sightings with per-country progress and the
   list of missing regions; countries without regions (NL, BE) count as one item.
+- `CountryPack`: loads a country pack (code, names per language, source, licence, regions) from
+  JSON and rejects incomplete or duplicate data.
+- `AtlasExport`: JSON export and import of the collection (the only way data leaves the app).
+- Dependency-free `Json` reader and writer, so `core` stays pure Kotlin.
+
+### Changed
+
+- New logo: a European plate with EU band and origin code instead of the plain plate.
