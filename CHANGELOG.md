@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- The collection list shows the district shape of every plate code next to its row (countries with maps).
 - Optional online maps (off by default): a small OpenStreetMap map under a find's saved place.
   This adds the INTERNET permission; nothing is requested while the switch is off.
 - New launcher icon and logo: the plate with a place marker.

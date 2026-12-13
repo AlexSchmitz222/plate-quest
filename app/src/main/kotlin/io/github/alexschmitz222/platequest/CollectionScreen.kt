@@ -7,7 +7,11 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.draw.clip
+import io.github.alexschmitz222.platequest.core.GeoPack
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -137,6 +141,7 @@ private fun RegionList(vm: AtlasViewModel) {
     var query by rememberSaveable { mutableStateOf("") }
     var sheet: Region? by remember { mutableStateOf(null) }
     val groups = remember(vm.atlas, country) { vm.atlas.byState(country) }
+    val geo = vm.geo(country)
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedTextField(
             query, { query = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp),
@@ -175,7 +180,14 @@ private fun RegionList(vm: AtlasViewModel) {
                         headlineContent = { Text(e.region.name) },
                         supportingContent = e.region.origin?.let { { Text(it) } },
                         leadingContent = { CodeBadge(e.region.code, e.found) },
-                        trailingContent = if (e.found) { { SymbolIcon(R.drawable.ic_check_circle, null, tint = MaterialTheme.colorScheme.primary) } } else null,
+                        trailingContent = if (e.found || geo != null) {
+                            {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    if (e.found) SymbolIcon(R.drawable.ic_check_circle, null, tint = MaterialTheme.colorScheme.primary)
+                                    if (geo != null) RegionThumb(geo, e.region)
+                                }
+                            }
+                        } else null,
                         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
                         modifier = Modifier.clickable { sheet = e.region },
                     )
@@ -184,4 +196,13 @@ private fun RegionList(vm: AtlasViewModel) {
         }
     }
     sheet?.let { RegionSheet(vm, country, it) { sheet = null } }
+}
+
+/** Small map of a region's district shape for the list rows; nothing for codes without a shape. */
+@Composable
+private fun RegionThumb(geo: GeoPack, region: Region) {
+    val scene = remember(geo, region.code) { io.github.alexschmitz222.platequest.core.MapScenes.forRegion(geo, region.code, 1.0) } ?: return
+    Box(Modifier.size(56.dp).clip(MaterialTheme.shapes.small)) {
+        MapCanvas(scene, stringResource(R.string.map_of, region.name))
+    }
 }
