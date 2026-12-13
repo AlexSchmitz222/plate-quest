@@ -1,0 +1,90 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+package io.github.alexschmitz222.platequest.core
+
+/** What an [Achievement] counts. The app turns the kind and the target into a title. */
+enum class AchievementKind {
+    /** Different regular origins found, all countries together. */
+    FOUND,
+
+    /** Countries with at least one find. */
+    COUNTRIES,
+
+    /** Countries with every regular region found. */
+    COMPLETED_COUNTRIES,
+
+    /** States (Bundesländer, cantons, ...) with every regular region found. */
+    COMPLETED_STATES,
+
+    /** Found retired or special codes. */
+    BONUS,
+
+    /** Sightings including repeats. */
+    SIGHTINGS,
+}
+
+/** One goal: [current] of [target], unlocked when it is reached. */
+data class Achievement(val kind: AchievementKind, val target: Int, val current: Int) {
+    val unlocked: Boolean get() = current >= target
+    val fraction: Float get() = (current.toFloat() / target).coerceIn(0f, 1f)
+}
+
+/** Numbers about the whole collection. */
+data class Stats(
+    val found: Int,
+    val total: Int,
+    val bonus: Int,
+    val sightings: Int,
+    val countries: Int,
+    val completedCountries: Int,
+    val completedStates: Int,
+    /** The origin seen most often, if any was seen more than once. */
+    val mostSeen: Sighting?,
+    /** Distinct origins first found within the last seven days. */
+    val lastWeek: Int,
+)
+
+object Achievements {
+    private val targets = mapOf(
+        AchievementKind.FOUND to listOf(1, 10, 50, 100, 250, 500),
+        AchievementKind.COUNTRIES to listOf(2, 3, 5),
+        AchievementKind.COMPLETED_COUNTRIES to listOf(1),
+        AchievementKind.COMPLETED_STATES to listOf(1, 3, 10),
+        AchievementKind.BONUS to listOf(1, 10),
+        AchievementKind.SIGHTINGS to listOf(25, 100, 500),
+    )
+
+    private const val WEEK = 7L * 24 * 60 * 60 * 1000
+
+    fun stats(atlas: Atlas, countries: List<Country>, nowMillis: Long): Stats {
+        val progress = countries.map { atlas.progress(it) }
+        val all = atlas.all
+        return Stats(
+            found = progress.sumOf { it.found },
+            total = progress.sumOf { it.total },
+            bonus = progress.sumOf { it.bonus },
+            sightings = all.sumOf { it.count },
+            countries = progress.count { it.found > 0 || it.bonus > 0 },
+            completedCountries = progress.count { it.complete },
+            completedStates = countries.filter { it.hasRegions }.sumOf { c ->
+                atlas.byState(c).count { g -> g.state != null && g.progress.complete }
+            },
+            mostSeen = all.filter { it.count > 1 }.maxByOrNull { it.count },
+            lastWeek = all.count { nowMillis - it.firstSeenMillis in 0..WEEK },
+        )
+    }
+
+    /** Every goal with the current value, in a fixed order (kind, then target). */
+    fun all(stats: Stats): List<Achievement> {
+        val current = mapOf(
+            AchievementKind.FOUND to stats.found,
+            AchievementKind.COUNTRIES to stats.countries,
+            AchievementKind.COMPLETED_COUNTRIES to stats.completedCountries,
+            AchievementKind.COMPLETED_STATES to stats.completedStates,
+            AchievementKind.BONUS to stats.bonus,
+            AchievementKind.SIGHTINGS to stats.sightings,
+        )
+        return AchievementKind.entries.flatMap { kind ->
+            targets.getValue(kind).map { Achievement(kind, it, current.getValue(kind)) }
+        }
+    }
+}

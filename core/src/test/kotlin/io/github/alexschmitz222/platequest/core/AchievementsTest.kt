@@ -1,0 +1,50 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+package io.github.alexschmitz222.platequest.core
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+
+class AchievementsTest {
+    private val m = Region("M", "München", state = "Bayern")
+    private val mb = Region("MB", "Miesbach", state = "Bayern")
+    private val b = Region("B", "Berlin", state = "Berlin")
+    private val bw = Region("Y", "Bundeswehr", special = true, state = "Landesweit")
+    private val de = Country("DE", "Germany", listOf(m, mb, b, bw))
+    private val nl = Country("NL", "Netherlands", emptyList())
+    private val day = 24L * 60 * 60 * 1000
+
+    @Test fun `empty collection has nothing unlocked`() {
+        val stats = Achievements.stats(Atlas(), listOf(de, nl), 0)
+        assertEquals(0, stats.found)
+        assertEquals(3 + 1, stats.total)
+        assertTrue(Achievements.all(stats).none { it.unlocked })
+    }
+
+    @Test fun `counts finds, states, countries and bonus`() {
+        val atlas = Atlas().mark(de, b, 1).mark(de, bw, 2).markCountry(nl, 3).mark(de, m, 4).mark(de, m, 5)
+        val stats = Achievements.stats(atlas, listOf(de, nl), 10)
+        assertEquals(3, stats.found) // B, M and NL
+        assertEquals(1, stats.bonus)
+        assertEquals(5, stats.sightings)
+        assertEquals(2, stats.countries)
+        assertEquals(1, stats.completedCountries) // NL
+        assertEquals(1, stats.completedStates) // Berlin; Bayern lacks MB; "Landesweit" is bonus only
+        assertEquals("M", stats.mostSeen?.regionCode)
+    }
+
+    @Test fun `last week only counts recent first finds`() {
+        val atlas = Atlas().mark(de, m, 0).mark(de, mb, 9 * day).mark(de, b, 10 * day)
+        assertEquals(2, Achievements.stats(atlas, listOf(de), 10 * day).lastWeek)
+    }
+
+    @Test fun `goals unlock at their target`() {
+        val atlas = Atlas().mark(de, m, 1).mark(de, mb, 2)
+        val goals = Achievements.all(Achievements.stats(atlas, listOf(de), 3))
+        assertTrue(goals.single { it.kind == AchievementKind.FOUND && it.target == 1 }.unlocked)
+        val ten = goals.single { it.kind == AchievementKind.FOUND && it.target == 10 }
+        assertFalse(ten.unlocked)
+        assertEquals(0.2f, ten.fraction)
+    }
+}

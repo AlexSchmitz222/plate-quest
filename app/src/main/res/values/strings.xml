@@ -63,4 +63,35 @@
     <string name="last_seen">Last seen: %s</string>
     <string name="note">Note (e.g. where you saw it)</string>
     <string name="map_tap_hint">Tap a district for details</string>
+    <string name="achievements">Achievements</string>
+    <string name="stat_countries">Countries</string>
+    <string name="stat_sightings">Sightings</string>
+    <string name="stat_week">This week</string>
+    <string name="most_seen">Seen most: %1$s (%2$d×)</string>
+    <plurals name="goal_found">
+        <item quantity="one">Find %d origin</item>
+        <item quantity="other">Find %d origins</item>
+    </plurals>
+    <plurals name="goal_countries">
+        <item quantity="one">Visit %d country</item>
+        <item quantity="other">Visit %d countries</item>
+    </plurals>
+    <plurals name="goal_completed_countries">
+        <item quantity="one">Complete %d country</item>
+        <item quantity="other">Complete %d countries</item>
+    </plurals>
+    <plurals name="goal_completed_states">
+        <item quantity="one">Complete %d state</item>
+        <item quantity="other">Complete %d states</item>
+    </plurals>
+    <plurals name="goal_bonus">
+        <item quantity="one">Find %d bonus code</item>
+        <item quantity="other">Find %d bonus codes</item>
+    </plurals>
+    <plurals name="goal_sightings">
+        <item quantity="one">Spot %d plates</item>
+        <item quantity="other">Spot %d plates</item>
+    </plurals>
+    <string name="show_all">Show all</string>
+    <string name="show_less">Show less</string>
 </resources>

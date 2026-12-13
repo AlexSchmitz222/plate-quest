@@ -25,7 +25,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import io.github.alexschmitz222.platequest.core.Achievement
+import io.github.alexschmitz222.platequest.core.AchievementKind
+import io.github.alexschmitz222.platequest.core.Achievements
 import io.github.alexschmitz222.platequest.core.Country
+import io.github.alexschmitz222.platequest.core.Stats
 
 /** "Fortschritt": how far along each country is. A tap on a country opens its collection. */
 @Composable
@@ -33,6 +44,8 @@ fun ProgressScreen(vm: AtlasViewModel, onOpen: (Country) -> Unit, modifier: Modi
     val progress = vm.countries.associateWith { vm.atlas.progress(it) }
     val found = progress.values.sumOf { it.found }
     val total = progress.values.sumOf { it.total }
+    val stats = remember(vm.atlas, vm.countries) { Achievements.stats(vm.atlas, vm.countries, System.currentTimeMillis()) }
+    val goals = remember(stats) { Achievements.all(stats) }
     LazyColumn(modifier, contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Card(
@@ -59,6 +72,7 @@ fun ProgressScreen(vm: AtlasViewModel, onOpen: (Country) -> Unit, modifier: Modi
                 }
             }
         }
+        item { StatsRow(stats) }
         items(vm.countries, key = { it.code }) { country ->
             val p = progress.getValue(country)
             ElevatedCard(Modifier.fillMaxWidth().clickable { onOpen(country) }, shape = MaterialTheme.shapes.large) {
@@ -78,5 +92,84 @@ fun ProgressScreen(vm: AtlasViewModel, onOpen: (Country) -> Unit, modifier: Modi
                 }
             }
         }
+        item { AchievementsCard(goals) }
     }
+}
+
+@Composable
+private fun StatsRow(stats: Stats) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            StatTile(stats.countries.toString(), stringResource(R.string.stat_countries), Modifier.weight(1f))
+            StatTile(stats.sightings.toString(), stringResource(R.string.stat_sightings), Modifier.weight(1f))
+            StatTile(stats.lastWeek.toString(), stringResource(R.string.stat_week), Modifier.weight(1f))
+        }
+        stats.mostSeen?.let { s ->
+            Text(
+                stringResource(R.string.most_seen, s.regionCode ?: s.countryCode, s.count),
+                Modifier.padding(horizontal = 8.dp), style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun StatTile(value: String, label: String, modifier: Modifier = Modifier) {
+    Card(
+        modifier, shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+    ) {
+        Column(Modifier.fillMaxWidth().padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(value, style = MaterialTheme.typography.headlineMedium)
+            Text(label, style = MaterialTheme.typography.labelMedium)
+        }
+    }
+}
+
+@Composable
+private fun AchievementsCard(goals: List<Achievement>) {
+    val context = LocalContext.current
+    val unlocked = goals.count { it.unlocked }
+    ElevatedCard(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                SymbolIcon(R.drawable.ic_medal_outline, null)
+                Text(stringResource(R.string.achievements), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.progress_format, unlocked, goals.size), style = MaterialTheme.typography.titleMedium)
+            }
+            var showAll by rememberSaveable { mutableStateOf(false) }
+            // Collapsed: the next open goal of every kind; expanded: all, finished ones first.
+            val shown = if (showAll) goals.sortedByDescending { it.unlocked }
+            else goals.groupBy { it.kind }.values.mapNotNull { list -> list.firstOrNull { !it.unlocked } ?: list.last() }
+            shown.forEach { g ->
+                val title = context.resources.getQuantityString(g.kind.titleRes(), g.target, g.target)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    SymbolIcon(
+                        if (g.unlocked) R.drawable.ic_check_circle else R.drawable.ic_medal_outline, null,
+                        tint = if (g.unlocked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                    )
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(title, style = MaterialTheme.typography.bodyLarge)
+                        if (!g.unlocked) LinearProgressIndicator(
+                            progress = { g.fraction }, Modifier.fillMaxWidth().height(6.dp), gapSize = 0.dp, drawStopIndicator = {},
+                        )
+                    }
+                    if (!g.unlocked) Text("${g.current}/${g.target}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            TextButton({ showAll = !showAll }, Modifier.fillMaxWidth()) {
+                Text(stringResource(if (showAll) R.string.show_less else R.string.show_all))
+            }
+        }
+    }
+}
+
+private fun AchievementKind.titleRes(): Int = when (this) {
+    AchievementKind.FOUND -> R.plurals.goal_found
+    AchievementKind.COUNTRIES -> R.plurals.goal_countries
+    AchievementKind.COMPLETED_COUNTRIES -> R.plurals.goal_completed_countries
+    AchievementKind.COMPLETED_STATES -> R.plurals.goal_completed_states
+    AchievementKind.BONUS -> R.plurals.goal_bonus
+    AchievementKind.SIGHTINGS -> R.plurals.goal_sightings
 }
