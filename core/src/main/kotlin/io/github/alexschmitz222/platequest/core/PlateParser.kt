@@ -67,10 +67,12 @@ class PlateParser(regions: Collection<Region>) {
         val query = foldName(input)
         if (query.isEmpty()) return ParseResult.NotFound(input)
         val exact = foldedNames.filter { it.second == query }.map { it.first }
-        val hits = exact.ifEmpty {
+        val found = exact.ifEmpty {
             val queryWords = query.split(' ')
             foldedNames.filter { (_, name) -> name.split(' ').toSet().containsAll(queryWords) }.map { it.first }
         }
+        // A current code beats a retired one for the same place.
+        val hits = found.filterNot { it.retired }.ifEmpty { found }
         return when (hits.size) {
             0 -> ParseResult.NotFound(input)
             1 -> ParseResult.Match(hits.single())

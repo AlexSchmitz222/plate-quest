@@ -9,10 +9,12 @@ import kotlin.test.assertTrue
 /** Checks the shipped German pack (built by `tools/packs/build_de.py`) for structural errors. */
 class GermanPackTest {
     private val pack = CountryPack.parse(File("../app/src/main/assets/packs/de.json").readText())
-    private fun codes(length: Int) = pack.regions.count { it.code.length == length }
+    private fun codes(length: Int) = pack.regions.count { !it.retired && it.code.length == length }
 
     @Test fun `has the number of codes the KBA states`() {
-        assertEquals(716, pack.regions.size)
+        assertEquals(716, pack.regions.count { !it.retired })
+        assertEquals(53, pack.regions.count { it.retired })
+        assertEquals(pack.regions.size, pack.regions.map { it.code }.toSet().size)
         assertEquals(Triple(19, 307, 390), Triple(codes(1), codes(2), codes(3)))
     }
 
@@ -34,6 +36,9 @@ class GermanPackTest {
         assertEquals("Miesbach", byCode["MB"]?.name)
         assertEquals("München / Rosenheim", byCode["AIB"]?.name)
         assertEquals("Mühldorf am Inn", byCode["MÜ"]?.name)
+        assertEquals(true, byCode["ALS"]?.retired)
+        assertEquals(false, byCode["L"]?.retired)
+        assertEquals("Hünfeld", byCode["HÜN"]?.name)
     }
 
     @Test fun `parser works on the real pack`() {

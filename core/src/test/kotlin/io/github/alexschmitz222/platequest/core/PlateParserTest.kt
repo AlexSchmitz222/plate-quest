@@ -58,3 +58,19 @@ class PlateParserTest {
     @Test fun `blank`() = assertIs<ParseResult.NotFound>(parser.parse("  "))
     @Test fun `digits only`() = assertIs<ParseResult.NotFound>(parser.parse("123"))
 }
+
+class PlateParserRetiredTest {
+    private val eich = Region("EI", "Eichstätt")
+    private val old = Region("EIH", "Eichstätt", retired = true)
+    private val altena = Region("AL", "Altena", retired = true)
+    private val parser = PlateParser(listOf(eich, old, altena))
+
+    @Test fun `retired code is recognised`() =
+        assertEquals(altena, (parser.parse("AL AB 12") as ParseResult.Match).region)
+
+    @Test fun `retired place name is found`() =
+        assertEquals(altena, (parser.parse("Altena") as ParseResult.Match).region)
+
+    @Test fun `current code beats retired one for the same place name`() =
+        assertEquals(eich, (parser.parse("Eichstätt") as ParseResult.Match).region)
+}

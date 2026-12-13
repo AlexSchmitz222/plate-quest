@@ -2870,6 +2870,324 @@
   {
    "code": "ÜB",
    "name": "Ravensburg / Bodenseekreis / Sigmaringen"
+  },
+  {
+   "code": "AL",
+   "name": "Altena",
+   "retired": true,
+   "successor": "Märkischer Kreis"
+  },
+  {
+   "code": "ALS",
+   "name": "Vogelsbergkreis in Alsfeld Oberhessen",
+   "retired": true,
+   "successor": "Vogelsbergkreis"
+  },
+  {
+   "code": "AR",
+   "name": "Arnsberg",
+   "retired": true,
+   "successor": "Hochsauerlandkreis"
+  },
+  {
+   "code": "ASD",
+   "name": "Aschendorf-Hümmling in Papenburg-Aschendorf",
+   "retired": true,
+   "successor": "Emsland"
+  },
+  {
+   "code": "BEI",
+   "name": "Beilngries",
+   "retired": true,
+   "successor": "Eichstätt"
+  },
+  {
+   "code": "BRI",
+   "name": "Brilon",
+   "retired": true,
+   "successor": "Hochsauerlandkreis"
+  },
+  {
+   "code": "BU",
+   "name": "Burgdorf",
+   "retired": true,
+   "successor": "Region Hannover"
+  },
+  {
+   "code": "BZA",
+   "name": "Bergzabern",
+   "retired": true,
+   "successor": "Südliche Weinstraße"
+  },
+  {
+   "code": "EHI",
+   "name": "Ehingen Donau",
+   "retired": true,
+   "successor": "Alb-Donau-Kreis"
+  },
+  {
+   "code": "EIH",
+   "name": "Eichstätt",
+   "retired": true,
+   "successor": "Eichstätt"
+  },
+  {
+   "code": "ESA",
+   "name": "Eisenach",
+   "retired": true,
+   "successor": "Wartburgkreis"
+  },
+  {
+   "code": "EUT",
+   "name": "Eutin",
+   "retired": true,
+   "successor": "Ostholstein"
+  },
+  {
+   "code": "FAL",
+   "name": "Fallingbostel",
+   "retired": true,
+   "successor": "Heidekreis"
+  },
+  {
+   "code": "FH",
+   "name": "Main-Taunus-Kreis in Frankfurt Main-Höchst",
+   "retired": true,
+   "successor": "Main-Taunus-Kreis"
+  },
+  {
+   "code": "GEM",
+   "name": "Gemünden am Main",
+   "retired": true,
+   "successor": "Main-Spessart"
+  },
+  {
+   "code": "GRS",
+   "name": "Gransee",
+   "retired": true,
+   "successor": "Oberhavel"
+  },
+  {
+   "code": "HUS",
+   "name": "Husum",
+   "retired": true,
+   "successor": "Nordfriesland"
+  },
+  {
+   "code": "HW",
+   "name": "Halle",
+   "retired": true,
+   "successor": "Gütersloh"
+  },
+  {
+   "code": "HÜN",
+   "name": "Hünfeld",
+   "retired": true,
+   "successor": "Fulda"
+  },
+  {
+   "code": "IS",
+   "name": "Iserlohn",
+   "retired": true,
+   "successor": "Märkischer Kreis"
+  },
+  {
+   "code": "JEV",
+   "name": "Friesland in Jever",
+   "retired": true,
+   "successor": "Friesland"
+  },
+  {
+   "code": "KAR",
+   "name": "Main-Spessart in Karlstadt",
+   "retired": true,
+   "successor": "Main-Spessart"
+  },
+  {
+   "code": "LAT",
+   "name": "Vogelsbergkreis in Lauterbach Hessen",
+   "retired": true,
+   "successor": "Vogelsbergkreis"
+  },
+  {
+   "code": "LIN",
+   "name": "Lingen in Lingen (Ems)",
+   "retired": true,
+   "successor": "Emsland"
+  },
+  {
+   "code": "LOH",
+   "name": "Lohr am Main",
+   "retired": true,
+   "successor": "Main-Spessart"
+  },
+  {
+   "code": "LS",
+   "name": "Märkischer Kreis in Lüdenscheid",
+   "retired": true,
+   "successor": "Märkischer Kreis"
+  },
+  {
+   "code": "LÜD",
+   "name": "Lüdenscheid",
+   "retired": true,
+   "successor": "Märkischer Kreis"
+  },
+  {
+   "code": "MAR",
+   "name": "Marktheidenfeld",
+   "retired": true,
+   "successor": "Main-Spessart"
+  },
+  {
+   "code": "MEP",
+   "name": "Meppen",
+   "retired": true,
+   "successor": "Emsland"
+  },
+  {
+   "code": "MES",
+   "name": "Hochsauerlandkreis in Meschede",
+   "retired": true,
+   "successor": "Hochsauerlandkreis"
+  },
+  {
+   "code": "MT",
+   "name": "Montabaur",
+   "retired": true,
+   "successor": "Westerwald"
+  },
+  {
+   "code": "MÜN",
+   "name": "Münsingen Württemberg",
+   "retired": true,
+   "successor": "Reutlingen"
+  },
+  {
+   "code": "NIB",
+   "name": "Südtondern in Niebüll Schleswig",
+   "retired": true,
+   "successor": "Nordfriesland"
+  },
+  {
+   "code": "NRÜ",
+   "name": "Neustadt am Rübenberge",
+   "retired": true,
+   "successor": "Region Hannover"
+  },
+  {
+   "code": "OLD",
+   "name": "Oldenburg/Holstein",
+   "retired": true,
+   "successor": "Ostholstein"
+  },
+  {
+   "code": "OR",
+   "name": "Oranienburg",
+   "retired": true,
+   "successor": "Oberhavel"
+  },
+  {
+   "code": "OTT",
+   "name": "Land Hadeln in Otterndorf",
+   "retired": true,
+   "successor": "Cuxhaven"
+  },
+  {
+   "code": "PER",
+   "name": "Perleberg",
+   "retired": true,
+   "successor": "Prignitz"
+  },
+  {
+   "code": "PK",
+   "name": "Pritzwalk",
+   "retired": true,
+   "successor": "Prignitz"
+  },
+  {
+   "code": "RY",
+   "name": "Rheydt",
+   "retired": true,
+   "successor": "Stadt Mönchengladbach"
+  },
+  {
+   "code": "SF",
+   "name": "Oberallgäu",
+   "retired": true,
+   "successor": "Oberallgäu"
+  },
+  {
+   "code": "SFA",
+   "name": "Soltau-Fallingbostel",
+   "retired": true,
+   "successor": "Heidekreis"
+  },
+  {
+   "code": "SNH",
+   "name": "Sinsheim Elsenz",
+   "retired": true,
+   "successor": "Rhein-Neckar-Kreis"
+  },
+  {
+   "code": "SOL",
+   "name": "Soltau",
+   "retired": true,
+   "successor": "Heidekreis"
+  },
+  {
+   "code": "SPR",
+   "name": "Springe",
+   "retired": true,
+   "successor": "Region Hannover"
+  },
+  {
+   "code": "STH",
+   "name": "Schaumburg-Lippe in Stadthagen",
+   "retired": true,
+   "successor": "Schaumburg"
+  },
+  {
+   "code": "TÖN",
+   "name": "Eiderstedt in Tönning Nordseebad",
+   "retired": true,
+   "successor": "Nordfriesland"
+  },
+  {
+   "code": "VL",
+   "name": "Villingen Schwarzwald",
+   "retired": true,
+   "successor": "Schwarzwald-Baar-Kreis"
+  },
+  {
+   "code": "VOF",
+   "name": "Vilshofen",
+   "retired": true,
+   "successor": "Passau und Deggendorf"
+  },
+  {
+   "code": "WD",
+   "name": "Wiedenbrück",
+   "retired": true,
+   "successor": "Gütersloh"
+  },
+  {
+   "code": "WEB",
+   "name": "Oberwesterwaldkreis in Westerburg Westerwald",
+   "retired": true,
+   "successor": "Westerwald"
+  },
+  {
+   "code": "WEG",
+   "name": "Wegscheid",
+   "retired": true,
+   "successor": "Passau"
+  },
+  {
+   "code": "WEM",
+   "name": "Wesermünde in Bremerhaven",
+   "retired": true,
+   "successor": "Cuxhaven"
   }
  ]
 }

@@ -13,7 +13,8 @@ Status: early development. The platform-independent core (`core/`) and a first a
 
 - Germany: Kraftfahrt-Bundesamt, *Kfz-Kennzeichen und auslaufende Kennzeichen in Deutschland*
   (source: Verkehrsblatt, status 16 April 2026). The KBA permits reproduction and distribution
-  with attribution. Only the currently assignable codes are included, not the expiring ones.
+  with attribution. Current codes count towards progress; expiring codes (still seen on old cars) are
+  recognised and count as a bonus.
 
 ## Development
 

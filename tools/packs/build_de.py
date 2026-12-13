@@ -28,6 +28,8 @@ KBA_URL = ("https://www.kba.de/SharedDocs/Downloads/DE/Presse/"
 UA = {"User-Agent": "plate-data-check/0.1"}
 COLUMNS = ((0, 300, 42.5, 85.0), (300, 600, 311.8, 354.3))  # x range, code x, name x
 CODE_RE = re.compile(r"^[A-ZÄÖÜ]{1,3}$")
+# The leaflet leaves this former district empty; the code stands for Hünfeld (district of Fulda).
+FORMER_FIXES = {"HÜN": "Hünfeld"}
 # Typos in the KBA leaflet (checked against Wikidata labels); applied to (code, name).
 CORRECTIONS = {
     ("PAR", "Kehlheim"): "Kelheim",
@@ -101,6 +103,27 @@ def parse_table(pdf: Path) -> list[tuple[str, str, list[str]]]:
     return result
 
 
+def parse_expiring(pdf: Path) -> list[tuple[str, str, str]]:
+    """Returns (code, former district, successor) of the table "auslaufende Kennzeichen"."""
+    all_words = [w for w in words(pdf) if w[0] in (12, 13) and not re.fullmatch(r"\d+", w[3])]
+    result = []
+    for page in (12, 13):
+        col = [(y, x, t) for p, x, y, t in all_words if p == page and y > (200 if page == 12 else 90)]
+        codes = sorted((y, t) for y, x, t in col if abs(x - 43) < 4 and CODE_RE.match(t))
+        owned: dict[float, list[tuple[int, float, str]]] = {y: [] for y, _ in codes}
+        for y, x, t in col:
+            owners = [cy for cy, _ in codes if cy <= y + 5]
+            if x > 100 and owners:
+                owned[owners[-1]].append((round((y - owners[-1]) / 14), x, t))
+        for y, code in codes:
+            parts = sorted(owned[y])
+            former = " ".join(t for _, x, t in parts if x < 350)
+            successor = " ".join(t for _, x, t in parts if x >= 350)
+            former = re.sub(r"-\s+(?=[A-ZÄÖÜ])", "-", re.sub(r"-\s+(?=[a-zäöü])", "", former))
+            result.append((code, FORMER_FIXES.get(code, former), successor))
+    return result
+
+
 def wikidata_codes() -> set[str]:
     query = "SELECT DISTINCT ?code WHERE { ?i wdt:P395 ?code ; wdt:P17 wd:Q183 . }"
     url = "https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"query": query})
@@ -132,6 +155,7 @@ def main() -> int:
             with urllib.request.urlopen(request, timeout=120) as response:
                 pdf.write_bytes(response.read())
         entries = parse_table(pdf)
+        expiring = parse_expiring(pdf)
         stand = issued(pdf)
 
     codes = [c for c, _, _ in entries]
@@ -141,6 +165,12 @@ def main() -> int:
     empty = [c for c, n, _ in entries if not n]
     if empty:
         problems.append("codes without a name: " + ", ".join(empty))
+    # HZ and L are current and expiring at once (leaflet footnotes a and b): keep the current entry.
+    shadowed = [c for c, _, _ in expiring if c in codes]
+    expiring = [e for e in expiring if e[0] not in codes]
+    if any(not name for _, name, _ in expiring):
+        problems.append("expiring codes without a name: " + ", ".join(c for c, n, _ in expiring if not n))
+    print(f"expiring: {len(expiring)} codes, skipped as also current: {' '.join(shadowed)}", file=sys.stderr)
     by_len = {n: sum(len(c) == n for c in codes) for n in (1, 2, 3)}
     print(f"KBA leaflet of {stand}: {len(codes)} codes {by_len}", file=sys.stderr)
 
@@ -158,7 +188,8 @@ def main() -> int:
         "source": (f"Kraftfahrt-Bundesamt, Kfz-Kennzeichen und auslaufende Kennzeichen in Deutschland, "
                    f"Stand {stand} (source: Verkehrsblatt), reproduced with attribution"),
         "license": "CC-BY-NC-4.0 (KBA permits reproduction with attribution)",
-        "regions": [{"code": c, "name": n} for c, n, _ in sorted(entries)],
+        "regions": [{"code": c, "name": n} for c, n, _ in sorted(entries)]
+        + [{"code": c, "name": n, "retired": True, "successor": succ} for c, n, succ in sorted(expiring)],
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(pack, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

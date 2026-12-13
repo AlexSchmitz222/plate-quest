@@ -57,3 +57,19 @@ class AtlasTest {
         assertTrue(c.isFound("DE", "MB"))
     }
 }
+
+class AtlasRetiredTest {
+    private val m = Region("M", "München")
+    private val al = Region("AL", "Altena", retired = true)
+    private val de = Country("DE", "Germany", listOf(m, al))
+
+    @Test fun `retired codes are bonus, not part of the total`() {
+        val atlas = Atlas().mark(de, al, 1)
+        assertEquals(Progress(0, 1, 1), atlas.progress(de))
+        assertEquals(Progress(1, 1, 1), atlas.mark(de, m, 2).progress(de))
+    }
+
+    @Test fun `retired codes are never missing`() = assertEquals(listOf(m), Atlas().missing(de))
+
+    @Test fun `complete ignores the bonus`() = assertTrue(Atlas().mark(de, m, 1).progress(de).complete)
+}

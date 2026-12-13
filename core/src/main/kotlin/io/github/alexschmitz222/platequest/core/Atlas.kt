@@ -4,8 +4,11 @@ package io.github.alexschmitz222.platequest.core
 /** One spotted origin. [regionCode] is `null` for a country without regions. */
 data class Sighting(val countryCode: String, val regionCode: String?, val firstSeenMillis: Long, val count: Int = 1)
 
-/** Collected versus collectable within one country. */
-data class Progress(val found: Int, val total: Int) {
+/**
+ * Collected versus collectable within one country. [bonus] counts found retired codes, which
+ * are not part of [total].
+ */
+data class Progress(val found: Int, val total: Int, val bonus: Int = 0) {
     val fraction: Double get() = if (total == 0) 0.0 else found.toDouble() / total
     val complete: Boolean get() = total > 0 && found == total
 }
@@ -36,11 +39,17 @@ class Atlas private constructor(private val sightings: Map<Pair<String, String?>
 
     fun progress(country: Country): Progress {
         if (!country.hasRegions) return Progress(if (isFound(country.code, null)) 1 else 0, 1)
-        return Progress(country.regions.count { isFound(country.code, it.code) }, country.regions.size)
+        val (retired, active) = country.regions.partition { it.retired }
+        return Progress(
+            active.count { isFound(country.code, it.code) },
+            active.size,
+            retired.count { isFound(country.code, it.code) },
+        )
     }
 
-    /** Regions of [country] not found yet, in pack order. */
-    fun missing(country: Country): List<Region> = country.regions.filterNot { isFound(country.code, it.code) }
+    /** Current regions of [country] not found yet, in pack order. Retired codes are never "missing". */
+    fun missing(country: Country): List<Region> =
+        country.regions.filterNot { it.retired || isFound(country.code, it.code) }
 
     private fun add(countryCode: String, regionCode: String?, nowMillis: Long): Atlas {
         val key = countryCode to regionCode

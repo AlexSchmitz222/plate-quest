@@ -26,6 +26,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `tools/packs/build_de.py`, which also cross-checks the codes against Wikidata and corrects
   three typos of the source (Kelheim, Rastatt, Bad Windsheim).
 
+- Retired ("auslaufende") plate codes: `Region.retired`. They are recognised and can be
+  collected, but count as a bonus, not towards a country's progress. The German pack now
+  contains the 53 expiring codes of the KBA leaflet.
+
 ### Changed
 
 - Licence changed from GPL-2.0-or-later to PolyForm Noncommercial 1.0.0 for the code and
