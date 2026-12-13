@@ -114,8 +114,56 @@ def state_names(pack: dict, region: dict) -> list[str]:
     return [pack.get("states", {}).get(k, k) for k in keys]
 
 
+def set_source(pack: dict, id: str, name: str, license: str, covers: str, url: str | None = None,
+               version: str | None = None, default: bool = False) -> None:
+    """Adds a source to the pack's list, or replaces the one with the same id.
+
+    Every datum has to be traceable: regions without a "src" list come from the "default" sources,
+    all others name theirs with `tag`. The app shows the list under Settings, Licences.
+    """
+    entry = {k: v for k, v in dict(id=id, name=name, license=license, covers=covers, url=url, version=version).items() if v}
+    sources = pack.setdefault("sources", [])
+    for i, old in enumerate(sources):
+        if old["id"] == id:
+            sources[i] = entry
+            break
+    else:
+        sources.append(entry)
+    defaults = pack.setdefault("defaultSources", [])
+    if default and id not in defaults:
+        defaults.append(id)
+
+
+def tag(region: dict, *ids: str) -> None:
+    """Says which sources an entry comes from (stored only if that differs from the pack's defaults)."""
+    region["src"] = list(ids)
+
+
+PACK_KEYS = ("code", "language", "name", "license", "sources", "defaultSources", "plate", "states", "regions")
+
+
+def normalise_sources(pack: dict) -> None:
+    pack.pop("source", None)
+    unknown = {i for r in pack["regions"] for i in r.get("src", [])} | set(pack.get("defaultSources", []))
+    unknown -= {s["id"] for s in pack.get("sources", [])}
+    assert not unknown, f"unknown sources: {sorted(unknown)}"
+    defaults = pack.get("defaultSources", [])
+    for r in pack["regions"]:
+        if r.get("src") == defaults or not r.get("src"):
+            r.pop("src", None)
+    if not pack.get("sources"):
+        assert not pack["regions"], "a pack with regions needs sources"
+        pack.pop("sources", None)
+        pack.pop("defaultSources", None)
+    elif pack.get("defaultSources") == [pack["sources"][0]["id"]]:
+        pack.pop("defaultSources")
+    for key in [k for k in PACK_KEYS if k in pack]:
+        pack[key] = pack.pop(key)
+
+
 def dump_pack(path: Path, pack: dict) -> None:
     keyify_states(pack)
+    normalise_sources(pack)
     path.write_text(json.dumps(pack, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 

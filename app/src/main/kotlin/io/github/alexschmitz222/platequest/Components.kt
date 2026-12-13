@@ -168,6 +168,13 @@ fun RegionSheet(vm: AtlasViewModel, country: Country, region: Region, onClose: (
                 AssistChip(onClick = {}, label = { Text(it) }, leadingIcon = { SymbolIcon(R.drawable.ic_map_marker_outline, null, size = 18.dp) })
             }
             OriginText(region)
+            val sources = country.sourcesOf(region)
+            if (sources.isNotEmpty()) {
+                Text(
+                    stringResource(R.string.region_sources, sources.joinToString(" · ") { it.shortName }),
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             if (found) {
                 vm.atlas.sighting(country.code, region.code)?.let { SightingDetails(it, vm.rememberLocation, vm.onlineMaps, region.code,
                     onNote = { note -> vm.setNote(country, region, note) },

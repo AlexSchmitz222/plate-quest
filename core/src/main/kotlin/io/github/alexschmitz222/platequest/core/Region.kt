@@ -10,7 +10,8 @@ package io.github.alexschmitz222.platequest.core
  * [states] are the federal states or regions the code's districts lie in: usually one, none if the
  * country has no such level, several for a code shared across a border (`BK`: Baden-Württemberg
  * and Sachsen-Anhalt). [origin] is the town the code was first issued for, as in `KÖT` = Köthen in
- * the district Anhalt-Bitterfeld. Both are optional.
+ * the district Anhalt-Bitterfeld. Both are optional. [sources] are the ids of the pack's sources the
+ * entry comes from (see [Source]).
  */
 data class Region(
     val code: String,
@@ -19,6 +20,7 @@ data class Region(
     val special: Boolean = false,
     val states: List<String> = emptyList(),
     val origin: String? = null,
+    val sources: List<String> = emptyList(),
 ) {
     /** A region with at most one state, the usual case. */
     constructor(code: String, name: String, retired: Boolean = false, special: Boolean = false, state: String?, origin: String? = null) :

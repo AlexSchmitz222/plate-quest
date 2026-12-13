@@ -77,11 +77,13 @@ def main() -> int:
     pack = {
         "code": "AT",
         "language": "de", "name": "Österreich",
-        "source": "oesterreich.gv.at, Abkürzungen auf österreichischen Kennzeichentafeln (Bundeskanzleramt), "
-                  "CC BY 4.0",
-        "license": "CC-BY-SA-4.0 (source: CC BY 4.0, attribution required)",
+        "license": "CC-BY-SA-4.0",
         "regions": sorted(regions, key=lambda r: r["code"]),
     }
+    common.set_source(
+        pack, "oesterreich", "oesterreich.gv.at: Abkürzungen auf österreichischen Kennzeichentafeln (Bundeskanzleramt)",
+        "CC BY 4.0", "Plate codes and district names (one page per state)", PAGE.format(next(iter(STATES))),
+        default=True)
     return common.write_pack(args.out, pack, problems)
 
 

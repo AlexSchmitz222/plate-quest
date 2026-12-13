@@ -2,8 +2,16 @@
  "code": "FR",
  "language": "fr",
  "name": "France",
- "source": "INSEE, Code officiel géographique, Millésime 2026 : Liste des départements au 01/01/2026, Licence Ouverte 2.0 (Etalab)",
- "license": "CC-BY-SA-4.0 (source: Licence Ouverte 2.0, attribution required)",
+ "license": "CC-BY-SA-4.0",
+ "sources": [
+  {
+   "id": "insee",
+   "name": "INSEE: Code officiel géographique, Millésime 2026 : Liste des départements au 01/01/2026",
+   "license": "Licence Ouverte 2.0 (Etalab)",
+   "covers": "Département codes (the plate codes) and names",
+   "url": "https://www.data.gouv.fr/api/1/datasets/58c984b088ee386cdb1261f3/"
+  }
+ ],
  "plate": {
   "background": "#FFFFFF",
   "ink": "#1B1B1B",

@@ -219,8 +219,17 @@ def main() -> int:
             stats["origin"] += 1
         else:
             unconfirmed.append((code, reference[code]))
-    pack["source"] = (pack["source"].split(" | ")[0] + " | State and origin towns: © BKG (VG250-EW) dl-de/by-2-0, "
-                      "origin checked against the BMVI leaflet Kleines Verkehrs-ABC (2017)")
+    common.set_source(
+        pack, "bkg", "BKG: Verwaltungsgebiete 1:250 000 mit Einwohnerzahlen (VG250-EW)", "dl-de/by-2-0",
+        "States of the districts and the municipalities that origin towns are taken from",
+        "https://sgx.geodatenzentrum.de/wfs_vg250-ew", default=True)
+    common.set_source(
+        pack, "bmvi", "Bundesministerium für Verkehr (BMVI): Kleines Verkehrs-ABC (2017)",
+        "Facts only, checked against the open data above; no text copied",
+        "Origin of the codes (which town a code was first issued for)", LEAFLET, "2017")
+    for r in pack["regions"]:
+        if r.get("originId") and not r.get("special") and not r.get("retired"):
+            common.tag(r, *pack["defaultSources"], "bmvi")
     print(dict(stats), file=sys.stderr)
     print(f"leaflet origin not found among open data ({len(unconfirmed)}): "
           + "; ".join(f"{c}={o}" for c, o in unconfirmed), file=sys.stderr)

@@ -188,12 +188,14 @@ def main() -> int:
     pack = {
         "code": "DE",
         "language": "de", "name": "Deutschland",
-        "source": (f"Kraftfahrt-Bundesamt, Kfz-Kennzeichen und auslaufende Kennzeichen in Deutschland, "
-                   f"Stand {stand} (source: Verkehrsblatt), reproduced with attribution"),
-        "license": "CC-BY-SA-4.0 (KBA permits reproduction with attribution)",
+        "license": "CC-BY-SA-4.0",
         "regions": [{"code": c, "name": n} for c, n, _ in sorted(entries)]
         + [{"code": c, "name": n, "retired": True, "successor": succ} for c, n, succ in sorted(expiring)],
     }
+    common.set_source(
+        pack, "kba", "Kraftfahrt-Bundesamt: Kfz-Kennzeichen und auslaufende Kennzeichen in Deutschland (Verkehrsblatt)",
+        "KBA permits reproduction and distribution with attribution", "Plate codes, district names and retired codes",
+        KBA_URL, f"Stand {stand}", default=True)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     common.dump_pack(args.out, pack)
     print(f"written {args.out}", file=sys.stderr)

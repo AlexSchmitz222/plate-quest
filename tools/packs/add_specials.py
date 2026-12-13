@@ -33,14 +33,21 @@ import common  # noqa: E402
 
 DE_URL = "https://www.gesetze-im-internet.de/fzv_2023/anlage_2.html"
 DIPLOMATS_URL = "https://berlinonline.github.io/berlin-legacy-datasets/data/kfz-kennz-diplomat.csv"
-DIPLOMATS_NOTE = ("Diplomatic codes: Senatsverwaltung für Wirtschaft Berlin, Liste der Diplomaten-Kennzeichen "
-                  "in Deutschland (status 2012), CC BY")
+DIPLOMATS_SOURCE = dict(
+    id="berlin-diplomats", name="Senatsverwaltung für Wirtschaft Berlin: Liste der Diplomaten-Kennzeichen in Deutschland",
+    license="CC BY", covers="Diplomatic codes 0-<code> and the countries they stand for", url=DIPLOMATS_URL, version="status 2012")
+LEADERS_SOURCE = dict(
+    id="maintainer", name="Maintainer's knowledge from a previous plate collecting app",
+    license="Facts only; not independently verified", covers="0-1 to 0-4 (federal president, chancellor, foreign minister, first state secretary)")
 AT_URL = "https://www.oesterreich.gv.at/de/themen/mobilitaet/kfz/5/1/Seite.061411"
 
 SPECIALS = {
     "de": {
         "url": DE_URL,
-        "note": "Special plates: FZV Anlage 2 (BGBl. 2023 I Nr. 199), official work, § 5 UrhG",
+        "source": dict(
+            id="fzv", name="Fahrzeug-Zulassungsverordnung (FZV), Anlage 2 (BGBl. 2023 I Nr. 199)",
+            license="Official work, no copyright (§ 5 UrhG)", covers="Special plates (federal bodies, police, army, NATO, THW, state governments)",
+            url=DE_URL),
         "regions": [
             ("BD", "Bundesorgane (Bundestag, Bundesrat, Bundesregierung, Ministerien, Zoll u. a.)"),
             ("BD 4", "Bundesorgane (Zulassungsbehörde Karlsruhe)"),
@@ -70,7 +77,9 @@ SPECIALS = {
     },
     "at": {
         "url": AT_URL,
-        "note": "Special plates: oesterreich.gv.at, Sonderkennzeichen (§ 26 KDV), CC BY 4.0",
+        "source": dict(
+            id="oesterreich-special", name="oesterreich.gv.at: Sonderkennzeichen (§ 26 KDV)", license="CC BY 4.0",
+            covers="Special plates (federal bodies, army, police, diplomats)", url=AT_URL),
         "regions": [
             ("A", "Bundesorgane (Bundespräsident, Nationalrat, Bundesregierung u. a.)"),
             ("N", "Niederösterreich: Landesorgane"),
@@ -163,8 +172,17 @@ def main() -> int:
                 problems.append("de: diplomat list looks incomplete")
             clash = {c for c, _ in extra} & set(codes) | ({c for c, _ in extra} & regular)
             problems += [f"de: {c} duplicated" for c in sorted(clash)]
+        leaders = {c for c, _ in STATE_LEADERS} if country == "de" else set()
+        diplomat_codes = {c for c, _ in extra} - leaders
         pack["regions"] = regions + [{"code": c, "name": n, "special": True, "state": state_of(c, n)}
                                      for c, n in spec["regions"] + extra]
+        for r in pack["regions"]:
+            if r["code"] in leaders:
+                common.tag(r, "maintainer")
+            elif r["code"] in diplomat_codes:
+                common.tag(r, "berlin-diplomats")
+            elif r.get("special"):
+                common.tag(r, spec["source"]["id"])
         common.keyify_states(pack)
         # English is the fallback of every language: it has to name every special plate and its state (by key)
         en = json.loads((common.I18N / "en.json").read_text(encoding="utf-8"))["countries"].get(country.upper(), {})
@@ -174,12 +192,10 @@ def main() -> int:
         for state in {s for r in pack["regions"] if r.get("special") for s in (r.get("states") or [r.get("state")]) if s}:
             if state not in en.get("states", {}):
                 problems.append(f"{country}: no English name for the state key {state} in assets/i18n/en.json")
-        note = spec["note"] + (f" | {DIPLOMATS_NOTE}" if country == "de" else "")
-        pack["source"] = re.sub(r" \| Diplomatic codes:[^|]*?(?= \||$)", "", pack["source"])
-        if " | Special plates:" in pack["source"]:  # keep what other scripts appended after it
-            pack["source"] = re.sub(r" \| Special plates:[^|]*?(?= \||$)", lambda _: f" | {note}", pack["source"])
-        else:
-            pack["source"] = f"{pack['source']} | {note}"
+        common.set_source(pack, **spec["source"])
+        if country == "de":
+            common.set_source(pack, **DIPLOMATS_SOURCE)
+            common.set_source(pack, **LEADERS_SOURCE)
         common.dump_pack(path, pack)
         print(f"{country}: {len(spec['regions'])} special plates", file=sys.stderr)
     for p in problems:

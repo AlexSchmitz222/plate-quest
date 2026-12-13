@@ -19,8 +19,7 @@ def main() -> int:
     for code, (language, name) in COUNTRIES.items():
         pack = {
             "code": code.upper(), "language": language, "name": name,
-            "source": "Collected as a whole: plates of this country carry no regional code",
-            "license": "CC-BY-SA-4.0",
+            "license": "CC-BY-SA-4.0",  # no external data: the plates carry no regional code
             "regions": [],
         }
         common.write_pack(common.pack_path(code), pack, [])

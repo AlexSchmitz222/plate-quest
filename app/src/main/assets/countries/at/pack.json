@@ -2,8 +2,23 @@
  "code": "AT",
  "language": "de",
  "name": "Österreich",
- "source": "oesterreich.gv.at, Abkürzungen auf österreichischen Kennzeichentafeln (Bundeskanzleramt), CC BY 4.0 | Special plates: oesterreich.gv.at, Sonderkennzeichen (§ 26 KDV), CC BY 4.0",
- "license": "CC-BY-SA-4.0 (source: CC BY 4.0, attribution required)",
+ "license": "CC-BY-SA-4.0",
+ "sources": [
+  {
+   "id": "oesterreich",
+   "name": "oesterreich.gv.at: Abkürzungen auf österreichischen Kennzeichentafeln (Bundeskanzleramt)",
+   "license": "CC BY 4.0",
+   "covers": "Plate codes and district names (one page per state)",
+   "url": "https://www.oesterreich.gv.at/themen/mobilitaet/kfz/5/1/Seite.061411.html"
+  },
+  {
+   "id": "oesterreich-special",
+   "name": "oesterreich.gv.at: Sonderkennzeichen (§ 26 KDV)",
+   "license": "CC BY 4.0",
+   "covers": "Special plates (federal bodies, army, police, diplomats)",
+   "url": "https://www.oesterreich.gv.at/de/themen/mobilitaet/kfz/5/1/Seite.061411"
+  }
+ ],
  "plate": {
   "background": "#FFFFFF",
   "ink": "#1B1B1B",
@@ -528,97 +543,145 @@
    "code": "A",
    "name": "Bundesorgane (Bundespräsident, Nationalrat, Bundesregierung u. a.)",
    "special": true,
-   "state": "nationwide"
+   "state": "nationwide",
+   "src": [
+    "oesterreich-special"
+   ]
   },
   {
    "code": "N",
    "name": "Niederösterreich: Landesorgane",
    "special": true,
-   "state": "niederoesterreich"
+   "state": "niederoesterreich",
+   "src": [
+    "oesterreich-special"
+   ]
   },
   {
    "code": "O",
    "name": "Oberösterreich: Landesorgane",
    "special": true,
-   "state": "oberoesterreich"
+   "state": "oberoesterreich",
+   "src": [
+    "oesterreich-special"
+   ]
   },
   {
    "code": "ST",
    "name": "Steiermark: Landesorgane",
    "special": true,
-   "state": "steiermark"
+   "state": "steiermark",
+   "src": [
+    "oesterreich-special"
+   ]
   },
   {
    "code": "V",
    "name": "Vorarlberg: Landesorgane",
    "special": true,
-   "state": "vorarlberg"
+   "state": "vorarlberg",
+   "src": [
+    "oesterreich-special"
+   ]
   },
   {
    "code": "BD",
    "name": "Bundesbusdienst",
    "special": true,
-   "state": "nationwide"
+   "state": "nationwide",
+   "src": [
+    "oesterreich-special"
+   ]
   },
   {
    "code": "BH",
    "name": "Bundesheer",
    "special": true,
-   "state": "nationwide"
+   "state": "nationwide",
+   "src": [
+    "oesterreich-special"
+   ]
   },
   {
    "code": "BP",
    "name": "Bundespolizei",
    "special": true,
-   "state": "nationwide"
+   "state": "nationwide",
+   "src": [
+    "oesterreich-special"
+   ]
   },
   {
    "code": "FV",
    "name": "Finanzverwaltung",
    "special": true,
-   "state": "nationwide"
+   "state": "nationwide",
+   "src": [
+    "oesterreich-special"
+   ]
   },
   {
    "code": "FW",
    "name": "Feuerwehr",
    "special": true,
-   "state": "nationwide"
+   "state": "nationwide",
+   "src": [
+    "oesterreich-special"
+   ]
   },
   {
    "code": "JW",
    "name": "Justizwache",
    "special": true,
-   "state": "nationwide"
+   "state": "nationwide",
+   "src": [
+    "oesterreich-special"
+   ]
   },
   {
    "code": "PT",
    "name": "Post",
    "special": true,
-   "state": "nationwide"
+   "state": "nationwide",
+   "src": [
+    "oesterreich-special"
+   ]
   },
   {
    "code": "CD",
    "name": "Diplomatisches Korps und internationale Organisationen",
    "special": true,
-   "state": "nationwide"
+   "state": "nationwide",
+   "src": [
+    "oesterreich-special"
+   ]
   },
   {
    "code": "CC",
    "name": "Konsularkorps (Berufskonsuln)",
    "special": true,
-   "state": "nationwide"
+   "state": "nationwide",
+   "src": [
+    "oesterreich-special"
+   ]
   },
   {
    "code": "WD",
    "name": "Diplomaten in Wien",
    "special": true,
-   "state": "wien"
+   "state": "wien",
+   "src": [
+    "oesterreich-special"
+   ]
   },
   {
    "code": "WK",
    "name": "Konsularkorps in Wien",
    "special": true,
-   "state": "wien"
+   "state": "wien",
+   "src": [
+    "oesterreich-special"
+   ]
   }
  ]
 }

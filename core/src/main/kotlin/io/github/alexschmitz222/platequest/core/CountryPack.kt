@@ -18,7 +18,7 @@ data class CountryPack(
     val code: String,
     val language: String,
     val name: String,
-    val source: String,
+    val sources: List<Source>,
     val license: String,
     val regions: List<Region>,
     val plate: PlateSample? = null,
@@ -48,7 +48,7 @@ data class CountryPack(
                 states = r.states.map { key -> states.firstNotNullOfOrNull { it[key] } ?: stateNames[key] ?: key },
             )
         }
-        return Country(code, first { it.name } ?: name, translated, first { it.description }, plate)
+        return Country(code, first { it.name } ?: name, translated, first { it.description }, plate, sources)
     }
 
     companion object {
@@ -61,22 +61,37 @@ data class CountryPack(
                     ?: listOfNotNull(r["state"] as? String)
                 return list.filter { it.isNotBlank() }.distinct()
             }
+            fun strings(value: Any?, what: String) = (value as? List<*> ?: emptyList<Any?>())
+                .map { it as? String ?: throw JsonException("invalid $what") }
+            val sources = (root["sources"] as? List<*> ?: emptyList<Any?>()).map {
+                val m = it as? Map<*, *> ?: throw JsonException("source must be an object")
+                Source(
+                    string(m, "id"), string(m, "name"), string(m, "license"), string(m, "covers"),
+                    (m["url"] as? String)?.takeIf { u -> u.isNotBlank() }, (m["version"] as? String)?.takeIf { v -> v.isNotBlank() },
+                )
+            }
+            if (sources.map { it.id }.toSet().size != sources.size) throw JsonException("duplicate source ids")
+            val defaultSources = strings(root["defaultSources"], "defaultSources").ifEmpty { listOfNotNull(sources.firstOrNull()?.id) }
             val regions = (root["regions"] as? List<*> ?: emptyList<Any?>()).map {
                 val r = it as? Map<*, *> ?: throw JsonException("region must be an object")
                 Region(
                     string(r, "code"), string(r, "name"), r["retired"] == true, r["special"] == true,
                     states(r),
                     (r["origin"] as? String)?.takeIf { it.isNotBlank() },
+                    if (r["src"] == null) defaultSources else strings(r["src"], "src"),
                 )
             }
             val stateNames = (root["states"] as? Map<*, *>).orEmpty().entries
                 .associate { (k, v) -> k as String to (v as? String ?: throw JsonException("invalid state name")) }
             val unknown = regions.flatMap { it.states }.toSet() - stateNames.keys
             if (unknown.isNotEmpty()) throw JsonException("states without a name: ${unknown.joinToString()}")
+            val unknownSources = (regions.flatMap { it.sources } + defaultSources).toSet() - sources.map { it.id }.toSet()
+            if (unknownSources.isNotEmpty()) throw JsonException("unknown sources: ${unknownSources.joinToString()}")
+            if (sources.isEmpty() && regions.isNotEmpty()) throw JsonException("a pack with regions needs sources")
             val dup = regions.groupBy { it.code }.filterValues { it.size > 1 }.keys
             if (dup.isNotEmpty()) throw JsonException("duplicate region codes: ${dup.joinToString()}")
             return CountryPack(
-                string(root, "code"), string(root, "language"), string(root, "name"), string(root, "source"),
+                string(root, "code"), string(root, "language"), string(root, "name"), sources,
                 string(root, "license"), regions, (root["plate"] as? Map<*, *>)?.let(::plate), stateNames,
             )
         }

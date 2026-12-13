@@ -15,10 +15,14 @@ translated on purpose, unlike the extensions). Application ID
   Licence Ouverte, and official works that allow reproduction with attribution. Not allowed:
   sources with a non-commercial or no-derivatives clause, and ODbL (OpenStreetMap) because its
   share-alike is not compatible with CC BY-SA.
-- Provenance: every piece of data must be traceable. The pack states its sources (`source`,
-  `license`); data taken from a different source than the rest of the pack (special plates,
-  diplomats, origin towns, geometry) is named separately, and the app shows all of it under
-  Settings, Licences. Never add data without recording where it comes from.
+- Provenance: every piece of data must be traceable. A pack has a `sources` list (`id`, `name`,
+  `license`, `covers`, optional `url`, `version`) and `defaultSources`; a region without `src`
+  comes from the default sources, every other one lists its source ids in `src` (special plates,
+  diplomats, origin towns from another source, geometry notes stay in `geo.json`'s
+  `attribution`). Build scripts use `common.set_source` and `common.tag`; `dump_pack` drops a `src`
+  that equals the defaults. The app shows the list under Settings, Licences and a region's sources
+  in its detail sheet. Never add data without recording where it comes from; facts that cannot be
+  verified are recorded as such (source `maintainer`).
 - Offline by default, no analytics, no cloud backup (JSON export only). The INTERNET permission
   exists only for the optional online map of saved places (OpenStreetMap tiles, off by default,
   decided 2026-12-13); nothing else may use it.

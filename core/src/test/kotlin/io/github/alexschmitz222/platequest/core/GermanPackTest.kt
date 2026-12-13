@@ -29,8 +29,8 @@ class GermanPackTest {
     }
 
     @Test fun `source and licence are stated`() {
-        assertTrue("Kraftfahrt-Bundesamt" in pack.source)
-        assertTrue(pack.license.startsWith("CC-BY-SA-4.0"))
+        assertTrue(pack.sources.any { "Kraftfahrt-Bundesamt" in it.name })
+        assertEquals("CC-BY-SA-4.0", pack.license)
     }
 
     @Test fun `known codes`() {
@@ -110,5 +110,14 @@ class GermanPackTest {
         // The result carries the name of the app language, the German input still works.
         assertEquals(en.name, match.region.name)
         assertEquals("Y", (parser.parse("Bundeswehr") as ParseResult.Match).region.code)
+    }
+
+    @Test fun `special plates name the source they come from`() {
+        fun of(code: String) = german.regions.first { it.code == code }.sources
+        assertEquals(listOf("fzv"), of("Y"))
+        assertEquals(listOf("berlin-diplomats"), of("0-17"))
+        assertEquals(listOf("maintainer"), of("0-1"))
+        assertEquals(listOf("kba"), german.regions.first { it.retired }.sources)
+        assertTrue("bmvi" in of("MB") || "bkg" in of("MB"))
     }
 }

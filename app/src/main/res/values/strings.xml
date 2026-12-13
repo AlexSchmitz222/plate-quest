@@ -51,6 +51,9 @@
     <string name="dynamic_unsupported">Needs Android 12 or newer</string>
     <string name="data">Data</string>
     <string name="import_export">Import &amp; export</string>
+    <string name="region_sources">Source: %1$s</string>
+    <string name="no_external_data">No external data: plates of this country carry no regional code.</string>
+    <string name="source_covers">Used for: %1$s</string>
     <string name="licences">Licences</string>
     <string name="version">Version %1$s</string>
     <string name="export_title">Export</string>

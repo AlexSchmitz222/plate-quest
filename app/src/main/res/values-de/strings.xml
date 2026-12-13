@@ -51,6 +51,9 @@
     <string name="dynamic_unsupported">Ab Android 12</string>
     <string name="data">Daten</string>
     <string name="import_export">Import &amp; Export</string>
+    <string name="region_sources">Quelle: %1$s</string>
+    <string name="no_external_data">Keine externen Daten: Kennzeichen dieses Landes tragen keine Region.</string>
+    <string name="source_covers">Verwendet für: %1$s</string>
     <string name="licences">Lizenzen</string>
     <string name="version">Version %1$s</string>
     <string name="export_title">Export</string>

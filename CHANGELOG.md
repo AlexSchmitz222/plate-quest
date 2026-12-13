@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Every country pack lists its sources (name, licence, what was taken, version, link) and every
+  entry says which of them it comes from. The licence page shows the list per country and the
+  detail sheet of a code shows its sources.
+
 ### Changed
 
 - Data, texts and logo are now licensed under CC BY-SA 4.0 instead of CC BY-NC 4.0, so that

@@ -252,8 +252,23 @@ fun LicencesPage(vm: AtlasViewModel, onBack: () -> Unit) {
                 ElevatedCard(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large) {
                     Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(flag(pack.code) + "  " + country.name, style = MaterialTheme.typography.titleMedium)
-                        Text(pack.source, style = MaterialTheme.typography.bodyMedium)
-                        Text(pack.license, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        if (pack.sources.isEmpty()) {
+                            Text(stringResource(R.string.no_external_data), style = MaterialTheme.typography.bodyMedium)
+                        }
+                        pack.sources.forEach { source ->
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(source.name, style = MaterialTheme.typography.bodyMedium)
+                                Text(
+                                    stringResource(R.string.source_covers, source.covers),
+                                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                Text(
+                                    listOfNotNull(source.license, source.version, source.url).joinToString(" · "),
+                                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                        Text(pack.license, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         vm.geo(country)?.let { Text(it.attribution, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     }
                 }

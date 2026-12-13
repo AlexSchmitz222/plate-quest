@@ -13,7 +13,10 @@ class PacksTest {
 
     @Test fun `every pack states source and licence and has unique codes`() {
         for ((name, pack) in packs) {
-            assertTrue(pack.source.isNotBlank() && pack.license.startsWith("CC-BY-SA-4.0"), name)
+            assertTrue(pack.sources.isNotEmpty() && pack.license == "CC-BY-SA-4.0", name)
+            assertTrue(pack.sources.all { it.name.isNotBlank() && it.license.isNotBlank() && it.covers.isNotBlank() }, name)
+            // Every entry traces back to at least one source.
+            assertTrue(pack.regions.all { it.sources.isNotEmpty() }, name)
             assertEquals(pack.regions.size, pack.regions.map { it.code }.toSet().size, name)
             assertTrue(pack.regions.none { it.name.isBlank() }, name)
         }

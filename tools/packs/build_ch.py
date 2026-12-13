@@ -39,11 +39,13 @@ def main() -> int:
     pack = {
         "code": "CH",
         "language": "de", "name": "Schweiz",
-        "source": f"Bundesamt für Statistik (BFS), Amtliches Gemeindeverzeichnis der Schweiz, Stand "
-                  f"{args.date}; the canton abbreviations are the plate codes",
-        "license": "CC-BY-SA-4.0 (source: open government data, attribution required)",
+        "license": "CC-BY-SA-4.0",
         "regions": sorted(regions, key=lambda r: r["code"]),
     }
+    common.set_source(
+        pack, "bfs", "Bundesamt für Statistik (BFS): Amtliches Gemeindeverzeichnis der Schweiz",
+        "Open government data, attribution required", "Canton names; the canton abbreviations are the plate codes",
+        "https://www.agvchapp.bfs.admin.ch", f"Stand {args.date}", default=True)
     return common.write_pack(args.out, pack, problems)
 
 

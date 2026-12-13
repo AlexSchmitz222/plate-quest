@@ -12,6 +12,10 @@ data class Country(
     val regions: List<Region>,
     val description: String? = null,
     val plate: PlateSample? = null,
+    val sources: List<Source> = emptyList(),
 ) {
     val hasRegions: Boolean get() = regions.isNotEmpty()
+
+    /** The sources an entry names, in the order of the country's list. */
+    fun sourcesOf(region: Region): List<Source> = sources.filter { it.id in region.sources }
 }

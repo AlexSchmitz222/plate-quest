@@ -2,8 +2,17 @@
  "code": "CH",
  "language": "de",
  "name": "Schweiz",
- "source": "Bundesamt für Statistik (BFS), Amtliches Gemeindeverzeichnis der Schweiz, Stand 01-01-2026; the canton abbreviations are the plate codes",
- "license": "CC-BY-SA-4.0 (source: open government data, attribution required)",
+ "license": "CC-BY-SA-4.0",
+ "sources": [
+  {
+   "id": "bfs",
+   "name": "Bundesamt für Statistik (BFS): Amtliches Gemeindeverzeichnis der Schweiz",
+   "license": "Open government data, attribution required",
+   "covers": "Canton names; the canton abbreviations are the plate codes",
+   "url": "https://www.agvchapp.bfs.admin.ch",
+   "version": "Stand 01-01-2026"
+  }
+ ],
  "plate": {
   "background": "#FFFFFF",
   "ink": "#1B1B1B",
