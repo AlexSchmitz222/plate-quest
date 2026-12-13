@@ -80,6 +80,8 @@ the extension `build.sh`) does not apply here.
   `libc++.so.1`, e.g. from `~/Android/Sdk/emulator/lib64`); the voice reply in the car is still
   unchecked. Lists longer than the car's row limit continue on a "More" page. The emulator needs
   `-gpu swiftshader_indirect`; the DHU console only understands `screenshot <file>`.
-- Origin towns: only the BMVI leaflet (2017) and Wikidata seats of dissolved districts are
-  accepted sources; about 380 current German codes have none yet.
-
+- Origin towns: BMVI leaflet (2017) checked against BKG VG250-EW, Wikidata seats of dissolved
+  districts and the German Wikipedia list of plate codes (`add_origins_wikipedia.py`, CC BY-SA). A
+  code that simply stands for its district (A = Augsburg) has no separate origin by design, which
+  is why most German codes have none. Regions and landscapes the article names instead of a town
+  are listed in `NOT_A_TOWN` and left out.

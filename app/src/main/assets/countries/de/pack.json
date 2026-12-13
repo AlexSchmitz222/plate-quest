@@ -62,6 +62,14 @@
    "covers": "Diplomatic codes the Berlin list lacks (Kosovo, Montenegro, newer states, international organisations 170 to 199 and 300 and up); the article cites the Federal Ministry of Transport",
    "url": "https://de.wikipedia.org/wiki/Diplomatenkennzeichen_(Deutschland)",
    "version": "revision 272786195"
+  },
+  {
+   "id": "wikipedia-origins",
+   "name": "Wikipedia: Liste der Kfz-Kennzeichen in Deutschland",
+   "license": "CC BY-SA 4.0",
+   "covers": "Origin towns that the BKG data and the BMVI leaflet do not give",
+   "url": "https://de.wikipedia.org/wiki/Liste_der_Kfz-Kennzeichen_in_Deutschland",
+   "version": "revision 273002130"
   }
  ],
  "defaultSources": [
@@ -114,7 +122,13 @@
   {
    "code": "AA",
    "name": "Ostalbkreis",
-   "state": "baden-wuerttemberg"
+   "state": "baden-wuerttemberg",
+   "origin": "Aalen",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "AB",
@@ -124,7 +138,13 @@
   {
    "code": "ABG",
    "name": "Altenburger Land",
-   "state": "thueringen"
+   "state": "thueringen",
+   "origin": "Altenburg",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "ABI",
@@ -139,22 +159,46 @@
   {
    "code": "AE",
    "name": "Vogtlandkreis",
-   "state": "sachsen"
+   "state": "sachsen",
+   "origin": "Auerbach",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "AH",
    "name": "Borken",
-   "state": "nordrhein-westfalen"
+   "state": "nordrhein-westfalen",
+   "origin": "Ahaus",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "AIB",
    "name": "München / Rosenheim",
-   "state": "bayern"
+   "state": "bayern",
+   "origin": "Aibling",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "AIC",
    "name": "Aichach-Friedberg",
-   "state": "bayern"
+   "state": "bayern",
+   "origin": "Aichach",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "AK",
@@ -164,12 +208,24 @@
   {
    "code": "ALF",
    "name": "Hildesheim",
-   "state": "niedersachsen"
+   "state": "niedersachsen",
+   "origin": "Alfeld",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "ALZ",
    "name": "Aschaffenburg",
-   "state": "bayern"
+   "state": "bayern",
+   "origin": "Alzenau",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "AM",
@@ -195,32 +251,68 @@
   {
    "code": "ANG",
    "name": "Uckermark",
-   "state": "brandenburg"
+   "state": "brandenburg",
+   "origin": "Angermünde",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "ANK",
    "name": "Vorpommern-Greifswald",
-   "state": "mecklenburg-vorpommern"
+   "state": "mecklenburg-vorpommern",
+   "origin": "Anklam",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "AP",
    "name": "Weimarer Land",
-   "state": "thueringen"
+   "state": "thueringen",
+   "origin": "Apolda",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "APD",
    "name": "Weimarer Land",
-   "state": "thueringen"
+   "state": "thueringen",
+   "origin": "Apolda",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "ARN",
    "name": "Ilm-Kreis",
-   "state": "thueringen"
+   "state": "thueringen",
+   "origin": "Arnstadt",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "ART",
    "name": "Kyffhäuserkreis",
-   "state": "thueringen"
+   "state": "thueringen",
+   "origin": "Artern",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "AS",
@@ -258,7 +350,13 @@
   {
    "code": "AU",
    "name": "Erzgebirgskreis",
-   "state": "sachsen"
+   "state": "sachsen",
+   "origin": "Aue",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "AUR",
@@ -273,7 +371,13 @@
   {
    "code": "AZ",
    "name": "Alzey-Worms",
-   "state": "rheinland-pfalz"
+   "state": "rheinland-pfalz",
+   "origin": "Alzey",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "AZE",
@@ -390,7 +494,13 @@
   {
    "code": "BF",
    "name": "Steinfurt",
-   "state": "nordrhein-westfalen"
+   "state": "nordrhein-westfalen",
+   "origin": "Burgsteinfurt",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "BGD",
@@ -485,6 +595,12 @@
    "states": [
     "baden-wuerttemberg",
     "sachsen-anhalt"
+   ],
+   "origin": "Backnang",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
    ]
   },
   {
@@ -710,7 +826,13 @@
   {
    "code": "BTF",
    "name": "Anhalt-Bitterfeld",
-   "state": "sachsen-anhalt"
+   "state": "sachsen-anhalt",
+   "origin": "Bitterfeld",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "BUL",
@@ -761,7 +883,13 @@
   {
    "code": "BÜS",
    "name": "Konstanz, Gemeinde Büsingen am Hochrhein",
-   "state": "baden-wuerttemberg"
+   "state": "baden-wuerttemberg",
+   "origin": "Büsingen",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "BÜZ",
@@ -839,12 +967,24 @@
   {
    "code": "CO",
    "name": "Zulassungsstelle Coburg, Zweckverband",
-   "state": "bayern"
+   "state": "bayern",
+   "origin": "Coburg",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "COC",
    "name": "Cochem-Zell",
-   "state": "rheinland-pfalz"
+   "state": "rheinland-pfalz",
+   "origin": "Cochem",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "COE",
@@ -891,7 +1031,13 @@
   {
    "code": "DAN",
    "name": "Lüchow-Dannenberg",
-   "state": "niedersachsen"
+   "state": "niedersachsen",
+   "origin": "Dannenberg",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "DAU",
@@ -925,7 +1071,13 @@
   {
    "code": "DE",
    "name": "Dessau-Roßlau, Stadt",
-   "state": "sachsen-anhalt"
+   "state": "sachsen-anhalt",
+   "origin": "Dessau",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "DEG",
@@ -940,7 +1092,13 @@
   {
    "code": "DGF",
    "name": "Dingolfing-Landau",
-   "state": "bayern"
+   "state": "bayern",
+   "origin": "Dingolfing",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "DH",
@@ -1072,7 +1230,13 @@
   {
    "code": "DT",
    "name": "Lippe",
-   "state": "nordrhein-westfalen"
+   "state": "nordrhein-westfalen",
+   "origin": "Detmold",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "DU",
@@ -2166,7 +2330,13 @@
   {
    "code": "HEF",
    "name": "Hersfeld-Rotenburg",
-   "state": "hessen"
+   "state": "hessen",
+   "origin": "Hersfeld",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "HEI",
@@ -2256,7 +2426,13 @@
   {
    "code": "HIG",
    "name": "Eichsfeld",
-   "state": "thueringen"
+   "state": "thueringen",
+   "origin": "Heiligenstadt",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "HIP",
@@ -2283,12 +2459,24 @@
   {
    "code": "HM",
    "name": "Hameln-Pyrmont",
-   "state": "niedersachsen"
+   "state": "niedersachsen",
+   "origin": "Hameln",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "HMÜ",
    "name": "Göttingen",
-   "state": "niedersachsen"
+   "state": "niedersachsen",
+   "origin": "Hann. Münden",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "HN",
@@ -2461,7 +2649,13 @@
   {
    "code": "HÖS",
    "name": "Erlangen-Höchstadt",
-   "state": "bayern"
+   "state": "bayern",
+   "origin": "Höchstadt",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "IGB",
@@ -2505,7 +2699,13 @@
   {
    "code": "IZ",
    "name": "Steinburg",
-   "state": "schleswig-holstein"
+   "state": "schleswig-holstein",
+   "origin": "Itzehoe",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "J",
@@ -3009,7 +3209,13 @@
   {
    "code": "LM",
    "name": "Limburg-Weilburg",
-   "state": "hessen"
+   "state": "hessen",
+   "origin": "Limburg",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "LN",
@@ -3094,7 +3300,13 @@
   {
    "code": "LWL",
    "name": "Ludwigslust-Parchim",
-   "state": "mecklenburg-vorpommern"
+   "state": "mecklenburg-vorpommern",
+   "origin": "Ludwigslust",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "LÖ",
@@ -3174,7 +3386,13 @@
   {
    "code": "MAL",
    "name": "Landshut / Straubing-Bogen",
-   "state": "bayern"
+   "state": "bayern",
+   "origin": "Mallersdorf",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "MB",
@@ -3322,7 +3540,13 @@
   {
    "code": "MI",
    "name": "Minden-Lübbecke",
-   "state": "nordrhein-westfalen"
+   "state": "nordrhein-westfalen",
+   "origin": "Minden",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "MIL",
@@ -3422,7 +3646,13 @@
   {
    "code": "MR",
    "name": "Marburg-Biedenkopf",
-   "state": "hessen"
+   "state": "hessen",
+   "origin": "Marburg",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "MS",
@@ -3506,7 +3736,13 @@
   {
    "code": "MZG",
    "name": "Merzig-Wadern",
-   "state": "saarland"
+   "state": "saarland",
+   "origin": "Merzig",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "MÜ",
@@ -3992,7 +4228,13 @@
   {
    "code": "OP",
    "name": "Leverkusen, Stadt",
-   "state": "nordrhein-westfalen"
+   "state": "nordrhein-westfalen",
+   "origin": "Opladen",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "OPR",
@@ -4279,7 +4521,13 @@
   {
    "code": "RD",
    "name": "Rendsburg-Eckernförde",
-   "state": "schleswig-holstein"
+   "state": "schleswig-holstein",
+   "origin": "Rendsburg",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "RDG",
@@ -4497,7 +4745,13 @@
   {
    "code": "RSL",
    "name": "Dessau-Roßlau, Stadt",
-   "state": "sachsen-anhalt"
+   "state": "sachsen-anhalt",
+   "origin": "Rosslau",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "RT",
@@ -4592,7 +4846,13 @@
   {
    "code": "SAW",
    "name": "Altmarkkreis Salzwedel",
-   "state": "sachsen-anhalt"
+   "state": "sachsen-anhalt",
+   "origin": "Salzwedel",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "SB",
@@ -4771,7 +5031,13 @@
   {
    "code": "SHG",
    "name": "Schaumburg",
-   "state": "niedersachsen"
+   "state": "niedersachsen",
+   "origin": "Stadthagen",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "SHK",
@@ -4786,7 +5052,13 @@
   {
    "code": "SI",
    "name": "Siegen-Wittgenstein",
-   "state": "nordrhein-westfalen"
+   "state": "nordrhein-westfalen",
+   "origin": "Siegen",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "SIG",
@@ -4813,7 +5085,13 @@
   {
    "code": "SL",
    "name": "Schleswig-Flensburg",
-   "state": "schleswig-holstein"
+   "state": "schleswig-holstein",
+   "origin": "Schleswig",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "SLE",
@@ -4830,7 +5108,13 @@
   {
    "code": "SLF",
    "name": "Saalfeld-Rudolstadt",
-   "state": "thueringen"
+   "state": "thueringen",
+   "origin": "Saalfeld",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "SLG",
@@ -4893,7 +5177,13 @@
   {
    "code": "SM",
    "name": "Schmalkalden-Meiningen",
-   "state": "thueringen"
+   "state": "thueringen",
+   "origin": "Schmalkalden",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "SMÜ",
@@ -5109,7 +5399,13 @@
   {
    "code": "SY",
    "name": "Diepholz",
-   "state": "niedersachsen"
+   "state": "niedersachsen",
+   "origin": "Syke",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "SZ",
@@ -5266,7 +5562,13 @@
   {
    "code": "TÖL",
    "name": "Bad Tölz-Wolfratshausen",
-   "state": "bayern"
+   "state": "bayern",
+   "origin": "Tölz",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "TÜ",
@@ -5469,7 +5771,13 @@
   {
    "code": "WAN",
    "name": "Herne, Stadt",
-   "state": "nordrhein-westfalen"
+   "state": "nordrhein-westfalen",
+   "origin": "Wanne",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "WAR",
@@ -5486,7 +5794,13 @@
   {
    "code": "WAT",
    "name": "Bochum, Stadt",
-   "state": "nordrhein-westfalen"
+   "state": "nordrhein-westfalen",
+   "origin": "Wattenscheid",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "WB",
@@ -5501,7 +5815,13 @@
   {
    "code": "WBS",
    "name": "Eichsfeld",
-   "state": "thueringen"
+   "state": "thueringen",
+   "origin": "Worbis",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "WDA",
@@ -5668,7 +5988,13 @@
   {
    "code": "WM",
    "name": "Weilheim-Schongau",
-   "state": "bayern"
+   "state": "bayern",
+   "origin": "Weilheim",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "WMS",
@@ -5748,7 +6074,13 @@
   {
    "code": "WOS",
    "name": "Freyung-Grafenau",
-   "state": "bayern"
+   "state": "bayern",
+   "origin": "Wolfstein",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "WR",
@@ -5840,7 +6172,13 @@
   {
    "code": "WUG",
    "name": "Weißenburg-Gunzenhausen",
-   "state": "bayern"
+   "state": "bayern",
+   "origin": "Weißenburg",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "WUN",
@@ -5879,7 +6217,13 @@
   {
    "code": "WZL",
    "name": "Börde",
-   "state": "sachsen-anhalt"
+   "state": "sachsen-anhalt",
+   "origin": "Wanzleben",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "WÜ",
@@ -5935,7 +6279,13 @@
   {
    "code": "ZIG",
    "name": "Schwalm-Eder-Kreis",
-   "state": "hessen"
+   "state": "hessen",
+   "origin": "Ziegenhain",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "ZP",
@@ -5952,7 +6302,13 @@
   {
    "code": "ZR",
    "name": "Greiz",
-   "state": "thueringen"
+   "state": "thueringen",
+   "origin": "Zeulenroda",
+   "src": [
+    "kba",
+    "bkg",
+    "wikipedia-origins"
+   ]
   },
   {
    "code": "ZS",

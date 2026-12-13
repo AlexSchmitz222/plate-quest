@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- 58 more origin towns for German codes from the German Wikipedia (CC BY-SA 4.0), only where the
+  capital letters of the article match the code.
 - 62 more German diplomatic codes (Kosovo, Montenegro, newer states, international organisations 170 to
   199 and 300 and up) from the German Wikipedia (CC BY-SA 4.0, revision recorded as the source).
 - Every country pack lists its sources (name, licence, what was taken, version, link) and every
