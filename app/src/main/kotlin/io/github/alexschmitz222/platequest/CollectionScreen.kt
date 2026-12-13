@@ -25,6 +25,8 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -73,13 +75,20 @@ private fun AtlasMap(vm: AtlasViewModel) {
     val found = vm.atlas.all.filter { it.countryCode == country.code }.mapNotNull { it.regionCode }.toSet()
     val scene = remember(geo, found) { io.github.alexschmitz222.platequest.core.MapScenes.atlas(geo, found) }
     val p = vm.atlas.progress(country)
-    ElevatedCard(Modifier.padding(horizontal = 16.dp), shape = MaterialTheme.shapes.large) {
+    var sheet: Region? by remember { mutableStateOf(null) }
+    ElevatedCard(Modifier.padding(horizontal = 16.dp).verticalScroll(rememberScrollState()), shape = MaterialTheme.shapes.large) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.progress_format, p.found, p.total), style = MaterialTheme.typography.titleLarge)
-            MapCanvas(scene, stringResource(R.string.map_of, country.name))
+            MapCanvas(scene, stringResource(R.string.map_of, country.name)) { shape ->
+                // Prefer a regular code over a special one that shares the district.
+                sheet = geo.codesOf(shape.id).mapNotNull { c -> country.regions.firstOrNull { it.code == c } }
+                    .sortedBy { it.bonus }.firstOrNull()
+            }
+            Text(stringResource(R.string.map_tap_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(geo.attribution, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
+    sheet?.let { RegionSheet(vm, country, it) { sheet = null } }
 }
 
 @Composable

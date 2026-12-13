@@ -15,10 +15,13 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.alexschmitz222.platequest.core.MapScene
+import io.github.alexschmitz222.platequest.core.SceneShape
 import io.github.alexschmitz222.platequest.core.ShapeRole
 
 /**
@@ -26,12 +29,12 @@ import io.github.alexschmitz222.platequest.core.ShapeRole
  * example one with a tile base map below) can draw the same scene.
  */
 @Composable
-fun MapCanvas(scene: MapScene, description: String, modifier: Modifier = Modifier) {
+fun MapCanvas(scene: MapScene, description: String, modifier: Modifier = Modifier, onTap: ((SceneShape) -> Unit)? = null) {
     val colors = MaterialTheme.colorScheme
     val fill = mapOf(
         ShapeRole.HIGHLIGHT to colors.primary,
-        ShapeRole.FOUND to colors.tertiary,
-        ShapeRole.CONTEXT to colors.surfaceVariant,
+        ShapeRole.FOUND to colors.primary,
+        ShapeRole.CONTEXT to colors.surfaceContainerHighest,
     )
     // Paths in scene units, built once per scene and scaled when drawn.
     val paths = remember(scene) {
@@ -53,13 +56,16 @@ fun MapCanvas(scene: MapScene, description: String, modifier: Modifier = Modifie
             .fillMaxWidth()
             .aspectRatio(1f / scene.aspect)
             .clipToBounds()
+            .then(if (onTap == null) Modifier else Modifier.pointerInput(scene) {
+                detectTapGestures { p -> scene.hit(p.x / size.width, p.y / size.width)?.let(onTap) }
+            })
             .semantics { contentDescription = description },
     ) {
         val w = size.width
         scale(w, w, pivot = Offset.Zero) {
             for ((role, path) in paths) {
                 drawPath(path, fill.getValue(role))
-                drawPath(path, colors.outline, style = Stroke(width = 0.8.dp.toPx() / w))
+                drawPath(path, colors.outline.copy(alpha = 0.6f), style = Stroke(width = 0.8.dp.toPx() / w))
             }
         }
         if (marker != null) {

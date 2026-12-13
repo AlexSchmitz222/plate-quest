@@ -62,4 +62,5 @@
     <string name="seen_times">Seen %d times</string>
     <string name="last_seen">Last seen: %s</string>
     <string name="note">Note (e.g. where you saw it)</string>
+    <string name="map_tap_hint">Tap a district for details</string>
 </resources>

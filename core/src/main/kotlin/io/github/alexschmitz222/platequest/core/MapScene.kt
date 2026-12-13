@@ -34,7 +34,27 @@ class SceneShape(val id: String, val role: ShapeRole, val rings: List<FloatArray
  * What to draw, independent of any graphics library: coordinates are scene units, the scene is
  * 1 wide and [aspect] (height / width) high; shapes may reach beyond it, so clip when drawing.
  */
-class MapScene(val aspect: Float, val shapes: List<SceneShape>, val marker: FloatArray?)
+class MapScene(val aspect: Float, val shapes: List<SceneShape>, val marker: FloatArray?) {
+    /** The shape at a point in scene units (what a tap hits), the topmost one if several overlap. */
+    fun hit(x: Float, y: Float): SceneShape? = shapes.lastOrNull { shape ->
+        var inside = false
+        for (ring in shape.rings) if (contains(ring, x, y)) inside = !inside
+        inside
+    }
+
+    private fun contains(ring: FloatArray, x: Float, y: Float): Boolean {
+        var inside = false
+        val n = ring.size / 2
+        var j = n - 1
+        for (i in 0 until n) {
+            val xi = ring[2 * i]; val yi = ring[2 * i + 1]
+            val xj = ring[2 * j]; val yj = ring[2 * j + 1]
+            if ((yi > y) != (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside
+            j = i
+        }
+        return inside
+    }
+}
 
 object MapScenes {
     private const val MIN_SPAN_DEGREES = 0.6

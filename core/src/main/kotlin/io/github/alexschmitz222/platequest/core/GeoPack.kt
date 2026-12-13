@@ -46,6 +46,13 @@ class GeoPack(
     /** The districts a plate code stands for. */
     fun districtsOf(code: String): List<DistrictShape> = codes[code].orEmpty().mapNotNull { districts[it] }
 
+    private val codesByDistrict: Map<String, List<String>> by lazy {
+        codes.entries.flatMap { (code, ids) -> ids.map { it to code } }.groupBy({ it.first }, { it.second })
+    }
+
+    /** The plate codes that stand for a district (usually one; special codes may share it). */
+    fun codesOf(districtId: String): List<String> = codesByDistrict[districtId].orEmpty()
+
     companion object {
         fun parse(text: String): GeoPack {
             val root = Json.parse(text) as? Map<*, *> ?: throw JsonException("geo pack must be an object")

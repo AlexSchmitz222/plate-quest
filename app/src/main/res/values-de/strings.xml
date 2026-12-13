@@ -62,4 +62,5 @@
     <string name="seen_times">%d-mal gesehen</string>
     <string name="last_seen">Zuletzt gesehen: %s</string>
     <string name="note">Notiz (z. B. wo du es gesehen hast)</string>
+    <string name="map_tap_hint">Tippe auf einen Bezirk für Details</string>
 </resources>

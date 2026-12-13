@@ -24,6 +24,20 @@ class GeoPackTest {
         assertEquals(0.5 to 0.5, geo.points["AA"])
     }
 
+    @Test fun `a tap finds the district under it`() {
+        val geo = GeoPack.parse(tiny)
+        val scene = MapScenes.atlas(geo, emptySet())
+        // Tiny squares: find the centre of each shape and expect the same shape back.
+        for (shape in scene.shapes) {
+            val ring = shape.rings.single()
+            val cx = ring.filterIndexed { i, _ -> i % 2 == 0 }.average().toFloat()
+            val cy = ring.filterIndexed { i, _ -> i % 2 == 1 }.average().toFloat()
+            assertEquals(shape.id, scene.hit(cx, cy)?.id)
+        }
+        assertNull(scene.hit(-5f, -5f))
+        assertEquals(listOf("AA", "AB"), geo.codesOf("A"))
+    }
+
     @Test fun `region scene highlights its districts and keeps neighbours`() {
         val scene = assertNotNull(MapScenes.forRegion(GeoPack.parse(tiny), "AA"))
         assertEquals(ShapeRole.HIGHLIGHT, scene.shapes.single { it.id == "A" }.role)
