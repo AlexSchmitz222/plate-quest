@@ -35,6 +35,7 @@ tools/build.sh debug   # tests and debug APK
 python3 tools/packs/build_de.py   # rebuild a country pack (de needs pdftotext; also at, ch, fr)
 python3 tools/packs/enrich_de.py  # then add state and origin to the German pack
 python3 tools/packs/build_geo_de.py  # district outlines for the offline map (--preview writes a PNG)
+python3 tools/packs/build_geo.py at   # the same for at, ch and fr
 ```
 
 ## License

@@ -5,7 +5,10 @@ Rings are cut at junction vertices (where the neighbours of a vertex differ betw
 arcs. Every arc is simplified once, so a border shared by two districts stays identical on both
 sides: no gaps and no overlaps appear.
 """
+import json
 import math
+import sys
+from pathlib import Path
 
 import numpy as np
 
@@ -79,3 +82,65 @@ def simplify_rings(rings: list[list[Point]], epsilon: float, x_scale: float) -> 
         else:
             output.append([])
     return output
+
+
+def polygons(geometry: dict, digits: int = 5) -> list[list[list[Point]]]:
+    """GeoJSON (Multi)Polygon -> polygons of rings (outer ring first, first point not repeated).
+
+    Coordinates are rounded to [digits] decimals; a coarser grid also merges the nearly equal
+    vertices of sources whose neighbouring shapes are not digitised identically."""
+    raw = geometry["coordinates"] if geometry["type"] == "MultiPolygon" else [geometry["coordinates"]]
+    result = []
+    for polygon in raw:
+        rings = []
+        for ring in polygon:
+            points = [(round(x, digits), round(y, digits)) for x, y in ring]
+            points = [p for i, p in enumerate(points) if i == 0 or p != points[i - 1]]
+            points = points[:-1] if points[0] == points[-1] else points
+            if len(points) >= 3:
+                rings.append(points)
+            elif not rings:
+                break  # the outer ring vanished on the coarse grid: drop the whole polygon
+        else:
+            result.append(rings)
+    return result
+
+
+def encode(ring: list[Point], scale: int) -> list[int]:
+    """Ring -> [x0, y0, dx1, dy1, ...] in integer units of 1/scale degree."""
+    flat, previous = [], (0, 0)
+    for x, y in ((round(x * scale), round(y * scale)) for x, y in ring):
+        flat += [x - previous[0], y - previous[1]]
+        previous = (x, y)
+    return flat
+
+
+def simplify_shapes(shapes: dict[str, tuple[str, list]], epsilon: float, x_scale: float) -> dict[str, list]:
+    """{id: (name, polygons)} -> {id: simplified polygons}; borders shared between ids stay shared."""
+    flat = [(key, pi, ri, ring) for key, (_, polys) in shapes.items()
+            for pi, poly in enumerate(polys) for ri, ring in enumerate(poly)]
+    simple = simplify_rings([r for *_, r in flat], epsilon, x_scale)
+    result: dict[str, list] = {key: [] for key in shapes}
+    for (key, pi, ri, _), ring in zip(flat, simple):
+        polys = result[key]
+        while len(polys) <= pi:
+            polys.append([])
+        if ring and (ri == 0 or polys[pi]):
+            polys[pi].append(ring)
+    return {key: [p for p in polys if p] for key, polys in result.items()}
+
+
+def write_geo(out: Path, country: str, attribution: str, scale: int, shapes: dict, simplified: dict,
+              codes: dict, points: dict) -> None:
+    data = {
+        "version": 1, "country": country, "scale": scale, "attribution": attribution,
+        "districts": [{"id": key, "name": shapes[key][0],
+                       "polygons": [[encode(r, scale) for r in p] for p in polys]}
+                      for key, polys in sorted(simplified.items()) if polys],
+        "codes": codes, "points": points,
+    }
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    count = sum(len(r) // 2 for d in data["districts"] for p in d["polygons"] for r in p)
+    print(f"{country}: {len(data['districts'])} shapes, {len(codes)} codes, {len(points)} markers, "
+          f"{count} points, {out.stat().st_size // 1024} KiB", file=sys.stderr)

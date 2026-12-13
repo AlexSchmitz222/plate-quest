@@ -40,18 +40,6 @@ def features(layer: str, extra: str = "") -> list[dict]:
     return [f for f in json.loads(common.fetch(url, timeout=600))["features"] if f["properties"]["gf"] == 4]
 
 
-def polygons(geometry: dict) -> list[list[list[tuple[float, float]]]]:
-    raw = geometry["coordinates"] if geometry["type"] == "MultiPolygon" else [geometry["coordinates"]]
-    result = []
-    for polygon in raw:
-        rings = []
-        for ring in polygon:
-            points = [(round(x, 5), round(y, 5)) for x, y in ring]
-            rings.append(points[:-1] if points[0] == points[-1] else points)
-        result.append(rings)
-    return result
-
-
 def centroid(rings: list[list[tuple[float, float]]]) -> tuple[float, float]:
     """Area centroid of the largest ring (an approximation that is good enough for a marker)."""
     ring = max(rings, key=len)
@@ -66,15 +54,6 @@ def centroid(rings: list[list[tuple[float, float]]]) -> tuple[float, float]:
     return cx / (3 * area), cy / (3 * area)
 
 
-def encode(ring: list[tuple[float, float]]) -> list[int]:
-    points = [(round(x * SCALE), round(y * SCALE)) for x, y in ring]
-    flat, previous = [], (0, 0)
-    for x, y in points:
-        flat += [x - previous[0], y - previous[1]]
-        previous = (x, y)
-    return flat
-
-
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pack", type=Path, default=common.PACKS / "de.json")
@@ -83,20 +62,9 @@ def main() -> int:
     ap.add_argument("--preview", type=Path)
     args = ap.parse_args()
 
-    shapes = {f["properties"]["ars"]: (f["properties"]["gen"], polygons(f["geometry"]))
+    shapes = {f["properties"]["ars"]: (f["properties"]["gen"], geo.polygons(f["geometry"]))
               for f in features("krs")}
-    flat = [(ars, pi, ri, ring) for ars, (_, polys) in shapes.items()
-            for pi, poly in enumerate(polys) for ri, ring in enumerate(poly)]
-    simple = geo.simplify_rings([r for *_, r in flat], args.epsilon, X_SCALE)
-    districts: dict[str, list[list[list]]] = {ars: [] for ars in shapes}
-    for (ars, pi, ri, _), ring in zip(flat, simple):
-        polys = districts[ars]
-        while len(polys) <= pi:
-            polys.append([])
-        if ring and (ri == 0 or polys[pi]):
-            polys[pi].append(ring)
-    for ars, polys in districts.items():
-        districts[ars] = [p for p in polys if p]
+    districts = geo.simplify_shapes(shapes, args.epsilon, X_SCALE)
     lost = [shapes[a][0] for a, p in districts.items() if not p]
     if lost:
         print("districts without any shape left:", lost, file=sys.stderr)
@@ -122,7 +90,7 @@ def main() -> int:
         towns = {}
         for i in range(0, len(wanted), 25):  # keep the request URL short
             cql = urllib.parse.quote("ars IN (" + ",".join(f"'{a}'" for a in wanted[i:i + 25]) + ")")
-            towns |= {f["properties"]["ars"]: polygons(f["geometry"]) for f in features("gem", "&cql_filter=" + cql)}
+            towns |= {f["properties"]["ars"]: geo.polygons(f["geometry"]) for f in features("gem", "&cql_filter=" + cql)}
         for region in pack["regions"]:
             ars = region.get("originId")
             if ars in towns:
@@ -131,19 +99,8 @@ def main() -> int:
             elif ars:
                 problems.append(f"{region['code']}: origin town {ars} not found")
 
-    out = {
-        "version": 1, "country": "DE", "scale": SCALE,
-        "attribution": "© BKG (VG250), dl-de/by-2-0; simplified",
-        "districts": [{"id": a, "name": shapes[a][0], "polygons": [[encode(r) for r in p] for p in polys]}
-                      for a, polys in sorted(districts.items()) if polys],
-        "codes": codes, "points": points,
-    }
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    size = args.out.stat().st_size
-    print(f"{len(out['districts'])} districts, {len(codes)} codes, {len(points)} markers, "
-          f"{sum(len(r) // 2 for d in out['districts'] for p in d['polygons'] for r in p)} points, {size // 1024} KiB",
-          file=sys.stderr)
+    geo.write_geo(args.out, "DE", "© BKG (VG250), dl-de/by-2-0; simplified", SCALE, shapes, districts, codes, points)
+    out = json.loads(args.out.read_text(encoding="utf-8"))
     for p in problems:
         print("PROBLEM:", p, file=sys.stderr)
     if args.preview:

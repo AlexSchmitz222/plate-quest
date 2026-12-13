@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the result card shows the district polygon with a marker at the origin town, and the Atlas tab
   shows all districts with the found ones highlighted. `GeoPack` and `MapScene` are independent of
   the renderer and the projection, so tile based variants can be added later.
+- Offline maps for Austria (Statistik Austria, CC BY 4.0), Switzerland (swisstopo) and France
+  (IGN ADMIN EXPRESS, Licence Ouverte 2.0). The overseas departments of France have no shape.
 
 - Android app module: entry screen with plate input (typed), per-country progress and
   JSON persistence in app-private storage; English and German strings, no INTERNET

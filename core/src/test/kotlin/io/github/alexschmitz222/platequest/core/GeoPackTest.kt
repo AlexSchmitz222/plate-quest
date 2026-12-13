@@ -86,3 +86,36 @@ class GermanGeoTest {
         assertEquals(401, MapScenes.atlas(geo, setOf("KÖT")).shapes.size)
     }
 }
+
+class OtherGeoTest {
+    private fun geo(code: String) = GeoPack.parse(File("../app/src/main/assets/geo/$code.json").readText())
+    private fun pack(code: String) = CountryPack.parse(File("../app/src/main/assets/packs/$code.json").readText())
+
+    @Test fun `every Austrian and Swiss code has a shape`() {
+        for (c in listOf("at", "ch")) {
+            val g = geo(c)
+            assertEquals(emptyList(), pack(c).regions.filter { g.districtsOf(it.code).isEmpty() }.map { it.code }, c)
+        }
+    }
+
+    @Test fun `every metropolitan French department has a shape, overseas ones have none`() {
+        val g = geo("fr")
+        val missing = pack("fr").regions.filter { g.districtsOf(it.code).isEmpty() }.map { it.code }
+        assertEquals(listOf("971", "972", "973", "974", "976"), missing)
+        assertEquals(96, g.districts.size)
+    }
+
+    @Test fun `special Austrian codes map to the surrounding district`() {
+        val g = geo("at")
+        assertEquals(g.districtsOf("LI").map { it.id }, g.districtsOf("BA").map { it.id })
+        assertEquals(g.districtsOf("TU").map { it.id }, g.districtsOf("KG").map { it.id })
+        assertEquals(g.districtsOf("LN").map { it.id }, g.districtsOf("LE").map { it.id })
+    }
+
+    @Test fun `scenes build for every country`() {
+        assertNotNull(MapScenes.forRegion(geo("at"), "W"))
+        assertNotNull(MapScenes.forRegion(geo("ch"), "ZH"))
+        assertNotNull(MapScenes.forRegion(geo("fr"), "2A"))
+        assertEquals(26, MapScenes.atlas(geo("ch"), setOf("ZH")).shapes.size)
+    }
+}
