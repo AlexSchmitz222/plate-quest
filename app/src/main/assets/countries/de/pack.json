@@ -50,12 +50,6 @@
    "version": "status 2012"
   },
   {
-   "id": "maintainer",
-   "name": "Maintainer's knowledge from a previous plate collecting app",
-   "license": "Facts only; not independently verified",
-   "covers": "0-1 to 0-4 (federal president, chancellor, foreign minister, first state secretary)"
-  },
-  {
    "id": "wikipedia-diplomats",
    "name": "Wikipedia: Diplomatenkennzeichen (Deutschland)",
    "license": "CC BY-SA 4.0",
@@ -70,6 +64,14 @@
    "covers": "Origin towns that the BKG data and the BMVI leaflet do not give",
    "url": "https://de.wikipedia.org/wiki/Liste_der_Kfz-Kennzeichen_in_Deutschland",
    "version": "revision 273002130"
+  },
+  {
+   "id": "wikipedia-kfz",
+   "name": "Wikipedia: Kfz-Kennzeichen (Deutschland)",
+   "license": "CC BY-SA 4.0",
+   "covers": "Numbered BD plates of the federal bodies; confirms 0-1 to 0-4 (state leadership); ministry names as the article gives them",
+   "url": "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+   "version": "revision 270991598"
   }
  ],
  "defaultSources": [
@@ -7121,7 +7123,7 @@
    "special": true,
    "state": "nationwide",
    "src": [
-    "maintainer"
+    "wikipedia-kfz"
    ]
   },
   {
@@ -7130,7 +7132,7 @@
    "special": true,
    "state": "nationwide",
    "src": [
-    "maintainer"
+    "wikipedia-kfz"
    ]
   },
   {
@@ -7139,7 +7141,7 @@
    "special": true,
    "state": "nationwide",
    "src": [
-    "maintainer"
+    "wikipedia-kfz"
    ]
   },
   {
@@ -7148,7 +7150,7 @@
    "special": true,
    "state": "nationwide",
    "src": [
-    "maintainer"
+    "wikipedia-kfz"
    ]
   },
   {
@@ -8553,6 +8555,168 @@
    "state": "diplomats",
    "src": [
     "berlin-diplomats"
+   ]
+  },
+  {
+   "code": "BD 1",
+   "name": "Bundesorgane (Deutscher Bundestag)",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BD 3",
+   "name": "Bundesorgane (Bundesrat)",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BD 5",
+   "name": "Bundesorgane (Bundespräsidialamt)",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BD 7",
+   "name": "Bundesorgane (Auswärtiges Amt)",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BD 9",
+   "name": "Bundesorgane (Bundesministerium des Innern)",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BD 10",
+   "name": "Bundesorgane (Bundesministerium der Justiz)",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BD 11",
+   "name": "Bundesorgane (Bundesministerium der Finanzen)",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BD 12",
+   "name": "Bundesorgane (Bundesministerium für Wirtschaft und Klimaschutz)",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BD 13",
+   "name": "Bundesorgane (Bundesministerium für Digitales und Verkehr)",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BD 14",
+   "name": "Bundesorgane (Bundesministerium für Ernährung und Landwirtschaft)",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BD 15",
+   "name": "Bundesorgane (Bundesministerium für Arbeit und Soziales)",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BD 18",
+   "name": "Bundesorgane (Bundesministerium der Verteidigung)",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BD 19",
+   "name": "Bundesorgane (Bundesministerium für Forschung, Technologie und Raumfahrt)",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BD 20",
+   "name": "Bundesorgane (Bundesministerium für Umwelt, Naturschutz, nukleare Sicherheit und Verbraucherschutz)",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BD 21",
+   "name": "Bundesorgane (Bundesministerium für Bildung, Familie, Senioren, Frauen und Jugend)",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BD 22",
+   "name": "Bundesorgane (Bundesministerium für Gesundheit)",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BD 23",
+   "name": "Bundesorgane (Bundeskriminalamt)",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BD 26",
+   "name": "Bundesorgane (Bundesministerium für wirtschaftliche Zusammenarbeit und Entwicklung)",
+   "special": true,
+   "state": "nationwide",
+   "src": [
+    "wikipedia-kfz"
    ]
   },
   {

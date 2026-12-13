@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- The numbered BD plates of the federal bodies (BD 1 to BD 26) from the German Wikipedia (CC BY-SA 4.0); the
+  same article confirms 0-1 to 0-4, which no longer rely on the maintainer's word.
 - 58 more origin towns for German codes from the German Wikipedia (CC BY-SA 4.0), only where the
   capital letters of the article match the code.
 - 62 more German diplomatic codes (Kosovo, Montenegro, newer states, international organisations 170 to

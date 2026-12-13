@@ -22,7 +22,8 @@ translated on purpose, unlike the extensions). Application ID
   `attribution`). Build scripts use `common.set_source` and `common.tag`; `dump_pack` drops a `src`
   that equals the defaults. The app shows the list under Settings, Licences and a region's sources
   in its detail sheet. Never add data without recording where it comes from; facts that cannot be
-  verified are recorded as such (source `maintainer`).
+  verified are recorded as such (a source with that wording, as `maintainer` was for 0-1 to 0-4
+  until Wikipedia confirmed them).
 - Offline by default, no analytics, no cloud backup (JSON export only). The INTERNET permission
   exists only for the optional online map of saved places (OpenStreetMap tiles, off by default,
   decided 2026-12-13); nothing else may use it.

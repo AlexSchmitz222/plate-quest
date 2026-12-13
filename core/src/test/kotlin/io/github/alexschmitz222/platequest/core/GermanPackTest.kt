@@ -70,8 +70,9 @@ class GermanPackTest {
 
     @Test fun `special plates are bonus entries from the FZV`() {
         val special = german.regions.filter { it.special }
-        // 24 FZV codes, 0-1 to 0-4 and 156 diplomatic country codes (Berlin open data, status 2012)
-        assertEquals(246, special.size)
+        // 24 FZV codes, 156 diplomatic codes (Berlin open data, status 2012), 62 more diplomatic codes and
+        // 22 federal body codes and codes of the state leadership (0-1 to 0-4), both from Wikipedia
+        assertEquals(264, special.size)
         assertEquals("Diplomaten: USA", special.single { it.code == "0-17" }.name)
         assertEquals("Bundesweit", special.single { it.code == "BD 16" }.stateLabel)
         for (code in listOf("Y", "THW", "BP", "X", "1-1", "NRW", "BD 4", "BD 8", "0-1", "0-4")) assertTrue(special.any { it.code == code }, code)
@@ -116,7 +117,7 @@ class GermanPackTest {
         fun of(code: String) = german.regions.first { it.code == code }.sources
         assertEquals(listOf("fzv"), of("Y"))
         assertEquals(listOf("berlin-diplomats"), of("0-17"))
-        assertEquals(listOf("maintainer"), of("0-1"))
+        assertEquals(listOf("wikipedia-kfz"), of("0-1"))
         assertEquals(listOf("kba"), german.regions.first { it.retired }.sources)
         assertTrue("bmvi" in of("MB") || "bkg" in of("MB"))
     }
