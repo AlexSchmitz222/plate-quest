@@ -117,4 +117,11 @@
     <string name="car_choose">Several matches: %s. Please say more.</string>
     <string name="car_missing">Did not find “%s”. Try again.</string>
     <string name="car_country">%s collected</string>
+    <string name="car_recent_title">Recent finds</string>
+    <string name="car_states">States</string>
+    <string name="car_missing_title">Still missing</string>
+    <string name="car_nothing">Nothing collected yet</string>
+    <string name="car_collected">Collected</string>
+    <string name="car_not_yet">Not yet</string>
+    <string name="car_all_found">All found</string>
 </resources>

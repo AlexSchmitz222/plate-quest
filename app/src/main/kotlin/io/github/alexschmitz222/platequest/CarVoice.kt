@@ -86,7 +86,7 @@ object CarVoice {
     }
 
     private fun broadcast(context: Context, action: String, mutable: Boolean): PendingIntent {
-        val intent = Intent(action).setPackage(context.packageName)
+        val intent = Intent(action, null, context, CarReplyReceiver::class.java)
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or
             (if (mutable && Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else PendingIntent.FLAG_IMMUTABLE)
         return PendingIntent.getBroadcast(context, action.hashCode(), intent, flags)

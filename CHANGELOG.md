@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   car reads out and lets you answer by voice (“Martha Anton Berta”); the reply collects the plate
   and the answer says what was found. Also works on the phone. The app picks up new finds when
   it is opened. Needs the notification permission, only asked for when the switch is turned on.
+- Read-only screens for Android Auto: progress per country, states with what is still missing, and
+  the latest finds. Only Android Auto itself may connect. Declared as a places app, as Android Auto
+  has no category for collections, so it is meant for own use through the developer settings.
 - Import reads the place of the newest observation from “License Plate Collection” files.
 - Optional places for finds: "Remember where I spot plates" (off by default, approximate location
   permission only when turned on, last known position rounded to about 1 km, removable per find,

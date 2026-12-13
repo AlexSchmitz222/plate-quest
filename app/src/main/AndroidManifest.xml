@@ -30,6 +30,17 @@
             android:name="com.google.android.gms.car.application"
             android:resource="@xml/automotive_app_desc" />
 
+        <service android:name=".PlateQuestCarService" android:exported="true">
+            <intent-filter>
+                <action android:name="androidx.car.app.CarAppService" />
+                <!-- A collection of places; Android Auto needs one of its fixed categories. -->
+                <category android:name="androidx.car.app.category.POI" />
+            </intent-filter>
+        </service>
+        <meta-data
+            android:name="androidx.car.app.minCarApiLevel"
+            android:value="1" />
+
         <receiver android:name=".CarReplyReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="io.github.alexschmitz222.platequest.CAR_REPLY" />

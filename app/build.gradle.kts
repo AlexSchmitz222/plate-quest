@@ -35,6 +35,7 @@ kotlin { jvmToolchain(21) }
 
 dependencies {
     implementation(project(":core"))
+    implementation("androidx.car.app:app:1.7.0")
     implementation(platform("androidx.compose:compose-bom:2026.12.00"))
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.ui:ui")
