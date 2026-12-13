@@ -22,3 +22,12 @@ translated on purpose, unlike the extensions). Application ID
 JDK 21 in `~/.local/share/jdk`, Android SDK in `~/Android/Sdk`. Set `JAVA_HOME` before
 `./gradlew`; `tools/build.sh` does that. The shared extension tooling (`check_conventions.py`,
 the extension `build.sh`) does not apply here.
+
+## Build notes
+
+- AGP 9.5.3, Kotlin 2.5.0 (plugin versions are declared in the root `build.gradle.kts`),
+  Compose BOM 2026.12.00. The current AndroidX libraries need `compileSdk` 37.2 (platform
+  installed via `sdkmanager "platforms;android-37.2"`); `targetSdk` stays 36.
+- Country packs go to `app/src/main/assets/packs/*.json` (format: `CountryPack`). None are
+  shipped yet; the real code lists need a source with a suitable licence first.
+

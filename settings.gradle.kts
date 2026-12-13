@@ -17,3 +17,4 @@ dependencyResolutionManagement {
 rootProject.name = "plate-quest"
 
 include(":core")
+include(":app")

@@ -6,14 +6,16 @@
 road, track your progress per country and region, and enter finds by voice through Android
 Auto while driving. Fully offline: no account, no backend, no internet permission.
 
-Status: early development. Only the platform-independent core (`core/`, the plate parser) exists so far.
+Status: early development. The platform-independent core (`core/`) and a first app screen
+(`app/`) exist; country packs and Android Auto are still missing.
 
 ## Development
 
-Needs JDK 21. Android SDK is only required once the `app` module exists.
+Needs JDK 21 and the Android SDK (platform 37.2).
 
 ```
-tools/build.sh test
+tools/build.sh test    # unit tests of the core
+tools/build.sh debug   # tests and debug APK
 ```
 
 ## License

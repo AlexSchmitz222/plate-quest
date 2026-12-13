@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `AtlasExport`: JSON export and import of the collection (the only way data leaves the app).
 - Dependency-free `Json` reader and writer, so `core` stays pure Kotlin.
 
+- Android app module: entry screen with plate input (typed), per-country progress and
+  JSON persistence in app-private storage; English and German strings, no INTERNET
+  permission, cloud backup and device transfer excluded.
+
 ### Changed
 
 - New logo: a European plate with EU band and origin code instead of the plain plate.

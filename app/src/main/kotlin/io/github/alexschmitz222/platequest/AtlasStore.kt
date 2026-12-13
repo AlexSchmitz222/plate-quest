@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+package io.github.alexschmitz222.platequest
+
+import android.content.Context
+import io.github.alexschmitz222.platequest.core.Atlas
+import io.github.alexschmitz222.platequest.core.AtlasExport
+import io.github.alexschmitz222.platequest.core.CountryPack
+import java.io.File
+
+/** Android side of persistence: the atlas lives as its own JSON export in app-private storage. */
+class AtlasStore(private val context: Context) {
+    private val file get() = File(context.filesDir, "atlas.json")
+
+    fun load(): Atlas = if (file.exists()) AtlasExport.import(file.readText()) else Atlas()
+
+    fun save(atlas: Atlas) {
+        val tmp = File(context.filesDir, "atlas.json.tmp")
+        tmp.writeText(AtlasExport.export(atlas))
+        check(tmp.renameTo(file)) { "could not replace atlas.json" }
+    }
+
+    /** All country packs shipped in `assets/packs/`. */
+    fun loadPacks(): List<CountryPack> =
+        context.assets.list("packs").orEmpty().filter { it.endsWith(".json") }.sorted().map { name ->
+            context.assets.open("packs/$name").use { CountryPack.parse(it.readBytes().decodeToString()) }
+        }
+}

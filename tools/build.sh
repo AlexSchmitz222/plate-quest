@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Usage: tools/build.sh [test]
+# Usage: tools/build.sh [test|debug]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -12,5 +12,7 @@ fi
 
 case "${1:-test}" in
     test) ./gradlew test --console=plain ;;
+    debug) ./gradlew test :app:assembleDebug --console=plain
+           echo "APK: app/build/outputs/apk/debug/app-debug.apk" ;;
     *) echo "Unknown mode: $1" >&2; exit 2 ;;
 esac
