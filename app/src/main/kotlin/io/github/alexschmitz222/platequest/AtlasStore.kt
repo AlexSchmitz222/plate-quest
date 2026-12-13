@@ -5,6 +5,7 @@ import android.content.Context
 import io.github.alexschmitz222.platequest.core.Atlas
 import io.github.alexschmitz222.platequest.core.AtlasExport
 import io.github.alexschmitz222.platequest.core.CountryPack
+import io.github.alexschmitz222.platequest.core.GeoPack
 import java.io.File
 
 /** Android side of persistence: the atlas lives as its own JSON export in app-private storage. */
@@ -24,4 +25,9 @@ class AtlasStore(private val context: Context) {
         context.assets.list("packs").orEmpty().filter { it.endsWith(".json") }.sorted().map { name ->
             context.assets.open("packs/$name").use { CountryPack.parse(it.readBytes().decodeToString()) }
         }
+
+    /** Offline map data of a country (`assets/geo/<code>.json`), or null if there is none yet. */
+    fun loadGeo(countryCode: String): GeoPack? = runCatching {
+        context.assets.open("geo/${countryCode.lowercase()}.json").use { GeoPack.parse(it.readBytes().decodeToString()) }
+    }.getOrNull()
 }

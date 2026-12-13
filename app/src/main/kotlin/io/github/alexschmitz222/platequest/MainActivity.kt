@@ -18,11 +18,15 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Tab
+import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -36,6 +40,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.alexschmitz222.platequest.core.Atlas
 import io.github.alexschmitz222.platequest.core.Country
+import io.github.alexschmitz222.platequest.core.GeoPack
+import io.github.alexschmitz222.platequest.core.MapScenes
 import io.github.alexschmitz222.platequest.core.ParseResult
 import io.github.alexschmitz222.platequest.core.PlateParser
 import io.github.alexschmitz222.platequest.core.Region
@@ -54,6 +60,11 @@ class AtlasViewModel(app: Application) : AndroidViewModel(app) {
     val countries: List<Country> = store.loadPacks().map { it.toCountry(language) }
     // Codes overlap between countries (BE is Beckum and Bern), so each country has its own parser.
     private val parsers: Map<String, PlateParser> = countries.associate { it.code to PlateParser(it.regions) }
+
+    private val geoCache = mutableMapOf<String, GeoPack?>()
+
+    /** Offline map data of a country, loaded on first use; null if the country has none yet. */
+    fun geo(country: Country): GeoPack? = geoCache.getOrPut(country.code) { store.loadGeo(country.code) }
 
     var atlas: Atlas by mutableStateOf(store.load()); private set
     var outcome: Outcome? by mutableStateOf(null); private set
@@ -90,8 +101,15 @@ class MainActivity : ComponentActivity() {
 
 /** Code, district, state and the origin town with the code letters in bold: KÖThen. */
 @Composable
-private fun RegionDetails(region: Region) {
-    Column {
+private fun RegionDetails(region: Region, geo: GeoPack?) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        geo?.let { g ->
+            val scene = remember(g, region.code) { MapScenes.forRegion(g, region.code) }
+            if (scene != null) {
+                MapCanvas(scene, stringResource(R.string.map_of, region.name))
+                Text(g.attribution, style = MaterialTheme.typography.labelSmall)
+            }
+        }
         Text(stringResource(R.string.found_region, region.name, region.code), style = MaterialTheme.typography.titleMedium)
         region.state?.let { Text(it) }
         region.origin?.let { town ->
@@ -106,21 +124,43 @@ private fun RegionDetails(region: Region) {
     }
 }
 
+/** All districts of the selected country; the collected ones are coloured. */
+@Composable
+private fun AtlasTab(vm: AtlasViewModel) {
+    val country = vm.selected ?: return
+    val geo = vm.geo(country)
+    if (geo == null) { Text(stringResource(R.string.no_map)); return }
+    val found = vm.atlas.all.filter { it.countryCode == country.code }.mapNotNull { it.regionCode }.toSet()
+    val scene = remember(geo, found) { MapScenes.atlas(geo, found) }
+    val p = vm.atlas.progress(country)
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(country.name + " – " + stringResource(R.string.progress_format, p.found, p.total), style = MaterialTheme.typography.titleMedium)
+        MapCanvas(scene, stringResource(R.string.map_of, country.name))
+        Text(geo.attribution, style = MaterialTheme.typography.labelSmall)
+    }
+}
+
 @Composable
 private fun HomeScreen(vm: AtlasViewModel = viewModel()) {
     var text by rememberSaveable { mutableStateOf("") }
+    var tab by rememberSaveable { mutableIntStateOf(0) }
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             vm.countries.forEach { c ->
                 FilterChip(selected = c == vm.selected, onClick = { vm.select(c) }, label = { Text(c.code) })
             }
         }
+        PrimaryTabRow(selectedTabIndex = tab) {
+            Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.tab_search)) })
+            Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.tab_atlas)) })
+        }
+        if (tab == 1) { AtlasTab(vm); return@Column }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(text, { text = it }, Modifier.weight(1f), label = { Text(stringResource(R.string.plate_hint)) }, singleLine = true)
             Button({ vm.enter(text); text = "" }, enabled = text.isNotBlank() && vm.selected != null) { Text(stringResource(R.string.add)) }
         }
         when (val o = vm.outcome) {
-            is Outcome.Added -> RegionDetails(o.region)
+            is Outcome.Added -> RegionDetails(o.region, vm.selected?.let { vm.geo(it) })
             is Outcome.Missing -> Text(stringResource(R.string.not_found, o.input))
             is Outcome.Choose -> Column {
                 Text(stringResource(R.string.pick_one))

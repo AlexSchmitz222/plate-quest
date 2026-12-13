@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   JSON and rejects incomplete or duplicate data.
 - `AtlasExport`: JSON export and import of the collection (the only way data leaves the app).
 - Dependency-free `Json` reader and writer, so `core` stays pure Kotlin.
+- Offline district map for Germany (BKG VG250, dl-de/by-2-0, simplified with shared borders kept):
+  the result card shows the district polygon with a marker at the origin town, and the Atlas tab
+  shows all districts with the found ones highlighted. `GeoPack` and `MapScene` are independent of
+  the renderer and the projection, so tile based variants can be added later.
 
 - Android app module: entry screen with plate input (typed), per-country progress and
   JSON persistence in app-private storage; English and German strings, no INTERNET

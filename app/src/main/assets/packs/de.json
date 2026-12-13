@@ -136,7 +136,8 @@
    "code": "AT",
    "name": "Mecklenburgische Seenplatte",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Altentreptow"
+   "origin": "Altentreptow",
+   "originId": "130715163004"
   },
   {
    "code": "AU",
@@ -197,7 +198,8 @@
    "code": "BBG",
    "name": "Salzlandkreis",
    "state": "Sachsen-Anhalt",
-   "origin": "Bernburg"
+   "origin": "Bernburg",
+   "originId": "150890030030"
   },
   {
    "code": "BC",
@@ -208,31 +210,36 @@
    "code": "BCH",
    "name": "Neckar-Odenwald-Kreis",
    "state": "Baden-Württemberg",
-   "origin": "Buchen"
+   "origin": "Buchen",
+   "originId": "082250014014"
   },
   {
    "code": "BE",
    "name": "Warendorf",
    "state": "Nordrhein-Westfalen",
-   "origin": "Beckum"
+   "origin": "Beckum",
+   "originId": "055700008008"
   },
   {
    "code": "BED",
    "name": "Mittelsachsen",
    "state": "Sachsen",
-   "origin": "Brand-Erbisdorf"
+   "origin": "Brand-Erbisdorf",
+   "originId": "145220050050"
   },
   {
    "code": "BEL",
    "name": "Potsdam-Mittelmark",
    "state": "Brandenburg",
-   "origin": "Bad Belzig"
+   "origin": "Bad Belzig",
+   "originId": "120690020020"
   },
   {
    "code": "BER",
    "name": "Barnim",
    "state": "Brandenburg",
-   "origin": "Bernau bei Berlin"
+   "origin": "Bernau bei Berlin",
+   "originId": "120600020020"
   },
   {
    "code": "BF",
@@ -243,7 +250,8 @@
    "code": "BGD",
    "name": "Berchtesgadener Land",
    "state": "Bayern",
-   "origin": "Berchtesgaden"
+   "origin": "Berchtesgaden",
+   "originId": "091720116116"
   },
   {
    "code": "BGL",
@@ -254,7 +262,8 @@
    "code": "BH",
    "name": "Ortenaukreis / Rastatt",
    "state": "Baden-Württemberg",
-   "origin": "Bühl"
+   "origin": "Bühl",
+   "originId": "082165002007"
   },
   {
    "code": "BI",
@@ -265,13 +274,15 @@
    "code": "BID",
    "name": "Marburg-Biedenkopf",
    "state": "Hessen",
-   "origin": "Biedenkopf"
+   "origin": "Biedenkopf",
+   "originId": "065340004004"
   },
   {
    "code": "BIN",
    "name": "Mainz-Bingen",
    "state": "Rheinland-Pfalz",
-   "origin": "Bingen am Rhein"
+   "origin": "Bingen am Rhein",
+   "originId": "073390005005"
   },
   {
    "code": "BIR",
@@ -282,13 +293,15 @@
    "code": "BIT",
    "name": "Eifelkreis Bitburg-Prüm",
    "state": "Rheinland-Pfalz",
-   "origin": "Bitburg"
+   "origin": "Bitburg",
+   "originId": "072320018018"
   },
   {
    "code": "BIW",
    "name": "Bautzen",
    "state": "Sachsen",
-   "origin": "Bischofswerda"
+   "origin": "Bischofswerda",
+   "originId": "146255207040"
   },
   {
    "code": "BK",
@@ -299,19 +312,22 @@
    "code": "BKS",
    "name": "Bernkastel-Wittlich",
    "state": "Rheinland-Pfalz",
-   "origin": "Bernkastel-Kues"
+   "origin": "Bernkastel-Kues",
+   "originId": "072315001008"
   },
   {
    "code": "BL",
    "name": "Zollernalbkreis",
    "state": "Baden-Württemberg",
-   "origin": "Balingen"
+   "origin": "Balingen",
+   "originId": "084175002002"
   },
   {
    "code": "BLB",
    "name": "Siegen-Wittgenstein",
    "state": "Nordrhein-Westfalen",
-   "origin": "Bad Berleburg"
+   "origin": "Bad Berleburg",
+   "originId": "059700004004"
   },
   {
    "code": "BLK",
@@ -322,7 +338,8 @@
    "code": "BM",
    "name": "Rhein-Erft-Kreis",
    "state": "Nordrhein-Westfalen",
-   "origin": "Bergheim"
+   "origin": "Bergheim",
+   "originId": "053620008008"
   },
   {
    "code": "BN",
@@ -333,7 +350,8 @@
    "code": "BNA",
    "name": "Leipzig",
    "state": "Sachsen",
-   "origin": "Borna"
+   "origin": "Borna",
+   "originId": "147290050050"
   },
   {
    "code": "BO",
@@ -344,13 +362,15 @@
    "code": "BOG",
    "name": "Straubing-Bogen",
    "state": "Bayern",
-   "origin": "Bogen"
+   "origin": "Bogen",
+   "originId": "092780118118"
   },
   {
    "code": "BOH",
    "name": "Borken",
    "state": "Nordrhein-Westfalen",
-   "origin": "Bocholt"
+   "origin": "Bocholt",
+   "originId": "055540008008"
   },
   {
    "code": "BOR",
@@ -366,13 +386,15 @@
    "code": "BR",
    "name": "Landkreis Karlsruhe",
    "state": "Baden-Württemberg",
-   "origin": "Bruchsal"
+   "origin": "Bruchsal",
+   "originId": "082155003009"
   },
   {
    "code": "BRA",
    "name": "Wesermarsch",
    "state": "Niedersachsen",
-   "origin": "Brake"
+   "origin": "Brake",
+   "originId": "034610002002"
   },
   {
    "code": "BRB",
@@ -383,25 +405,29 @@
    "code": "BRG",
    "name": "Jerichower Land",
    "state": "Sachsen-Anhalt",
-   "origin": "Burg"
+   "origin": "Burg",
+   "originId": "150860015015"
   },
   {
    "code": "BRK",
    "name": "Bad Kissingen",
    "state": "Bayern",
-   "origin": "Bad Brückenau"
+   "origin": "Bad Brückenau",
+   "originId": "096720113113"
   },
   {
    "code": "BRL",
    "name": "Goslar",
    "state": "Niedersachsen",
-   "origin": "Braunlage"
+   "origin": "Braunlage",
+   "originId": "031530016016"
   },
   {
    "code": "BRV",
    "name": "Rotenburg (Wümme)",
    "state": "Niedersachsen",
-   "origin": "Bremervörde"
+   "origin": "Bremervörde",
+   "originId": "033570008008"
   },
   {
    "code": "BS",
@@ -412,13 +438,15 @@
    "code": "BSB",
    "name": "Osnabrück",
    "state": "Niedersachsen",
-   "origin": "Bersenbrück"
+   "origin": "Bersenbrück",
+   "originId": "034595402010"
   },
   {
    "code": "BSK",
    "name": "Oder-Spree",
    "state": "Brandenburg",
-   "origin": "Beeskow"
+   "origin": "Beeskow",
+   "originId": "120670036036"
   },
   {
    "code": "BT",
@@ -434,7 +462,8 @@
    "code": "BUL",
    "name": "Amberg-Sulzbach / Schwandorf",
    "state": "Bayern",
-   "origin": "Burglengenfeld"
+   "origin": "Burglengenfeld",
+   "originId": "093760119119"
   },
   {
    "code": "BZ",
@@ -450,13 +479,15 @@
    "code": "BÜD",
    "name": "Wetteraukreis",
    "state": "Hessen",
-   "origin": "Büdingen"
+   "origin": "Büdingen",
+   "originId": "064400004004"
   },
   {
    "code": "BÜR",
    "name": "Paderborn",
    "state": "Nordrhein-Westfalen",
-   "origin": "Büren"
+   "origin": "Büren",
+   "originId": "057740016016"
   },
   {
    "code": "BÜS",
@@ -467,7 +498,8 @@
    "code": "BÜZ",
    "name": "Rostock, Landkreis",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Bützow"
+   "origin": "Bützow",
+   "originId": "130725252020"
   },
   {
    "code": "C",
@@ -478,13 +510,15 @@
    "code": "CA",
    "name": "Oberspreewald-Lausitz",
    "state": "Brandenburg",
-   "origin": "Calau"
+   "origin": "Calau",
+   "originId": "120660052052"
   },
   {
    "code": "CAS",
    "name": "Recklinghausen",
    "state": "Nordrhein-Westfalen",
-   "origin": "Castrop-Rauxel"
+   "origin": "Castrop-Rauxel",
+   "originId": "055620004004"
   },
   {
    "code": "CB",
@@ -510,7 +544,8 @@
    "code": "CLZ",
    "name": "Goslar",
    "state": "Niedersachsen",
-   "origin": "Clausthal-Zellerfeld"
+   "origin": "Clausthal-Zellerfeld",
+   "originId": "031530018018"
   },
   {
    "code": "CO",
@@ -531,7 +566,8 @@
    "code": "CR",
    "name": "Schwäbisch Hall",
    "state": "Baden-Württemberg",
-   "origin": "Crailsheim"
+   "origin": "Crailsheim",
+   "originId": "081275002014"
   },
   {
    "code": "CUX",
@@ -567,13 +603,15 @@
    "code": "DAU",
    "name": "Vulkaneifel",
    "state": "Rheinland-Pfalz",
-   "origin": "Daun"
+   "origin": "Daun",
+   "originId": "072335001501"
   },
   {
    "code": "DBR",
    "name": "Rostock, Landkreis",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Bad Doberan"
+   "origin": "Bad Doberan",
+   "originId": "130720006006"
   },
   {
    "code": "DD",
@@ -609,37 +647,43 @@
    "code": "DI",
    "name": "Darmstadt-Dieburg",
    "state": "Hessen",
-   "origin": "Dieburg"
+   "origin": "Dieburg",
+   "originId": "064320004004"
   },
   {
    "code": "DIL",
    "name": "Lahn-Dill-Kreis",
    "state": "Hessen",
-   "origin": "Dillenburg"
+   "origin": "Dillenburg",
+   "originId": "065320006006"
   },
   {
    "code": "DIN",
    "name": "Wesel",
    "state": "Nordrhein-Westfalen",
-   "origin": "Dinslaken"
+   "origin": "Dinslaken",
+   "originId": "051700008008"
   },
   {
    "code": "DIZ",
    "name": "Rhein-Lahn-Kreis",
    "state": "Rheinland-Pfalz",
-   "origin": "Diez"
+   "origin": "Diez",
+   "originId": "071415003029"
   },
   {
    "code": "DKB",
    "name": "Ansbach",
    "state": "Bayern",
-   "origin": "Dinkelsbühl"
+   "origin": "Dinkelsbühl",
+   "originId": "095710136136"
   },
   {
    "code": "DL",
    "name": "Mittelsachsen",
    "state": "Sachsen",
-   "origin": "Döbeln"
+   "origin": "Döbeln",
+   "originId": "145220080080"
   },
   {
    "code": "DLG",
@@ -650,7 +694,8 @@
    "code": "DM",
    "name": "Mecklenburgische Seenplatte",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Demmin"
+   "origin": "Demmin",
+   "originId": "130710029029"
   },
   {
    "code": "DN",
@@ -671,7 +716,8 @@
    "code": "DS",
    "name": "Schwarzwald-Baar-Kreis",
    "state": "Baden-Württemberg",
-   "origin": "Donaueschingen"
+   "origin": "Donaueschingen",
+   "originId": "083265001012"
   },
   {
    "code": "DT",
@@ -687,19 +733,22 @@
    "code": "DUD",
    "name": "Göttingen",
    "state": "Niedersachsen",
-   "origin": "Duderstadt"
+   "origin": "Duderstadt",
+   "originId": "031590010010"
   },
   {
    "code": "DW",
    "name": "Sächsische Schweiz-Osterzgebirge",
    "state": "Sachsen",
-   "origin": "Dippoldiswalde"
+   "origin": "Dippoldiswalde",
+   "originId": "146280060060"
   },
   {
    "code": "DZ",
    "name": "Nordsachsen",
    "state": "Sachsen",
-   "origin": "Delitzsch"
+   "origin": "Delitzsch",
+   "originId": "147300070070"
   },
   {
    "code": "DÜW",
@@ -715,13 +764,15 @@
    "code": "EA",
    "name": "Wartburgkreis",
    "state": "Thüringen",
-   "origin": "Eisenach"
+   "origin": "Eisenach",
+   "originId": "160630105105"
   },
   {
    "code": "EB",
    "name": "Nordsachsen",
    "state": "Sachsen",
-   "origin": "Eilenburg"
+   "origin": "Eilenburg",
+   "originId": "147300110110"
   },
   {
    "code": "EBE",
@@ -732,19 +783,22 @@
    "code": "EBN",
    "name": "Haßberge",
    "state": "Bayern",
-   "origin": "Ebern"
+   "origin": "Ebern",
+   "originId": "096745611130"
   },
   {
    "code": "EBS",
    "name": "Bayreuth / Forchheim / Kulmbach",
    "state": "Bayern",
-   "origin": "Ebermannstadt"
+   "origin": "Ebermannstadt",
+   "originId": "094745420121"
   },
   {
    "code": "ECK",
    "name": "Rendsburg-Eckernförde",
    "state": "Schleswig-Holstein",
-   "origin": "Eckernförde"
+   "origin": "Eckernförde",
+   "originId": "010580043043"
   },
   {
    "code": "ED",
@@ -765,13 +819,15 @@
    "code": "EG",
    "name": "Rottal-Inn",
    "state": "Bayern",
-   "origin": "Eggenfelden"
+   "origin": "Eggenfelden",
+   "originId": "092770116116"
   },
   {
    "code": "EH",
    "name": "Oder-Spree",
    "state": "Brandenburg",
-   "origin": "Eisenhüttenstadt"
+   "origin": "Eisenhüttenstadt",
+   "originId": "120670120120"
   },
   {
    "code": "EI",
@@ -787,19 +843,22 @@
    "code": "EIL",
    "name": "Mansfeld-Südharz",
    "state": "Sachsen-Anhalt",
-   "origin": "Eisleben"
+   "origin": "Eisleben",
+   "originId": "150870130130"
   },
   {
    "code": "EIN",
    "name": "Northeim",
    "state": "Niedersachsen",
-   "origin": "Einbeck"
+   "origin": "Einbeck",
+   "originId": "031550013013"
   },
   {
    "code": "EIS",
    "name": "Saale-Holzland-Kreis",
    "state": "Thüringen",
-   "origin": "Eisenberg"
+   "origin": "Eisenberg",
+   "originId": "160745052018"
   },
   {
    "code": "EL",
@@ -820,7 +879,8 @@
    "code": "EMS",
    "name": "Rhein-Lahn-Kreis",
    "state": "Rheinland-Pfalz",
-   "origin": "Bad Ems"
+   "origin": "Bad Ems",
+   "originId": "071415010006"
   },
   {
    "code": "EN",
@@ -836,7 +896,8 @@
    "code": "ERB",
    "name": "Odenwaldkreis",
    "state": "Hessen",
-   "origin": "Erbach"
+   "origin": "Erbach",
+   "originId": "064370006006"
   },
   {
    "code": "ERH",
@@ -847,7 +908,8 @@
    "code": "ERK",
    "name": "Heinsberg",
    "state": "Nordrhein-Westfalen",
-   "origin": "Erkelenz"
+   "origin": "Erkelenz",
+   "originId": "053700004004"
   },
   {
    "code": "ERZ",
@@ -863,13 +925,15 @@
    "code": "ESB",
    "name": "Amberg-Sulzbach / Bayreuth / Neustadt a. d. Waldnaab / Nürnberger Land",
    "state": "Bayern",
-   "origin": "Eschenbach in der Oberpfalz"
+   "origin": "Eschenbach in der Oberpfalz",
+   "originId": "093745327117"
   },
   {
    "code": "ESW",
    "name": "Werra-Meißner-Kreis",
    "state": "Hessen",
-   "origin": "Eschwege"
+   "origin": "Eschwege",
+   "originId": "066360003003"
   },
   {
    "code": "EU",
@@ -880,7 +944,8 @@
    "code": "EW",
    "name": "Barnim",
    "state": "Brandenburg",
-   "origin": "Eberswalde"
+   "origin": "Eberswalde",
+   "originId": "120600052052"
   },
   {
    "code": "F",
@@ -901,7 +966,8 @@
    "code": "FDB",
    "name": "Aichach-Friedberg",
    "state": "Bayern",
-   "origin": "Friedberg"
+   "origin": "Friedberg",
+   "originId": "097710130130"
   },
   {
    "code": "FDS",
@@ -912,7 +978,8 @@
    "code": "FEU",
    "name": "Ansbach",
    "state": "Bayern",
-   "origin": "Feuchtwangen"
+   "origin": "Feuchtwangen",
+   "originId": "095710145145"
   },
   {
    "code": "FF",
@@ -928,19 +995,22 @@
    "code": "FG",
    "name": "Mittelsachsen",
    "state": "Sachsen",
-   "origin": "Freiberg"
+   "origin": "Freiberg",
+   "originId": "145220180180"
   },
   {
    "code": "FI",
    "name": "Elbe-Elster",
    "state": "Brandenburg",
-   "origin": "Finsterwalde"
+   "origin": "Finsterwalde",
+   "originId": "120620140140"
   },
   {
    "code": "FKB",
    "name": "Waldeck-Frankenberg",
    "state": "Hessen",
-   "origin": "Frankenberg"
+   "origin": "Frankenberg",
+   "originId": "066350011011"
   },
   {
    "code": "FL",
@@ -951,13 +1021,15 @@
    "code": "FLÖ",
    "name": "Mittelsachsen",
    "state": "Sachsen",
-   "origin": "Flöha"
+   "origin": "Flöha",
+   "originId": "145220140140"
   },
   {
    "code": "FN",
    "name": "Bodenseekreis",
    "state": "Baden-Württemberg",
-   "origin": "Friedrichshafen"
+   "origin": "Friedrichshafen",
+   "originId": "084355002016"
   },
   {
    "code": "FO",
@@ -968,7 +1040,8 @@
    "code": "FOR",
    "name": "Spree-Neiße",
    "state": "Brandenburg",
-   "origin": "Forst"
+   "origin": "Forst",
+   "originId": "120710076076"
   },
   {
    "code": "FR",
@@ -989,7 +1062,8 @@
    "code": "FRW",
    "name": "Märkisch-Oderland",
    "state": "Brandenburg",
-   "origin": "Bad Freienwalde"
+   "origin": "Bad Freienwalde",
+   "originId": "120640044044"
   },
   {
    "code": "FS",
@@ -1005,19 +1079,22 @@
    "code": "FTL",
    "name": "Sächsische Schweiz-Osterzgebirge",
    "state": "Sachsen",
-   "origin": "Freital"
+   "origin": "Freital",
+   "originId": "146280110110"
   },
   {
    "code": "FW",
    "name": "Oder-Spree",
    "state": "Brandenburg",
-   "origin": "Fürstenwalde/Spree"
+   "origin": "Fürstenwalde/Spree",
+   "originId": "120670144144"
   },
   {
    "code": "FZ",
    "name": "Schwalm-Eder-Kreis",
    "state": "Hessen",
-   "origin": "Fritzlar"
+   "origin": "Fritzlar",
+   "originId": "066340005005"
   },
   {
    "code": "FÜ",
@@ -1028,7 +1105,8 @@
    "code": "FÜS",
    "name": "Ostallgäu",
    "state": "Bayern",
-   "origin": "Füssen"
+   "origin": "Füssen",
+   "originId": "097770129129"
   },
   {
    "code": "G",
@@ -1039,13 +1117,15 @@
    "code": "GA",
    "name": "Altmarkkreis Salzwedel",
    "state": "Sachsen-Anhalt",
-   "origin": "Gardelegen"
+   "origin": "Gardelegen",
+   "originId": "150810135135"
   },
   {
    "code": "GAN",
    "name": "Northeim",
    "state": "Niedersachsen",
-   "origin": "Bad Gandersheim"
+   "origin": "Bad Gandersheim",
+   "originId": "031550001001"
   },
   {
    "code": "GAP",
@@ -1056,19 +1136,22 @@
    "code": "GC",
    "name": "Zwickau",
    "state": "Sachsen",
-   "origin": "Glauchau"
+   "origin": "Glauchau",
+   "originId": "145240080080"
   },
   {
    "code": "GD",
    "name": "Ostalbkreis",
    "state": "Baden-Württemberg",
-   "origin": "Schwäbisch Gmünd"
+   "origin": "Schwäbisch Gmünd",
+   "originId": "081365007065"
   },
   {
    "code": "GDB",
    "name": "Nordwestmecklenburg",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Gadebusch"
+   "origin": "Gadebusch",
+   "originId": "130745452021"
   },
   {
    "code": "GE",
@@ -1079,13 +1162,15 @@
    "code": "GEL",
    "name": "Kleve",
    "state": "Nordrhein-Westfalen",
-   "origin": "Geldern"
+   "origin": "Geldern",
+   "originId": "051540012012"
   },
   {
    "code": "GEO",
    "name": "Haßberge / Schweinfurt",
    "state": "Bayern",
-   "origin": "Gerolzhofen"
+   "origin": "Gerolzhofen",
+   "originId": "096785642134"
   },
   {
    "code": "GER",
@@ -1106,13 +1191,15 @@
    "code": "GHA",
    "name": "Leipzig",
    "state": "Sachsen",
-   "origin": "Geithain"
+   "origin": "Geithain",
+   "originId": "147290150150"
   },
   {
    "code": "GHC",
    "name": "Wittenberg",
    "state": "Sachsen-Anhalt",
-   "origin": "Gräfenhainichen"
+   "origin": "Gräfenhainichen",
+   "originId": "150910110110"
   },
   {
    "code": "GI",
@@ -1123,55 +1210,64 @@
    "code": "GK",
    "name": "Heinsberg",
    "state": "Nordrhein-Westfalen",
-   "origin": "Geilenkirchen"
+   "origin": "Geilenkirchen",
+   "originId": "053700012012"
   },
   {
    "code": "GL",
    "name": "Rheinisch-Bergischer Kreis",
    "state": "Nordrhein-Westfalen",
-   "origin": "Bergisch Gladbach"
+   "origin": "Bergisch Gladbach",
+   "originId": "053780004004"
   },
   {
    "code": "GLA",
    "name": "Recklinghausen",
    "state": "Nordrhein-Westfalen",
-   "origin": "Gladbeck"
+   "origin": "Gladbeck",
+   "originId": "055620014014"
   },
   {
    "code": "GM",
    "name": "Oberbergischer Kreis",
    "state": "Nordrhein-Westfalen",
-   "origin": "Gummersbach"
+   "origin": "Gummersbach",
+   "originId": "053740012012"
   },
   {
    "code": "GMN",
    "name": "Vorpommern-Rügen",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Grimmen"
+   "origin": "Grimmen",
+   "originId": "130730035035"
   },
   {
    "code": "GN",
    "name": "Main-Kinzig-Kreis",
    "state": "Hessen",
-   "origin": "Gelnhausen"
+   "origin": "Gelnhausen",
+   "originId": "064350010010"
   },
   {
    "code": "GNT",
    "name": "Jerichower Land",
    "state": "Sachsen-Anhalt",
-   "origin": "Genthin"
+   "origin": "Genthin",
+   "originId": "150860040040"
   },
   {
    "code": "GOA",
    "name": "Rhein-Hunsrück-Kreis",
    "state": "Rheinland-Pfalz",
-   "origin": "Sankt Goar"
+   "origin": "Sankt Goar",
+   "originId": "071405009133"
   },
   {
    "code": "GOH",
    "name": "Rhein-Lahn-Kreis",
    "state": "Rheinland-Pfalz",
-   "origin": "Sankt Goarshausen"
+   "origin": "Sankt Goarshausen",
+   "originId": "071415009121"
   },
   {
    "code": "GP",
@@ -1187,13 +1283,15 @@
    "code": "GRA",
    "name": "Freyung-Grafenau",
    "state": "Bayern",
-   "origin": "Grafenau"
+   "origin": "Grafenau",
+   "originId": "092720120120"
   },
   {
    "code": "GRH",
    "name": "Meißen",
    "state": "Sachsen",
-   "origin": "Großenhain"
+   "origin": "Großenhain",
+   "originId": "146270060060"
   },
   {
    "code": "GRI",
@@ -1204,7 +1302,8 @@
    "code": "GRM",
    "name": "Leipzig",
    "state": "Sachsen",
-   "origin": "Grimma"
+   "origin": "Grimma",
+   "originId": "147290160160"
   },
   {
    "code": "GRZ",
@@ -1230,31 +1329,36 @@
    "code": "GUB",
    "name": "Spree-Neiße",
    "state": "Brandenburg",
-   "origin": "Guben"
+   "origin": "Guben",
+   "originId": "120710160160"
   },
   {
    "code": "GUN",
    "name": "Weißenburg-Gunzenhausen",
    "state": "Bayern",
-   "origin": "Gunzenhausen"
+   "origin": "Gunzenhausen",
+   "originId": "095770136136"
   },
   {
    "code": "GV",
    "name": "Rhein-Kreis Neuss",
    "state": "Nordrhein-Westfalen",
-   "origin": "Grevenbroich"
+   "origin": "Grevenbroich",
+   "originId": "051620008008"
   },
   {
    "code": "GVM",
    "name": "Nordwestmecklenburg",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Grevesmühlen"
+   "origin": "Grevesmühlen",
+   "originId": "130740026026"
   },
   {
    "code": "GW",
    "name": "Vorpommern-Greifswald",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Greifswald"
+   "origin": "Greifswald",
+   "originId": "130750039039"
   },
   {
    "code": "GZ",
@@ -1270,7 +1374,8 @@
    "code": "GÜ",
    "name": "Landkreis Rostock",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Güstrow"
+   "origin": "Güstrow",
+   "originId": "130720043043"
   },
   {
    "code": "H",
@@ -1286,7 +1391,8 @@
    "code": "HAB",
    "name": "Bad Kissingen",
    "state": "Bayern",
-   "origin": "Hammelburg"
+   "origin": "Hammelburg",
+   "originId": "096720127127"
   },
   {
    "code": "HAL",
@@ -1302,7 +1408,8 @@
    "code": "HAS",
    "name": "Haßberge",
    "state": "Bayern",
-   "origin": "Haßfurt"
+   "origin": "Haßfurt",
+   "originId": "096740147147"
   },
   {
    "code": "HB",
@@ -1318,19 +1425,22 @@
    "code": "HBS",
    "name": "Harz",
    "state": "Sachsen-Anhalt",
-   "origin": "Halberstadt"
+   "origin": "Halberstadt",
+   "originId": "150850135135"
   },
   {
    "code": "HC",
    "name": "Mittelsachsen",
    "state": "Sachsen",
-   "origin": "Hainichen"
+   "origin": "Hainichen",
+   "originId": "145220230230"
   },
   {
    "code": "HCH",
    "name": "Freudenstadt / Zollernalbkreis",
    "state": "Baden-Württemberg",
-   "origin": "Hechingen"
+   "origin": "Hechingen",
+   "originId": "084175004031"
   },
   {
    "code": "HD",
@@ -1346,7 +1456,8 @@
    "code": "HDL",
    "name": "Börde",
    "state": "Sachsen-Anhalt",
-   "origin": "Haldensleben"
+   "origin": "Haldensleben",
+   "originId": "150830270270"
   },
   {
    "code": "HE",
@@ -1357,7 +1468,8 @@
    "code": "HEB",
    "name": "Nürnberger Land",
    "state": "Bayern",
-   "origin": "Hersbruck"
+   "origin": "Hersbruck",
+   "originId": "095740132132"
   },
   {
    "code": "HEF",
@@ -1368,7 +1480,8 @@
    "code": "HEI",
    "name": "Dithmarschen",
    "state": "Schleswig-Holstein",
-   "origin": "Heide"
+   "origin": "Heide",
+   "originId": "010510044044"
   },
   {
    "code": "HER",
@@ -1379,7 +1492,8 @@
    "code": "HET",
    "name": "Mansfeld-Südharz",
    "state": "Sachsen-Anhalt",
-   "origin": "Hettstedt"
+   "origin": "Hettstedt",
+   "originId": "150870220220"
   },
   {
    "code": "HF",
@@ -1390,13 +1504,15 @@
    "code": "HG",
    "name": "Hochtaunuskreis",
    "state": "Hessen",
-   "origin": "Bad Homburg vor der Höhe"
+   "origin": "Bad Homburg vor der Höhe",
+   "originId": "064340001001"
   },
   {
    "code": "HGN",
    "name": "Ludwigslust-Parchim",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Hagenow"
+   "origin": "Hagenow",
+   "originId": "130760060060"
   },
   {
    "code": "HGW",
@@ -1412,7 +1528,8 @@
    "code": "HHM",
    "name": "Burgenlandkreis",
    "state": "Sachsen-Anhalt",
-   "origin": "Hohenmölsen"
+   "origin": "Hohenmölsen",
+   "originId": "150840235235"
   },
   {
    "code": "HI",
@@ -1428,7 +1545,8 @@
    "code": "HIP",
    "name": "Roth",
    "state": "Bayern",
-   "origin": "Hilpoltstein"
+   "origin": "Hilpoltstein",
+   "originId": "095760127127"
   },
   {
    "code": "HK",
@@ -1464,13 +1582,15 @@
    "code": "HOG",
    "name": "Kassel",
    "state": "Hessen",
-   "origin": "Hofgeismar"
+   "origin": "Hofgeismar",
+   "originId": "066330013013"
   },
   {
    "code": "HOH",
    "name": "Haßberge",
    "state": "Bayern",
-   "origin": "Hofheim im Unterfranken"
+   "origin": "Hofheim im Unterfranken",
+   "originId": "096745612149"
   },
   {
    "code": "HOL",
@@ -1481,31 +1601,36 @@
    "code": "HOM",
    "name": "Saarpfalz-Kreis außer Stadt St. Ingbert (IGB)",
    "state": "Saarland",
-   "origin": "Homburg"
+   "origin": "Homburg",
+   "originId": "100450114114"
   },
   {
    "code": "HOR",
    "name": "Freudenstadt",
    "state": "Baden-Württemberg",
-   "origin": "Horb am Neckar"
+   "origin": "Horb am Neckar",
+   "originId": "082375003040"
   },
   {
    "code": "HOT",
    "name": "Zwickau",
    "state": "Sachsen",
-   "origin": "Hohenstein-Ernstthal"
+   "origin": "Hohenstein-Ernstthal",
+   "originId": "145240120120"
   },
   {
    "code": "HP",
    "name": "Bergstraße",
    "state": "Hessen",
-   "origin": "Heppenheim"
+   "origin": "Heppenheim",
+   "originId": "064310011011"
   },
   {
    "code": "HR",
    "name": "Schwalm-Eder-Kreis",
    "state": "Hessen",
-   "origin": "Homberg"
+   "origin": "Homberg",
+   "originId": "066340009009"
   },
   {
    "code": "HRO",
@@ -1536,7 +1661,8 @@
    "code": "HV",
    "name": "Stendal",
    "state": "Sachsen-Anhalt",
-   "origin": "Havelberg"
+   "origin": "Havelberg",
+   "originId": "150900225225"
   },
   {
    "code": "HVL",
@@ -1557,7 +1683,8 @@
    "code": "HY",
    "name": "Bautzen",
    "state": "Sachsen",
-   "origin": "Hoyerswerda"
+   "origin": "Hoyerswerda",
+   "originId": "146250240240"
   },
   {
    "code": "HZ",
@@ -1583,13 +1710,15 @@
    "code": "IL",
    "name": "Ilm-Kreis",
    "state": "Thüringen",
-   "origin": "Ilmenau"
+   "origin": "Ilmenau",
+   "originId": "160700029029"
   },
   {
    "code": "ILL",
    "name": "Neu-Ulm",
    "state": "Bayern",
-   "origin": "Illertissen"
+   "origin": "Illertissen",
+   "originId": "097750129129"
   },
   {
    "code": "IN",
@@ -1610,13 +1739,15 @@
    "code": "JB",
    "name": "Teltow-Fläming",
    "state": "Brandenburg",
-   "origin": "Jüterbog"
+   "origin": "Jüterbog",
+   "originId": "120720169169"
   },
   {
    "code": "JE",
    "name": "Wittenberg",
    "state": "Sachsen-Anhalt",
-   "origin": "Jessen"
+   "origin": "Jessen",
+   "originId": "150910145145"
   },
   {
    "code": "JL",
@@ -1627,7 +1758,8 @@
    "code": "JÜL",
    "name": "Düren",
    "state": "Nordrhein-Westfalen",
-   "origin": "Jülich"
+   "origin": "Jülich",
+   "originId": "053580024024"
   },
   {
    "code": "K",
@@ -1643,7 +1775,8 @@
    "code": "KB",
    "name": "Waldeck-Frankenberg",
    "state": "Hessen",
-   "origin": "Korbach"
+   "origin": "Korbach",
+   "originId": "066350015015"
   },
   {
    "code": "KC",
@@ -1664,13 +1797,15 @@
    "code": "KEL",
    "name": "Ortenaukreis",
    "state": "Baden-Württemberg",
-   "origin": "Kehl"
+   "origin": "Kehl",
+   "originId": "083170057057"
   },
   {
    "code": "KEM",
    "name": "Bayreuth / Tirschenreuth",
    "state": "Bayern",
-   "origin": "Kemnath"
+   "origin": "Kemnath",
+   "originId": "093775348129"
   },
   {
    "code": "KF",
@@ -1696,7 +1831,8 @@
    "code": "KIB",
    "name": "Donnersbergkreis",
    "state": "Rheinland-Pfalz",
-   "origin": "Kirchheimbolanden"
+   "origin": "Kirchheimbolanden",
+   "originId": "073335004039"
   },
   {
    "code": "KK",
@@ -1717,13 +1853,15 @@
    "code": "KLZ",
    "name": "Altmarkkreis Salzwedel",
    "state": "Sachsen-Anhalt",
-   "origin": "Klötze"
+   "origin": "Klötze",
+   "originId": "150810280280"
   },
   {
    "code": "KM",
    "name": "Bautzen",
    "state": "Sachsen",
-   "origin": "Kamenz"
+   "origin": "Kamenz",
+   "originId": "146250250250"
   },
   {
    "code": "KN",
@@ -1744,7 +1882,8 @@
    "code": "KRU",
    "name": "Günzburg",
    "state": "Bayern",
-   "origin": "Krumbach"
+   "origin": "Krumbach",
+   "originId": "097740150150"
   },
   {
    "code": "KS",
@@ -1770,13 +1909,15 @@
    "code": "KW",
    "name": "Dahme-Spreewald",
    "state": "Brandenburg",
-   "origin": "Königs Wusterhausen"
+   "origin": "Königs Wusterhausen",
+   "originId": "120610260260"
   },
   {
    "code": "KY",
    "name": "Ostprignitz-Ruppin",
    "state": "Brandenburg",
-   "origin": "Kyritz"
+   "origin": "Kyritz",
+   "originId": "120680264264"
   },
   {
    "code": "KYF",
@@ -1787,25 +1928,29 @@
    "code": "KÖN",
    "name": "Rhön-Grabfeld",
    "state": "Bayern",
-   "origin": "Bad Königshofen im Grabfeld"
+   "origin": "Bad Königshofen im Grabfeld",
+   "originId": "096730141141"
   },
   {
    "code": "KÖT",
    "name": "Anhalt-Bitterfeld",
    "state": "Sachsen-Anhalt",
-   "origin": "Köthen"
+   "origin": "Köthen",
+   "originId": "150820180180"
   },
   {
    "code": "KÖZ",
    "name": "Cham",
    "state": "Bayern",
-   "origin": "Bad Kötzting"
+   "origin": "Bad Kötzting",
+   "originId": "093720137137"
   },
   {
    "code": "KÜN",
    "name": "Hohenlohekreis",
    "state": "Baden-Württemberg",
-   "origin": "Künzelsau"
+   "origin": "Künzelsau",
+   "originId": "081265003046"
   },
   {
    "code": "L",
@@ -1821,13 +1966,15 @@
    "code": "LAN",
    "name": "Dingolfing-Landau",
    "state": "Bayern",
-   "origin": "Landau an der Isar"
+   "origin": "Landau an der Isar",
+   "originId": "092790122122"
   },
   {
    "code": "LAU",
    "name": "Nürnberger Land",
    "state": "Bayern",
-   "origin": "Lauf an der Pegnitz"
+   "origin": "Lauf an der Pegnitz",
+   "originId": "095740138138"
   },
   {
    "code": "LB",
@@ -1838,19 +1985,22 @@
    "code": "LBS",
    "name": "Saale-Orla-Kreis",
    "state": "Thüringen",
-   "origin": "Bad Lobenstein"
+   "origin": "Bad Lobenstein",
+   "originId": "160750062062"
   },
   {
    "code": "LBZ",
    "name": "Ludwigslust-Parchim",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Lübz"
+   "origin": "Lübz",
+   "originId": "130765655089"
   },
   {
    "code": "LC",
    "name": "Dahme-Spreewald",
    "state": "Brandenburg",
-   "origin": "Luckau"
+   "origin": "Luckau",
+   "originId": "120610320320"
   },
   {
    "code": "LD",
@@ -1871,13 +2021,15 @@
    "code": "LE",
    "name": "Lippe",
    "state": "Nordrhein-Westfalen",
-   "origin": "Lemgo"
+   "origin": "Lemgo",
+   "originId": "057660044044"
   },
   {
    "code": "LEO",
    "name": "Böblingen",
    "state": "Baden-Württemberg",
-   "origin": "Leonberg"
+   "origin": "Leonberg",
+   "originId": "081150028028"
   },
   {
    "code": "LER",
@@ -1893,7 +2045,8 @@
    "code": "LF",
    "name": "Altötting / Berchtesgadener Land / Traunstein",
    "state": "Bayern",
-   "origin": "Laufen"
+   "origin": "Laufen",
+   "originId": "091720122122"
   },
   {
    "code": "LG",
@@ -1904,7 +2057,8 @@
    "code": "LH",
    "name": "Coesfeld / Unna",
    "state": "Nordrhein-Westfalen",
-   "origin": "Lüdinghausen"
+   "origin": "Lüdinghausen",
+   "originId": "055580024024"
   },
   {
    "code": "LI",
@@ -1915,7 +2069,8 @@
    "code": "LIB",
    "name": "Elbe-Elster",
    "state": "Brandenburg",
-   "origin": "Bad Liebenwerda"
+   "origin": "Bad Liebenwerda",
+   "originId": "120625031024"
   },
   {
    "code": "LIF",
@@ -1931,7 +2086,8 @@
    "code": "LK",
    "name": "Minden-Lübbecke",
    "state": "Nordrhein-Westfalen",
-   "origin": "Lübbecke"
+   "origin": "Lübbecke",
+   "originId": "057700020020"
   },
   {
    "code": "LL",
@@ -1947,7 +2103,8 @@
    "code": "LN",
    "name": "Dahme-Spreewald",
    "state": "Brandenburg",
-   "origin": "Lübben"
+   "origin": "Lübben",
+   "originId": "120610316316"
   },
   {
    "code": "LOS",
@@ -1958,13 +2115,15 @@
    "code": "LP",
    "name": "Soest",
    "state": "Nordrhein-Westfalen",
-   "origin": "Lippstadt"
+   "origin": "Lippstadt",
+   "originId": "059740028028"
   },
   {
    "code": "LR",
    "name": "Ortenaukreis",
    "state": "Baden-Württemberg",
-   "origin": "Lahr/Schwarzwald"
+   "origin": "Lahr/Schwarzwald",
+   "originId": "083175007065"
   },
   {
    "code": "LRO",
@@ -1975,7 +2134,8 @@
    "code": "LSZ",
    "name": "Unstrut-Hainich-Kreis",
    "state": "Thüringen",
-   "origin": "Bad Langensalza"
+   "origin": "Bad Langensalza",
+   "originId": "160640003003"
   },
   {
    "code": "LU",
@@ -1986,7 +2146,8 @@
    "code": "LUK",
    "name": "Teltow-Fläming",
    "state": "Brandenburg",
-   "origin": "Luckenwalde"
+   "origin": "Luckenwalde",
+   "originId": "120720232232"
   },
   {
    "code": "LUP",
@@ -2007,13 +2168,15 @@
    "code": "LÖB",
    "name": "Görlitz",
    "state": "Sachsen",
-   "origin": "Löbau"
+   "origin": "Löbau",
+   "originId": "146265220290"
   },
   {
    "code": "LÜN",
    "name": "Unna",
    "state": "Nordrhein-Westfalen",
-   "origin": "Lünen"
+   "origin": "Lünen",
+   "originId": "059780024024"
   },
   {
    "code": "M",
@@ -2029,19 +2192,22 @@
    "code": "MAB",
    "name": "Erzgebirgskreis",
    "state": "Sachsen",
-   "origin": "Marienberg"
+   "origin": "Marienberg",
+   "originId": "145210390390"
   },
   {
    "code": "MAI",
    "name": "Kelheim / Landshut",
    "state": "Bayern",
-   "origin": "Mainburg"
+   "origin": "Mainburg",
+   "originId": "092730147147"
   },
   {
    "code": "MAK",
    "name": "Wunsiedel i. Fichtelgebirge",
    "state": "Bayern",
-   "origin": "Marktredwitz"
+   "origin": "Marktredwitz",
+   "originId": "094790136136"
   },
   {
    "code": "MAL",
@@ -2057,7 +2223,8 @@
    "code": "MC",
    "name": "Mecklenburgische Seenplatte",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Malchin"
+   "origin": "Malchin",
+   "originId": "130715153092"
   },
   {
    "code": "MD",
@@ -2073,13 +2240,15 @@
    "code": "MED",
    "name": "Dithmarschen",
    "state": "Schleswig-Holstein",
-   "origin": "Meldorf"
+   "origin": "Meldorf",
+   "originId": "010515175074"
   },
   {
    "code": "MEG",
    "name": "Schwalm-Eder-Kreis",
    "state": "Hessen",
-   "origin": "Melsungen"
+   "origin": "Melsungen",
+   "originId": "066340014014"
   },
   {
    "code": "MEI",
@@ -2095,19 +2264,22 @@
    "code": "MEL",
    "name": "Osnabrück",
    "state": "Niedersachsen",
-   "origin": "Melle"
+   "origin": "Melle",
+   "originId": "034590024024"
   },
   {
    "code": "MER",
    "name": "Saalekreis",
    "state": "Sachsen-Anhalt",
-   "origin": "Merseburg"
+   "origin": "Merseburg",
+   "originId": "150880220220"
   },
   {
    "code": "MET",
    "name": "Rhön-Grabfeld",
    "state": "Bayern",
-   "origin": "Mellrichstadt"
+   "origin": "Mellrichstadt",
+   "originId": "096735633142"
   },
   {
    "code": "MG",
@@ -2118,13 +2290,15 @@
    "code": "MGH",
    "name": "Main-Tauber-Kreis",
    "state": "Baden-Württemberg",
-   "origin": "Bad Mergentheim"
+   "origin": "Bad Mergentheim",
+   "originId": "081285001007"
   },
   {
    "code": "MGN",
    "name": "Schmalkalden-Meiningen",
    "state": "Thüringen",
-   "origin": "Meiningen"
+   "origin": "Meiningen",
+   "originId": "160665050042"
   },
   {
    "code": "MH",
@@ -2135,7 +2309,8 @@
    "code": "MHL",
    "name": "Unstrut-Hainich-Kreis",
    "state": "Thüringen",
-   "origin": "Mühlhausen/Thüringen"
+   "origin": "Mühlhausen/Thüringen",
+   "originId": "160640046046"
   },
   {
    "code": "MI",
@@ -2171,19 +2346,22 @@
    "code": "MN",
    "name": "Unterallgäu",
    "state": "Bayern",
-   "origin": "Mindelheim"
+   "origin": "Mindelheim",
+   "originId": "097780173173"
   },
   {
    "code": "MO",
    "name": "Wesel",
    "state": "Nordrhein-Westfalen",
-   "origin": "Moers"
+   "origin": "Moers",
+   "originId": "051700024024"
   },
   {
    "code": "MOD",
    "name": "Ostallgäu",
    "state": "Bayern",
-   "origin": "Marktoberdorf"
+   "origin": "Marktoberdorf",
+   "originId": "097770151151"
   },
   {
    "code": "MOL",
@@ -2194,13 +2372,15 @@
    "code": "MON",
    "name": "Aachen / Düren",
    "state": "Nordrhein-Westfalen",
-   "origin": "Monschau"
+   "origin": "Monschau",
+   "originId": "053340020020"
   },
   {
    "code": "MOS",
    "name": "Neckar-Odenwald-Kreis",
    "state": "Baden-Württemberg",
-   "origin": "Mosbach"
+   "origin": "Mosbach",
+   "originId": "082255005058"
   },
   {
    "code": "MQ",
@@ -2261,13 +2441,15 @@
    "code": "MW",
    "name": "Mittelsachsen",
    "state": "Sachsen",
-   "origin": "Mittweida"
+   "origin": "Mittweida",
+   "originId": "145225119360"
   },
   {
    "code": "MY",
    "name": "Mayen-Koblenz",
    "state": "Rheinland-Pfalz",
-   "origin": "Mayen"
+   "origin": "Mayen",
+   "originId": "071370068068"
   },
   {
    "code": "MYK",
@@ -2293,13 +2475,15 @@
    "code": "MÜB",
    "name": "Bayreuth / Hof",
    "state": "Bayern",
-   "origin": "Münchberg"
+   "origin": "Münchberg",
+   "originId": "094750154154"
   },
   {
    "code": "MÜL",
    "name": "Breisgau-Hochschwarzwald",
    "state": "Baden-Württemberg",
-   "origin": "Müllheim im Markgräflerland"
+   "origin": "Müllheim im Markgräflerland",
+   "originId": "083155012074"
   },
   {
    "code": "MÜR",
@@ -2315,19 +2499,22 @@
    "code": "NAB",
    "name": "Amberg-Sulzbach / Schwandorf",
    "state": "Bayern",
-   "origin": "Nabburg"
+   "origin": "Nabburg",
+   "originId": "093765341144"
   },
   {
    "code": "NAI",
    "name": "Hof",
    "state": "Bayern",
-   "origin": "Naila"
+   "origin": "Naila",
+   "originId": "094750156156"
   },
   {
    "code": "NAU",
    "name": "Havelland",
    "state": "Brandenburg",
-   "origin": "Nauen"
+   "origin": "Nauen",
+   "originId": "120630208208"
   },
   {
    "code": "NB",
@@ -2338,7 +2525,8 @@
    "code": "ND",
    "name": "Neuburg-Schrobenhausen",
    "state": "Bayern",
-   "origin": "Neuburg an der Donau"
+   "origin": "Neuburg an der Donau",
+   "originId": "091850149149"
   },
   {
    "code": "NDH",
@@ -2349,7 +2537,8 @@
    "code": "NE",
    "name": "Rhein-Kreis Neuss",
    "state": "Nordrhein-Westfalen",
-   "origin": "Neuss"
+   "origin": "Neuss",
+   "originId": "051620024024"
   },
   {
    "code": "NEA",
@@ -2360,31 +2549,36 @@
    "code": "NEB",
    "name": "Burgenlandkreis",
    "state": "Sachsen-Anhalt",
-   "origin": "Nebra"
+   "origin": "Nebra",
+   "originId": "150845053360"
   },
   {
    "code": "NEC",
    "name": "Zulassungsstelle Coburg, Zweckverband",
    "state": "Bayern",
-   "origin": "Neustadt b. Coburg"
+   "origin": "Neustadt b. Coburg",
+   "originId": "094730151151"
   },
   {
    "code": "NEN",
    "name": "Schwandorf",
    "state": "Bayern",
-   "origin": "Neunburg vorm Wald"
+   "origin": "Neunburg vorm Wald",
+   "originId": "093760147147"
   },
   {
    "code": "NES",
    "name": "Rhön-Grabfeld",
    "state": "Bayern",
-   "origin": "Bad Neustadt an der Saale"
+   "origin": "Bad Neustadt an der Saale",
+   "originId": "096730114114"
   },
   {
    "code": "NEU",
    "name": "Breisgau-Hochschwarzwald",
    "state": "Baden-Württemberg",
-   "origin": "Titisee-Neustadt"
+   "origin": "Titisee-Neustadt",
+   "originId": "083155017113"
   },
   {
    "code": "NEW",
@@ -2400,7 +2594,8 @@
    "code": "NH",
    "name": "Sonneberg",
    "state": "Thüringen",
-   "origin": "Neuhaus am Rennweg"
+   "origin": "Neuhaus am Rennweg",
+   "originId": "160725051013"
   },
   {
    "code": "NI",
@@ -2421,7 +2616,8 @@
    "code": "NMB",
    "name": "Burgenlandkreis",
    "state": "Sachsen-Anhalt",
-   "origin": "Naumburg"
+   "origin": "Naumburg",
+   "originId": "150840355355"
   },
   {
    "code": "NMS",
@@ -2432,7 +2628,8 @@
    "code": "NOH",
    "name": "Grafschaft Bentheim",
    "state": "Niedersachsen",
-   "origin": "Nordhorn"
+   "origin": "Nordhorn",
+   "originId": "034560015015"
   },
   {
    "code": "NOL",
@@ -2448,13 +2645,15 @@
    "code": "NOR",
    "name": "Aurich",
    "state": "Niedersachsen",
-   "origin": "Norden"
+   "origin": "Norden",
+   "originId": "034520019019"
   },
   {
    "code": "NP",
    "name": "Ostprignitz-Ruppin",
    "state": "Brandenburg",
-   "origin": "Neuruppin"
+   "origin": "Neuruppin",
+   "originId": "120680320320"
   },
   {
    "code": "NR",
@@ -2465,7 +2664,8 @@
    "code": "NT",
    "name": "Esslingen",
    "state": "Baden-Württemberg",
-   "origin": "Nürtingen"
+   "origin": "Nürtingen",
+   "originId": "081165005049"
   },
   {
    "code": "NU",
@@ -2491,19 +2691,22 @@
    "code": "NY",
    "name": "Görlitz",
    "state": "Sachsen",
-   "origin": "Niesky"
+   "origin": "Niesky",
+   "originId": "146260370370"
   },
   {
    "code": "NZ",
    "name": "Mecklenburgische Seenplatte",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Neustrelitz"
+   "origin": "Neustrelitz",
+   "originId": "130710110110"
   },
   {
    "code": "NÖ",
    "name": "Donau-Ries",
    "state": "Bayern",
-   "origin": "Nördlingen"
+   "origin": "Nördlingen",
+   "originId": "097790194194"
   },
   {
    "code": "OA",
@@ -2524,31 +2727,36 @@
    "code": "OBB",
    "name": "Miltenberg",
    "state": "Bayern",
-   "origin": "Obernburg am Main"
+   "origin": "Obernburg am Main",
+   "originId": "096760145145"
   },
   {
    "code": "OBG",
    "name": "Stendal",
    "state": "Sachsen-Anhalt",
-   "origin": "Osterburg"
+   "origin": "Osterburg",
+   "originId": "150900415415"
   },
   {
    "code": "OC",
    "name": "Börde",
    "state": "Sachsen-Anhalt",
-   "origin": "Oschersleben"
+   "origin": "Oschersleben",
+   "originId": "150830415415"
   },
   {
    "code": "OCH",
    "name": "Würzburg",
    "state": "Bayern",
-   "origin": "Ochsenfurt"
+   "origin": "Ochsenfurt",
+   "originId": "096790170170"
   },
   {
    "code": "OD",
    "name": "Stormarn",
    "state": "Schleswig-Holstein",
-   "origin": "Bad Oldesloe"
+   "origin": "Bad Oldesloe",
+   "originId": "010620004004"
   },
   {
    "code": "OE",
@@ -2564,7 +2772,8 @@
    "code": "OG",
    "name": "Ortenaukreis",
    "state": "Baden-Württemberg",
-   "origin": "Offenburg"
+   "origin": "Offenburg",
+   "originId": "083175010096"
   },
   {
    "code": "OH",
@@ -2575,7 +2784,8 @@
    "code": "OHA",
    "name": "Göttingen",
    "state": "Niedersachsen",
-   "origin": "Osterode am Harz"
+   "origin": "Osterode am Harz",
+   "originId": "031590026026"
   },
   {
    "code": "OHV",
@@ -2621,13 +2831,15 @@
    "code": "OTW",
    "name": "Neunkirchen",
    "state": "Saarland",
-   "origin": "Ottweiler"
+   "origin": "Ottweiler",
+   "originId": "100430115115"
   },
   {
    "code": "OVI",
    "name": "Schwandorf",
    "state": "Bayern",
-   "origin": "Oberviechtach"
+   "origin": "Oberviechtach",
+   "originId": "093760151151"
   },
   {
    "code": "OVL",
@@ -2643,7 +2855,8 @@
    "code": "OZ",
    "name": "Nordsachsen",
    "state": "Sachsen",
-   "origin": "Oschatz"
+   "origin": "Oschatz",
+   "originId": "147300230230"
   },
   {
    "code": "P",
@@ -2664,13 +2877,15 @@
    "code": "PAN",
    "name": "Rottal-Inn",
    "state": "Bayern",
-   "origin": "Pfarrkirchen"
+   "origin": "Pfarrkirchen",
+   "originId": "092770138138"
   },
   {
    "code": "PAR",
    "name": "Kelheim / Neumarkt i. d. Opf.",
    "state": "Bayern",
-   "origin": "Parsberg"
+   "origin": "Parsberg",
+   "originId": "093730151151"
   },
   {
    "code": "PB",
@@ -2681,7 +2896,8 @@
    "code": "PCH",
    "name": "Ludwigslust-Parchim",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Parchim"
+   "origin": "Parchim",
+   "originId": "130760108108"
   },
   {
    "code": "PE",
@@ -2692,7 +2908,8 @@
    "code": "PEG",
    "name": "Bayreuth / Forchheim / Nürnberger Land",
    "state": "Bayern",
-   "origin": "Pegnitz"
+   "origin": "Pegnitz",
+   "originId": "094720175175"
   },
   {
    "code": "PF",
@@ -2708,13 +2925,15 @@
    "code": "PIR",
    "name": "Sächsische Schweiz-Osterzgebirge",
    "state": "Sachsen",
-   "origin": "Pirna"
+   "origin": "Pirna",
+   "originId": "146285229270"
   },
   {
    "code": "PL",
    "name": "Vogtlandkreis",
    "state": "Sachsen",
-   "origin": "Plauen"
+   "origin": "Plauen",
+   "originId": "145230320320"
   },
   {
    "code": "PLÖ",
@@ -2730,7 +2949,8 @@
    "code": "PN",
    "name": "Saale-Orla-Kreis",
    "state": "Thüringen",
-   "origin": "Pößneck"
+   "origin": "Pößneck",
+   "originId": "160750085085"
   },
   {
    "code": "PR",
@@ -2741,7 +2961,8 @@
    "code": "PRÜ",
    "name": "Eifelkreis Bitburg-Prüm",
    "state": "Rheinland-Pfalz",
-   "origin": "Prüm"
+   "origin": "Prüm",
+   "originId": "072325006296"
   },
   {
    "code": "PS",
@@ -2752,25 +2973,29 @@
    "code": "PW",
    "name": "Vorpommern-Greifswald",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Pasewalk"
+   "origin": "Pasewalk",
+   "originId": "130750105105"
   },
   {
    "code": "PZ",
    "name": "Uckermark",
    "state": "Brandenburg",
-   "origin": "Prenzlau"
+   "origin": "Prenzlau",
+   "originId": "120730452452"
   },
   {
    "code": "QFT",
    "name": "Saalekreis",
    "state": "Sachsen-Anhalt",
-   "origin": "Querfurt"
+   "origin": "Querfurt",
+   "originId": "150880305305"
   },
   {
    "code": "QLB",
    "name": "Harz",
    "state": "Sachsen-Anhalt",
-   "origin": "Quedlinburg"
+   "origin": "Quedlinburg",
+   "originId": "150850235235"
   },
   {
    "code": "R",
@@ -2786,7 +3011,8 @@
    "code": "RC",
    "name": "Vogtlandkreis",
    "state": "Sachsen",
-   "origin": "Reichenbach im Vogtland"
+   "origin": "Reichenbach im Vogtland",
+   "originId": "145235125340"
   },
   {
    "code": "RD",
@@ -2797,7 +3023,8 @@
    "code": "RDG",
    "name": "Vorpommern-Rügen",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Ribnitz-Damgarten"
+   "origin": "Ribnitz-Damgarten",
+   "originId": "130735361075"
   },
   {
    "code": "RE",
@@ -2813,13 +3040,15 @@
    "code": "REH",
    "name": "Hof / Wunsiedel im Fichtelgebirge",
    "state": "Bayern",
-   "origin": "Rehau"
+   "origin": "Rehau",
+   "originId": "094750162162"
   },
   {
    "code": "REI",
    "name": "Berchtesgadener Land",
    "state": "Bayern",
-   "origin": "Bad Reichenhall"
+   "origin": "Bad Reichenhall",
+   "originId": "091720114114"
   },
   {
    "code": "RG",
@@ -2835,37 +3064,43 @@
    "code": "RI",
    "name": "Schaumburg",
    "state": "Niedersachsen",
-   "origin": "Rinteln"
+   "origin": "Rinteln",
+   "originId": "032570031031"
   },
   {
    "code": "RID",
    "name": "Kelheim",
    "state": "Bayern",
-   "origin": "Riedenburg"
+   "origin": "Riedenburg",
+   "originId": "092730164164"
   },
   {
    "code": "RIE",
    "name": "Meißen",
    "state": "Sachsen",
-   "origin": "Riesa"
+   "origin": "Riesa",
+   "originId": "146270230230"
   },
   {
    "code": "RL",
    "name": "Mittelsachsen",
    "state": "Sachsen",
-   "origin": "Rochlitz"
+   "origin": "Rochlitz",
+   "originId": "145225126490"
   },
   {
    "code": "RM",
    "name": "Mecklenburgische Seenplatte",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Röbel/Müritz"
+   "origin": "Röbel/Müritz",
+   "originId": "130715159124"
   },
   {
    "code": "RN",
    "name": "Havelland",
    "state": "Brandenburg",
-   "origin": "Rathenow"
+   "origin": "Rathenow",
+   "originId": "120630252252"
   },
   {
    "code": "RO",
@@ -2876,25 +3111,29 @@
    "code": "ROD",
    "name": "Cham / Schwandorf",
    "state": "Bayern",
-   "origin": "Roding"
+   "origin": "Roding",
+   "originId": "093720153153"
   },
   {
    "code": "ROF",
    "name": "Hersfeld-Rotenburg",
    "state": "Hessen",
-   "origin": "Rotenburg an der Fulda"
+   "origin": "Rotenburg an der Fulda",
+   "originId": "066320018018"
   },
   {
    "code": "ROK",
    "name": "Donnersbergkreis",
    "state": "Rheinland-Pfalz",
-   "origin": "Rockenhausen"
+   "origin": "Rockenhausen",
+   "originId": "073335007502"
   },
   {
    "code": "ROL",
    "name": "Kelheim / Landshut",
    "state": "Bayern",
-   "origin": "Rottenburg an der Laaber"
+   "origin": "Rottenburg an der Laaber",
+   "originId": "092740176176"
   },
   {
    "code": "ROS",
@@ -2905,7 +3144,8 @@
    "code": "ROT",
    "name": "Ansbach",
    "state": "Bayern",
-   "origin": "Rothenburg ob der Tauber"
+   "origin": "Rothenburg ob der Tauber",
+   "originId": "095710193193"
   },
   {
    "code": "ROW",
@@ -2936,7 +3176,8 @@
    "code": "RU",
    "name": "Saalfeld-Rudolstadt",
    "state": "Thüringen",
-   "origin": "Rudolstadt"
+   "origin": "Rudolstadt",
+   "originId": "160730076076"
   },
   {
    "code": "RV",
@@ -2952,13 +3193,15 @@
    "code": "RZ",
    "name": "Herzogtum Lauenburg",
    "state": "Schleswig-Holstein",
-   "origin": "Ratzeburg"
+   "origin": "Ratzeburg",
+   "originId": "010530100100"
   },
   {
    "code": "RÜD",
    "name": "Rheingau-Taunus Kreis",
    "state": "Hessen",
-   "origin": "Rüdesheim am Rhein"
+   "origin": "Rüdesheim am Rhein",
+   "originId": "064390013013"
   },
   {
    "code": "RÜG",
@@ -2974,7 +3217,8 @@
    "code": "SAB",
    "name": "Trier-Saarburg",
    "state": "Rheinland-Pfalz",
-   "origin": "Saarburg"
+   "origin": "Saarburg",
+   "originId": "072355008118"
   },
   {
    "code": "SAD",
@@ -2985,7 +3229,8 @@
    "code": "SAN",
    "name": "Hof / Kronach / Kulmbach",
    "state": "Bayern",
-   "origin": "Stadtsteinach"
+   "origin": "Stadtsteinach",
+   "originId": "094775435156"
   },
   {
    "code": "SAW",
@@ -3001,13 +3246,15 @@
    "code": "SBG",
    "name": "Vorpommern-Greifswald",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Strasburg"
+   "origin": "Strasburg",
+   "originId": "130750130130"
   },
   {
    "code": "SBK",
    "name": "Salzlandkreis",
    "state": "Sachsen-Anhalt",
-   "origin": "Schönebeck"
+   "origin": "Schönebeck",
+   "originId": "150890305305"
   },
   {
    "code": "SC",
@@ -3018,13 +3265,15 @@
    "code": "SCZ",
    "name": "Saale-Orla-Kreis",
    "state": "Thüringen",
-   "origin": "Schleiz"
+   "origin": "Schleiz",
+   "originId": "160750098098"
   },
   {
    "code": "SDH",
    "name": "Kyffhäuserkreis",
    "state": "Thüringen",
-   "origin": "Sondershausen"
+   "origin": "Sondershausen",
+   "originId": "160650067067"
   },
   {
    "code": "SDL",
@@ -3035,7 +3284,8 @@
    "code": "SDT",
    "name": "Uckermark",
    "state": "Brandenburg",
-   "origin": "Schwedt/Oder"
+   "origin": "Schwedt/Oder",
+   "originId": "120735051532"
   },
   {
    "code": "SE",
@@ -3046,37 +3296,43 @@
    "code": "SEB",
    "name": "Sächsische Schweiz-Osterzgebirge",
    "state": "Sachsen",
-   "origin": "Sebnitz"
+   "origin": "Sebnitz",
+   "originId": "146280360360"
   },
   {
    "code": "SEE",
    "name": "Märkisch-Oderland",
    "state": "Brandenburg",
-   "origin": "Seelow"
+   "origin": "Seelow",
+   "originId": "120640448448"
   },
   {
    "code": "SEF",
    "name": "Neustadt a. d. Aisch-Bad Windsheim",
    "state": "Bayern",
-   "origin": "Scheinfeld"
+   "origin": "Scheinfeld",
+   "originId": "095755518161"
   },
   {
    "code": "SEL",
    "name": "Wunsiedel i. Fichtelgebirge",
    "state": "Bayern",
-   "origin": "Selb"
+   "origin": "Selb",
+   "originId": "094790152152"
   },
   {
    "code": "SFB",
    "name": "Oberspreewald-Lausitz",
    "state": "Brandenburg",
-   "origin": "Senftenberg"
+   "origin": "Senftenberg",
+   "originId": "120660304304"
   },
   {
    "code": "SFT",
    "name": "Salzlandkreis",
    "state": "Sachsen-Anhalt",
-   "origin": "Staßfurt"
+   "origin": "Staßfurt",
+   "originId": "150890310310"
   },
   {
    "code": "SG",
@@ -3087,7 +3343,8 @@
    "code": "SGH",
    "name": "Mansfeld-Südharz",
    "state": "Sachsen-Anhalt",
-   "origin": "Sangerhausen"
+   "origin": "Sangerhausen",
+   "originId": "150870370370"
   },
   {
    "code": "SHA",
@@ -3123,7 +3380,8 @@
    "code": "SIM",
    "name": "Rhein-Hunsrück-Kreis",
    "state": "Rheinland-Pfalz",
-   "origin": "Simmern/Hunsrück"
+   "origin": "Simmern/Hunsrück",
+   "originId": "071405008144"
   },
   {
    "code": "SK",
@@ -3139,7 +3397,8 @@
    "code": "SLE",
    "name": "Düren / Euskirchen",
    "state": "Nordrhein-Westfalen",
-   "origin": "Schleiden"
+   "origin": "Schleiden",
+   "originId": "053660036036"
   },
   {
    "code": "SLF",
@@ -3150,7 +3409,8 @@
    "code": "SLG",
    "name": "Ravensburg / Sigmaringen",
    "state": "Baden-Württemberg",
-   "origin": "Bad Saulgau"
+   "origin": "Bad Saulgau",
+   "originId": "084375005100"
   },
   {
    "code": "SLK",
@@ -3161,7 +3421,8 @@
    "code": "SLN",
    "name": "Altenburger Land",
    "state": "Thüringen",
-   "origin": "Schmölln"
+   "origin": "Schmölln",
+   "originId": "160775052043"
   },
   {
    "code": "SLS",
@@ -3172,13 +3433,15 @@
    "code": "SLZ",
    "name": "Wartburgkreis",
    "state": "Thüringen",
-   "origin": "Bad Salzungen"
+   "origin": "Bad Salzungen",
+   "originId": "160635051003"
   },
   {
    "code": "SLÜ",
    "name": "Main-Kinzig-Kreis",
    "state": "Hessen",
-   "origin": "Schlüchtern"
+   "origin": "Schlüchtern",
+   "originId": "064350025025"
   },
   {
    "code": "SM",
@@ -3189,7 +3452,8 @@
    "code": "SMÜ",
    "name": "Augsburg",
    "state": "Bayern",
-   "origin": "Schwabmünchen"
+   "origin": "Schwabmünchen",
+   "originId": "097720200200"
   },
   {
    "code": "SN",
@@ -3205,13 +3469,15 @@
    "code": "SOB",
    "name": "Neuburg-Schrobenhausen",
    "state": "Bayern",
-   "origin": "Schrobenhausen"
+   "origin": "Schrobenhausen",
+   "originId": "091850158158"
   },
   {
    "code": "SOG",
    "name": "Weilheim-Schongau",
    "state": "Bayern",
-   "origin": "Schongau"
+   "origin": "Schongau",
+   "originId": "091900148148"
   },
   {
    "code": "SOK",
@@ -3232,7 +3498,8 @@
    "code": "SPB",
    "name": "Spree-Neiße",
    "state": "Brandenburg",
-   "origin": "Spremberg"
+   "origin": "Spremberg",
+   "originId": "120710372372"
   },
   {
    "code": "SPN",
@@ -3248,13 +3515,15 @@
    "code": "SRB",
    "name": "Märkisch-Oderland",
    "state": "Brandenburg",
-   "origin": "Strausberg"
+   "origin": "Strausberg",
+   "originId": "120640472472"
   },
   {
    "code": "SRO",
    "name": "Saale-Holzland-Kreis",
    "state": "Thüringen",
-   "origin": "Stadtroda"
+   "origin": "Stadtroda",
+   "originId": "160745050094"
   },
   {
    "code": "ST",
@@ -3270,7 +3539,8 @@
    "code": "STB",
    "name": "Ludwigslust-Parchim",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Sternberg"
+   "origin": "Sternberg",
+   "originId": "130765664128"
   },
   {
    "code": "STD",
@@ -3281,31 +3551,36 @@
    "code": "STE",
    "name": "Lichtenfels",
    "state": "Bayern",
-   "origin": "Bad Staffelstein"
+   "origin": "Bad Staffelstein",
+   "originId": "094780165165"
   },
   {
    "code": "STL",
    "name": "Erzgebirgskreis",
    "state": "Sachsen",
-   "origin": "Stollberg/Erzgeb."
+   "origin": "Stollberg/Erzgeb.",
+   "originId": "145215133590"
   },
   {
    "code": "STO",
    "name": "Konstanz / Sigmaringen",
    "state": "Baden-Württemberg",
-   "origin": "Stockach"
+   "origin": "Stockach",
+   "originId": "083355006079"
   },
   {
    "code": "SU",
    "name": "Rhein-Sieg-Kreis",
    "state": "Nordrhein-Westfalen",
-   "origin": "Siegburg"
+   "origin": "Siegburg",
+   "originId": "053820060060"
   },
   {
    "code": "SUL",
    "name": "Amberg-Sulzbach",
    "state": "Bayern",
-   "origin": "Sulzbach-Rosenberg"
+   "origin": "Sulzbach-Rosenberg",
+   "originId": "093710151151"
   },
   {
    "code": "SW",
@@ -3316,7 +3591,8 @@
    "code": "SWA",
    "name": "Rheingau-Taunus-Kreis",
    "state": "Hessen",
-   "origin": "Bad Schwalbach"
+   "origin": "Bad Schwalbach",
+   "originId": "064390002002"
   },
   {
    "code": "SY",
@@ -3332,13 +3608,15 @@
    "code": "SZB",
    "name": "Erzgebirgskreis",
    "state": "Sachsen",
-   "origin": "Schwarzenberg/Erzgeb."
+   "origin": "Schwarzenberg/Erzgeb.",
+   "originId": "145210550550"
   },
   {
    "code": "SÄK",
    "name": "Waldshut",
    "state": "Baden-Württemberg",
-   "origin": "Bad Säckingen"
+   "origin": "Bad Säckingen",
+   "originId": "083375005096"
   },
   {
    "code": "SÖM",
@@ -3354,7 +3632,8 @@
    "code": "TBB",
    "name": "Main-Tauber-Kreis",
    "state": "Baden-Württemberg",
-   "origin": "Tauberbischofsheim"
+   "origin": "Tauberbischofsheim",
+   "originId": "081285004115"
   },
   {
    "code": "TDO",
@@ -3365,13 +3644,15 @@
    "code": "TE",
    "name": "Steinfurt",
    "state": "Nordrhein-Westfalen",
-   "origin": "Tecklenburg"
+   "origin": "Tecklenburg",
+   "originId": "055660088088"
   },
   {
    "code": "TET",
    "name": "Rostock, Landkreis",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Teterow"
+   "origin": "Teterow",
+   "originId": "130720106106"
   },
   {
    "code": "TF",
@@ -3382,7 +3663,8 @@
    "code": "TG",
    "name": "Nordsachsen",
    "state": "Sachsen",
-   "origin": "Torgau"
+   "origin": "Torgau",
+   "originId": "147305311310"
   },
   {
    "code": "TIR",
@@ -3398,7 +3680,8 @@
    "code": "TP",
    "name": "Uckermark",
    "state": "Brandenburg",
-   "origin": "Templin"
+   "origin": "Templin",
+   "originId": "120730572572"
   },
   {
    "code": "TR",
@@ -3414,7 +3697,8 @@
    "code": "TT",
    "name": "Bodenseekreis",
    "state": "Baden-Württemberg",
-   "origin": "Tettnang"
+   "origin": "Tettnang",
+   "originId": "084355006057"
   },
   {
    "code": "TUT",
@@ -3440,7 +3724,8 @@
    "code": "UEM",
    "name": "Vorpommern-Greifswald",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Ueckermünde"
+   "origin": "Ueckermünde",
+   "originId": "130750136136"
   },
   {
    "code": "UER",
@@ -3451,7 +3736,8 @@
    "code": "UFF",
    "name": "Neustadt a. d. Aisch-Bad Windsheim",
    "state": "Bayern",
-   "origin": "Uffenheim"
+   "origin": "Uffenheim",
+   "originId": "095755519168"
   },
   {
    "code": "UH",
@@ -3477,7 +3763,8 @@
    "code": "USI",
    "name": "Hochtaunuskreis",
    "state": "Hessen",
-   "origin": "Usingen"
+   "origin": "Usingen",
+   "originId": "064340011011"
   },
   {
    "code": "V",
@@ -3488,7 +3775,8 @@
    "code": "VAI",
    "name": "Ludwigsburg",
    "state": "Baden-Württemberg",
-   "origin": "Vaihingen an der Enz"
+   "origin": "Vaihingen an der Enz",
+   "originId": "081185008073"
   },
   {
    "code": "VB",
@@ -3514,7 +3802,8 @@
    "code": "VIB",
    "name": "Landshut / Rottal-Inn",
    "state": "Bayern",
-   "origin": "Vilsbiburg"
+   "origin": "Vilsbiburg",
+   "originId": "092740184184"
   },
   {
    "code": "VIE",
@@ -3525,7 +3814,8 @@
    "code": "VIT",
    "name": "Regen",
    "state": "Bayern",
-   "origin": "Viechtach"
+   "origin": "Viechtach",
+   "originId": "092760144144"
   },
   {
    "code": "VK",
@@ -3536,7 +3826,8 @@
    "code": "VOH",
    "name": "Neustadt a. d. Waldnaab",
    "state": "Bayern",
-   "origin": "Vohenstrauß"
+   "origin": "Vohenstrauß",
+   "originId": "093740162162"
   },
   {
    "code": "VR",
@@ -3547,7 +3838,8 @@
    "code": "VS",
    "name": "Schwarzwald-Baar-Kreis",
    "state": "Baden-Württemberg",
-   "origin": "Villingen-Schwenningen"
+   "origin": "Villingen-Schwenningen",
+   "originId": "083265004074"
   },
   {
    "code": "W",
@@ -3558,7 +3850,8 @@
    "code": "WA",
    "name": "Waldeck-Frankenberg",
    "state": "Hessen",
-   "origin": "Waldeck"
+   "origin": "Waldeck",
+   "originId": "066350021021"
   },
   {
    "code": "WAF",
@@ -3579,7 +3872,8 @@
    "code": "WAR",
    "name": "Höxter",
    "state": "Nordrhein-Westfalen",
-   "origin": "Warburg"
+   "origin": "Warburg",
+   "originId": "057620036036"
   },
   {
    "code": "WAT",
@@ -3605,7 +3899,8 @@
    "code": "WDA",
    "name": "Zwickau",
    "state": "Sachsen",
-   "origin": "Werdau"
+   "origin": "Werdau",
+   "originId": "145240300300"
   },
   {
    "code": "WE",
@@ -3616,7 +3911,8 @@
    "code": "WEL",
    "name": "Limburg-Weilburg",
    "state": "Hessen",
-   "origin": "Weilburg"
+   "origin": "Weilburg",
+   "originId": "065330017017"
   },
   {
    "code": "WEN",
@@ -3627,7 +3923,8 @@
    "code": "WER",
    "name": "Augsburg / Dillingen a. d. Donau",
    "state": "Bayern",
-   "origin": "Wertingen"
+   "origin": "Wertingen",
+   "originId": "097735718182"
   },
   {
    "code": "WES",
@@ -3643,7 +3940,8 @@
    "code": "WG",
    "name": "Ravensburg",
    "state": "Baden-Württemberg",
-   "origin": "Wangen im Allgäu"
+   "origin": "Wangen im Allgäu",
+   "originId": "084365007081"
   },
   {
    "code": "WHV",
@@ -3659,43 +3957,50 @@
    "code": "WIL",
    "name": "Bernkastel-Wittlich",
    "state": "Rheinland-Pfalz",
-   "origin": "Wittlich"
+   "origin": "Wittlich",
+   "originId": "072310134134"
   },
   {
    "code": "WIS",
    "name": "Nordwestmecklenburg",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Wismar"
+   "origin": "Wismar",
+   "originId": "130740087087"
   },
   {
    "code": "WIT",
    "name": "Ennepe-Ruhr-Kreis",
    "state": "Nordrhein-Westfalen",
-   "origin": "Witten"
+   "origin": "Witten",
+   "originId": "059540036036"
   },
   {
    "code": "WIZ",
    "name": "Werra-Meißner-Kreis",
    "state": "Hessen",
-   "origin": "Witzenhausen"
+   "origin": "Witzenhausen",
+   "originId": "066360016016"
   },
   {
    "code": "WK",
    "name": "Ostprignitz-Ruppin",
    "state": "Brandenburg",
-   "origin": "Wittstock/Dosse"
+   "origin": "Wittstock/Dosse",
+   "originId": "120680468468"
   },
   {
    "code": "WL",
    "name": "Harburg",
    "state": "Niedersachsen",
-   "origin": "Winsen (Luhe)"
+   "origin": "Winsen (Luhe)",
+   "originId": "033530040040"
   },
   {
    "code": "WLG",
    "name": "Vorpommern-Greifswald",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Wolgast"
+   "origin": "Wolgast",
+   "originId": "130755551144"
   },
   {
    "code": "WM",
@@ -3706,13 +4011,15 @@
    "code": "WMS",
    "name": "Börde",
    "state": "Sachsen-Anhalt",
-   "origin": "Wolmirstedt"
+   "origin": "Wolmirstedt",
+   "originId": "150830565565"
   },
   {
    "code": "WN",
    "name": "Rems-Murr-Kreis",
    "state": "Baden-Württemberg",
-   "origin": "Waiblingen"
+   "origin": "Waiblingen",
+   "originId": "081190079079"
   },
   {
    "code": "WND",
@@ -3733,19 +4040,22 @@
    "code": "WOH",
    "name": "Kassel",
    "state": "Hessen",
-   "origin": "Wolfhagen"
+   "origin": "Wolfhagen",
+   "originId": "066330028028"
   },
   {
    "code": "WOL",
    "name": "Freudenstadt / Ortenaukreis",
    "state": "Baden-Württemberg",
-   "origin": "Wolfach"
+   "origin": "Wolfach",
+   "originId": "083175013145"
   },
   {
    "code": "WOR",
    "name": "Bad Tölz-Wolfratshausen / München / Starnberg",
    "state": "Bayern",
-   "origin": "Wolfratshausen"
+   "origin": "Wolfratshausen",
+   "originId": "091730147147"
   },
   {
    "code": "WOS",
@@ -3756,37 +4066,43 @@
    "code": "WR",
    "name": "Harz",
    "state": "Sachsen-Anhalt",
-   "origin": "Wernigerode"
+   "origin": "Wernigerode",
+   "originId": "150850370370"
   },
   {
    "code": "WRN",
    "name": "Mecklenburgische Seenplatte",
    "state": "Mecklenburg-Vorpommern",
-   "origin": "Waren"
+   "origin": "Waren",
+   "originId": "130710156156"
   },
   {
    "code": "WS",
    "name": "Mühldorf am Inn / Rosenheim",
    "state": "Bayern",
-   "origin": "Wasserburg am Inn"
+   "origin": "Wasserburg am Inn",
+   "originId": "091870182182"
   },
   {
    "code": "WSF",
    "name": "Burgenlandkreis",
    "state": "Sachsen-Anhalt",
-   "origin": "Weißenfels"
+   "origin": "Weißenfels",
+   "originId": "150840550550"
   },
   {
    "code": "WST",
    "name": "Ammerland",
    "state": "Niedersachsen",
-   "origin": "Westerstede"
+   "origin": "Westerstede",
+   "originId": "034510007007"
   },
   {
    "code": "WSW",
    "name": "Görlitz",
    "state": "Sachsen",
-   "origin": "Weißwasser/O. L."
+   "origin": "Weißwasser/O. L.",
+   "originId": "146265242600"
   },
   {
    "code": "WT",
@@ -3817,7 +4133,8 @@
    "code": "WUR",
    "name": "Leipzig",
    "state": "Sachsen",
-   "origin": "Wurzen"
+   "origin": "Wurzen",
+   "originId": "147290410410"
   },
   {
    "code": "WW",
@@ -3828,7 +4145,8 @@
    "code": "WZ",
    "name": "Lahn-Dill-Kreis",
    "state": "Hessen",
-   "origin": "Wetzlar"
+   "origin": "Wetzlar",
+   "originId": "065320023023"
   },
   {
    "code": "WZL",
@@ -3854,19 +4172,22 @@
    "code": "ZE",
    "name": "Anhalt-Bitterfeld",
    "state": "Sachsen-Anhalt",
-   "origin": "Zerbst/Anhalt"
+   "origin": "Zerbst/Anhalt",
+   "originId": "150820430430"
   },
   {
    "code": "ZEL",
    "name": "Cochem-Zell",
    "state": "Rheinland-Pfalz",
-   "origin": "Zell"
+   "origin": "Zell",
+   "originId": "071355005092"
   },
   {
    "code": "ZI",
    "name": "Görlitz",
    "state": "Sachsen",
-   "origin": "Zittau"
+   "origin": "Zittau",
+   "originId": "146260610610"
   },
   {
    "code": "ZIG",
@@ -3877,7 +4198,8 @@
    "code": "ZP",
    "name": "Erzgebirgskreis",
    "state": "Sachsen",
-   "origin": "Zschopau"
+   "origin": "Zschopau",
+   "originId": "145215138690"
   },
   {
    "code": "ZR",
@@ -3888,7 +4210,8 @@
    "code": "ZS",
    "name": "Teltow-Fläming",
    "state": "Brandenburg",
-   "origin": "Zossen"
+   "origin": "Zossen",
+   "originId": "120720477477"
   },
   {
    "code": "ZW",
@@ -3899,19 +4222,22 @@
    "code": "ZZ",
    "name": "Burgenlandkreis",
    "state": "Sachsen-Anhalt",
-   "origin": "Zeitz"
+   "origin": "Zeitz",
+   "originId": "150840590590"
   },
   {
    "code": "ÖHR",
    "name": "Hohenlohekreis",
    "state": "Baden-Württemberg",
-   "origin": "Öhringen"
+   "origin": "Öhringen",
+   "originId": "081265005066"
   },
   {
    "code": "ÜB",
    "name": "Ravensburg / Bodenseekreis / Sigmaringen",
    "state": "Baden-Württemberg",
-   "origin": "Überlingen"
+   "origin": "Überlingen",
+   "originId": "084355007059"
   },
   {
    "code": "AL",

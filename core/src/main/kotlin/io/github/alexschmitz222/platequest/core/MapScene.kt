@@ -1,0 +1,112 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+package io.github.alexschmitz222.platequest.core
+
+import kotlin.math.cos
+
+/** Maps degrees to a flat plane. A web mercator variant for tile based maps can be added next to it. */
+interface MapProjection {
+    fun x(lon: Double, lat: Double): Double
+    fun y(lon: Double, lat: Double): Double
+}
+
+/** Plain longitude/latitude, with longitude shortened by the cosine of the centre latitude. */
+class EquirectangularProjection(centerLat: Double) : MapProjection {
+    private val k = cos(Math.toRadians(centerLat))
+    override fun x(lon: Double, lat: Double) = lon * k
+    override fun y(lon: Double, lat: Double) = -lat
+}
+
+enum class ShapeRole {
+    /** The district(s) the plate code stands for. */
+    HIGHLIGHT,
+
+    /** A collected district, in the atlas. */
+    FOUND,
+
+    /** Neighbours and not yet collected districts. */
+    CONTEXT,
+}
+
+/** One district to draw: rings as flat `[x0, y0, x1, y1, ...]` in scene units. */
+class SceneShape(val id: String, val role: ShapeRole, val rings: List<FloatArray>)
+
+/**
+ * What to draw, independent of any graphics library: coordinates are scene units, the scene is
+ * 1 wide and [aspect] (height / width) high; shapes may reach beyond it, so clip when drawing.
+ */
+class MapScene(val aspect: Float, val shapes: List<SceneShape>, val marker: FloatArray?)
+
+object MapScenes {
+    private const val MIN_SPAN_DEGREES = 0.6
+
+    /** The map of one plate code: its districts highlighted, the neighbours around in grey. */
+    fun forRegion(geo: GeoPack, code: String, aspect: Double = 3.0 / 4.0): MapScene? {
+        val own = geo.districtsOf(code)
+        if (own.isEmpty()) return null
+        val bounds = own.map { it.bounds }.reduce(Bounds::union)
+        val projection = EquirectangularProjection((bounds.minLat + bounds.maxLat) / 2)
+        val view = view(bounds, projection, aspect)
+        val highlighted = own.map { it.id }.toSet()
+        val shapes = geo.districts.values
+            .filter { it.id in highlighted || view.touches(it.bounds, projection) }
+            .map { SceneShape(it.id, if (it.id in highlighted) ShapeRole.HIGHLIGHT else ShapeRole.CONTEXT, view.rings(it, projection)) }
+            .sortedBy { it.role == ShapeRole.HIGHLIGHT }
+        val marker = geo.points[code]?.let { (lon, lat) -> view.point(lon, lat, projection) }
+        return MapScene(view.aspect.toFloat(), shapes, marker)
+    }
+
+    /** The whole country; districts of the collected plate codes are marked as found. */
+    fun atlas(geo: GeoPack, foundCodes: Set<String>, aspect: Double? = null): MapScene {
+        val all = geo.districts.values
+        val bounds = all.map { it.bounds }.reduce(Bounds::union)
+        val projection = EquirectangularProjection((bounds.minLat + bounds.maxLat) / 2)
+        val view = view(bounds, projection, aspect, margin = 0.02)
+        val found = foundCodes.flatMap { geo.codes[it].orEmpty() }.toSet()
+        val shapes = all.map {
+            SceneShape(it.id, if (it.id in found) ShapeRole.FOUND else ShapeRole.CONTEXT, view.rings(it, projection))
+        }
+        return MapScene(view.aspect.toFloat(), shapes, null)
+    }
+
+    private class View(val x0: Double, val y0: Double, val width: Double, val height: Double) {
+        val aspect: Double get() = height / width
+
+        fun touches(b: Bounds, p: MapProjection): Boolean {
+            val ax = p.x(b.minLon, b.minLat)
+            val bx = p.x(b.maxLon, b.minLat)
+            val ay = p.y(b.minLon, b.minLat)
+            val by = p.y(b.minLon, b.maxLat)
+            return maxOf(ax, bx) >= x0 && minOf(ax, bx) <= x0 + width && maxOf(ay, by) >= y0 && minOf(ay, by) <= y0 + height
+        }
+
+        fun point(lon: Double, lat: Double, p: MapProjection) =
+            floatArrayOf(((p.x(lon, lat) - x0) / width).toFloat(), ((p.y(lon, lat) - y0) / width).toFloat())
+
+        fun rings(shape: DistrictShape, p: MapProjection): List<FloatArray> = shape.polygons.flatten().map { ring ->
+            FloatArray(ring.size * 2).also { out ->
+                for (i in 0 until ring.size) {
+                    out[2 * i] = ((p.x(ring.lon[i], ring.lat[i]) - x0) / width).toFloat()
+                    out[2 * i + 1] = ((p.y(ring.lon[i], ring.lat[i]) - y0) / width).toFloat()
+                }
+            }
+        }
+    }
+
+    /** A view around [bounds] with the given proportions (height / width); the atlas keeps its own if null. */
+    private fun view(bounds: Bounds, p: MapProjection, aspect: Double?, margin: Double = 0.35): View {
+        val minX = p.x(bounds.minLon, bounds.minLat)
+        val maxX = p.x(bounds.maxLon, bounds.minLat)
+        val minY = p.y(bounds.minLon, bounds.maxLat)
+        val maxY = p.y(bounds.minLon, bounds.minLat)
+        var w = maxOf(maxX - minX, MIN_SPAN_DEGREES * if (aspect == null) 0.0 else 1.0)
+        var h = maxOf(maxY - minY, MIN_SPAN_DEGREES * if (aspect == null) 0.0 else 1.0)
+        val cx = (minX + maxX) / 2
+        val cy = (minY + maxY) / 2
+        w *= 1 + 2 * margin
+        h *= 1 + 2 * margin
+        if (aspect != null) {
+            if (h / w < aspect) h = w * aspect else w = h / aspect
+        }
+        return View(cx - w / 2, cy - h / 2, w, h)
+    }
+}

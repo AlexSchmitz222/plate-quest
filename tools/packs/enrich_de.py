@@ -192,6 +192,7 @@ def main() -> int:
         code = region["code"]
         region.pop("state", None)
         region.pop("origin", None)
+        region.pop("originId", None)
         districts = geo.of(region)
         states = {geo.states[d["sn_l"]] for d in districts}
         if code in STATE_OVERRIDES:
@@ -210,6 +211,7 @@ def main() -> int:
         if candidates:
             best = max(candidates, key=lambda t: t["ewz"] or 0)
             region["origin"] = pretty(best["gen"], code)
+            region["originId"] = best["ars"]  # BKG municipality key, used to place the map marker
             stats["origin"] += 1
         else:
             unconfirmed.append((code, reference[code]))
