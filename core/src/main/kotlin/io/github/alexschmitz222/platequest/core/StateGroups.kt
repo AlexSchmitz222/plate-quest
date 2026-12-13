@@ -22,7 +22,7 @@ data class StateGroup(val state: String?, val entries: List<Entry>) {
 
 /**
  * Groups the regions of [country] by state for a browsable list. States are sorted by name;
- * states that only hold bonus entries ("Landesweit" = nationwide) and the group without a state
+ * states that only hold bonus entries ("Bundesweit" = nationwide) and the group without a state
  * come last.
  */
 fun Atlas.byState(country: Country, locale: Locale = Locale.GERMAN): List<StateGroup> {

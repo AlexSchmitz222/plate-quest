@@ -32,7 +32,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     private val store = AtlasStore(app)
     val packs = store.loadPacks()
     // Codes overlap between countries (BE is Beckum and Bern), so each country has its own parser.
-    private val parsers: Map<String, PlateParser> = packs.associate { it.code to PlateParser(it.toCountry("en").regions) }
+    private val parsers: Map<String, PlateParser> = packs.associate { it.code to PlateParser(it.regions) }
 
     /** Language chosen in the app, or null for the system language. */
     var language: String? by mutableStateOf(store.language); private set

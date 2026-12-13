@@ -105,7 +105,7 @@ object CarVoice {
             store.save(store.load().markCountry(country, System.currentTimeMillis()))
             return ctx.getString(R.string.car_country, country.name)
         }
-        return when (val r = PlateParser(pack.toCountry("en").regions).parse(text)) {
+        return when (val r = PlateParser(pack.regions).parse(text)) {
             is ParseResult.Match -> {
                 val region = country.regions.first { it.code == r.region.code }
                 val atlas: Atlas = store.load()

@@ -119,12 +119,15 @@
     <string name="car_country">%s collected</string>
     <string name="car_recent_title">Recent finds</string>
     <string name="car_states">States</string>
-    <string name="car_missing_title">Still missing</string>
     <string name="car_nothing">Nothing collected yet</string>
     <string name="car_collected">Collected</string>
     <string name="car_not_yet">Not yet</string>
+    <string name="car_bonus_progress">Bonus: %1$d of %2$d</string>
+    <string name="car_special">Special plate</string>
+    <string name="car_retired">Retired</string>
     <string name="car_all_found">All found</string>
     <string name="online_maps">Online maps</string>
     <string name="online_maps_hint">Off by default. Shows a map of saved places from OpenStreetMap. The map server then sees which area you look at and your IP address.</string>
     <string name="online_map_failed">The map could not be loaded.</string>
+    <string name="car_more">More: %1$d</string>
 </resources>

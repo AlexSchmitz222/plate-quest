@@ -46,11 +46,17 @@ the extension `build.sh`) does not apply here.
   bonus entries: `retired` / `special` in the pack, `Region.bonus` in the code; they never count
   towards a country's total. Special codes that equal a regular code (B, HB, HH, BN, W, ...) stay
   regular places. No special plates for CH and FR yet: no official source could be fetched.
+  German diplomatic codes `0-<code>` come from the Berlin open data list (CC BY, status 2012;
+  Wikipedia is CC BY-SA and not usable). Texts of special plates and group names are translated
+  through the pack's `translations` (`tools/packs/special_en.py`); `add_specials.py` fails when an
+  English text is missing.
 - Data must be right: every pack states its source, cross-checked where a second source exists.
-- Android Auto: voice reply notification plus read-only car screens are built. The car home screen
-  was checked with the Desktop Head Unit (DHU) against Android Auto 18.3 on the `pq_test` emulator
-  (Developer settings: Unknown sources on, head unit server, `adb forward tcp:5277 tcp:5277`);
-  the other car screens and the voice reply in the car are still unchecked. The emulator needs
+- Android Auto: voice reply notification plus read-only car screens are built. All car screens
+  (home, latest finds, country, state, paging) were checked with the Desktop Head Unit (DHU)
+  against Android Auto 18.3 on the `pq_test` emulator (Developer settings: Unknown sources on,
+  head unit server, `adb forward tcp:5277 tcp:5277`; the DHU needs `LD_LIBRARY_PATH` with a
+  `libc++.so.1`, e.g. from `~/Android/Sdk/emulator/lib64`); the voice reply in the car is still
+  unchecked. Lists longer than the car's row limit continue on a "More" page. The emulator needs
   `-gpu swiftshader_indirect`; the DHU console only understands `screenshot <file>`.
 - Origin towns: only the BMVI leaflet (2017) and Wikidata seats of dissolved districts are
   accepted sources; about 380 current German codes have none yet.

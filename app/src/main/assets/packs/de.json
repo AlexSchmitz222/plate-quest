@@ -4,7 +4,7 @@
   "en": "Germany",
   "de": "Deutschland"
  },
- "source": "Kraftfahrt-Bundesamt, Kfz-Kennzeichen und auslaufende Kennzeichen in Deutschland, Stand 2026-04-16 (source: Verkehrsblatt), reproduced with attribution | State and origin towns: © BKG (VG250-EW) dl-de/by-2-0, origin checked against the BMVI leaflet Kleines Verkehrs-ABC (2017) | Special plates: FZV Anlage 2 (BGBl. 2023 I Nr. 199), official work, § 5 UrhG | Further origin towns: Wikidata (CC0), seats of dissolved districts",
+ "source": "Kraftfahrt-Bundesamt, Kfz-Kennzeichen und auslaufende Kennzeichen in Deutschland, Stand 2026-04-16 (source: Verkehrsblatt), reproduced with attribution | State and origin towns: © BKG (VG250-EW) dl-de/by-2-0, origin checked against the BMVI leaflet Kleines Verkehrs-ABC (2017) | Special plates: FZV Anlage 2 (BGBl. 2023 I Nr. 199), official work, § 5 UrhG | Diplomatic codes: Senatsverwaltung für Wirtschaft Berlin, Liste der Diplomaten-Kennzeichen in Deutschland (status 2012), CC BY | Further origin towns: Wikidata (CC0), seats of dissolved districts",
  "license": "CC-BY-NC-4.0 (KBA permits reproduction with attribution)",
  "regions": [
   {
@@ -4621,43 +4621,61 @@
    "code": "BD",
    "name": "Bundesorgane (Bundestag, Bundesrat, Bundesregierung, Ministerien, Zoll u. a.)",
    "special": true,
-   "state": "Landesweit"
+   "state": "Bundesweit"
+  },
+  {
+   "code": "BD 4",
+   "name": "Bundesorgane (Zulassungsbehörde Karlsruhe)",
+   "special": true,
+   "state": "Bundesweit"
+  },
+  {
+   "code": "BD 8",
+   "name": "Bundesorgane (Zoll, Offenbach)",
+   "special": true,
+   "state": "Bundesweit"
+  },
+  {
+   "code": "BD 16",
+   "name": "Bundesorgane (Zoll, Offenbach)",
+   "special": true,
+   "state": "Bundesweit"
   },
   {
    "code": "BG",
    "name": "Bundespolizei, alte Zeichen (nicht mehr zugeteilt, noch gültig)",
    "special": true,
-   "state": "Landesweit"
+   "state": "Bundesweit"
   },
   {
    "code": "BP",
    "name": "Bundespolizei",
    "special": true,
-   "state": "Landesweit"
+   "state": "Bundesweit"
   },
   {
    "code": "BW",
    "name": "Wasserstraßen- und Schifffahrtsverwaltung des Bundes",
    "special": true,
-   "state": "Landesweit"
+   "state": "Bundesweit"
   },
   {
    "code": "THW",
    "name": "Technisches Hilfswerk",
    "special": true,
-   "state": "Landesweit"
+   "state": "Bundesweit"
   },
   {
    "code": "Y",
    "name": "Bundeswehr",
    "special": true,
-   "state": "Landesweit"
+   "state": "Bundesweit"
   },
   {
    "code": "X",
    "name": "NATO-Hauptquartiere in Deutschland",
    "special": true,
-   "state": "Landesweit"
+   "state": "Bundesweit"
   },
   {
    "code": "BBL",
@@ -4738,16 +4756,1181 @@
    "state": "Thüringen"
   },
   {
-   "code": "0",
-   "name": "Diplomatisches Corps und internationale Organisationen",
-   "special": true,
-   "state": "Landesweit"
-  },
-  {
    "code": "1-1",
    "name": "Präsident des Deutschen Bundestages",
    "special": true,
-   "state": "Landesweit"
+   "state": "Bundesweit"
+  },
+  {
+   "code": "0-1",
+   "name": "Bundespräsident",
+   "special": true,
+   "state": "Bundesweit"
+  },
+  {
+   "code": "0-2",
+   "name": "Bundeskanzler",
+   "special": true,
+   "state": "Bundesweit"
+  },
+  {
+   "code": "0-3",
+   "name": "Außenminister",
+   "special": true,
+   "state": "Bundesweit"
+  },
+  {
+   "code": "0-4",
+   "name": "Erster Staatssekretär im Auswärtigen Amt",
+   "special": true,
+   "state": "Bundesweit"
+  },
+  {
+   "code": "0-10",
+   "name": "Diplomaten: Vatikanstadt",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-11",
+   "name": "Diplomaten: Ägypten",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-12",
+   "name": "Diplomaten: Angola",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-13",
+   "name": "Diplomaten: Albanien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-14",
+   "name": "Diplomaten: Äthiopien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-15",
+   "name": "Diplomaten: Afghanistan",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-16",
+   "name": "Diplomaten: Algerien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-17",
+   "name": "Diplomaten: USA",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-18",
+   "name": "Diplomaten: Argentinien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-19",
+   "name": "Diplomaten: Australien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-20",
+   "name": "Diplomaten: Bangladesh",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-21",
+   "name": "Diplomaten: Belgien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-22",
+   "name": "Diplomaten: Brunei",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-23",
+   "name": "Diplomaten: Bulgarien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-24",
+   "name": "Diplomaten: Myanmar",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-25",
+   "name": "Diplomaten: Bolivien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-26",
+   "name": "Diplomaten: Brasilien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-27",
+   "name": "Diplomaten: Burundi",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-28",
+   "name": "Diplomaten: Chile",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-29",
+   "name": "Diplomaten: China",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-30",
+   "name": "Diplomaten: Costa Rica",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-31",
+   "name": "Diplomaten: Weißrussland",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-32",
+   "name": "Diplomaten: Bosnien und Herzegowina",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-33",
+   "name": "Diplomaten: Äquatorialguinea",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-34",
+   "name": "Diplomaten: Dänemark",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-35",
+   "name": "Diplomaten: Benin",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-36",
+   "name": "Diplomaten: Dominikanische Republik",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-37",
+   "name": "Diplomaten: Ecuador",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-38",
+   "name": "Diplomaten: Elfenbeinküste",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-39",
+   "name": "Diplomaten: El Salvador",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-41",
+   "name": "Diplomaten: Estland",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-42",
+   "name": "Diplomaten: Liechtenstein",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-44",
+   "name": "Diplomaten: Finnland",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-45",
+   "name": "Diplomaten: Frankreich",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-46",
+   "name": "Diplomaten: Gabun",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-47",
+   "name": "Diplomaten: Ghana",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-48",
+   "name": "Diplomaten: Griechenland",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-49",
+   "name": "Diplomaten: Großbritannien und Nordirland",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-50",
+   "name": "Diplomaten: Guatemala",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-51",
+   "name": "Diplomaten: Guinea",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-52",
+   "name": "Diplomaten: Lettland",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-53",
+   "name": "Diplomaten: Litauen",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-54",
+   "name": "Diplomaten: Haiti",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-55",
+   "name": "Diplomaten: Honduras",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-56",
+   "name": "Diplomaten: Indien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-57",
+   "name": "Diplomaten: Indonesien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-58",
+   "name": "Diplomaten: Irak",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-59",
+   "name": "Diplomaten: Iran",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-60",
+   "name": "Diplomaten: Irland",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-61",
+   "name": "Diplomaten: Island",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-62",
+   "name": "Diplomaten: Laos",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-63",
+   "name": "Diplomaten: Kap Verde",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-64",
+   "name": "Diplomaten: Israel",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-65",
+   "name": "Diplomaten: Italien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-66",
+   "name": "Diplomaten: Jamaika",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-67",
+   "name": "Diplomaten: Japan",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-68",
+   "name": "Diplomaten: Jemen",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-69",
+   "name": "Diplomaten: Jordanien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-70",
+   "name": "Diplomaten: Serbien und Montenegro",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-71",
+   "name": "Diplomaten: Kuwait",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-72",
+   "name": "Diplomaten: Kuba",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-73",
+   "name": "Diplomaten: Katar",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-74",
+   "name": "Diplomaten: Kamerun",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-75",
+   "name": "Diplomaten: Kanada",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-76",
+   "name": "Diplomaten: Kenia",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-77",
+   "name": "Diplomaten: Kolumbien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-78",
+   "name": "Diplomaten: Republik Kongo",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-79",
+   "name": "Diplomaten: Süd-Korea",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-80",
+   "name": "Diplomaten: Libanon",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-81",
+   "name": "Diplomaten: Liberia",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-82",
+   "name": "Diplomaten: Libyen",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-83",
+   "name": "Diplomaten: Lesotho",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-84",
+   "name": "Diplomaten: Luxemburg",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-85",
+   "name": "Diplomaten: Madagaskar",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-86",
+   "name": "Diplomaten: Malawi",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-87",
+   "name": "Diplomaten: Malaysia",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-88",
+   "name": "Diplomaten: Mali",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-89",
+   "name": "Diplomaten: Marokko",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-90",
+   "name": "Diplomaten: Mauretanien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-91",
+   "name": "Diplomaten: Mexiko",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-92",
+   "name": "Diplomaten: Malta",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-93",
+   "name": "Diplomaten: Monaco",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-94",
+   "name": "Diplomaten: Nepal",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-95",
+   "name": "Diplomaten: Neuseeland",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-96",
+   "name": "Diplomaten: Nikaragua",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-97",
+   "name": "Diplomaten: Niederlande",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-98",
+   "name": "Diplomaten: Niger",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-99",
+   "name": "Diplomaten: Nigeria",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-100",
+   "name": "Diplomaten: Norwegen",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-101",
+   "name": "Diplomaten: Mongolei",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-102",
+   "name": "Diplomaten: Mosambik",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-103",
+   "name": "Diplomaten: Oman",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-104",
+   "name": "Diplomaten: Burkina Faso",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-105",
+   "name": "Diplomaten: Österreich",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-106",
+   "name": "Diplomaten: Pakistan",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-107",
+   "name": "Diplomaten: Panama",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-108",
+   "name": "Diplomaten: Paraguay",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-109",
+   "name": "Diplomaten: Peru",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-110",
+   "name": "Diplomaten: Philippinen",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-111",
+   "name": "Diplomaten: Polen",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-112",
+   "name": "Diplomaten: Portugal",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-113",
+   "name": "Diplomaten: Papua-Neuguinea",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-114",
+   "name": "Diplomaten: Namibia",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-115",
+   "name": "Diplomaten: Ruanda",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-116",
+   "name": "Diplomaten: Rumänien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-117",
+   "name": "Diplomaten: Sambia",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-118",
+   "name": "Diplomaten: Saudi-Arabien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-119",
+   "name": "Diplomaten: Schweden",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-120",
+   "name": "Diplomaten: Schweiz",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-121",
+   "name": "Diplomaten: Senegal",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-122",
+   "name": "Diplomaten: Sierra Leone",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-123",
+   "name": "Diplomaten: Singapur",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-124",
+   "name": "Diplomaten: Simbabwe",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-125",
+   "name": "Diplomaten: Somalia",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-126",
+   "name": "Diplomaten: Spanien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-127",
+   "name": "Diplomaten: Sri Lanka",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-128",
+   "name": "Diplomaten: Sudan",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-129",
+   "name": "Diplomaten: Südafrika",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-130",
+   "name": "Diplomaten: Syrien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-131",
+   "name": "Diplomaten: Tansania",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-132",
+   "name": "Diplomaten: Thailand",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-133",
+   "name": "Diplomaten: Togo",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-134",
+   "name": "Diplomaten: Tonga",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-135",
+   "name": "Diplomaten: Tschechien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-136",
+   "name": "Diplomaten: Tschad",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-137",
+   "name": "Diplomaten: Türkei",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-138",
+   "name": "Diplomaten: Tunesien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-139",
+   "name": "Diplomaten: Uganda",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-140",
+   "name": "Diplomaten: Russland",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-141",
+   "name": "Diplomaten: Uruguay",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-142",
+   "name": "Diplomaten: Ungarn",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-143",
+   "name": "Diplomaten: Ukraine",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-146",
+   "name": "Diplomaten: Venezuela",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-147",
+   "name": "Diplomaten: Vietnam",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-148",
+   "name": "Diplomaten: Vereinigte Arabische Emirate",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-151",
+   "name": "Diplomaten: Demokratische Republik Kongo",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-152",
+   "name": "Diplomaten: Zentralafrikanische Republik",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-153",
+   "name": "Diplomaten: Zypern",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-154",
+   "name": "Diplomaten: Kroatien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-155",
+   "name": "Diplomaten: Slowenien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-156",
+   "name": "Diplomaten: Aserbaidschan",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-157",
+   "name": "Diplomaten: Slowakei",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-158",
+   "name": "Diplomaten: Kasachstan",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-159",
+   "name": "Diplomaten: Mazedonien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-160",
+   "name": "Diplomaten: Usbekistan",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-161",
+   "name": "Diplomaten: Eritrea",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-162",
+   "name": "Diplomaten: Georgien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-163",
+   "name": "Diplomaten: Tadschikistan",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-164",
+   "name": "Diplomaten: Bahrein",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-165",
+   "name": "Diplomaten: Kambodscha",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-166",
+   "name": "Diplomaten: Armenien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-167",
+   "name": "Diplomaten: Kirgisien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-168",
+   "name": "Diplomaten: Moldawien",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-169",
+   "name": "Diplomaten: Turkmenistan",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-200",
+   "name": "Diplomaten: Mauritius",
+   "special": true,
+   "state": "Diplomaten"
+  },
+  {
+   "code": "0-201",
+   "name": "Diplomaten: Nordkorea",
+   "special": true,
+   "state": "Diplomaten"
   }
- ]
+ ],
+ "translations": {
+  "en": {
+   "names": {
+    "BD": "Federal bodies (Bundestag, Bundesrat, federal government, ministries, customs and others)",
+    "BD 4": "Federal bodies (registration authority Karlsruhe)",
+    "BD 8": "Federal bodies (customs, Offenbach)",
+    "BD 16": "Federal bodies (customs, Offenbach)",
+    "BG": "Federal Police, old codes (no longer issued, still valid)",
+    "BP": "Federal Police",
+    "BW": "Federal Waterways and Shipping Administration",
+    "THW": "Federal Agency for Technical Relief",
+    "Y": "Federal Armed Forces",
+    "X": "NATO headquarters in Germany",
+    "BBL": "Brandenburg: state government, state parliament and police",
+    "BWL": "Baden-Württemberg: state government, state parliament and police",
+    "BYL": "Bavaria: state government and state parliament",
+    "HEL": "Hesse: state government and state parliament",
+    "LSA": "Saxony-Anhalt: state government, state parliament and police",
+    "LSN": "Saxony: state government and state parliament",
+    "MVL": "Mecklenburg-Western Pomerania: state government and state parliament",
+    "NL": "Lower Saxony: state government and state parliament",
+    "NRW": "North Rhine-Westphalia: state government, state parliament and police",
+    "RPL": "Rhineland-Palatinate: state government, state parliament and police",
+    "SAL": "Saarland: state government, state parliament and police",
+    "SH": "Schleswig-Holstein: state government, state parliament and police",
+    "THL": "Thuringia: state government and state parliament",
+    "1-1": "President of the German Bundestag",
+    "0-1": "Federal President",
+    "0-2": "Federal Chancellor",
+    "0-3": "Foreign Minister",
+    "0-4": "First State Secretary at the Federal Foreign Office",
+    "0-10": "Diplomats: Vatican City",
+    "0-11": "Diplomats: Egypt",
+    "0-12": "Diplomats: Angola",
+    "0-13": "Diplomats: Albania",
+    "0-14": "Diplomats: Ethiopia",
+    "0-15": "Diplomats: Afghanistan",
+    "0-16": "Diplomats: Algeria",
+    "0-17": "Diplomats: USA",
+    "0-18": "Diplomats: Argentina",
+    "0-19": "Diplomats: Australia",
+    "0-20": "Diplomats: Bangladesh",
+    "0-21": "Diplomats: Belgium",
+    "0-22": "Diplomats: Brunei",
+    "0-23": "Diplomats: Bulgaria",
+    "0-24": "Diplomats: Myanmar",
+    "0-25": "Diplomats: Bolivia",
+    "0-26": "Diplomats: Brazil",
+    "0-27": "Diplomats: Burundi",
+    "0-28": "Diplomats: Chile",
+    "0-29": "Diplomats: China",
+    "0-30": "Diplomats: Costa Rica",
+    "0-31": "Diplomats: Belarus",
+    "0-32": "Diplomats: Bosnia and Herzegovina",
+    "0-33": "Diplomats: Equatorial Guinea",
+    "0-34": "Diplomats: Denmark",
+    "0-35": "Diplomats: Benin",
+    "0-36": "Diplomats: Dominican Republic",
+    "0-37": "Diplomats: Ecuador",
+    "0-38": "Diplomats: Ivory Coast",
+    "0-39": "Diplomats: El Salvador",
+    "0-41": "Diplomats: Estonia",
+    "0-42": "Diplomats: Liechtenstein",
+    "0-44": "Diplomats: Finland",
+    "0-45": "Diplomats: France",
+    "0-46": "Diplomats: Gabon",
+    "0-47": "Diplomats: Ghana",
+    "0-48": "Diplomats: Greece",
+    "0-49": "Diplomats: United Kingdom",
+    "0-50": "Diplomats: Guatemala",
+    "0-51": "Diplomats: Guinea",
+    "0-52": "Diplomats: Latvia",
+    "0-53": "Diplomats: Lithuania",
+    "0-54": "Diplomats: Haiti",
+    "0-55": "Diplomats: Honduras",
+    "0-56": "Diplomats: India",
+    "0-57": "Diplomats: Indonesia",
+    "0-58": "Diplomats: Iraq",
+    "0-59": "Diplomats: Iran",
+    "0-60": "Diplomats: Ireland",
+    "0-61": "Diplomats: Iceland",
+    "0-62": "Diplomats: Laos",
+    "0-63": "Diplomats: Cape Verde",
+    "0-64": "Diplomats: Israel",
+    "0-65": "Diplomats: Italy",
+    "0-66": "Diplomats: Jamaica",
+    "0-67": "Diplomats: Japan",
+    "0-68": "Diplomats: Yemen",
+    "0-69": "Diplomats: Jordan",
+    "0-70": "Diplomats: Serbia and Montenegro",
+    "0-71": "Diplomats: Kuwait",
+    "0-72": "Diplomats: Cuba",
+    "0-73": "Diplomats: Qatar",
+    "0-74": "Diplomats: Cameroon",
+    "0-75": "Diplomats: Canada",
+    "0-76": "Diplomats: Kenya",
+    "0-77": "Diplomats: Colombia",
+    "0-78": "Diplomats: Republic of the Congo",
+    "0-79": "Diplomats: South Korea",
+    "0-80": "Diplomats: Lebanon",
+    "0-81": "Diplomats: Liberia",
+    "0-82": "Diplomats: Libya",
+    "0-83": "Diplomats: Lesotho",
+    "0-84": "Diplomats: Luxembourg",
+    "0-85": "Diplomats: Madagascar",
+    "0-86": "Diplomats: Malawi",
+    "0-87": "Diplomats: Malaysia",
+    "0-88": "Diplomats: Mali",
+    "0-89": "Diplomats: Morocco",
+    "0-90": "Diplomats: Mauritania",
+    "0-91": "Diplomats: Mexico",
+    "0-92": "Diplomats: Malta",
+    "0-93": "Diplomats: Monaco",
+    "0-94": "Diplomats: Nepal",
+    "0-95": "Diplomats: New Zealand",
+    "0-96": "Diplomats: Nicaragua",
+    "0-97": "Diplomats: Netherlands",
+    "0-98": "Diplomats: Niger",
+    "0-99": "Diplomats: Nigeria",
+    "0-100": "Diplomats: Norway",
+    "0-101": "Diplomats: Mongolia",
+    "0-102": "Diplomats: Mozambique",
+    "0-103": "Diplomats: Oman",
+    "0-104": "Diplomats: Burkina Faso",
+    "0-105": "Diplomats: Austria",
+    "0-106": "Diplomats: Pakistan",
+    "0-107": "Diplomats: Panama",
+    "0-108": "Diplomats: Paraguay",
+    "0-109": "Diplomats: Peru",
+    "0-110": "Diplomats: Philippines",
+    "0-111": "Diplomats: Poland",
+    "0-112": "Diplomats: Portugal",
+    "0-113": "Diplomats: Papua New Guinea",
+    "0-114": "Diplomats: Namibia",
+    "0-115": "Diplomats: Rwanda",
+    "0-116": "Diplomats: Romania",
+    "0-117": "Diplomats: Zambia",
+    "0-118": "Diplomats: Saudi Arabia",
+    "0-119": "Diplomats: Sweden",
+    "0-120": "Diplomats: Switzerland",
+    "0-121": "Diplomats: Senegal",
+    "0-122": "Diplomats: Sierra Leone",
+    "0-123": "Diplomats: Singapore",
+    "0-124": "Diplomats: Zimbabwe",
+    "0-125": "Diplomats: Somalia",
+    "0-126": "Diplomats: Spain",
+    "0-127": "Diplomats: Sri Lanka",
+    "0-128": "Diplomats: Sudan",
+    "0-129": "Diplomats: South Africa",
+    "0-130": "Diplomats: Syria",
+    "0-131": "Diplomats: Tanzania",
+    "0-132": "Diplomats: Thailand",
+    "0-133": "Diplomats: Togo",
+    "0-134": "Diplomats: Tonga",
+    "0-135": "Diplomats: Czech Republic",
+    "0-136": "Diplomats: Chad",
+    "0-137": "Diplomats: Turkey",
+    "0-138": "Diplomats: Tunisia",
+    "0-139": "Diplomats: Uganda",
+    "0-140": "Diplomats: Russia",
+    "0-141": "Diplomats: Uruguay",
+    "0-142": "Diplomats: Hungary",
+    "0-143": "Diplomats: Ukraine",
+    "0-146": "Diplomats: Venezuela",
+    "0-147": "Diplomats: Vietnam",
+    "0-148": "Diplomats: United Arab Emirates",
+    "0-151": "Diplomats: DR Congo",
+    "0-152": "Diplomats: Central African Republic",
+    "0-153": "Diplomats: Cyprus",
+    "0-154": "Diplomats: Croatia",
+    "0-155": "Diplomats: Slovenia",
+    "0-156": "Diplomats: Azerbaijan",
+    "0-157": "Diplomats: Slovakia",
+    "0-158": "Diplomats: Kazakhstan",
+    "0-159": "Diplomats: Macedonia",
+    "0-160": "Diplomats: Uzbekistan",
+    "0-161": "Diplomats: Eritrea",
+    "0-162": "Diplomats: Georgia",
+    "0-163": "Diplomats: Tajikistan",
+    "0-164": "Diplomats: Bahrain",
+    "0-165": "Diplomats: Cambodia",
+    "0-166": "Diplomats: Armenia",
+    "0-167": "Diplomats: Kyrgyzstan",
+    "0-168": "Diplomats: Moldova",
+    "0-169": "Diplomats: Turkmenistan",
+    "0-200": "Diplomats: Mauritius",
+    "0-201": "Diplomats: North Korea"
+   },
+   "states": {
+    "Baden-Württemberg": "Baden-Württemberg",
+    "Baden-Württemberg / Sachsen-Anhalt": "Baden-Württemberg / Saxony-Anhalt",
+    "Bayern": "Bavaria",
+    "Berlin": "Berlin",
+    "Brandenburg": "Brandenburg",
+    "Bremen": "Bremen",
+    "Bundesweit": "Nationwide",
+    "Diplomaten": "Diplomats",
+    "Hamburg": "Hamburg",
+    "Hessen": "Hesse",
+    "Mecklenburg-Vorpommern": "Mecklenburg-Western Pomerania",
+    "Niedersachsen": "Lower Saxony",
+    "Nordrhein-Westfalen": "North Rhine-Westphalia",
+    "Rheinland-Pfalz": "Rhineland-Palatinate",
+    "Saarland": "Saarland",
+    "Sachsen": "Saxony",
+    "Sachsen-Anhalt": "Saxony-Anhalt",
+    "Schleswig-Holstein": "Schleswig-Holstein",
+    "Thüringen": "Thuringia"
+   }
+  }
+ }
 }

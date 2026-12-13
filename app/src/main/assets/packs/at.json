@@ -501,7 +501,7 @@
    "code": "A",
    "name": "Bundesorgane (Bundespräsident, Nationalrat, Bundesregierung u. a.)",
    "special": true,
-   "state": "Landesweit"
+   "state": "Bundesweit"
   },
   {
    "code": "N",
@@ -531,55 +531,55 @@
    "code": "BD",
    "name": "Bundesbusdienst",
    "special": true,
-   "state": "Landesweit"
+   "state": "Bundesweit"
   },
   {
    "code": "BH",
    "name": "Bundesheer",
    "special": true,
-   "state": "Landesweit"
+   "state": "Bundesweit"
   },
   {
    "code": "BP",
    "name": "Bundespolizei",
    "special": true,
-   "state": "Landesweit"
+   "state": "Bundesweit"
   },
   {
    "code": "FV",
    "name": "Finanzverwaltung",
    "special": true,
-   "state": "Landesweit"
+   "state": "Bundesweit"
   },
   {
    "code": "FW",
    "name": "Feuerwehr",
    "special": true,
-   "state": "Landesweit"
+   "state": "Bundesweit"
   },
   {
    "code": "JW",
    "name": "Justizwache",
    "special": true,
-   "state": "Landesweit"
+   "state": "Bundesweit"
   },
   {
    "code": "PT",
    "name": "Post",
    "special": true,
-   "state": "Landesweit"
+   "state": "Bundesweit"
   },
   {
    "code": "CD",
    "name": "Diplomatisches Korps und internationale Organisationen",
    "special": true,
-   "state": "Landesweit"
+   "state": "Bundesweit"
   },
   {
    "code": "CC",
    "name": "Konsularkorps (Berufskonsuln)",
    "special": true,
-   "state": "Landesweit"
+   "state": "Bundesweit"
   },
   {
    "code": "WD",
@@ -593,5 +593,39 @@
    "special": true,
    "state": "Wien"
   }
- ]
+ ],
+ "translations": {
+  "en": {
+   "names": {
+    "A": "Federal bodies (Federal President, National Council, federal government and others)",
+    "N": "Lower Austria: state bodies",
+    "O": "Upper Austria: state bodies",
+    "ST": "Styria: state bodies",
+    "V": "Vorarlberg: state bodies",
+    "BD": "Federal bus service",
+    "BH": "Federal Army",
+    "BP": "Federal Police",
+    "FV": "Tax administration",
+    "FW": "Fire brigade",
+    "JW": "Prison service",
+    "PT": "Post",
+    "CD": "Diplomatic corps and international organisations",
+    "CC": "Consular corps (career consuls)",
+    "WD": "Diplomats in Vienna",
+    "WK": "Consular corps in Vienna"
+   },
+   "states": {
+    "Bundesweit": "Nationwide",
+    "Burgenland": "Burgenland",
+    "Kärnten": "Carinthia",
+    "Niederösterreich": "Lower Austria",
+    "Oberösterreich": "Upper Austria",
+    "Salzburg": "Salzburg",
+    "Steiermark": "Styria",
+    "Tirol": "Tyrol",
+    "Vorarlberg": "Vorarlberg",
+    "Wien": "Vienna"
+   }
+  }
+ }
 }

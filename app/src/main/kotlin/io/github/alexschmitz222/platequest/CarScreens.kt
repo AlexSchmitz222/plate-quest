@@ -19,7 +19,9 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import io.github.alexschmitz222.platequest.core.Atlas
 import io.github.alexschmitz222.platequest.core.Country
+import io.github.alexschmitz222.platequest.core.Entry
 import io.github.alexschmitz222.platequest.core.byState
+import java.text.Collator
 import java.util.Locale
 
 /** Read-only screens for the car: progress per country, states, what is still missing and the latest finds. */
@@ -52,17 +54,37 @@ private class CarData(context: CarContext) {
         cache.getOrPut(language) { store.loadPacks().map { it.toCountry(language) } }
     }
     val locale: Locale = Locale.forLanguageTag(language)
+    val homeCode: String? = store.defaultCountry
     fun country(code: String): Country? = countries.firstOrNull { it.code == code }
 
     fun limit(context: CarContext): Int =
         context.getCarService(ConstraintManager::class.java).getContentLimit(ConstraintManager.CONTENT_LIMIT_TYPE_LIST).coerceAtMost(30)
 }
 
+/** The latest finds the car lists, over all pages. */
+private const val RECENT_MAX = 100
+
 private abstract class RefreshingScreen(context: CarContext) : Screen(context) {
     init {
         lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onResume(owner: LifecycleOwner) = invalidate()
         })
+    }
+
+    /**
+     * The car shows only a few rows per list ([CarData.limit]): when there are more, the last row
+     * of a full page opens the next page, made by [next].
+     */
+    protected fun ItemList.Builder.addPaged(d: CarData, rows: List<Row>, page: Int, limit: Int, next: (Int) -> Screen) {
+        val size = if (rows.size <= limit) limit else limit - 1
+        val from = (page * size).coerceAtMost(rows.size)
+        rows.subList(from, (from + size).coerceAtMost(rows.size)).forEach { addItem(it) }
+        val left = rows.size - (from + size)
+        if (left > 0) {
+            addItem(row(d.ctx.getString(R.string.car_more, left)) {
+                carContext.getCarService(ScreenManager::class.java).push(next(page + 1))
+            })
+        }
     }
 
     protected fun list(data: CarData, title: Int, build: ItemList.Builder.(limit: Int) -> Unit): Template =
@@ -82,18 +104,17 @@ private fun row(title: String, text: String? = null, onClick: (() -> Unit)? = nu
         if (onClick != null) { setBrowsable(true); setOnClickListener(onClick) }
     }.build()
 
-private class HomeScreen(context: CarContext) : RefreshingScreen(context) {
+private class HomeScreen(context: CarContext, private val page: Int = 0) : RefreshingScreen(context) {
     override fun onGetTemplate(): Template {
         val d = CarData(carContext)
         val items = ItemList.Builder()
-        val limit = d.limit(carContext)
-        items.addItem(row(d.ctx.getString(R.string.car_recent_title)) { push(RecentScreen(carContext)) })
-        for (country in d.countries.take(limit - 1)) {
+        val byName = Collator.getInstance(d.locale)
+        val sorted = d.countries.sortedWith(compareBy<Country> { it.code != d.homeCode }.thenComparator { a, b -> byName.compare(a.name, b.name) })
+        val rows = listOf(row(d.ctx.getString(R.string.car_recent_title)) { push(RecentScreen(carContext)) }) + sorted.map { country ->
             val p = d.atlas.progress(country)
-            items.addItem(row(country.name, d.ctx.getString(R.string.progress_format, p.found, p.total)) {
-                push(CountryScreen(carContext, country.code))
-            })
+            row(country.name, d.ctx.getString(R.string.progress_format, p.found, p.total)) { push(CountryScreen(carContext, country.code)) }
         }
+        items.addPaged(d, rows, page, d.limit(carContext)) { HomeScreen(carContext, it) }
         return ListTemplate.Builder().setSingleList(items.build())
             .setTitle(d.ctx.getString(R.string.app_name)).setHeaderAction(Action.APP_ICON).build()
     }
@@ -101,7 +122,7 @@ private class HomeScreen(context: CarContext) : RefreshingScreen(context) {
     private fun push(screen: Screen) = carContext.getCarService(ScreenManager::class.java).push(screen)
 }
 
-private class RecentScreen(context: CarContext) : RefreshingScreen(context) {
+private class RecentScreen(context: CarContext, private val page: Int = 0) : RefreshingScreen(context) {
     override fun onGetTemplate(): Template {
         val d = CarData(carContext)
         return list(d, R.string.car_recent_title) { limit ->
@@ -109,17 +130,18 @@ private class RecentScreen(context: CarContext) : RefreshingScreen(context) {
                 val country = d.countries.firstOrNull { it.code == s.countryCode } ?: return@mapNotNull null
                 val region = country.regions.firstOrNull { it.code == s.regionCode }
                 if (s.regionCode != null && region == null) null else Triple(country, region, s)
-            }.take(limit)
+            }.take(RECENT_MAX)
             if (recent.isEmpty()) addItem(row(d.ctx.getString(R.string.car_nothing)))
-            for ((country, region, _) in recent) {
-                if (region == null) addItem(row(country.name))
-                else addItem(row("${region.code}  ${region.name}", listOfNotNull(region.state, country.name).joinToString(" · ")))
+            val rows = recent.map { (country, region, _) ->
+                if (region == null) row(country.name)
+                else row("${region.code}  ${region.name}", listOfNotNull(region.state, country.name).joinToString(" · "))
             }
+            addPaged(d, rows, page, limit) { RecentScreen(carContext, it) }
         }
     }
 }
 
-private class CountryScreen(context: CarContext, private val code: String) : RefreshingScreen(context) {
+private class CountryScreen(context: CarContext, private val code: String, private val page: Int = 0) : RefreshingScreen(context) {
     override fun onGetTemplate(): Template {
         val d = CarData(carContext)
         val country = d.country(code)
@@ -129,30 +151,55 @@ private class CountryScreen(context: CarContext, private val code: String) : Ref
                 addItem(row(country.name, d.ctx.getString(if (d.atlas.isFound(code, null)) R.string.car_collected else R.string.car_not_yet)))
                 return@list
             }
-            // States with something left come first, so the useful ones fit while driving.
-            val groups = d.atlas.byState(country, d.locale).filter { g -> g.entries.any { !it.region.bonus } }
-                .sortedBy { g -> g.progress.found == g.progress.total }
-            for (g in groups.take(limit)) {
+            // A to Z like the rest of the app; the group that only holds bonus codes ("Bundesweit") comes last.
+            val groups = d.atlas.byState(country, d.locale)
+            val rows = groups.map { g ->
                 val p = g.progress
+                val bonusTotal = g.entries.count { it.region.bonus }
                 val name = g.state ?: country.name
-                val text = d.ctx.getString(R.string.progress_format, p.found, p.total)
-                if (p.found < p.total) addItem(row(name, text) {
-                    carContext.getCarService(ScreenManager::class.java).push(MissingScreen(carContext, code, g.state))
-                }) else addItem(row(name, text))
+                val text = if (p.total == 0) d.ctx.getString(R.string.car_bonus_progress, p.bonus, bonusTotal)
+                else d.ctx.getString(R.string.progress_format, p.found, p.total)
+                if (p.found < p.total || bonusTotal > 0) row(name, text) {
+                    carContext.getCarService(ScreenManager::class.java).push(StateScreen(carContext, code, g.state))
+                } else row(name, text)
             }
+            addPaged(d, rows, page, limit) { CountryScreen(carContext, code, it) }
         }
     }
 }
 
-private class MissingScreen(context: CarContext, private val code: String, private val state: String?) : RefreshingScreen(context) {
+/** One state: the codes still missing first, then its bonus codes (special plates, retired codes). */
+private class StateScreen(
+    context: CarContext, private val code: String, private val state: String?, private val page: Int = 0,
+) : RefreshingScreen(context) {
     override fun onGetTemplate(): Template {
         val d = CarData(carContext)
         val country = d.country(code)
             ?: return list(d, R.string.car_nothing) { addItem(row(d.ctx.getString(R.string.car_nothing))) }
-        return list(d, R.string.car_missing_title) { limit ->
-            val missing = d.atlas.missing(country).filter { it.state == state }
-            if (missing.isEmpty()) addItem(row(d.ctx.getString(R.string.car_all_found)))
-            for (r in missing.take(limit)) addItem(row("${r.code}  ${r.name}", r.origin))
+        return list(d, state ?: country.name) { limit ->
+            val entries = d.atlas.byState(country, d.locale).firstOrNull { it.state == state }?.entries.orEmpty()
+            val collator = Collator.getInstance(d.locale)
+            // "BD 4" before "BD 16": compare digit runs as numbers, everything else with the collator.
+            val byCode = Comparator<String> { a, b ->
+                val pa = Regex("\\d+|\\D+").findAll(a).map { it.value }.toList()
+                val pb = Regex("\\d+|\\D+").findAll(b).map { it.value }.toList()
+                for ((x, y) in pa.zip(pb)) {
+                    val c = if (x[0].isDigit() && y[0].isDigit()) x.toBigInteger().compareTo(y.toBigInteger()) else collator.compare(x, y)
+                    if (c != 0) return@Comparator c
+                }
+                pa.size - pb.size
+            }
+            val missing = entries.filter { !it.region.bonus && !it.found }.sortedWith { a, b -> byCode.compare(a.region.code, b.region.code) }
+            val bonus = entries.filter { it.region.bonus }.sortedWith { a, b -> byCode.compare(a.region.code, b.region.code) }
+            if (missing.isEmpty() && bonus.isEmpty()) addItem(row(d.ctx.getString(R.string.car_all_found)))
+            // "Diplomaten: USA" in the group "Diplomaten" is just "USA".
+            fun title(e: Entry) = "${e.region.code}  ${e.region.name.removePrefix("${e.region.state}: ")}"
+            val rows = missing.map { row(title(it), it.region.origin) } + bonus.map { e ->
+                val kind = d.ctx.getString(if (e.region.special) R.string.car_special else R.string.car_retired)
+                val text = listOfNotNull(kind, e.region.origin, if (e.found) d.ctx.getString(R.string.car_collected) else null).joinToString(" · ")
+                row(title(e), text)
+            }
+            addPaged(d, rows, page, limit) { StateScreen(carContext, code, state, it) }
         }
     }
 }

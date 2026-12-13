@@ -11,13 +11,13 @@ class StateGroupsTest {
     private val al = Region("AL", "Altena", retired = true, state = "Bayern")
     private val ab = Region("ÄB", "Äbtissin", state = "Ärgerland")
     private val b = Region("B", "Berlin", state = "Berlin")
-    private val y = Region("Y", "Bundeswehr", special = true, state = "Landesweit")
+    private val y = Region("Y", "Bundeswehr", special = true, state = "Bundesweit")
     private val none = Region("Z", "Zeta")
     private val de = Country("DE", "Germany", listOf(y, al, m, mb, b, ab, none))
 
     @Test fun `groups by state, sorted, nationwide and stateless last`() {
         val groups = Atlas().byState(de)
-        assertEquals(listOf("Ärgerland", "Bayern", "Berlin", "Landesweit", null), groups.map { it.state })
+        assertEquals(listOf("Ärgerland", "Bayern", "Berlin", "Bundesweit", null), groups.map { it.state })
     }
 
     @Test fun `regular entries come before bonus ones and progress counts them apart`() {

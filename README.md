@@ -22,7 +22,14 @@ feature is an optional map of saved places that is off until you turn it on.
 
 Android Auto, tested with the Desktop Head Unit (German interface):
 
-<img src="docs/screenshots/car/01-home.png" alt="Android Auto: countries with progress" width="480">
+<p>
+<img src="docs/screenshots/car/01-home.png" alt="Android Auto: countries with progress" width="320">
+<img src="docs/screenshots/car/02-recent.png" alt="Android Auto: latest finds" width="320">
+<img src="docs/screenshots/car/03-country.png" alt="Android Auto: states, nationwide and diplomat plates" width="320">
+<img src="docs/screenshots/car/04-nationwide.png" alt="Android Auto: nationwide special plates" width="320">
+<img src="docs/screenshots/car/05-diplomats.png" alt="Android Auto: diplomat plates" width="320">
+<img src="docs/screenshots/car/06-state.png" alt="Android Auto: codes of a state" width="320">
+</p>
 
 Status: early development. The platform-independent core (`core/`) and a first app screen
 (`app/`) exist; packs for DE, AT, CH, FR, NL and BE are included.
@@ -35,6 +42,10 @@ Status: early development. The platform-independent core (`core/`) and a first a
   recognised and count as a bonus. The federal state and the origin town of a code (KÖT =
   Köthen) come from the BKG administrative areas VG250-EW (© BKG, dl-de/by-2-0); an origin is only
   stored if the BMVI leaflet *Kleines Verkehrs-ABC* (2017) confirms it, so newer codes have none.
+  Special plates (Bundeswehr, THW, police, BD 4/8/16, state bodies) come from the FZV, Anlage 2
+  (an official work). The diplomatic country codes (`0-11` Egypt, `0-17` USA, ...) come from the
+  Berlin open data list *Liste der Diplomaten-Kennzeichen in Deutschland* (Senatsverwaltung für
+  Wirtschaft, status 2012, CC BY); newer codes and renamed states are not in it.
 
 - Austria: oesterreich.gv.at, *Abkürzungen auf österreichischen Kennzeichentafeln* (Bundeskanzleramt),
   CC BY 4.0.

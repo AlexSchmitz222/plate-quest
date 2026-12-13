@@ -68,16 +68,32 @@ class GermanPackTest {
 
     @Test fun `special plates are bonus entries from the FZV`() {
         val special = pack.regions.filter { it.special }
-        assertEquals(22, special.size)
-        for (code in listOf("Y", "THW", "BP", "X", "0", "1-1", "NRW")) assertTrue(special.any { it.code == code }, code)
-        assertEquals("Landesweit", special.single { it.code == "Y" }.state)
+        // 24 FZV codes, 0-1 to 0-4 and 156 diplomatic country codes (Berlin open data, status 2012)
+        assertEquals(184, special.size)
+        assertEquals("Diplomaten: USA", special.single { it.code == "0-17" }.name)
+        assertEquals("Bundesweit", special.single { it.code == "BD 16" }.state)
+        for (code in listOf("Y", "THW", "BP", "X", "1-1", "NRW", "BD 4", "BD 8", "0-1", "0-4")) assertTrue(special.any { it.code == code }, code)
+        assertEquals("Bundesweit", special.single { it.code == "Y" }.state)
         assertEquals("Brandenburg", special.single { it.code == "BBL" }.state)
         // B, HB, HH and BN are regular places, not special entries
         assertTrue(special.none { it.code in setOf("B", "HB", "HH", "BN") })
         assertEquals(ParseResult.Match(special.single { it.code == "Y" }), PlateParser(pack.regions).parse("Bundeswehr"))
-        assertEquals("0", ((PlateParser(pack.regions).parse("0 17-123")) as ParseResult.Match).region.code)
+        assertEquals("0-17", ((PlateParser(pack.regions).parse("0 17-123")) as ParseResult.Match).region.code)
+        assertEquals("0-4", ((PlateParser(pack.regions).parse("0-4")) as ParseResult.Match).region.code)
         assertEquals("1-1", ((PlateParser(pack.regions).parse("1-1")) as ParseResult.Match).region.code)
         // a place name still finds the district, not the state body of the same name
         assertEquals("BRB", ((PlateParser(pack.regions).parse("Brandenburg")) as ParseResult.Match).region.code)
+    }
+
+    @Test fun `special plates and states are translated into English`() {
+        val en = pack.toCountry("en").regions.associateBy { it.code }
+        assertEquals("Diplomats: USA", en.getValue("0-17").name)
+        assertEquals("Nationwide", en.getValue("Y").state)
+        assertEquals("Bavaria", en.getValue("M").state)  // regular places use the same state name
+        assertEquals("Bavaria", en.getValue("BYL").state)
+        assertEquals("Federal Armed Forces", en.getValue("Y").name)
+        assertEquals("Bundeswehr", pack.toCountry("de").regions.single { it.code == "Y" }.name)
+        // every special plate has an English name that differs from the German one
+        assertEquals(emptyList(), pack.regions.filter { it.special && en.getValue(it.code).name == it.name }.map { it.code })
     }
 }

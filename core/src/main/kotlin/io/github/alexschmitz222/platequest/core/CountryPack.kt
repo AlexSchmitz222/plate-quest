@@ -7,6 +7,9 @@ package io.github.alexschmitz222.platequest.core
  *   "regions":[{"code":"MB","name":"Miesbach"},{"code":"AL","name":"Altena","retired":true},{"code":"Y","name":"Bundeswehr","special":true}]}`;
  * a region may also carry `"state"` and `"origin"` (see [Region]).
  * [name] maps a language tag to the country name; [regions] may be empty or omitted.
+ * The region texts are in the language of the country; an optional
+ * `"translations":{"en":{"names":{"BD":"Federal bodies"},"states":{"Bundesweit":"Nationwide"}}}`
+ * gives other languages the names of regions (by code) and states.
  */
 data class CountryPack(
     val code: String,
@@ -14,11 +17,21 @@ data class CountryPack(
     val source: String,
     val license: String,
     val regions: List<Region>,
+    val translations: Map<String, Translation> = emptyMap(),
 ) {
+    /** Texts of one language: region names by code, state names by their original name. */
+    data class Translation(val names: Map<String, String>, val states: Map<String, String>)
+
     /** The name in [language], else English, else the code. */
     fun displayName(language: String): String = names[language] ?: names["en"] ?: code
 
-    fun toCountry(language: String) = Country(code, displayName(language), regions)
+    fun toCountry(language: String): Country {
+        val t = translations[language] ?: return Country(code, displayName(language), regions)
+        val translated = regions.map { r ->
+            r.copy(name = t.names[r.code] ?: r.name, state = r.state?.let { t.states[it] ?: it })
+        }
+        return Country(code, displayName(language), translated)
+    }
 
     companion object {
         fun parse(text: String): CountryPack {
@@ -38,7 +51,13 @@ data class CountryPack(
             }
             val dup = regions.groupBy { it.code }.filterValues { it.size > 1 }.keys
             if (dup.isNotEmpty()) throw JsonException("duplicate region codes: ${dup.joinToString()}")
-            return CountryPack(string(root, "code"), names, string(root, "source"), string(root, "license"), regions)
+            fun strings(value: Any?): Map<String, String> = (value as? Map<*, *>).orEmpty().entries
+                .associate { (k, v) -> k as String to (v as? String ?: throw JsonException("invalid translation")) }
+            val translations = (root["translations"] as? Map<*, *>).orEmpty().entries.associate { (language, value) ->
+                val map = value as? Map<*, *> ?: throw JsonException("invalid translations")
+                language as String to Translation(strings(map["names"]), strings(map["states"]))
+            }
+            return CountryPack(string(root, "code"), names, string(root, "source"), string(root, "license"), regions, translations)
         }
     }
 }

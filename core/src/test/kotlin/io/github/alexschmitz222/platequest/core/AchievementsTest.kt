@@ -10,7 +10,7 @@ class AchievementsTest {
     private val m = Region("M", "München", state = "Bayern")
     private val mb = Region("MB", "Miesbach", state = "Bayern")
     private val b = Region("B", "Berlin", state = "Berlin")
-    private val bw = Region("Y", "Bundeswehr", special = true, state = "Landesweit")
+    private val bw = Region("Y", "Bundeswehr", special = true, state = "Bundesweit")
     private val de = Country("DE", "Germany", listOf(m, mb, b, bw))
     private val nl = Country("NL", "Netherlands", emptyList())
     private val day = 24L * 60 * 60 * 1000
@@ -30,7 +30,7 @@ class AchievementsTest {
         assertEquals(5, stats.sightings)
         assertEquals(2, stats.countries)
         assertEquals(1, stats.completedCountries) // NL
-        assertEquals(1, stats.completedStates) // Berlin; Bayern lacks MB; "Landesweit" is bonus only
+        assertEquals(1, stats.completedStates) // Berlin; Bayern lacks MB; "Bundesweit" is bonus only
         assertEquals("M", stats.mostSeen?.regionCode)
     }
 
