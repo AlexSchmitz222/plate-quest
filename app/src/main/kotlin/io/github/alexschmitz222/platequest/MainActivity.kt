@@ -2,9 +2,14 @@
 package io.github.alexschmitz222.platequest
 
 import android.app.Application
+import android.content.Context
+import android.content.res.Configuration
+import android.content.res.Resources
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
@@ -48,6 +54,7 @@ import io.github.alexschmitz222.platequest.core.MapScenes
 import io.github.alexschmitz222.platequest.core.ParseResult
 import io.github.alexschmitz222.platequest.core.PlateParser
 import io.github.alexschmitz222.platequest.core.Region
+import io.github.alexschmitz222.platequest.core.AtlasExport
 import java.util.Locale
 
 /** What the entry field last produced. */
@@ -57,12 +64,15 @@ sealed interface Outcome {
     data class Missing(val input: String) : Outcome
 }
 
-class AtlasViewModel(app: Application) : AndroidViewModel(app) {
+class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     private val store = AtlasStore(app)
-    private val language = Locale.getDefault().language
-    val countries: List<Country> = store.loadPacks().map { it.toCountry(language) }
+    val packs = store.loadPacks()
     // Codes overlap between countries (BE is Beckum and Bern), so each country has its own parser.
-    private val parsers: Map<String, PlateParser> = countries.associate { it.code to PlateParser(it.regions) }
+    private val parsers: Map<String, PlateParser> = packs.associate { it.code to PlateParser(it.toCountry("en").regions) }
+
+    /** Language chosen in the app, or null for the system language. */
+    var language: String? by mutableStateOf(store.language); private set
+    var countries: List<Country> by mutableStateOf(packs.map { it.toCountry(languageCode()) }); private set
 
     private val geoCache = mutableMapOf<String, GeoPack?>()
 
@@ -71,16 +81,27 @@ class AtlasViewModel(app: Application) : AndroidViewModel(app) {
 
     var atlas: Atlas by mutableStateOf(store.load()); private set
     var outcome: Outcome? by mutableStateOf(null); private set
+    /** Result of the last backup action, as a string resource. */
+    var notice: Int? by mutableStateOf(null); private set
     var defaultCode: String? by mutableStateOf(store.defaultCountry); private set
-    var selected: Country? by mutableStateOf(countries.firstOrNull { it.code == defaultCode } ?: countries.firstOrNull())
-        private set
+    private var selectedCode: String? by mutableStateOf(defaultCode ?: countries.firstOrNull()?.code)
+    val selected: Country? get() = countries.firstOrNull { it.code == selectedCode }
 
-    fun setDefault(country: Country, on: Boolean) {
-        defaultCode = if (on) country.code else null
+    private fun languageCode() = language ?: systemLocale().language
+
+    fun chooseLanguage(code: String?) {
+        language = code
+        store.language = code
+        countries = packs.map { it.toCountry(languageCode()) }
+    }
+
+    /** The start country; choosing the current one again clears it. */
+    fun toggleDefault(country: Country) {
+        defaultCode = if (defaultCode == country.code) null else country.code
         store.defaultCountry = defaultCode
     }
 
-    fun select(country: Country) { selected = country; outcome = null }
+    fun select(country: Country) { selectedCode = country.code; outcome = null }
 
     fun enter(text: String) {
         val country = selected ?: return
@@ -96,13 +117,59 @@ class AtlasViewModel(app: Application) : AndroidViewModel(app) {
         mark(country, region); outcome = Outcome.Added(region)
     }
 
+    /** A country without regions (NL, BE) is collected as a whole. */
+    fun markCountry() {
+        val country = selected ?: return
+        atlas = atlas.markCountry(country, System.currentTimeMillis())
+        store.save(atlas)
+    }
+
+    /** Marks a region as seen or, if it was found already, removes it again (mistaken entry). */
+    fun toggle(region: Region) {
+        val country = selected ?: return
+        if (atlas.isFound(country.code, region.code)) {
+            atlas = atlas.unmark(country.code, region.code)
+            store.save(atlas)
+            if ((outcome as? Outcome.Added)?.region == region) outcome = null
+        } else mark(country, region)
+    }
+
     private fun mark(country: Country, region: Region) {
         atlas = atlas.mark(country, region, System.currentTimeMillis())
         store.save(atlas)
     }
+
+    fun exportTo(uri: Uri) {
+        notice = runCatching {
+            app.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(AtlasExport.export(atlas).toByteArray()) }
+        }.fold({ R.string.export_done }, { R.string.export_failed })
+    }
+
+    /** Merges a backup into the collection; nothing is lost. */
+    fun importFrom(uri: Uri) {
+        notice = runCatching {
+            val text = app.contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() }
+            atlas = atlas.merge(AtlasExport.import(text))
+            store.save(atlas)
+        }.fold({ R.string.import_done }, { R.string.import_failed })
+    }
+
+    fun dismissNotice() { notice = null }
 }
 
+/** The system language, whatever the app currently forces on its own context. */
+fun systemLocale(): Locale = Resources.getSystem().configuration.locales[0]
+
 class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(base: Context) {
+        val chosen = AtlasStore(base).language
+        if (chosen == null) { Locale.setDefault(systemLocale()); super.attachBaseContext(base); return }
+        val locale = Locale.forLanguageTag(chosen)
+        Locale.setDefault(locale)
+        val config = Configuration(base.resources.configuration).apply { setLocale(locale) }
+        super.attachBaseContext(base.createConfigurationContext(config))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent { MaterialTheme { HomeScreen() } }
@@ -155,7 +222,9 @@ private fun AtlasTab(vm: AtlasViewModel) {
 private fun ListTab(vm: AtlasViewModel) {
     val country = vm.selected ?: return
     var missingOnly by rememberSaveable { mutableStateOf(false) }
+    var detail: Region? by remember { mutableStateOf(null) }
     val groups = remember(vm.atlas, country) { vm.atlas.byState(country) }
+    detail?.let { RegionDialog(vm, country, it) { detail = null } }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterChip(missingOnly, { missingOnly = !missingOnly }, label = { Text(stringResource(R.string.missing_only)) })
         LazyColumn(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -174,6 +243,7 @@ private fun ListTab(vm: AtlasViewModel) {
                     val color = if (e.found) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                     Text(
                         (if (e.found) "✓ " else "   ") + "${e.region.code} – ${e.region.name}",
+                        Modifier.fillMaxWidth().clickable { detail = e.region },
                         color = color,
                         fontWeight = if (e.found) FontWeight.Bold else FontWeight.Normal,
                     )
@@ -181,6 +251,21 @@ private fun ListTab(vm: AtlasViewModel) {
             }
         }
     }
+}
+
+@Composable
+private fun RegionDialog(vm: AtlasViewModel, country: Country, region: Region, onClose: () -> Unit) {
+    val found = vm.atlas.isFound(country.code, region.code)
+    AlertDialog(
+        onDismissRequest = onClose,
+        confirmButton = {
+            TextButton({ vm.toggle(region) }) {
+                Text(stringResource(if (found) R.string.remove_seen else R.string.mark_seen))
+            }
+        },
+        dismissButton = { TextButton(onClose) { Text(stringResource(R.string.close)) } },
+        text = { RegionDetails(region, vm.geo(country)) },
+    )
 }
 
 @Composable
@@ -193,25 +278,26 @@ private fun HomeScreen(vm: AtlasViewModel = viewModel()) {
                 FilterChip(selected = c == vm.selected, onClick = { vm.select(c) }, label = { Text(c.code) })
             }
         }
-        vm.selected?.let { c ->
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.default_country), Modifier.weight(1f))
-                Switch(checked = vm.defaultCode == c.code, onCheckedChange = { vm.setDefault(c, it) })
-            }
-        }
         PrimaryTabRow(selectedTabIndex = tab) {
             Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.tab_search)) })
             Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.tab_atlas)) })
             Tab(selected = tab == 2, onClick = { tab = 2 }, text = { Text(stringResource(R.string.tab_list)) })
+            Tab(selected = tab == 3, onClick = { tab = 3 }, text = { Text(stringResource(R.string.tab_more)) })
         }
         if (tab == 1) { AtlasTab(vm); return@Column }
         if (tab == 2) { ListTab(vm); return@Column }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (tab == 3) { SettingsTab(vm); return@Column }
+        if (vm.selected?.hasRegions == false) {
+            Button({ vm.markCountry() }) { Text(stringResource(R.string.mark_seen)) }
+        } else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(text, { text = it }, Modifier.weight(1f), label = { Text(stringResource(R.string.plate_hint)) }, singleLine = true)
             Button({ vm.enter(text); text = "" }, enabled = text.isNotBlank() && vm.selected != null) { Text(stringResource(R.string.add)) }
         }
         when (val o = vm.outcome) {
-            is Outcome.Added -> RegionDetails(o.region, vm.selected?.let { vm.geo(it) })
+            is Outcome.Added -> Column {
+                RegionDetails(o.region, vm.selected?.let { vm.geo(it) })
+                TextButton({ vm.toggle(o.region) }) { Text(stringResource(R.string.remove_seen)) }
+            }
             is Outcome.Missing -> Text(stringResource(R.string.not_found, o.input))
             is Outcome.Choose -> Column {
                 Text(stringResource(R.string.pick_one))

@@ -26,6 +26,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   diplomats, ... from oesterreich.gv.at). Codes that are also regular ones (B, HB, W, ...) stay places.
 - List tab: all codes of the selected country grouped by state with progress per state, found
   ones marked, optionally only the missing ones. Bonus codes follow the regular ones of a state.
+- More tab: start country, in-app language (system, Deutsch, English), JSON backup (export, and
+  import that merges without losing anything) and the sources and licences of all data.
+- Remove a mistaken entry from the result card or from the list (tap a row for details and
+  mark or remove it).
+- Packs for the Netherlands and Belgium, collected as a whole (their plates carry no regional code).
 - Choosable start country (switch below the country chips, stored on the device).
 - Offline maps for Austria (Statistik Austria, CC BY 4.0), Switzerland (swisstopo) and France
   (IGN ADMIN EXPRESS, Licence Ouverte 2.0). The overseas departments of France have no shape.

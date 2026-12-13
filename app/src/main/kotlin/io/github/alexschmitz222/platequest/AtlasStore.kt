@@ -37,4 +37,9 @@ class AtlasStore(private val context: Context) {
         set(value) = preferences.edit().putString("default_country", value).apply()
 
     private val preferences get() = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+
+    /** Language chosen in the app (`de`, `en`), or null for the system language. */
+    var language: String?
+        get() = preferences.getString("language", null)
+        set(value) = preferences.edit().putString("language", value).apply()
 }

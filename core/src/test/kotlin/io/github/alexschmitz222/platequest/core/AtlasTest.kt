@@ -84,3 +84,19 @@ class AtlasSpecialTest {
         assertEquals(listOf(m), Atlas().missing(de))
     }
 }
+
+class AtlasMergeTest {
+    private val m = Region("M", "München")
+    private val mb = Region("MB", "Miesbach")
+    private val de = Country("DE", "Germany", listOf(m, mb))
+
+    @Test fun `merge keeps everything, the earlier date and the higher count`() {
+        val a = Atlas().mark(de, m, 100).mark(de, m, 200)
+        val b = Atlas().mark(de, m, 50).mark(de, mb, 300)
+        val merged = a.merge(b)
+        assertEquals(Progress(2, 2), merged.progress(de))
+        val sighting = merged.all.single { it.regionCode == "M" }
+        assertEquals(50L, sighting.firstSeenMillis)
+        assertEquals(2, sighting.count)
+    }
+}

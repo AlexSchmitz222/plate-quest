@@ -51,6 +51,22 @@ class Atlas private constructor(private val sightings: Map<Pair<String, String?>
     fun missing(country: Country): List<Region> =
         country.regions.filterNot { it.bonus || isFound(country.code, it.code) }
 
+    /**
+     * Combines two collections without losing anything: every sighting of either side stays, the
+     * earlier first-seen date and the higher count win. Used when importing a backup.
+     */
+    fun merge(other: Atlas): Atlas {
+        val result = sightings.toMutableMap()
+        for ((key, theirs) in other.sightings) {
+            val mine = result[key]
+            result[key] = if (mine == null) theirs else mine.copy(
+                firstSeenMillis = minOf(mine.firstSeenMillis, theirs.firstSeenMillis),
+                count = maxOf(mine.count, theirs.count),
+            )
+        }
+        return Atlas(result)
+    }
+
     private fun add(countryCode: String, regionCode: String?, nowMillis: Long): Atlas {
         val key = countryCode to regionCode
         val old = sightings[key]

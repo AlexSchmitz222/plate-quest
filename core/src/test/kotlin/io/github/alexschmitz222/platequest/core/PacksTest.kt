@@ -47,6 +47,17 @@ class PacksTest {
         assertEquals("Paris", fr.regions.single { it.code == "75" }.name)
     }
 
+    @Test fun `netherlands and belgium are collected as a whole`() {
+        for (name in listOf("nl", "be")) {
+            val country = load(name).toCountry("de")
+            assertEquals(false, country.hasRegions, name)
+            val atlas = Atlas().markCountry(country, 1)
+            assertEquals(Progress(1, 1), atlas.progress(country), name)
+        }
+        assertEquals("Niederlande", load("nl").displayName("de"))
+        assertEquals("Belgium", load("be").displayName("en"))
+    }
+
     @Test fun `codes overlap between countries, so parsers are per country`() {
         val shared = packs.getValue("de").regions.map { it.code }.toSet() intersect
             packs.getValue("ch").regions.map { it.code }.toSet()

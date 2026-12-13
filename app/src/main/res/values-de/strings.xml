@@ -15,8 +15,26 @@
     <string name="tab_atlas">Atlas</string>
     <string name="no_map">Für dieses Land gibt es noch keine Karte.</string>
     <string name="map_of">Karte von %1$s</string>
-    <string name="default_country">Mit diesem Land starten</string>
     <string name="tab_list">Liste</string>
     <string name="missing_only">Nur fehlende</string>
     <string name="other">Sonstige</string>
+    <string name="tab_more">Mehr</string>
+    <string name="mark_seen">Als gesehen markieren</string>
+    <string name="remove_seen">Aus der Sammlung entfernen</string>
+    <string name="close">Schließen</string>
+    <string name="start_country">Startland</string>
+    <string name="language_label">Sprache</string>
+    <string name="language_system">System</string>
+    <string name="language_de">Deutsch</string>
+    <string name="language_en">English</string>
+    <string name="backup_title">Backup</string>
+    <string name="export_button">Backup exportieren</string>
+    <string name="import_button">Backup importieren</string>
+    <string name="export_done">Backup gespeichert.</string>
+    <string name="export_failed">Das Backup konnte nicht gespeichert werden.</string>
+    <string name="import_done">Backup importiert und mit deiner Sammlung zusammengeführt.</string>
+    <string name="import_failed">Diese Datei ist kein Plate-Quest-Backup.</string>
+    <string name="sources_title">Quellen und Lizenzen</string>
+    <string name="licence_app">© 2026 Alex Schmitz. Code: PolyForm Noncommercial 1.0.0 (polyformproject.org/licenses/noncommercial/1.0.0). Daten, Texte und Grafiken: CC BY-NC 4.0 (creativecommons.org/licenses/by-nc/4.0). Beides sind keine OSI-Open-Source-Lizenzen.</string>
+    <string name="licence_icons">Das Launcher-Icon ist aus den Material Design Icons von Pictogrammers abgeleitet, Apache-2.0.</string>
 </resources>

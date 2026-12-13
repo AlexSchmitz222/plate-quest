@@ -15,8 +15,26 @@
     <string name="tab_atlas">Atlas</string>
     <string name="no_map">No map for this country yet.</string>
     <string name="map_of">Map of %1$s</string>
-    <string name="default_country">Start with this country</string>
     <string name="tab_list">List</string>
     <string name="missing_only">Missing only</string>
     <string name="other">Other</string>
+    <string name="tab_more">More</string>
+    <string name="mark_seen">Mark as seen</string>
+    <string name="remove_seen">Remove from collection</string>
+    <string name="close">Close</string>
+    <string name="start_country">Start country</string>
+    <string name="language_label">Language</string>
+    <string name="language_system">System</string>
+    <string name="language_de">Deutsch</string>
+    <string name="language_en">English</string>
+    <string name="backup_title">Backup</string>
+    <string name="export_button">Export backup</string>
+    <string name="import_button">Import backup</string>
+    <string name="export_done">Backup saved.</string>
+    <string name="export_failed">The backup could not be saved.</string>
+    <string name="import_done">Backup imported and merged with your collection.</string>
+    <string name="import_failed">This file is not a Plate Quest backup.</string>
+    <string name="sources_title">Sources and licences</string>
+    <string name="licence_app">© 2026 Alex Schmitz. Code: PolyForm Noncommercial 1.0.0 (polyformproject.org/licenses/noncommercial/1.0.0). Data, texts and graphics: CC BY-NC 4.0 (creativecommons.org/licenses/by-nc/4.0). Neither is an OSI open source licence.</string>
+    <string name="licence_icons">The launcher icon is derived from Material Design Icons by Pictogrammers, Apache-2.0.</string>
 </resources>
