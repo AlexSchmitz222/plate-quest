@@ -37,6 +37,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Country selection on the home screen: codes overlap between countries (BE is Beckum and Bern),
   so each country is parsed on its own.
 
+- State (or region) and origin town per code, shown on the result card with the code letters in
+  bold (KÖThen). Germany: state from BKG VG250-EW, origin only if confirmed by the 2017 BMVI
+  leaflet (326 of 716 current codes; the others stand for the district itself or are newer);
+  Austria: state; France: region.
+
 ### Fixed
 
 - Five parser tests were silently skipped because they returned a value; they run now.

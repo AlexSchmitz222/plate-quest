@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-"""Builds the French country pack: the départements, identified by their number.
+"""Builds the French country pack: the départements, identified by their number, with their region.
 
 French plates carry the département number in the regional band (and on plates before 2009).
 Source: INSEE, Code officiel géographique (COG), list of départements, Licence Ouverte 2.0
@@ -21,13 +21,13 @@ import common  # noqa: E402
 DATASET = "https://www.data.gouv.fr/api/1/datasets/58c984b088ee386cdb1261f3/"
 
 
-def departement_csv(year: str) -> tuple[str, str]:
-    """Finds the département file of the given COG vintage through the data.gouv.fr API."""
+def cog_csv(kind: str, year: str) -> tuple[str, str]:
+    """Finds the file ("départements" or "régions") of the given COG vintage through the data.gouv.fr API."""
     resources = json.loads(common.fetch(DATASET))["resources"]
     for r in resources:
-        if f"départements au 01/01/{year}" in r["title"]:
+        if f"{kind} au 01/01/{year}" in r["title"]:
             return r["url"], r["title"]
-    raise SystemExit(f"no département list for {year} in the COG dataset")
+    raise SystemExit(f"no list of {kind} for {year} in the COG dataset")
 
 
 def main() -> int:
@@ -37,10 +37,12 @@ def main() -> int:
     ap.add_argument("--no-wikidata", action="store_true")
     args = ap.parse_args()
 
-    url, title = departement_csv(args.year)
-    text = common.fetch(url).decode("utf-8-sig")
-    rows = list(csv.DictReader(io.StringIO(text)))
-    regions = [{"code": r["DEP"], "name": r["LIBELLE"].strip()} for r in rows]
+    url, title = cog_csv("départements", args.year)
+    rows = list(csv.DictReader(io.StringIO(common.fetch(url).decode("utf-8-sig"))))
+    region_url, _ = cog_csv("régions", args.year)
+    region_names = {r["REG"]: r["LIBELLE"].strip()
+                    for r in csv.DictReader(io.StringIO(common.fetch(region_url).decode("utf-8-sig")))}
+    regions = [{"code": r["DEP"], "name": r["LIBELLE"].strip(), "state": region_names[r["REG"]]} for r in rows]
     problems = common.check(regions)
     if len(regions) != 101:
         problems.append(f"expected 101 départements, got {len(regions)}")

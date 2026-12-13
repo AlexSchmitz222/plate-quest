@@ -9,395 +9,493 @@
  "regions": [
   {
    "code": "AM",
-   "name": "Amstetten"
+   "name": "Amstetten",
+   "state": "Niederösterreich"
   },
   {
    "code": "B",
-   "name": "Bregenz"
+   "name": "Bregenz",
+   "state": "Vorarlberg"
   },
   {
    "code": "BA",
-   "name": "Bad Aussee, Altaussee, Grundlsee und Bad Mitterndorf"
+   "name": "Bad Aussee, Altaussee, Grundlsee und Bad Mitterndorf",
+   "state": "Steiermark"
   },
   {
    "code": "BL",
-   "name": "Bruck an der Leitha"
+   "name": "Bruck an der Leitha",
+   "state": "Niederösterreich"
   },
   {
    "code": "BM",
-   "name": "Bruck-Mürzzuschlag"
+   "name": "Bruck-Mürzzuschlag",
+   "state": "Steiermark"
   },
   {
    "code": "BN",
-   "name": "Baden"
+   "name": "Baden",
+   "state": "Niederösterreich"
   },
   {
    "code": "BR",
-   "name": "Braunau"
+   "name": "Braunau",
+   "state": "Oberösterreich"
   },
   {
    "code": "BZ",
-   "name": "Bludenz"
+   "name": "Bludenz",
+   "state": "Vorarlberg"
   },
   {
    "code": "DL",
-   "name": "Deutschlandsberg"
+   "name": "Deutschlandsberg",
+   "state": "Steiermark"
   },
   {
    "code": "DO",
-   "name": "Dornbirn"
+   "name": "Dornbirn",
+   "state": "Vorarlberg"
   },
   {
    "code": "E",
-   "name": "Eisenstadt – Stadt"
+   "name": "Eisenstadt – Stadt",
+   "state": "Burgenland"
   },
   {
    "code": "EF",
-   "name": "Eferding"
+   "name": "Eferding",
+   "state": "Oberösterreich"
   },
   {
    "code": "EU",
-   "name": "Eisenstadt/Umgebung"
+   "name": "Eisenstadt/Umgebung",
+   "state": "Burgenland"
   },
   {
    "code": "FE",
-   "name": "Feldkirchen"
+   "name": "Feldkirchen",
+   "state": "Kärnten"
   },
   {
    "code": "FK",
-   "name": "Feldkirch"
+   "name": "Feldkirch",
+   "state": "Vorarlberg"
   },
   {
    "code": "FR",
-   "name": "Freistadt"
+   "name": "Freistadt",
+   "state": "Oberösterreich"
   },
   {
    "code": "G",
-   "name": "Graz"
+   "name": "Graz",
+   "state": "Steiermark"
   },
   {
    "code": "GB",
-   "name": "Gröbming"
+   "name": "Gröbming",
+   "state": "Steiermark"
   },
   {
    "code": "GD",
-   "name": "Gmünd"
+   "name": "Gmünd",
+   "state": "Niederösterreich"
   },
   {
    "code": "GF",
-   "name": "Gänserndorf"
+   "name": "Gänserndorf",
+   "state": "Niederösterreich"
   },
   {
    "code": "GM",
-   "name": "Gmunden"
+   "name": "Gmunden",
+   "state": "Oberösterreich"
   },
   {
    "code": "GR",
-   "name": "Grieskirchen"
+   "name": "Grieskirchen",
+   "state": "Oberösterreich"
   },
   {
    "code": "GS",
-   "name": "Güssing"
+   "name": "Güssing",
+   "state": "Burgenland"
   },
   {
    "code": "GU",
-   "name": "Graz/Umgebung"
+   "name": "Graz/Umgebung",
+   "state": "Steiermark"
   },
   {
    "code": "HA",
-   "name": "Hallein"
+   "name": "Hallein",
+   "state": "Salzburg"
   },
   {
    "code": "HE",
-   "name": "Hermagor"
+   "name": "Hermagor",
+   "state": "Kärnten"
   },
   {
    "code": "HF",
-   "name": "Hartberg-Fürstenfeld"
+   "name": "Hartberg-Fürstenfeld",
+   "state": "Steiermark"
   },
   {
    "code": "HL",
-   "name": "Hollabrunn"
+   "name": "Hollabrunn",
+   "state": "Niederösterreich"
   },
   {
    "code": "HO",
-   "name": "Horn"
+   "name": "Horn",
+   "state": "Niederösterreich"
   },
   {
    "code": "I",
-   "name": "Innsbruck – Stadt"
+   "name": "Innsbruck – Stadt",
+   "state": "Tirol"
   },
   {
    "code": "IL",
-   "name": "Innsbruck/Land"
+   "name": "Innsbruck/Land",
+   "state": "Tirol"
   },
   {
    "code": "IM",
-   "name": "Imst"
+   "name": "Imst",
+   "state": "Tirol"
   },
   {
    "code": "JE",
-   "name": "Jennersdorf"
+   "name": "Jennersdorf",
+   "state": "Burgenland"
   },
   {
    "code": "JO",
-   "name": "St. Johann im Pongau"
+   "name": "St. Johann im Pongau",
+   "state": "Salzburg"
   },
   {
    "code": "K",
-   "name": "Klagenfurt – Stadt"
+   "name": "Klagenfurt – Stadt",
+   "state": "Kärnten"
   },
   {
    "code": "KB",
-   "name": "Kitzbühel"
+   "name": "Kitzbühel",
+   "state": "Tirol"
   },
   {
    "code": "KG",
-   "name": "Klosterneuburg"
+   "name": "Klosterneuburg",
+   "state": "Niederösterreich"
   },
   {
    "code": "KI",
-   "name": "Kirchdorf an der Krems"
+   "name": "Kirchdorf an der Krems",
+   "state": "Oberösterreich"
   },
   {
    "code": "KL",
-   "name": "Klagenfurt/Land"
+   "name": "Klagenfurt/Land",
+   "state": "Kärnten"
   },
   {
    "code": "KO",
-   "name": "Korneuburg"
+   "name": "Korneuburg",
+   "state": "Niederösterreich"
   },
   {
    "code": "KR",
-   "name": "Krems/Land"
+   "name": "Krems/Land",
+   "state": "Niederösterreich"
   },
   {
    "code": "KS",
-   "name": "Krems an der Donau – Stadt"
+   "name": "Krems an der Donau – Stadt",
+   "state": "Niederösterreich"
   },
   {
    "code": "KU",
-   "name": "Kufstein"
+   "name": "Kufstein",
+   "state": "Tirol"
   },
   {
    "code": "L",
-   "name": "Linz – Stadt"
+   "name": "Linz – Stadt",
+   "state": "Oberösterreich"
   },
   {
    "code": "LA",
-   "name": "Landeck"
+   "name": "Landeck",
+   "state": "Tirol"
   },
   {
    "code": "LB",
-   "name": "Leibnitz"
+   "name": "Leibnitz",
+   "state": "Steiermark"
   },
   {
    "code": "LE",
-   "name": "Leoben – Stadt"
+   "name": "Leoben – Stadt",
+   "state": "Steiermark"
   },
   {
    "code": "LF",
-   "name": "Lilienfeld"
+   "name": "Lilienfeld",
+   "state": "Niederösterreich"
   },
   {
    "code": "LI",
-   "name": "Liezen"
+   "name": "Liezen",
+   "state": "Steiermark"
   },
   {
    "code": "LL",
-   "name": "Linz/Land"
+   "name": "Linz/Land",
+   "state": "Oberösterreich"
   },
   {
    "code": "LN",
-   "name": "Leoben"
+   "name": "Leoben",
+   "state": "Steiermark"
   },
   {
    "code": "LZ",
-   "name": "Lienz"
+   "name": "Lienz",
+   "state": "Tirol"
   },
   {
    "code": "MA",
-   "name": "Mattersburg"
+   "name": "Mattersburg",
+   "state": "Burgenland"
   },
   {
    "code": "MD",
-   "name": "Mödling"
+   "name": "Mödling",
+   "state": "Niederösterreich"
   },
   {
    "code": "ME",
-   "name": "Melk"
+   "name": "Melk",
+   "state": "Niederösterreich"
   },
   {
    "code": "MI",
-   "name": "Mistelbach"
+   "name": "Mistelbach",
+   "state": "Niederösterreich"
   },
   {
    "code": "MT",
-   "name": "Murtal"
+   "name": "Murtal",
+   "state": "Steiermark"
   },
   {
    "code": "MU",
-   "name": "Murau"
+   "name": "Murau",
+   "state": "Steiermark"
   },
   {
    "code": "ND",
-   "name": "Neusiedl am See"
+   "name": "Neusiedl am See",
+   "state": "Burgenland"
   },
   {
    "code": "NK",
-   "name": "Neunkirchen"
+   "name": "Neunkirchen",
+   "state": "Niederösterreich"
   },
   {
    "code": "OP",
-   "name": "Oberpullendorf"
+   "name": "Oberpullendorf",
+   "state": "Burgenland"
   },
   {
    "code": "OW",
-   "name": "Oberwart"
+   "name": "Oberwart",
+   "state": "Burgenland"
   },
   {
    "code": "P",
-   "name": "St. Pölten – Stadt"
+   "name": "St. Pölten – Stadt",
+   "state": "Niederösterreich"
   },
   {
    "code": "PE",
-   "name": "Perg"
+   "name": "Perg",
+   "state": "Oberösterreich"
   },
   {
    "code": "PL",
-   "name": "St. Pölten/Land"
+   "name": "St. Pölten/Land",
+   "state": "Niederösterreich"
   },
   {
    "code": "RE",
-   "name": "Reutte"
+   "name": "Reutte",
+   "state": "Tirol"
   },
   {
    "code": "RI",
-   "name": "Ried im Innkreis"
+   "name": "Ried im Innkreis",
+   "state": "Oberösterreich"
   },
   {
    "code": "RO",
-   "name": "Rohrbach"
+   "name": "Rohrbach",
+   "state": "Oberösterreich"
   },
   {
    "code": "S",
-   "name": "Salzburg – Stadt"
+   "name": "Salzburg – Stadt",
+   "state": "Salzburg"
   },
   {
    "code": "SB",
-   "name": "Scheibbs"
+   "name": "Scheibbs",
+   "state": "Niederösterreich"
   },
   {
    "code": "SD",
-   "name": "Schärding"
+   "name": "Schärding",
+   "state": "Oberösterreich"
   },
   {
    "code": "SE",
-   "name": "Steyr/Land"
+   "name": "Steyr/Land",
+   "state": "Oberösterreich"
   },
   {
    "code": "SL",
-   "name": "Salzburg/Land"
+   "name": "Salzburg/Land",
+   "state": "Salzburg"
   },
   {
    "code": "SO",
-   "name": "Südoststeiermark"
+   "name": "Südoststeiermark",
+   "state": "Steiermark"
   },
   {
    "code": "SP",
-   "name": "Spittal an der Drau"
+   "name": "Spittal an der Drau",
+   "state": "Kärnten"
   },
   {
    "code": "SR",
-   "name": "Steyr – Stadt"
+   "name": "Steyr – Stadt",
+   "state": "Oberösterreich"
   },
   {
    "code": "SV",
-   "name": "St. Veit an der Glan"
+   "name": "St. Veit an der Glan",
+   "state": "Kärnten"
   },
   {
    "code": "SW",
-   "name": "Schwechat"
+   "name": "Schwechat",
+   "state": "Niederösterreich"
   },
   {
    "code": "SZ",
-   "name": "Schwaz"
+   "name": "Schwaz",
+   "state": "Tirol"
   },
   {
    "code": "TA",
-   "name": "Tamsweg"
+   "name": "Tamsweg",
+   "state": "Salzburg"
   },
   {
    "code": "TU",
-   "name": "Tulln"
+   "name": "Tulln",
+   "state": "Niederösterreich"
   },
   {
    "code": "UU",
-   "name": "Urfahr/Umgebung"
+   "name": "Urfahr/Umgebung",
+   "state": "Oberösterreich"
   },
   {
    "code": "VB",
-   "name": "Vöcklabruck"
+   "name": "Vöcklabruck",
+   "state": "Oberösterreich"
   },
   {
    "code": "VI",
-   "name": "Villach"
+   "name": "Villach",
+   "state": "Kärnten"
   },
   {
    "code": "VK",
-   "name": "Völkermarkt"
+   "name": "Völkermarkt",
+   "state": "Kärnten"
   },
   {
    "code": "VL",
-   "name": "Villach/Land"
+   "name": "Villach/Land",
+   "state": "Kärnten"
   },
   {
    "code": "VO",
-   "name": "Voitsberg"
+   "name": "Voitsberg",
+   "state": "Steiermark"
   },
   {
    "code": "W",
-   "name": "Wien"
+   "name": "Wien",
+   "state": "Wien"
   },
   {
    "code": "WB",
-   "name": "Wiener Neustadt/Land"
+   "name": "Wiener Neustadt/Land",
+   "state": "Niederösterreich"
   },
   {
    "code": "WE",
-   "name": "Wels – Stadt"
+   "name": "Wels – Stadt",
+   "state": "Oberösterreich"
   },
   {
    "code": "WL",
-   "name": "Wels/Land"
+   "name": "Wels/Land",
+   "state": "Oberösterreich"
   },
   {
    "code": "WN",
-   "name": "Wiener Neustadt – Stadt"
+   "name": "Wiener Neustadt – Stadt",
+   "state": "Niederösterreich"
   },
   {
    "code": "WO",
-   "name": "Wolfsberg"
+   "name": "Wolfsberg",
+   "state": "Kärnten"
   },
   {
    "code": "WT",
-   "name": "Waidhofen an der Thaya"
+   "name": "Waidhofen an der Thaya",
+   "state": "Niederösterreich"
   },
   {
    "code": "WY",
-   "name": "Waidhofen an der Ybbs"
+   "name": "Waidhofen an der Ybbs",
+   "state": "Niederösterreich"
   },
   {
    "code": "WZ",
-   "name": "Weiz"
+   "name": "Weiz",
+   "state": "Steiermark"
   },
   {
    "code": "ZE",
-   "name": "Zell am See"
+   "name": "Zell am See",
+   "state": "Salzburg"
   },
   {
    "code": "ZT",
-   "name": "Zwettl"
+   "name": "Zwettl",
+   "state": "Niederösterreich"
   }
  ]
 }

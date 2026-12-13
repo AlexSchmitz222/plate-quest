@@ -14,7 +14,9 @@ Status: early development. The platform-independent core (`core/`) and a first a
 - Germany: Kraftfahrt-Bundesamt, *Kfz-Kennzeichen und auslaufende Kennzeichen in Deutschland*
   (source: Verkehrsblatt, status 16 April 2026). The KBA permits reproduction and distribution
   with attribution. Current codes count towards progress; expiring codes (still seen on old cars) are
-  recognised and count as a bonus.
+  recognised and count as a bonus. The federal state and the origin town of a code (KÖT =
+  Köthen) come from the BKG administrative areas VG250-EW (© BKG, dl-de/by-2-0); an origin is only
+  stored if the BMVI leaflet *Kleines Verkehrs-ABC* (2017) confirms it, so newer codes have none.
 
 - Austria: oesterreich.gv.at, *Abkürzungen auf österreichischen Kennzeichentafeln* (Bundeskanzleramt),
   CC BY 4.0.
@@ -31,6 +33,7 @@ Needs JDK 21 and the Android SDK (platform 37.2).
 tools/build.sh test    # unit tests of the core
 tools/build.sh debug   # tests and debug APK
 python3 tools/packs/build_de.py   # rebuild a country pack (de needs pdftotext; also at, ch, fr)
+python3 tools/packs/enrich_de.py  # then add state and origin to the German pack
 ```
 
 ## License

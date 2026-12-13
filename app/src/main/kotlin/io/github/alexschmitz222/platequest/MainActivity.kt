@@ -27,6 +27,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -84,6 +88,24 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+/** Code, district, state and the origin town with the code letters in bold: KÖThen. */
+@Composable
+private fun RegionDetails(region: Region) {
+    Column {
+        Text(stringResource(R.string.found_region, region.name, region.code), style = MaterialTheme.typography.titleMedium)
+        region.state?.let { Text(it) }
+        region.origin?.let { town ->
+            val marked = region.originHighlight().toSet()
+            Text(buildAnnotatedString {
+                append(stringResource(R.string.origin_label) + ": ")
+                town.forEachIndexed { i, ch ->
+                    if (i in marked) withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(ch.uppercaseChar()) } else append(ch)
+                }
+            })
+        }
+    }
+}
+
 @Composable
 private fun HomeScreen(vm: AtlasViewModel = viewModel()) {
     var text by rememberSaveable { mutableStateOf("") }
@@ -98,11 +120,13 @@ private fun HomeScreen(vm: AtlasViewModel = viewModel()) {
             Button({ vm.enter(text); text = "" }, enabled = text.isNotBlank() && vm.selected != null) { Text(stringResource(R.string.add)) }
         }
         when (val o = vm.outcome) {
-            is Outcome.Added -> Text(stringResource(R.string.found_region, o.region.name, o.region.code))
+            is Outcome.Added -> RegionDetails(o.region)
             is Outcome.Missing -> Text(stringResource(R.string.not_found, o.input))
             is Outcome.Choose -> Column {
                 Text(stringResource(R.string.pick_one))
-                o.options.forEach { r -> TextButton({ vm.choose(r) }) { Text("${r.code} – ${r.name}") } }
+                o.options.forEach { r ->
+                    TextButton({ vm.choose(r) }) { Text(listOfNotNull("${r.code} – ${r.name}", r.state).joinToString(", ")) }
+                }
             }
             null -> {}
         }

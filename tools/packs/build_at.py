@@ -66,7 +66,7 @@ def main() -> int:
     for page, state in STATES.items():
         rows = read_state(page)
         print(f"{state}: {len(rows)} codes", file=sys.stderr)
-        regions += [{"code": c.upper(), "name": n} for c, n in rows]
+        regions += [{"code": c.upper(), "name": n, "state": state} for c, n in rows]
     problems = common.check(regions)
     if not all(re.fullmatch(r"[A-ZÄÖÜ]{1,2}", r["code"]) for r in regions):
         problems.append("unexpected code: " + ", ".join(r["code"] for r in regions

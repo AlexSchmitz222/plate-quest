@@ -32,4 +32,23 @@ class CountryPackTest {
         val parser = PlateParser(CountryPack.parse(de).regions)
         assertEquals(Region("MB", "Miesbach"), (parser.parse("MB AB 12") as ParseResult.Match).region)
     }
+
+    @Test fun `state and origin are read and optional`() {
+        val pack = CountryPack.parse("""{"code":"DE","name":{"en":"Germany"},"source":"s","license":"l","regions":[
+            {"code":"KÖT","name":"Anhalt-Bitterfeld","state":"Sachsen-Anhalt","origin":"Köthen"},
+            {"code":"MB","name":"Miesbach"}]}""")
+        val (koet, mb) = pack.regions
+        assertEquals("Sachsen-Anhalt", koet.state)
+        assertEquals("Köthen", koet.origin)
+        assertEquals(null, mb.state)
+        assertEquals(null, mb.origin)
+    }
+
+    @Test fun `highlight marks the code letters in the origin`() {
+        assertEquals(listOf(0, 1, 2), Region("KÖT", "x", origin = "Köthen").originHighlight())
+        assertEquals(listOf(0, 3, 4), Region("SLE", "x", origin = "Schleiden").originHighlight())
+        assertEquals(listOf(0, 1, 2), Region("HAS", "x", origin = "Haßfurt").originHighlight())
+        assertEquals(emptyList(), Region("SLE", "x", origin = "Köthen").originHighlight())
+        assertEquals(emptyList(), Region("SLE", "x").originHighlight())
+    }
 }

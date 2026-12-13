@@ -47,4 +47,22 @@ class GermanPackTest {
         assertEquals("MB", ((parser.parse("Landkreis Miesbach")) as ParseResult.Match).region.code)
         assertEquals("GÜ", ((parser.parse("gü ab 1")) as ParseResult.Match).region.code)
     }
+
+    @Test fun `every code has a state`() = assertTrue(pack.regions.all { !it.state.isNullOrBlank() })
+
+    @Test fun `state and origin of well known codes`() {
+        val byCode = pack.regions.associateBy { it.code }
+        assertEquals("Sachsen-Anhalt", byCode["KÖT"]?.state)
+        assertEquals("Köthen", byCode["KÖT"]?.origin)
+        assertEquals("Düren / Euskirchen", byCode["SLE"]?.name)
+        assertEquals("Schleiden", byCode["SLE"]?.origin)
+        assertEquals("Friedrichshafen", byCode["FN"]?.origin)
+        assertEquals("Winsen (Luhe)", byCode["WL"]?.origin)
+        assertEquals(null, byCode["M"]?.origin)  // the code stands for the district itself
+    }
+
+    @Test fun `an origin always contains the code letters in order`() {
+        val bad = pack.regions.filter { it.origin != null && it.originHighlight().isEmpty() }
+        assertEquals(emptyList(), bad)
+    }
 }
