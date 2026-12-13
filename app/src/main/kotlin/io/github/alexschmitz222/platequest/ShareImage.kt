@@ -12,7 +12,9 @@ import android.graphics.Typeface
 import androidx.core.content.FileProvider
 import io.github.alexschmitz222.platequest.core.Country
 import io.github.alexschmitz222.platequest.core.GeoPack
+import io.github.alexschmitz222.platequest.core.MapScene
 import io.github.alexschmitz222.platequest.core.MapScenes
+import io.github.alexschmitz222.platequest.core.Progress
 import io.github.alexschmitz222.platequest.core.Region
 import io.github.alexschmitz222.platequest.core.ShapeRole
 import java.io.File
@@ -105,11 +107,117 @@ object ShareImage {
         return text.substring(0, end) + "…"
     }
 
-    /** Writes the picture to the cache and opens the share sheet. */
-    fun share(context: Context, country: Country, region: Region, geo: GeoPack?, dateText: String?, chooserTitle: String) {
+    /** Writes the picture of a find to the cache and opens the share sheet. */
+    fun share(context: Context, country: Country, region: Region, geo: GeoPack?, dateText: String?, chooserTitle: String) =
+        shareBitmap(context, render(country, region, geo, dateText), "plate-${region.code.lowercase().filter { it.isLetterOrDigit() }.ifEmpty { "x" }}", chooserTitle)
+
+    /** One line of the overall picture: a country and how far along it is. */
+    class CountryLine(val flag: String, val name: String, val found: Int, val total: Int)
+
+    /** The picture of a country's progress: the map with the found districts, the numbers, goals reached. */
+    fun renderProgress(country: Country, geo: GeoPack, found: Set<String>, progress: Progress, goals: List<String>): Bitmap {
+        val bitmap = Bitmap.createBitmap(WIDTH, 1700, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        canvas.drawColor(BACKGROUND)
+        canvas.drawText("Plate Quest", MARGIN, 105f, paint(TEAL, 44f, bold = true))
+        val title = paint(INK, 62f, bold = true)
+        canvas.drawText(fit("${flag(country.code)} ${country.name}", title, WIDTH - 2 * MARGIN), MARGIN, 200f, title)
+
+        val scene = MapScenes.atlas(geo, found)
+        val maxW = WIDTH - 2 * MARGIN
+        val maxH = 880f
+        val w = minOf(maxW, maxH / scene.aspect)
+        val left = (WIDTH - w) / 2
+        canvas.save()
+        canvas.translate(left, 250f)
+        drawScene(canvas, scene, w, 1.2f)
+        canvas.restore()
+        var y = 250f + maxOf(w * scene.aspect, 200f) + 100f
+
+        canvas.drawText("${progress.found} / ${progress.total}", MARGIN, y, paint(TEAL, 110f, bold = true))
+        y += 40f
+        drawBar(canvas, y, progress.fraction.toFloat())
+        y += 110f
+        y = drawGoals(canvas, goals, y)
+        canvas.drawText(fit(geo.attribution, paint(MUTED, 28f), WIDTH - 2 * MARGIN), MARGIN, 1700 - 50f, paint(MUTED, 28f))
+        return bitmap
+    }
+
+    /** The picture of the whole collection: every country with its bar, the totals, goals reached. */
+    fun renderOverall(lines: List<CountryLine>, summary: String, goals: List<String>): Bitmap {
+        val height = 380 + lines.size * 150 + goals.size * 70 + 120
+        val bitmap = Bitmap.createBitmap(WIDTH, height, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        canvas.drawColor(BACKGROUND)
+        canvas.drawText("Plate Quest", MARGIN, 105f, paint(TEAL, 44f, bold = true))
+        val found = lines.sumOf { it.found }
+        val total = lines.sumOf { it.total }
+        canvas.drawText("$found / $total", MARGIN, 250f, paint(TEAL, 130f, bold = true))
+        canvas.drawText(fit(summary, paint(MUTED, 44f), WIDTH - 2 * MARGIN), MARGIN, 320f, paint(MUTED, 44f))
+        var y = 420f
+        val name = paint(INK, 46f, bold = true)
+        val count = paint(MUTED, 46f)
+        for (line in lines) {
+            canvas.drawText(fit("${line.flag} ${line.name}", name, WIDTH - 2 * MARGIN - 260f), MARGIN, y, name)
+            val text = "${line.found} / ${line.total}"
+            canvas.drawText(text, WIDTH - MARGIN - count.measureText(text), y, count)
+            drawBar(canvas, y + 22f, if (line.total == 0) 0f else line.found.toFloat() / line.total, height = 22f)
+            y += 150f
+        }
+        drawGoals(canvas, goals, y + 20f)
+        return bitmap
+    }
+
+    private fun paint(color: Int, size: Float, bold: Boolean = false) = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        this.color = color; textSize = size; typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+    }
+
+    private fun drawBar(canvas: Canvas, top: Float, fraction: Float, height: Float = 30f) {
+        val r = height / 2
+        val track = RectF(MARGIN, top, WIDTH - MARGIN, top + height)
+        canvas.drawRoundRect(track, r, r, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = NEIGHBOUR })
+        // Keep a visible stub so that even a single find shows.
+        val filled = if (fraction <= 0f) 0f else maxOf(fraction, 0.02f)
+        if (filled > 0f) canvas.drawRoundRect(RectF(MARGIN, top, MARGIN + track.width() * filled, top + height), r, r, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = TEAL })
+    }
+
+    private fun drawGoals(canvas: Canvas, goals: List<String>, top: Float): Float {
+        var y = top
+        val text = paint(INK, 46f)
+        for (g in goals) {
+            canvas.drawCircle(MARGIN + 18f, y - 16f, 18f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = TEAL })
+            canvas.drawText(fit(g, text, WIDTH - 2 * MARGIN - 70f), MARGIN + 70f, y, text)
+            y += 70f
+        }
+        return y
+    }
+
+    /** Draws a scene with its origin at (0, 0), [width] pixels wide. */
+    private fun drawScene(canvas: Canvas, scene: MapScene, width: Float, stroke: Float) {
+        val fill = Paint(Paint.ANTI_ALIAS_FLAG)
+        val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; color = BORDER; strokeWidth = stroke }
+        for (shape in scene.shapes) {
+            val path = Path().apply {
+                fillType = Path.FillType.EVEN_ODD
+                for (ring in shape.rings) {
+                    if (ring.size < 6) continue
+                    moveTo(ring[0] * width, ring[1] * width)
+                    for (i in 1 until ring.size / 2) lineTo(ring[2 * i] * width, ring[2 * i + 1] * width)
+                    close()
+                }
+            }
+            fill.color = if (shape.role == ShapeRole.CONTEXT) NEIGHBOUR else TEAL
+            canvas.drawPath(path, fill)
+            canvas.drawPath(path, line)
+        }
+    }
+
+    fun shareProgress(context: Context, bitmap: Bitmap, name: String, chooserTitle: String) = shareBitmap(context, bitmap, name, chooserTitle)
+
+    private fun shareBitmap(context: Context, bitmap: Bitmap, name: String, chooserTitle: String) {
         val dir = File(context.cacheDir, "share").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
-        val file = File(dir, "plate-${region.code.lowercase().filter { it.isLetterOrDigit() }.ifEmpty { "x" }}.png")
-        file.outputStream().use { render(country, region, geo, dateText).compress(Bitmap.CompressFormat.PNG, 100, it) }
+        val file = File(dir, "$name.png")
+        file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
         val uri = FileProvider.getUriForFile(context, context.packageName + ".files", file)
         val send = Intent(Intent.ACTION_SEND).apply {
             type = "image/png"

@@ -97,4 +97,5 @@
     <string name="share_find">Share as picture</string>
     <string name="speak">Speak</string>
     <string name="speak_prompt">Say a plate, e.g. “Martha Anton Berta”</string>
+    <string name="share_progress">Share progress</string>
 </resources>

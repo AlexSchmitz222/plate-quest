@@ -28,6 +28,8 @@ import androidx.compose.material3.Text
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+import io.github.alexschmitz222.platequest.core.Achievements
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -83,6 +85,19 @@ private fun AtlasMap(vm: AtlasViewModel) {
                 // Prefer a regular code over a special one that shares the district.
                 sheet = geo.codesOf(shape.id).mapNotNull { c -> country.regions.firstOrNull { it.code == c } }
                     .sortedBy { it.bonus }.firstOrNull()
+            }
+            val context = LocalContext.current
+            val shareTitle = stringResource(R.string.share_progress)
+            androidx.compose.material3.OutlinedButton({
+                val stats = Achievements.stats(vm.atlas, vm.countries, System.currentTimeMillis())
+                val goals = reachedTitles(context, Achievements.all(stats))
+                ShareImage.shareProgress(
+                    context, ShareImage.renderProgress(country, geo, found, p, goals),
+                    "plate-quest-${country.code.lowercase()}", shareTitle,
+                )
+            }, Modifier.fillMaxWidth()) {
+                SymbolIcon(R.drawable.ic_share_variant_outline, null, size = 18.dp)
+                Text(shareTitle, Modifier.padding(start = 8.dp))
             }
             Text(stringResource(R.string.map_tap_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(geo.attribution, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -65,10 +65,19 @@ fun ProgressScreen(vm: AtlasViewModel, onOpen: (Country) -> Unit, modifier: Modi
                             style = MaterialTheme.typography.titleLarge,
                         )
                     }
-                    Column {
+                    Column(Modifier.weight(1f)) {
                         Text(found.toString(), style = MaterialTheme.typography.displayMedium)
                         Text(stringResource(R.string.overall, total), style = MaterialTheme.typography.bodyLarge)
                     }
+                    val context = LocalContext.current
+                    val shareTitle = stringResource(R.string.share_progress)
+                    androidx.compose.material3.FilledTonalIconButton({
+                        val lines = vm.countries.map { c -> progress.getValue(c).let { ShareImage.CountryLine(flag(c.code), c.name, it.found, it.total) } }
+                        ShareImage.shareProgress(
+                            context, ShareImage.renderOverall(lines, "${stats.countries} ${context.getString(R.string.stat_countries)} · ${stats.sightings} ${context.getString(R.string.stat_sightings)}", reachedTitles(context, goals)),
+                            "plate-quest-progress", shareTitle,
+                        )
+                    }) { SymbolIcon(R.drawable.ic_share_variant_outline, shareTitle) }
                 }
             }
         }
@@ -165,7 +174,7 @@ private fun AchievementsCard(goals: List<Achievement>) {
     }
 }
 
-private fun AchievementKind.titleRes(): Int = when (this) {
+internal fun AchievementKind.titleRes(): Int = when (this) {
     AchievementKind.FOUND -> R.plurals.goal_found
     AchievementKind.COUNTRIES -> R.plurals.goal_countries
     AchievementKind.COMPLETED_COUNTRIES -> R.plurals.goal_completed_countries
@@ -173,3 +182,9 @@ private fun AchievementKind.titleRes(): Int = when (this) {
     AchievementKind.BONUS -> R.plurals.goal_bonus
     AchievementKind.SIGHTINGS -> R.plurals.goal_sightings
 }
+
+/** Titles of the highest goal reached in each kind, at most four, for the share pictures. */
+internal fun reachedTitles(context: android.content.Context, goals: List<Achievement>): List<String> =
+    goals.filter { it.unlocked }.groupBy { it.kind }.values.map { it.last() }
+        .sortedByDescending { it.target }.take(4)
+        .map { context.resources.getQuantityString(it.kind.titleRes(), it.target, it.target) }

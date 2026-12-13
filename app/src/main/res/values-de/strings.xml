@@ -97,4 +97,5 @@
     <string name="share_find">Als Bild teilen</string>
     <string name="speak">Sprechen</string>
     <string name="speak_prompt">Kennzeichen sagen, z. B. „Martha Anton Berta“</string>
+    <string name="share_progress">Fortschritt teilen</string>
 </resources>
