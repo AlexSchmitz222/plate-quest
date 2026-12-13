@@ -4,7 +4,7 @@
   "en": "Austria",
   "de": "Österreich"
  },
- "source": "oesterreich.gv.at, Abkürzungen auf österreichischen Kennzeichentafeln (Bundeskanzleramt), CC BY 4.0",
+ "source": "oesterreich.gv.at, Abkürzungen auf österreichischen Kennzeichentafeln (Bundeskanzleramt), CC BY 4.0 | Special plates: oesterreich.gv.at, Sonderkennzeichen (§ 26 KDV), CC BY 4.0",
  "license": "CC-BY-NC-4.0 (source: CC BY 4.0, attribution required)",
  "regions": [
   {
@@ -496,6 +496,86 @@
    "code": "ZT",
    "name": "Zwettl",
    "state": "Niederösterreich"
+  },
+  {
+   "code": "A",
+   "name": "Bundesorgane (Bundespräsident, Nationalrat, Bundesregierung u. a.)",
+   "special": true
+  },
+  {
+   "code": "N",
+   "name": "Niederösterreich: Landesorgane",
+   "special": true
+  },
+  {
+   "code": "O",
+   "name": "Oberösterreich: Landesorgane",
+   "special": true
+  },
+  {
+   "code": "ST",
+   "name": "Steiermark: Landesorgane",
+   "special": true
+  },
+  {
+   "code": "V",
+   "name": "Vorarlberg: Landesorgane",
+   "special": true
+  },
+  {
+   "code": "BD",
+   "name": "Bundesbusdienst",
+   "special": true
+  },
+  {
+   "code": "BH",
+   "name": "Bundesheer",
+   "special": true
+  },
+  {
+   "code": "BP",
+   "name": "Bundespolizei",
+   "special": true
+  },
+  {
+   "code": "FV",
+   "name": "Finanzverwaltung",
+   "special": true
+  },
+  {
+   "code": "FW",
+   "name": "Feuerwehr",
+   "special": true
+  },
+  {
+   "code": "JW",
+   "name": "Justizwache",
+   "special": true
+  },
+  {
+   "code": "PT",
+   "name": "Post",
+   "special": true
+  },
+  {
+   "code": "CD",
+   "name": "Diplomatisches Korps und internationale Organisationen",
+   "special": true
+  },
+  {
+   "code": "CC",
+   "name": "Konsularkorps (Berufskonsuln)",
+   "special": true
+  },
+  {
+   "code": "WD",
+   "name": "Diplomaten in Wien",
+   "special": true
+  },
+  {
+   "code": "WK",
+   "name": "Konsularkorps in Wien",
+   "special": true
   }
  ]
 }

@@ -20,13 +20,14 @@ class PacksTest {
     }
 
     @Test fun `austria and france name a state or region for every code`() {
-        for (name in listOf("at", "fr")) assertTrue(packs.getValue(name).regions.all { !it.state.isNullOrBlank() }, name)
+        for (name in listOf("at", "fr")) assertTrue(packs.getValue(name).regions.filter { !it.special }.all { !it.state.isNullOrBlank() }, name)
     }
 
     @Test fun `austria`() {
         val at = packs.getValue("at")
         assertEquals("Niederösterreich", at.regions.single { it.code == "AM" }.state)
-        assertEquals(98, at.regions.size)
+        assertEquals(98, at.regions.count { !it.special })
+        assertEquals(setOf("A", "BH", "CD", "WD"), at.regions.filter { it.special && it.code in setOf("A", "BH", "CD", "WD") }.map { it.code }.toSet())
         assertEquals("Wien", at.regions.single { it.code == "W" }.name)
         assertEquals("Bad Aussee", at.regions.single { it.code == "BA" }.name.substringBefore(","))
     }

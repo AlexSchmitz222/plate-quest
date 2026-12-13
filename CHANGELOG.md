@@ -21,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the result card shows the district polygon with a marker at the origin town, and the Atlas tab
   shows all districts with the found ones highlighted. `GeoPack` and `MapScene` are independent of
   the renderer and the projection, so tile based variants can be added later.
+- Special plates as a bonus category (does not count towards the total): Germany (FZV Anlage 2:
+  Bundeswehr, THW, police, state bodies, diplomats, ...) and Austria (Bundesheer, police,
+  diplomats, ... from oesterreich.gv.at). Codes that are also regular ones (B, HB, W, ...) stay places.
 - Choosable start country (switch below the country chips, stored on the device).
 - Offline maps for Austria (Statistik Austria, CC BY 4.0), Switzerland (swisstopo) and France
   (IGN ADMIN EXPRESS, Licence Ouverte 2.0). The overseas departments of France have no shape.

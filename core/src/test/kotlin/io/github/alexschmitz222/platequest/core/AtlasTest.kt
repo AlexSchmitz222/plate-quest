@@ -73,3 +73,14 @@ class AtlasRetiredTest {
 
     @Test fun `complete ignores the bonus`() = assertTrue(Atlas().mark(de, m, 1).progress(de).complete)
 }
+
+class AtlasSpecialTest {
+    private val m = Region("M", "München")
+    private val y = Region("Y", "Bundeswehr", special = true)
+    private val de = Country("DE", "Germany", listOf(m, y))
+
+    @Test fun `special codes are bonus, not part of the total`() {
+        assertEquals(Progress(0, 1, 1), Atlas().mark(de, y, 1).progress(de))
+        assertEquals(listOf(m), Atlas().missing(de))
+    }
+}

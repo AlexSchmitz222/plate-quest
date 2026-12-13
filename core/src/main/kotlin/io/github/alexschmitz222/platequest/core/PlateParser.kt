@@ -28,6 +28,9 @@ class PlateParser(regions: Collection<Region>) {
         val tokens = TOKEN_SPLIT.split(input.trim()).filter { it.isNotEmpty() }
         if (tokens.isEmpty()) return ParseResult.NotFound(input)
 
+        // The whole input is a code of its own, also one with punctuation ("1-1").
+        byCode[input.trim().uppercase(Locale.ROOT)]?.let { return ParseResult.Match(it) }
+
         // A single token that is a code of its own, also one with digits ("75", "2A" in France).
         if (tokens.size == 1) byCode[tokens[0].uppercase(Locale.ROOT)]?.let { return ParseResult.Match(it) }
 
@@ -54,7 +57,8 @@ class PlateParser(regions: Collection<Region>) {
     private fun parsePlate(tokens: List<String>, input: String): ParseResult {
         val first = tokens.first().uppercase(Locale.ROOT)
         val letters = first.takeWhile { it.isLetter() }
-        if (letters.isEmpty()) return ParseResult.NotFound(input)
+        // Special codes may be digits ("0 17-123", diplomats in Germany).
+        if (letters.isEmpty()) return byCode[first]?.takeIf { it.special }?.let { ParseResult.Match(it) } ?: ParseResult.NotFound(input)
         // "M AB 123": the first token alone is the code. "MAB 123" / "MAB123": it may be run together.
         val separated = first.length == letters.length && tokens.size > 1 && tokens[1].first().isLetter()
 
@@ -80,8 +84,8 @@ class PlateParser(regions: Collection<Region>) {
             val queryWords = query.split(' ')
             foldedNames.filter { (_, name) -> name.split(' ').toSet().containsAll(queryWords) }.map { it.first }
         }
-        // A current code beats a retired one for the same place.
-        val hits = found.filterNot { it.retired }.ifEmpty { found }
+        // A current code beats a retired or special one for the same place.
+        val hits = found.filterNot { it.bonus }.ifEmpty { found }
         return when (hits.size) {
             0 -> ParseResult.NotFound(input)
             1 -> ParseResult.Match(hits.single())

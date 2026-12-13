@@ -4,7 +4,7 @@ package io.github.alexschmitz222.platequest.core
 /**
  * A country pack as stored in the JSON assets:
  * `{"code":"DE","name":{"en":"Germany","de":"Deutschland"},"source":"...","license":"...",
- *   "regions":[{"code":"MB","name":"Miesbach"},{"code":"AL","name":"Altena","retired":true}]}`;
+ *   "regions":[{"code":"MB","name":"Miesbach"},{"code":"AL","name":"Altena","retired":true},{"code":"Y","name":"Bundeswehr","special":true}]}`;
  * a region may also carry `"state"` and `"origin"` (see [Region]).
  * [name] maps a language tag to the country name; [regions] may be empty or omitted.
  */
@@ -31,7 +31,7 @@ data class CountryPack(
             val regions = (root["regions"] as? List<*> ?: emptyList<Any?>()).map {
                 val r = it as? Map<*, *> ?: throw JsonException("region must be an object")
                 Region(
-                    string(r, "code"), string(r, "name"), r["retired"] == true,
+                    string(r, "code"), string(r, "name"), r["retired"] == true, r["special"] == true,
                     (r["state"] as? String)?.takeIf { it.isNotBlank() },
                     (r["origin"] as? String)?.takeIf { it.isNotBlank() },
                 )

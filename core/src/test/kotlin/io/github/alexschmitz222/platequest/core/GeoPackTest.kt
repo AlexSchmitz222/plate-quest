@@ -63,7 +63,7 @@ class GermanGeoTest {
     @Test fun `all 401 districts are there`() = assertEquals(401, geo.districts.size)
 
     @Test fun `every code of the pack has districts`() =
-        assertEquals(emptyList(), pack.regions.filter { geo.districtsOf(it.code).isEmpty() }.map { it.code })
+        assertEquals(emptyList(), pack.regions.filter { !it.special && geo.districtsOf(it.code).isEmpty() }.map { it.code })
 
     @Test fun `known codes point at the right districts`() {
         assertEquals(listOf("Anhalt-Bitterfeld"), geo.districtsOf("KÖT").map { it.name })
@@ -94,7 +94,7 @@ class OtherGeoTest {
     @Test fun `every Austrian and Swiss code has a shape`() {
         for (c in listOf("at", "ch")) {
             val g = geo(c)
-            assertEquals(emptyList(), pack(c).regions.filter { g.districtsOf(it.code).isEmpty() }.map { it.code }, c)
+            assertEquals(emptyList(), pack(c).regions.filter { !it.special && g.districtsOf(it.code).isEmpty() }.map { it.code }, c)
         }
     }
 

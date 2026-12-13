@@ -5,8 +5,8 @@ package io.github.alexschmitz222.platequest.core
 data class Sighting(val countryCode: String, val regionCode: String?, val firstSeenMillis: Long, val count: Int = 1)
 
 /**
- * Collected versus collectable within one country. [bonus] counts found retired codes, which
- * are not part of [total].
+ * Collected versus collectable within one country. [bonus] counts found retired and special
+ * codes, which are not part of [total].
  */
 data class Progress(val found: Int, val total: Int, val bonus: Int = 0) {
     val fraction: Double get() = if (total == 0) 0.0 else found.toDouble() / total
@@ -39,17 +39,17 @@ class Atlas private constructor(private val sightings: Map<Pair<String, String?>
 
     fun progress(country: Country): Progress {
         if (!country.hasRegions) return Progress(if (isFound(country.code, null)) 1 else 0, 1)
-        val (retired, active) = country.regions.partition { it.retired }
+        val (bonus, active) = country.regions.partition { it.bonus }
         return Progress(
             active.count { isFound(country.code, it.code) },
             active.size,
-            retired.count { isFound(country.code, it.code) },
+            bonus.count { isFound(country.code, it.code) },
         )
     }
 
-    /** Current regions of [country] not found yet, in pack order. Retired codes are never "missing". */
+    /** Current regions of [country] not found yet, in pack order. Bonus codes are never "missing". */
     fun missing(country: Country): List<Region> =
-        country.regions.filterNot { it.retired || isFound(country.code, it.code) }
+        country.regions.filterNot { it.bonus || isFound(country.code, it.code) }
 
     private fun add(countryCode: String, regionCode: String?, nowMillis: Long): Atlas {
         val key = countryCode to regionCode

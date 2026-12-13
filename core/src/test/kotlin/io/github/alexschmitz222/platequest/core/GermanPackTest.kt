@@ -9,20 +9,20 @@ import kotlin.test.assertTrue
 /** Checks the shipped German pack (built by `tools/packs/build_de.py`) for structural errors. */
 class GermanPackTest {
     private val pack = CountryPack.parse(File("../app/src/main/assets/packs/de.json").readText())
-    private fun codes(length: Int) = pack.regions.count { !it.retired && it.code.length == length }
+    private fun codes(length: Int) = pack.regions.count { !it.bonus && it.code.length == length }
 
     @Test fun `has the number of codes the KBA states`() {
-        assertEquals(716, pack.regions.count { !it.retired })
+        assertEquals(716, pack.regions.count { !it.bonus })
         assertEquals(53, pack.regions.count { it.retired })
         assertEquals(pack.regions.size, pack.regions.map { it.code }.toSet().size)
         assertEquals(Triple(19, 307, 390), Triple(codes(1), codes(2), codes(3)))
     }
 
     @Test fun `codes are upper case letters`() =
-        assertTrue(pack.regions.all { r -> r.code.all { it.isLetter() && it.isUpperCase() } })
+        assertTrue(pack.regions.filter { !it.special }.all { r -> r.code.all { it.isLetter() && it.isUpperCase() } })
 
     @Test fun `names carry no footnote or layout leftovers`() {
-        val bad = pack.regions.filter { Regex("""\d|\s{2}|- |^\W|[,/]\s*$""").containsMatchIn(it.name) }
+        val bad = pack.regions.filter { !it.special }.filter { Regex("""\d|\s{2}|- |^\W|[,/]\s*$""").containsMatchIn(it.name) }
         assertEquals(emptyList(), bad)
     }
 
@@ -48,7 +48,7 @@ class GermanPackTest {
         assertEquals("GÜ", ((parser.parse("gü ab 1")) as ParseResult.Match).region.code)
     }
 
-    @Test fun `every code has a state`() = assertTrue(pack.regions.all { !it.state.isNullOrBlank() })
+    @Test fun `every code has a state`() = assertTrue(pack.regions.filter { !it.special }.all { !it.state.isNullOrBlank() })
 
     @Test fun `state and origin of well known codes`() {
         val byCode = pack.regions.associateBy { it.code }
@@ -64,5 +64,18 @@ class GermanPackTest {
     @Test fun `an origin always contains the code letters in order`() {
         val bad = pack.regions.filter { it.origin != null && it.originHighlight().isEmpty() }
         assertEquals(emptyList(), bad)
+    }
+
+    @Test fun `special plates are bonus entries from the FZV`() {
+        val special = pack.regions.filter { it.special }
+        assertEquals(22, special.size)
+        for (code in listOf("Y", "THW", "BP", "X", "0", "1-1", "NRW")) assertTrue(special.any { it.code == code }, code)
+        // B, HB, HH and BN are regular places, not special entries
+        assertTrue(special.none { it.code in setOf("B", "HB", "HH", "BN") })
+        assertEquals(ParseResult.Match(special.single { it.code == "Y" }), PlateParser(pack.regions).parse("Bundeswehr"))
+        assertEquals("0", ((PlateParser(pack.regions).parse("0 17-123")) as ParseResult.Match).region.code)
+        assertEquals("1-1", ((PlateParser(pack.regions).parse("1-1")) as ParseResult.Match).region.code)
+        // a place name still finds the district, not the state body of the same name
+        assertEquals("BRB", ((PlateParser(pack.regions).parse("Brandenburg")) as ParseResult.Match).region.code)
     }
 }

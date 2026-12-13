@@ -4,7 +4,7 @@
   "en": "Germany",
   "de": "Deutschland"
  },
- "source": "Kraftfahrt-Bundesamt, Kfz-Kennzeichen und auslaufende Kennzeichen in Deutschland, Stand 2026-04-16 (source: Verkehrsblatt), reproduced with attribution | State and origin towns: © BKG (VG250-EW) dl-de/by-2-0, origin checked against the BMVI leaflet Kleines Verkehrs-ABC (2017)",
+ "source": "Kraftfahrt-Bundesamt, Kfz-Kennzeichen und auslaufende Kennzeichen in Deutschland, Stand 2026-04-16 (source: Verkehrsblatt), reproduced with attribution | State and origin towns: © BKG (VG250-EW) dl-de/by-2-0, origin checked against the BMVI leaflet Kleines Verkehrs-ABC (2017) | Special plates: FZV Anlage 2 (BGBl. 2023 I Nr. 199), official work, § 5 UrhG",
  "license": "CC-BY-NC-4.0 (KBA permits reproduction with attribution)",
  "regions": [
   {
@@ -4609,6 +4609,116 @@
    "retired": true,
    "successor": "Cuxhaven",
    "state": "Niedersachsen"
+  },
+  {
+   "code": "BD",
+   "name": "Bundesorgane (Bundestag, Bundesrat, Bundesregierung, Ministerien, Zoll u. a.)",
+   "special": true
+  },
+  {
+   "code": "BG",
+   "name": "Bundespolizei, alte Zeichen (nicht mehr zugeteilt, noch gültig)",
+   "special": true
+  },
+  {
+   "code": "BP",
+   "name": "Bundespolizei",
+   "special": true
+  },
+  {
+   "code": "BW",
+   "name": "Wasserstraßen- und Schifffahrtsverwaltung des Bundes",
+   "special": true
+  },
+  {
+   "code": "THW",
+   "name": "Technisches Hilfswerk",
+   "special": true
+  },
+  {
+   "code": "Y",
+   "name": "Bundeswehr",
+   "special": true
+  },
+  {
+   "code": "X",
+   "name": "NATO-Hauptquartiere in Deutschland",
+   "special": true
+  },
+  {
+   "code": "BBL",
+   "name": "Brandenburg: Landesregierung, Landtag und Polizei",
+   "special": true
+  },
+  {
+   "code": "BWL",
+   "name": "Baden-Württemberg: Landesregierung, Landtag und Polizei",
+   "special": true
+  },
+  {
+   "code": "BYL",
+   "name": "Bayern: Landesregierung und Landtag",
+   "special": true
+  },
+  {
+   "code": "HEL",
+   "name": "Hessen: Landesregierung und Landtag",
+   "special": true
+  },
+  {
+   "code": "LSA",
+   "name": "Sachsen-Anhalt: Landesregierung, Landtag und Polizei",
+   "special": true
+  },
+  {
+   "code": "LSN",
+   "name": "Sachsen: Landesregierung und Landtag",
+   "special": true
+  },
+  {
+   "code": "MVL",
+   "name": "Mecklenburg-Vorpommern: Landesregierung und Landtag",
+   "special": true
+  },
+  {
+   "code": "NL",
+   "name": "Niedersachsen: Landesregierung und Landtag",
+   "special": true
+  },
+  {
+   "code": "NRW",
+   "name": "Nordrhein-Westfalen: Landesregierung, Landtag und Polizei",
+   "special": true
+  },
+  {
+   "code": "RPL",
+   "name": "Rheinland-Pfalz: Landesregierung, Landtag und Polizei",
+   "special": true
+  },
+  {
+   "code": "SAL",
+   "name": "Saarland: Landesregierung, Landtag und Polizei",
+   "special": true
+  },
+  {
+   "code": "SH",
+   "name": "Schleswig-Holstein: Landesregierung, Landtag und Polizei",
+   "special": true
+  },
+  {
+   "code": "THL",
+   "name": "Thüringen: Landesregierung und Landtag",
+   "special": true
+  },
+  {
+   "code": "0",
+   "name": "Diplomatisches Corps und internationale Organisationen",
+   "special": true
+  },
+  {
+   "code": "1-1",
+   "name": "Präsident des Deutschen Bundestages",
+   "special": true
   }
  ]
 }
