@@ -38,9 +38,9 @@ class CountryPackTest {
             {"code":"KÖT","name":"Anhalt-Bitterfeld","state":"Sachsen-Anhalt","origin":"Köthen"},
             {"code":"MB","name":"Miesbach"}]}""")
         val (koet, mb) = pack.regions
-        assertEquals("Sachsen-Anhalt", koet.state)
+        assertEquals("Sachsen-Anhalt", koet.stateLabel)
         assertEquals("Köthen", koet.origin)
-        assertEquals(null, mb.state)
+        assertEquals(null, mb.stateLabel)
         assertEquals(null, mb.origin)
     }
 
@@ -50,5 +50,16 @@ class CountryPackTest {
         assertEquals(listOf(0, 1, 2), Region("HAS", "x", origin = "Haßfurt").originHighlight())
         assertEquals(emptyList(), Region("SLE", "x", origin = "Köthen").originHighlight())
         assertEquals(emptyList(), Region("SLE", "x").originHighlight())
+    }
+
+    @Test fun `a code can list several states`() {
+        val pack = CountryPack.parse("""{"code":"DE","name":{"en":"Germany"},"source":"s","license":"l","regions":[
+            {"code":"BK","name":"Börde","states":["Baden-Württemberg","Sachsen-Anhalt"]},
+            {"code":"M","name":"München","state":"Bayern"},{"code":"Z","name":"Zeta","states":[]}]}""")
+        val bk = pack.regions.single { it.code == "BK" }
+        assertEquals(listOf("Baden-Württemberg", "Sachsen-Anhalt"), bk.states)
+        assertEquals("Baden-Württemberg / Sachsen-Anhalt", bk.stateLabel)
+        assertEquals(listOf("Bayern"), pack.regions.single { it.code == "M" }.states)
+        assertEquals(null, pack.regions.single { it.code == "Z" }.stateLabel)
     }
 }

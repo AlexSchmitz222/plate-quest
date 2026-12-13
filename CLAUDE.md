@@ -50,6 +50,10 @@ the extension `build.sh`) does not apply here.
   Wikipedia is CC BY-SA and not usable). Texts of special plates and group names are translated
   through the pack's `translations` (`tools/packs/special_en.py`); `add_specials.py` fails when an
   English text is missing.
+- A region has `states` (list in the pack: `"state": "Bayern"` for one, `"states": [...]` for a code
+  shared across states such as BK); `stateLabel` joins them for display and `byState` lists the
+  code in every state. `name` of a shared code is still one joined text ("Börde / Rems-Murr-Kreis /
+  ..."), nothing needs the single districts.
 - Data must be right: every pack states its source, cross-checked where a second source exists.
 - Android Auto: voice reply notification plus read-only car screens are built. All car screens
   (home, latest finds, country, state, paging) were checked with the Desktop Head Unit (DHU)

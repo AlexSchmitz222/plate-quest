@@ -181,7 +181,8 @@ def main() -> int:
                 names_en[r["code"]] = english[r["code"]]
             else:
                 problems.append(f"{country}: no English name for {r['code']}")
-        used = {r["state"] for r in pack["regions"] if r.get("state")}  # all of them, or the groups would split
+        # all of them, or the groups would split
+        used = {s for r in pack["regions"] for s in (r.get("states") or [r.get("state")]) if s}
         states_en = {}
         for state in sorted(used):
             if state in special_en.STATES:

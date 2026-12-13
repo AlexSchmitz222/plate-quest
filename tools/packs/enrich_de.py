@@ -191,6 +191,7 @@ def main() -> int:
     for region in pack["regions"]:
         code = region["code"]
         region.pop("state", None)
+        region.pop("states", None)
         region.pop("origin", None)
         region.pop("originId", None)
         districts = geo.of(region)
@@ -198,7 +199,10 @@ def main() -> int:
         if code in STATE_OVERRIDES:
             states = {STATE_OVERRIDES[code]}
         if states:
-            region["state"] = " / ".join(sorted(states))  # several states for codes shared by districts
+            if len(states) == 1:
+                region["state"] = next(iter(states))
+            else:  # a code shared by districts of several states
+                region["states"] = sorted(states)
             stats["state"] += 1
         if region.get("retired") or code not in reference:
             continue

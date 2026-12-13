@@ -7,17 +7,26 @@ package io.github.alexschmitz222.platequest.core
  * be collected, but does not count towards the progress of its country. The same holds for a
  * [special] code (army, police, diplomats, ...): it is a bonus, not a place.
  *
- * [state] is the federal state or region the district lies in; [origin] the town the code was
- * first issued for, as in `KÖT` = Köthen in the district Anhalt-Bitterfeld. Both are optional.
+ * [states] are the federal states or regions the code's districts lie in: usually one, none if the
+ * country has no such level, several for a code shared across a border (`BK`: Baden-Württemberg
+ * and Sachsen-Anhalt). [origin] is the town the code was first issued for, as in `KÖT` = Köthen in
+ * the district Anhalt-Bitterfeld. Both are optional.
  */
 data class Region(
     val code: String,
     val name: String,
     val retired: Boolean = false,
     val special: Boolean = false,
-    val state: String? = null,
+    val states: List<String> = emptyList(),
     val origin: String? = null,
 ) {
+    /** A region with at most one state, the usual case. */
+    constructor(code: String, name: String, retired: Boolean = false, special: Boolean = false, state: String?, origin: String? = null) :
+        this(code, name, retired, special, listOfNotNull(state), origin)
+
+    /** All states for display ("Baden-Württemberg / Sachsen-Anhalt"), null without any. */
+    val stateLabel: String? get() = states.joinToString(" / ").ifEmpty { null }
+
     /** Retired and special codes are collected as a bonus and do not count towards the total. */
     val bonus: Boolean get() = retired || special
 

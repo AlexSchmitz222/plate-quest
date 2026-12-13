@@ -10,7 +10,6 @@ STATES = {
     "Niedersachsen": "Lower Saxony", "Nordrhein-Westfalen": "North Rhine-Westphalia",
     "Rheinland-Pfalz": "Rhineland-Palatinate", "Saarland": "Saarland", "Sachsen": "Saxony",
     "Sachsen-Anhalt": "Saxony-Anhalt", "Schleswig-Holstein": "Schleswig-Holstein", "Thüringen": "Thuringia",
-    "Baden-Württemberg / Sachsen-Anhalt": "Baden-Württemberg / Saxony-Anhalt",
     "Berlin": "Berlin", "Bremen": "Bremen", "Hamburg": "Hamburg",
     # Austrian states
     "Burgenland": "Burgenland", "Kärnten": "Carinthia", "Niederösterreich": "Lower Austria",

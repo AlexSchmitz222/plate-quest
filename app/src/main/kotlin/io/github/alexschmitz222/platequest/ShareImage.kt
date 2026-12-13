@@ -91,7 +91,7 @@ object ShareImage {
         y += 190f
 
         val info = paint(MUTED, 46f)
-        listOfNotNull(region.state, region.origin?.let { "◆ $it" }, "${flag(country.code)} ${country.name}", dateText)
+        listOfNotNull(region.stateLabel, region.origin?.let { "◆ $it" }, "${flag(country.code)} ${country.name}", dateText)
             .forEach { canvas.drawText(fit(it, info, WIDTH - 2 * MARGIN), MARGIN, y, info); y += 66f }
 
         geo?.takeIf { scene != null }?.let {

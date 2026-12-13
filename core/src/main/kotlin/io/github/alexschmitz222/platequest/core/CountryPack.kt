@@ -5,7 +5,8 @@ package io.github.alexschmitz222.platequest.core
  * A country pack as stored in the JSON assets:
  * `{"code":"DE","name":{"en":"Germany","de":"Deutschland"},"source":"...","license":"...",
  *   "regions":[{"code":"MB","name":"Miesbach"},{"code":"AL","name":"Altena","retired":true},{"code":"Y","name":"Bundeswehr","special":true}]}`;
- * a region may also carry `"state"` and `"origin"` (see [Region]).
+ * a region may also carry `"state"` (one) or `"states"` (a list, for codes shared by several states)
+ * and `"origin"` (see [Region]).
  * [name] maps a language tag to the country name; [regions] may be empty or omitted.
  * The region texts are in the language of the country; an optional
  * `"translations":{"en":{"names":{"BD":"Federal bodies"},"states":{"Bundesweit":"Nationwide"}}}`
@@ -28,7 +29,7 @@ data class CountryPack(
     fun toCountry(language: String): Country {
         val t = translations[language] ?: return Country(code, displayName(language), regions)
         val translated = regions.map { r ->
-            r.copy(name = t.names[r.code] ?: r.name, state = r.state?.let { t.states[it] ?: it })
+            r.copy(name = t.names[r.code] ?: r.name, states = r.states.map { t.states[it] ?: it })
         }
         return Country(code, displayName(language), translated)
     }
@@ -41,11 +42,16 @@ data class CountryPack(
             val names = (root["name"] as? Map<*, *>)?.entries
                 ?.associate { (k, v) -> k as String to (v as? String ?: throw JsonException("invalid name")) }
                 ?: throw JsonException("missing \"name\"")
+            fun states(r: Map<*, *>): List<String> {
+                val list = (r["states"] as? List<*>)?.map { it as? String ?: throw JsonException("invalid states") }
+                    ?: listOfNotNull(r["state"] as? String)
+                return list.filter { it.isNotBlank() }.distinct()
+            }
             val regions = (root["regions"] as? List<*> ?: emptyList<Any?>()).map {
                 val r = it as? Map<*, *> ?: throw JsonException("region must be an object")
                 Region(
                     string(r, "code"), string(r, "name"), r["retired"] == true, r["special"] == true,
-                    (r["state"] as? String)?.takeIf { it.isNotBlank() },
+                    states(r),
                     (r["origin"] as? String)?.takeIf { it.isNotBlank() },
                 )
             }

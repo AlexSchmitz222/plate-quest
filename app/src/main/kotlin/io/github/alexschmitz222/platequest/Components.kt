@@ -139,7 +139,7 @@ fun RegionMap(region: Region, geo: GeoPack?, modifier: Modifier = Modifier) {
 fun RegionFacts(region: Region, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(region.name, style = MaterialTheme.typography.headlineSmall)
-        region.state?.let {
+        region.stateLabel?.let {
             AssistChip(
                 onClick = {},
                 label = { Text(it) },
@@ -164,7 +164,7 @@ fun RegionSheet(vm: AtlasViewModel, country: Country, region: Region, onClose: (
                 CodeBadge(region.code, found, large = true)
                 Text(region.name, style = MaterialTheme.typography.headlineSmall)
             }
-            region.state?.let {
+            region.stateLabel?.let {
                 AssistChip(onClick = {}, label = { Text(it) }, leadingIcon = { SymbolIcon(R.drawable.ic_map_marker_outline, null, size = 18.dp) })
             }
             OriginText(region)

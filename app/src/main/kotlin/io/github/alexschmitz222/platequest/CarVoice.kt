@@ -111,7 +111,7 @@ object CarVoice {
                 val atlas: Atlas = store.load()
                 val repeat = atlas.isFound(country.code, region.code)
                 store.save(atlas.mark(country, region, System.currentTimeMillis()))
-                val details = listOfNotNull(region.state, region.origin).joinToString(" · ")
+                val details = listOfNotNull(region.stateLabel, region.origin).joinToString(" · ")
                 val line = "${region.code}: ${region.name}" + if (details.isEmpty()) "" else " ($details)"
                 if (repeat) ctx.getString(R.string.car_again, line) else ctx.getString(R.string.car_added, line)
             }

@@ -28,7 +28,7 @@ class StateGroupsTest {
     }
 
     @Test fun `a code of two states is listed in both`() {
-        val bk = Region("BK", "Börde", state = "Baden-Württemberg / Sachsen-Anhalt")
+        val bk = Region("BK", "Börde", states = listOf("Baden-Württemberg", "Sachsen-Anhalt"))
         val country = Country("DE", "Germany", listOf(bk, m))
         val atlas = Atlas().mark(country, bk, 1)
         val groups = atlas.byState(country)
@@ -42,7 +42,7 @@ class StateGroupsTest {
             val pack = CountryPack.parse(File("../app/src/main/assets/packs/$name.json").readText())
             val country = pack.toCountry("de")
             val groups = Atlas().byState(country)
-            val shared = country.regions.count { it.state?.contains(" / ") == true }
+            val shared = country.regions.sumOf { maxOf(it.states.size - 1, 0) }
             assertEquals(country.regions.size + shared, groups.sumOf { it.entries.size }, name)
         }
     }

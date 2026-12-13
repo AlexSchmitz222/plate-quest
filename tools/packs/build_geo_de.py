@@ -82,8 +82,9 @@ def main() -> int:
             problems.append(f"{code}: no district found")
             continue
         states = {geo_districts.states[i[:2]] for i in ids}
-        if region.get("state") and states != set(region["state"].split(" / ")):
-            problems.append(f"{code}: districts lie in {sorted(states)}, pack says {region['state']}")
+        pack_states = set(region.get("states") or ([region["state"]] if region.get("state") else []))
+        if pack_states and states != pack_states:
+            problems.append(f"{code}: districts lie in {sorted(states)}, pack says {sorted(pack_states)}")
         codes[code] = ids
 
     wanted = sorted({r["originId"] for r in pack["regions"] if r.get("originId")})

@@ -24,8 +24,11 @@ def main() -> int:
     mine = {r["code"]: r for r in pack["regions"] if not r.get("special")}
     rows = list(csv.reader(io.StringIO(common.fetch(URL).decode("utf-8"))))[1:]
     old = {r[0]: (r[1], r[2]) for r in rows if len(r) == 3}
-    different = [(c, mine[c].get("state"), old[c][1], old[c][0]) for c in old
-                 if c in mine and mine[c].get("state") and old[c][1] not in mine[c]["state"].split(" / ")]
+    def states(code):
+        return mine[code].get("states") or ([mine[code]["state"]] if mine[code].get("state") else [])
+
+    different = [(c, states(c), old[c][1], old[c][0]) for c in old
+                 if c in mine and states(c) and old[c][1] not in states(c)]
     for code, now, then, name in sorted(different):
         print(f"state differs: {code} ({name}) pack={now} 2012={then}")
     print(f"{len(old)} codes in 2012, {len(mine)} now, {len(different)} state differences; "

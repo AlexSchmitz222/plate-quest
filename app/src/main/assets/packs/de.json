@@ -308,7 +308,10 @@
   {
    "code": "BK",
    "name": "Börde / Rems-Murr-Kreis / Schwäbisch Hall",
-   "state": "Baden-Württemberg / Sachsen-Anhalt"
+   "states": [
+    "Baden-Württemberg",
+    "Sachsen-Anhalt"
+   ]
   },
   {
    "code": "BKS",
@@ -5912,7 +5915,6 @@
    },
    "states": {
     "Baden-Württemberg": "Baden-Württemberg",
-    "Baden-Württemberg / Sachsen-Anhalt": "Baden-Württemberg / Saxony-Anhalt",
     "Bayern": "Bavaria",
     "Berlin": "Berlin",
     "Brandenburg": "Brandenburg",
