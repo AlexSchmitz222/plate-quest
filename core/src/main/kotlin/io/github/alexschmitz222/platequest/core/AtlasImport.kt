@@ -45,13 +45,20 @@ object AtlasImport {
             val first = instant(item["createdAt"]) ?: instant(item["lastSeenAt"]) ?: 0L
             val last = instant(item["lastSeenAt"]) ?: first
             val count = ((item["seenCount"] as? Double)?.toInt() ?: 1).coerceAtLeast(1)
-            sightings += Sighting(country!!.code, region?.code, first, count, maxOf(first, last))
+            // The newest observation that has a place gives the place (rounded like the app's own).
+            val place = (item["observations"] as? List<*>).orEmpty().mapNotNull { it as? Map<*, *> }
+                .filter { it["lat"] is Double && it["lng"] is Double }
+                .maxByOrNull { instant(it["observedAt"]) ?: 0L }
+            val lat = (place?.get("lat") as? Double)?.let { Math.round(it * 100) / 100.0 }
+            val lon = (place?.get("lng") as? Double)?.let { Math.round(it * 100) / 100.0 }
+            sightings += Sighting(country!!.code, region?.code, first, count, maxOf(first, last), latitude = lat, longitude = lon)
         }
         // The same code twice in one file keeps the sum of the counts and the widest dates.
         val merged = sightings.groupBy { it.countryCode to it.regionCode }.values.map { group ->
             group.reduce { a, b ->
                 Sighting(a.countryCode, a.regionCode, minOf(a.firstSeenMillis, b.firstSeenMillis), a.count + b.count,
-                    maxOf(a.lastSeenMillis, b.lastSeenMillis))
+                    maxOf(a.lastSeenMillis, b.lastSeenMillis),
+                    latitude = a.latitude ?: b.latitude, longitude = if (a.latitude != null) a.longitude else b.longitude)
             }
         }
         return ImportResult(Atlas.of(merged), merged.size, skipped)

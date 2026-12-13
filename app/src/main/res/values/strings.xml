@@ -105,4 +105,16 @@
     <string name="save_place">Save current place</string>
     <string name="place_unknown">No recent place known. Turn on location in the system and try again.</string>
     <string name="remove_place">Remove place</string>
+    <string name="car_voice">Android Auto voice input</string>
+    <string name="car_voice_hint">Shows a message you can answer by voice, in the car or on the phone: say a plate to collect it.</string>
+    <string name="car_channel">Voice input</string>
+    <string name="car_you">You</string>
+    <string name="car_prompt">Say a plate, for example “Martha Anton Berta”.</string>
+    <string name="car_reply">Say plate</string>
+    <string name="car_read">Done</string>
+    <string name="car_added">Collected: %s</string>
+    <string name="car_again">Seen again: %s</string>
+    <string name="car_choose">Several matches: %s. Please say more.</string>
+    <string name="car_missing">Did not find “%s”. Try again.</string>
+    <string name="car_country">%s collected</string>
 </resources>

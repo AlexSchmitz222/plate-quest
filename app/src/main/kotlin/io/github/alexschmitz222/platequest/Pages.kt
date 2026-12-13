@@ -132,6 +132,24 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
                     },
                 )
             }
+            item {
+                val context = LocalContext.current
+                val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+                    vm.chooseCarVoice(granted)
+                }
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.car_voice)) },
+                    supportingContent = { Text(stringResource(R.string.car_voice_hint)) },
+                    leadingContent = { SymbolIcon(R.drawable.ic_microphone, null) },
+                    trailingContent = {
+                        Switch(vm.carVoice, { on ->
+                            if (!on) vm.chooseCarVoice(false)
+                            else if (CarVoice.canNotify(context)) vm.chooseCarVoice(true)
+                            else permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                        })
+                    },
+                )
+            }
             item { SectionTitle(R.string.language_label) }
             item {
                 val options = listOf<Pair<String?, Int>>(null to R.string.language_system, "de" to R.string.language_de, "en" to R.string.language_en)

@@ -105,4 +105,16 @@
     <string name="save_place">Aktuellen Ort speichern</string>
     <string name="place_unknown">Kein aktueller Ort bekannt. Schalte die Standortermittlung ein und versuche es erneut.</string>
     <string name="remove_place">Ort entfernen</string>
+    <string name="car_voice">Android-Auto-Spracheingabe</string>
+    <string name="car_voice_hint">Zeigt eine Nachricht, die du per Sprache beantworten kannst, im Auto oder am Handy: Kennzeichen sagen, um es zu sammeln.</string>
+    <string name="car_channel">Spracheingabe</string>
+    <string name="car_you">Du</string>
+    <string name="car_prompt">Sag ein Kennzeichen, zum Beispiel „Martha Anton Berta“.</string>
+    <string name="car_reply">Kennzeichen sagen</string>
+    <string name="car_read">Fertig</string>
+    <string name="car_added">Gesammelt: %s</string>
+    <string name="car_again">Wieder gesehen: %s</string>
+    <string name="car_choose">Mehrere Treffer: %s. Bitte genauer.</string>
+    <string name="car_missing">„%s“ nicht gefunden. Nochmal versuchen.</string>
+    <string name="car_country">%s gesammelt</string>
 </resources>

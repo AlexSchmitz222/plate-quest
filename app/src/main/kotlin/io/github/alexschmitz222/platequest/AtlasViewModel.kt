@@ -127,6 +127,16 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         store.save(atlas)
     }
 
+    var carVoice by mutableStateOf(store.carVoice); private set
+
+    fun chooseCarVoice(on: Boolean) {
+        carVoice = on; store.carVoice = on
+        if (on) CarVoice.enable(app) else CarVoice.disable(app)
+    }
+
+    /** Picks up finds that were added while the app was not in front (voice replies from the car). */
+    fun reload() { atlas = store.load() }
+
     var rememberLocation by mutableStateOf(store.rememberLocation); private set
 
     fun chooseRememberLocation(on: Boolean) { rememberLocation = on; store.rememberLocation = on }

@@ -29,6 +29,15 @@ class AtlasImportTest {
         assertEquals(true, r.atlas.isFound("NL", null))
     }
 
+    @Test fun `takes the place of the newest observation that has one`() {
+        val text = """{"format":"leifhacks.license_plate.collection","formatVersion":2,"items":[
+          {"type":"code","countryCode":"DE","code":"M","createdAt":"2026-08-06T17:19:32.000Z","lastSeenAt":"2026-08-12T10:47:56.000Z","seenCount":2,
+           "observations":[{"observedAt":"2026-08-06T17:19:32.000Z","lat":48.1,"lng":11.5},{"observedAt":"2026-08-12T10:47:56.000Z","lat":null,"lng":null}]}]}"""
+        val m = AtlasImport.read(text, listOf(de)).atlas.sighting("DE", "M")!!
+        assertEquals(48.1, m.latitude)
+        assertEquals(11.5, m.longitude)
+    }
+
     @Test fun `own backups still import`() {
         val own = AtlasExport.export(Atlas().mark(de, de.regions[0], 5))
         assertEquals(1, AtlasImport.read(own, listOf(de)).imported)

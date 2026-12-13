@@ -13,11 +13,13 @@ Auto while driving. Fully offline: no account, no backend, no internet permissio
   per find; share a find as a picture.
 - **Progress**: per country, statistics and achievements.
 - Optional places: remember roughly where a plate was spotted (off by default, see Data and privacy).
+- Android Auto: optional voice input through a notification that the car reads out (see Known
+  limitations for what is verified).
 - Import of collections from the “License Plate Collection” app, next to the app's own backup.
 - Light, dark and dynamic colours; German and English; JSON backup that merges when imported.
 
 Status: early development. The platform-independent core (`core/`) and a first app screen
-(`app/`) exist; packs for DE, AT, CH, FR, NL and BE are included; Android Auto is still missing.
+(`app/`) exist; packs for DE, AT, CH, FR, NL and BE are included; read-only car screens are still missing.
 
 ## Data sources
 

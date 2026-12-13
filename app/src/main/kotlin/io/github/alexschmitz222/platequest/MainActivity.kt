@@ -7,6 +7,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.lifecycle.viewmodel.compose.viewModel
 import java.util.Locale
 
@@ -20,11 +21,17 @@ class MainActivity : ComponentActivity() {
         super.attachBaseContext(base.createConfigurationContext(config))
     }
 
+    private val vm: AtlasViewModel by viewModels()
+
+    override fun onResume() {
+        super.onResume()
+        vm.reload()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val vm: AtlasViewModel = viewModel()
             PlateQuestTheme(vm.themeMode, vm.dynamicColors) { PlateQuestApp(vm) }
         }
     }

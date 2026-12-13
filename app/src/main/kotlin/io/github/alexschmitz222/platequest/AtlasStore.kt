@@ -57,4 +57,9 @@ class AtlasStore(private val context: Context) {
     var rememberLocation: Boolean
         get() = preferences.getBoolean("remember_location", false)
         set(value) = preferences.edit().putBoolean("remember_location", value).apply()
+
+    /** Show the voice reply notification for Android Auto. */
+    var carVoice: Boolean
+        get() = preferences.getBoolean("car_voice", false)
+        set(value) = preferences.edit().putBoolean("car_voice", value).apply()
 }

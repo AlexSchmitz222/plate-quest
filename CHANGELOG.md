@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Android Auto voice input (optional, off by default): a messaging style notification that the
+  car reads out and lets you answer by voice (“Martha Anton Berta”); the reply collects the plate
+  and the answer says what was found. Also works on the phone. The app picks up new finds when
+  it is opened. Needs the notification permission, only asked for when the switch is turned on.
+- Import reads the place of the newest observation from “License Plate Collection” files.
 - Optional places for finds: "Remember where I spot plates" (off by default, approximate location
   permission only when turned on, last known position rounded to about 1 km, removable per find,
   open in a map app).
