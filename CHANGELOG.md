@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Optional places for finds: "Remember where I spot plates" (off by default, approximate location
+  permission only when turned on, last known position rounded to about 1 km, removable per find,
+  open in a map app).
+- Import of an export of the "License Plate Collection" app; codes that are not known are listed.
+- Share progress as a picture: a country map with the found districts, or all countries as bars.
 - A note, the last sighting and a counter per find, shown in the detail sheet.
 - Tap a district on the atlas map to open its details.
 - Statistics (countries, sightings, finds this week, most seen) and achievements in the Progress tab.

@@ -4,6 +4,7 @@
 package io.github.alexschmitz222.platequest
 
 import android.app.Activity
+import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -111,6 +112,24 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
                     supportingContent = { Text(stringResource(if (supported) R.string.dynamic_colors_hint else R.string.dynamic_unsupported)) },
                     leadingContent = { SymbolIcon(R.drawable.ic_palette_swatch, null) },
                     trailingContent = { Switch(vm.dynamicColors && supported, vm::chooseDynamicColors, enabled = supported) },
+                )
+            }
+            item {
+                val context = LocalContext.current
+                val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+                    vm.chooseRememberLocation(granted)
+                }
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.remember_location)) },
+                    supportingContent = { Text(stringResource(R.string.remember_location_hint)) },
+                    leadingContent = { SymbolIcon(R.drawable.ic_map_marker_outline, null) },
+                    trailingContent = {
+                        Switch(vm.rememberLocation, { on ->
+                            if (!on) vm.chooseRememberLocation(false)
+                            else if (LocationHelper.hasPermission(context)) vm.chooseRememberLocation(true)
+                            else permission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+                        })
+                    },
                 )
             }
             item { SectionTitle(R.string.language_label) }

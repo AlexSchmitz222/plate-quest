@@ -13,7 +13,8 @@ object AtlasExport {
             "sightings" to atlas.all.map {
                 mapOf("country" to it.countryCode, "region" to it.regionCode,
                     "firstSeen" to it.firstSeenMillis, "count" to it.count,
-                    "lastSeen" to it.lastSeenMillis, "note" to it.note)
+                    "lastSeen" to it.lastSeenMillis, "note" to it.note,
+                    "lat" to it.latitude, "lon" to it.longitude)
             },
         ),
         indent = 2,
@@ -35,6 +36,8 @@ object AtlasExport {
                 (m["count"] as? Double)?.toInt()?.takeIf { c -> c >= 1 } ?: throw JsonException("invalid count"),
                 (m["lastSeen"] as? Double)?.toLong()?.coerceAtLeast(first) ?: first,
                 m["note"] as? String ?: "",
+                (m["lat"] as? Double)?.takeIf { _ -> m["lon"] is Double },
+                (m["lon"] as? Double)?.takeIf { _ -> m["lat"] is Double },
             )
         })
     }

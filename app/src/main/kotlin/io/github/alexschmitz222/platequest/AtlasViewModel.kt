@@ -118,7 +118,29 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     }
 
     private fun mark(country: Country, region: Region) {
+        val first = !atlas.isFound(country.code, region.code)
         atlas = atlas.mark(country, region, System.currentTimeMillis())
+        // The place is only looked up for a first sighting and only if the user allowed it.
+        if (first && rememberLocation) LocationHelper.lastKnown(app)?.let { (lat, lon) ->
+            atlas = atlas.setLocation(country.code, region.code, lat, lon)
+        }
+        store.save(atlas)
+    }
+
+    var rememberLocation by mutableStateOf(store.rememberLocation); private set
+
+    fun chooseRememberLocation(on: Boolean) { rememberLocation = on; store.rememberLocation = on }
+
+    /** Saves the current position for a find that has none yet; false if no position is known. */
+    fun saveLocationHere(country: Country, region: Region): Boolean {
+        val (lat, lon) = LocationHelper.lastKnown(app) ?: return false
+        atlas = atlas.setLocation(country.code, region.code, lat, lon)
+        store.save(atlas)
+        return true
+    }
+
+    fun clearLocation(country: Country, region: Region) {
+        atlas = atlas.setLocation(country.code, region.code, null, null)
         store.save(atlas)
     }
 

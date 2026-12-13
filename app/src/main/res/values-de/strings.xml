@@ -100,4 +100,9 @@
     <string name="share_progress">Fortschritt teilen</string>
     <string name="import_count">%1$d Funde importiert.</string>
     <string name="import_count_skipped">%1$d Funde importiert. %2$d ließen sich nicht zuordnen: %3$s</string>
+    <string name="remember_location">Orte merken</string>
+    <string name="remember_location_hint">Standardmäßig aus. Speichert zu neuen Funden einen groben Ort (ca. 1 km), nur auf diesem Gerät.</string>
+    <string name="save_place">Aktuellen Ort speichern</string>
+    <string name="place_unknown">Kein aktueller Ort bekannt. Schalte die Standortermittlung ein und versuche es erneut.</string>
+    <string name="remove_place">Ort entfernen</string>
 </resources>

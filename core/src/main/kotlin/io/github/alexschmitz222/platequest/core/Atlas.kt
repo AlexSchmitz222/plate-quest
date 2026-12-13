@@ -12,7 +12,12 @@ data class Sighting(
     val count: Int = 1,
     val lastSeenMillis: Long = firstSeenMillis,
     val note: String = "",
-)
+    /** Where it was first seen, rounded to about a kilometre; only if the user allowed it. */
+    val latitude: Double? = null,
+    val longitude: Double? = null,
+) {
+    val hasLocation: Boolean get() = latitude != null && longitude != null
+}
 
 /**
  * Collected versus collectable within one country. [bonus] counts found retired and special
@@ -52,6 +57,14 @@ class Atlas private constructor(private val sightings: Map<Pair<String, String?>
         return Atlas(sightings + (key to old.copy(note = note.trim())))
     }
 
+    /** Stores where a found region was seen, or clears it with `null`. Does nothing if it is not found. */
+    fun setLocation(countryCode: String, regionCode: String?, latitude: Double?, longitude: Double?): Atlas {
+        val key = countryCode to regionCode
+        val old = sightings[key] ?: return this
+        val place = latitude != null && longitude != null
+        return Atlas(sightings + (key to old.copy(latitude = if (place) latitude else null, longitude = if (place) longitude else null)))
+    }
+
     fun sighting(countryCode: String, regionCode: String?): Sighting? = sightings[countryCode to regionCode]
 
     fun isFound(countryCode: String, regionCode: String?): Boolean = (countryCode to regionCode) in sightings
@@ -83,6 +96,8 @@ class Atlas private constructor(private val sightings: Map<Pair<String, String?>
                 count = maxOf(mine.count, theirs.count),
                 lastSeenMillis = maxOf(mine.lastSeenMillis, theirs.lastSeenMillis),
                 note = mine.note.ifBlank { theirs.note },
+                latitude = if (mine.hasLocation) mine.latitude else theirs.latitude,
+                longitude = if (mine.hasLocation) mine.longitude else theirs.longitude,
             )
         }
         return Atlas(result)

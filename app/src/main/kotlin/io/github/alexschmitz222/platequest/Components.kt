@@ -28,6 +28,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
@@ -168,7 +169,10 @@ fun RegionSheet(vm: AtlasViewModel, country: Country, region: Region, onClose: (
             }
             OriginText(region)
             if (found) {
-                vm.atlas.sighting(country.code, region.code)?.let { SightingDetails(it) { note -> vm.setNote(country, region, note) } }
+                vm.atlas.sighting(country.code, region.code)?.let { SightingDetails(it, vm.rememberLocation, region.code,
+                    onNote = { note -> vm.setNote(country, region, note) },
+                    onSaveHere = { vm.saveLocationHere(country, region) },
+                    onClearPlace = { vm.clearLocation(country, region) }) }
                 val context = LocalContext.current
                 val title = stringResource(R.string.share_find)
                 OutlinedButton({ shareFind(context, vm, country, region, title) }, Modifier.fillMaxWidth()) {
@@ -191,7 +195,11 @@ fun RegionSheet(vm: AtlasViewModel, country: Country, region: Region, onClose: (
 
 /** Count, first and last date and the user's note of one find. */
 @Composable
-private fun SightingDetails(sighting: Sighting, onNote: (String) -> Unit) {
+private fun SightingDetails(
+    sighting: Sighting, canLocate: Boolean, label: String,
+    onNote: (String) -> Unit, onSaveHere: () -> Boolean, onClearPlace: () -> Unit,
+) {
+    val context = LocalContext.current
     val format = remember { java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM) }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -203,6 +211,27 @@ private fun SightingDetails(sighting: Sighting, onNote: (String) -> Unit) {
         if (sighting.count > 1 && format.format(sighting.lastSeenMillis) != format.format(sighting.firstSeenMillis)) {
             Text(stringResource(R.string.last_seen, format.format(sighting.lastSeenMillis)),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (sighting.hasLocation) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                AssistChip(
+                    onClick = {
+                        val uri = android.net.Uri.parse("geo:${sighting.latitude},${sighting.longitude}?q=${sighting.latitude},${sighting.longitude}(${android.net.Uri.encode(label)})")
+                        runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, uri)) }
+                    },
+                    label = { Text("%.2f, %.2f".format(sighting.latitude, sighting.longitude)) },
+                    leadingIcon = { SymbolIcon(R.drawable.ic_map_marker_outline, null, size = 18.dp) },
+                )
+                IconButton(onClearPlace) { SymbolIcon(R.drawable.ic_close, stringResource(R.string.remove_place)) }
+            }
+        } else if (canLocate) {
+            val none = stringResource(R.string.place_unknown)
+            androidx.compose.material3.TextButton({
+                if (!onSaveHere()) android.widget.Toast.makeText(context, none, android.widget.Toast.LENGTH_SHORT).show()
+            }) {
+                SymbolIcon(R.drawable.ic_map_marker_outline, null, size = 18.dp)
+                Text(stringResource(R.string.save_place), Modifier.padding(start = 8.dp))
+            }
         }
         var text by remember(sighting.countryCode, sighting.regionCode) { mutableStateOf(sighting.note) }
         OutlinedTextField(

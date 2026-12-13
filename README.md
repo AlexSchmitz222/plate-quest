@@ -12,6 +12,8 @@ Auto while driving. Fully offline: no account, no backend, no internet permissio
 - **Collection**: all codes by state, as a list or as a tappable map; a date, a counter and a note
   per find; share a find as a picture.
 - **Progress**: per country, statistics and achievements.
+- Optional places: remember roughly where a plate was spotted (off by default, see Data and privacy).
+- Import of collections from the “License Plate Collection” app, next to the app's own backup.
 - Light, dark and dynamic colours; German and English; JSON backup that merges when imported.
 
 Status: early development. The platform-independent core (`core/`) and a first app screen
@@ -32,6 +34,15 @@ Status: early development. The platform-independent core (`core/`) and a first a
   are the plate codes. Open government data, attribution required.
 - France: INSEE, Code officiel géographique (list of départements), Licence Ouverte 2.0 (Etalab).
   French plates show the département number in the regional band.
+
+## Data and privacy
+
+Everything stays on the device; there is no internet permission, no account and no analytics.
+The only optional sensitive feature is *Remember where I spot plates* (Settings, off by default):
+once turned on, the app asks for the approximate location permission and stores, with a new find,
+the last position the system already knows, rounded to about 1 km. It never starts location
+tracking itself. A stored place can be removed per find, and it is part of the JSON backup and
+of nothing else.
 
 ## Development
 

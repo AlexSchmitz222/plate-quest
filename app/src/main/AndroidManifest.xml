@@ -2,6 +2,11 @@
 <!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Deliberately no INTERNET permission: the app is fully offline. -->
+    <!-- Only for the optional "remember where I spot plates" setting, off by default. Coarse and
+         never requested before the user turns the setting on. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+
     <queries>
         <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH" /></intent>
     </queries>

@@ -128,3 +128,22 @@ class AtlasNoteTest {
         assertEquals(50L, s.lastSeenMillis); assertEquals("hello", s.note)
     }
 }
+
+class AtlasLocationTest {
+    private val m = Region("M", "München")
+    private val de = Country("DE", "Germany", listOf(m))
+
+    @Test fun `location is stored, exported and cleared`() {
+        val a = Atlas().mark(de, m, 1).setLocation("DE", "M", 48.14, 11.58)
+        assertEquals(48.14, a.sighting("DE", "M")?.latitude)
+        assertEquals(a.all, AtlasExport.import(AtlasExport.export(a)).all)
+        assertEquals(false, a.setLocation("DE", "M", null, null).sighting("DE", "M")?.hasLocation)
+    }
+
+    @Test fun `finds without location export as before and merge keeps any place`() {
+        val plain = Atlas().mark(de, m, 1)
+        assertEquals(false, AtlasExport.import(AtlasExport.export(plain)).sighting("DE", "M")?.hasLocation)
+        val placed = Atlas().mark(de, m, 2).setLocation("DE", "M", 1.0, 2.0)
+        assertEquals(2.0, plain.merge(placed).sighting("DE", "M")?.longitude)
+    }
+}

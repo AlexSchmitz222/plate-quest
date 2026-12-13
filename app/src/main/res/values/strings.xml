@@ -100,4 +100,9 @@
     <string name="share_progress">Share progress</string>
     <string name="import_count">Imported %1$d finds.</string>
     <string name="import_count_skipped">Imported %1$d finds. %2$d could not be matched: %3$s</string>
+    <string name="remember_location">Remember where I spot plates</string>
+    <string name="remember_location_hint">Off by default. Saves a rough place (about 1 km) with new finds, on this device only.</string>
+    <string name="save_place">Save current place</string>
+    <string name="place_unknown">No recent place known. Turn on location in the system and try again.</string>
+    <string name="remove_place">Remove place</string>
 </resources>

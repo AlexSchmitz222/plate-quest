@@ -52,4 +52,9 @@ class AtlasStore(private val context: Context) {
     var dynamicColors: Boolean
         get() = preferences.getBoolean("dynamic", false)
         set(value) = preferences.edit().putBoolean("dynamic", value).apply()
+
+    /** Remember roughly where a find was made. Off unless the user turns it on. */
+    var rememberLocation: Boolean
+        get() = preferences.getBoolean("remember_location", false)
+        set(value) = preferences.edit().putBoolean("remember_location", value).apply()
 }
