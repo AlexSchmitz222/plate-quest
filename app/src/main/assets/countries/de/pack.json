@@ -54,6 +54,14 @@
    "name": "Maintainer's knowledge from a previous plate collecting app",
    "license": "Facts only; not independently verified",
    "covers": "0-1 to 0-4 (federal president, chancellor, foreign minister, first state secretary)"
+  },
+  {
+   "id": "wikipedia-diplomats",
+   "name": "Wikipedia: Diplomatenkennzeichen (Deutschland)",
+   "license": "CC BY-SA 4.0",
+   "covers": "Diplomatic codes the Berlin list lacks (Kosovo, Montenegro, newer states, international organisations 170 to 199 and 300 and up); the article cites the Federal Ministry of Transport",
+   "url": "https://de.wikipedia.org/wiki/Diplomatenkennzeichen_(Deutschland)",
+   "version": "revision 272786195"
   }
  ],
  "defaultSources": [
@@ -8189,6 +8197,564 @@
    "state": "diplomats",
    "src": [
     "berlin-diplomats"
+   ]
+  },
+  {
+   "code": "0-40",
+   "name": "Diplomaten: Kosovo",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-43",
+   "name": "Diplomaten: Montenegro",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-144",
+   "name": "Diplomaten: Grenada",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-170",
+   "name": "Diplomaten: Internationale Arbeitsorganisation (ILO)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-171",
+   "name": "Diplomaten: Europäische Zentralbank (EZB)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-172",
+   "name": "Diplomaten: Europäische Agentur für Flugsicherheit (EASA)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-173",
+   "name": "Diplomaten: Vereinte Nationen, Der Hohe Flüchtlingskommissar (UNHCR)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-174",
+   "name": "Diplomaten: Gemeinsame Organisation für Rüstungskooperation (OCCAR)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-175",
+   "name": "Diplomaten: Verbindungsstelle der International Organisation for Migration (IOM)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-176",
+   "name": "Diplomaten: Büro der Liga der Arabischen Staaten",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-177",
+   "name": "Diplomaten: Deutsch-Französisches Jugendwerk (DFJW), Generalsekretariat",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-178",
+   "name": "Diplomaten: Europäisches Operations-Zentrum für Weltraumforschung (ESOC)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-179",
+   "name": "Diplomaten: NATO EF 2000 and Tornado Development, Production & Logistics Management Agency (NETMA)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-180",
+   "name": "Diplomaten: Europäische Südsternwarte (ESO)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-181",
+   "name": "Diplomaten: Europäisches Laboratorium für Molekularbiologie (EMBL)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-182",
+   "name": "Diplomaten: Europäische Kommission – Vertretung in Deutschland",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-183",
+   "name": "Diplomaten: Europäisches Patentamt (EPA)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-184",
+   "name": "Diplomaten: Organisation für wirtschaftliche Zusammenarbeit und Entwicklung (OECD)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-185",
+   "name": "Diplomaten: Welternährungsprogramm der Vereinten Nationen – Büro Berlin",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-186",
+   "name": "Diplomaten: Europäische Organisation für die Nutzung meteorologischer Satelliten (EUMETSAT)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-187",
+   "name": "Diplomaten: Europäisches Astronautenzentrum (EAC)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-188",
+   "name": "Diplomaten: UNESCO-Institut für Lebenslanges Lernen",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-189",
+   "name": "Diplomaten: Deutsch-Polnisches Jugendwerk (DPJW)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-190",
+   "name": "Diplomaten: Weltbank (IFC)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-191",
+   "name": "Diplomaten: Europäisches Zentrum für Umwelt und Gesundheit – Weltgesundheitsorganisation – Regionalbüro für Europa",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-192",
+   "name": "Diplomaten: Umweltprogramm der Vereinten Nationen – Sekretariat zur Erhaltung der wandernden wildlebenden Tierarten (GMS)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-193",
+   "name": "Diplomaten: Sekretariat der Klimarahmen-Konvention (UNFCCC)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-194",
+   "name": "Diplomaten: Freiwilligenprogramm der Vereinten Nationen (UNV)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-195",
+   "name": "Diplomaten: Internationaler Seegerichtshof (ISGH)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-196",
+   "name": "Diplomaten: Informationszentrum der Vereinten Nationen (UNIC)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-197",
+   "name": "Diplomaten: UN-Sekretariat der Wüstenkonvention (UNCCD)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-198",
+   "name": "Diplomaten: UNESCO-Internationales Zentrum für Berufsbildung (UNESCO-Centre)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-199",
+   "name": "Diplomaten: Universität der Vereinten Nationen – Forschungsinstitut für Katastrophenmanagement",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-202",
+   "name": "Diplomaten: Dschibuti",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-203",
+   "name": "Diplomaten: Guinea-Bissau",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-204",
+   "name": "Diplomaten: Südsudan",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-205",
+   "name": "Diplomaten: Botswana",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-206",
+   "name": "Diplomaten: Malediven",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-300",
+   "name": "Diplomaten: Plattform der Vereinten Nationen für raumfahrtgestützte Informationen für Katastrophenmanagement und Notfallmaßnahmen (UNOOSA/UN-SPIDER)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-301",
+   "name": "Diplomaten: Sekretariat für die Studie „Die Ökonomie der Ökosysteme und der biologischen Vielfalt“ (UNEP/TEEB)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-302",
+   "name": "Diplomaten: Internationale Organisation für Erneuerbare Energien – Innovations und Technologiezentrum (IRENA/IITC)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-303",
+   "name": "Diplomaten: Welttreuhandfonds für Kulturpflanzenvielfalt (GCDT)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-304",
+   "name": "Diplomaten: UN/SDG Action-Campaign-Zentrum für globale Aktionskampagne der Vereinten Nationen für die Ziele für nachhaltige Entwicklung",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-305",
+   "name": "Diplomaten: oneHR – Globales Zentrum für Personaldienste der Vereinten Nationen des UNDP",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-306",
+   "name": "Diplomaten: UNICEF-Büro",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-307",
+   "name": "Diplomaten: Weltbank-Büro Berlin",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-308",
+   "name": "Diplomaten: Forschungsinstitut der Vereinten Nationen für Soziale Entwicklung (UN-RISD)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-309",
+   "name": "Diplomaten: Initiative für Transparenz im Klimaschutz (UNOPS-ICAT)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-310",
+   "name": "Diplomaten: UN-Habitat/Sekretariat der Vereinten Nationen für Wasserversorgung (UN-Habitat/GWOPA)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-311",
+   "name": "Diplomaten: Wissenszentrum für Nachhaltige Entwicklung der Fortbildungsakademie des Systems der Vereinten Nationen (UNSSC Bonn)",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-312",
+   "name": "Diplomaten: WHO – Büro Berlin, Drehscheibe für Pandemie- und Epidemieaufklärung",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-313",
+   "name": "Diplomaten: UNITAR – VN Institut für Training und Forschung",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-314",
+   "name": "Diplomaten: UNDP (United Nations Development Programme), Entwicklungsprogramm der Vereinten Nationen",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-315",
+   "name": "Diplomaten: UNAIDS, Gemeinsames Programm der Vereinten Nationen für HIV/Aids",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-316",
+   "name": "Diplomaten: UN DESA-GGCE, UN-Hauptabteilung Wirtschaftliche und Soziale Angelegenheit",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-317",
+   "name": "Diplomaten: Bank für Internationalen Zahlungsausgleich (BIZ) – BIZ Innovation Eurosystem Centre",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-318",
+   "name": "Diplomaten: EZMW, Europäisches Zentrum für mittelfristige Wettervorhersage",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-319",
+   "name": "Diplomaten: Internationale EU-LAK-Stiftung",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-320",
+   "name": "Diplomaten: UNFPA, United Nations Population Fund",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-321",
+   "name": "Diplomaten: AMLA, Anti-Money Laundering Authority",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-322",
+   "name": "Diplomaten: UN-Women, United Nations Entity for Gender Equality and the Empowerment of Women",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
+   ]
+  },
+  {
+   "code": "0-323",
+   "name": "Diplomaten: IHRA, International Holocaust Remembrance Alliance",
+   "special": true,
+   "state": "diplomats",
+   "src": [
+    "wikipedia-diplomats"
    ]
   }
  ]

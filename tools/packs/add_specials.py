@@ -30,9 +30,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import common  # noqa: E402
+import diplomats_wikipedia  # noqa: E402
 
 DE_URL = "https://www.gesetze-im-internet.de/fzv_2023/anlage_2.html"
 DIPLOMATS_URL = "https://berlinonline.github.io/berlin-legacy-datasets/data/kfz-kennz-diplomat.csv"
+ARTICLE_URL = diplomats_wikipedia.ARTICLE_URL
 DIPLOMATS_SOURCE = dict(
     id="berlin-diplomats", name="Senatsverwaltung für Wirtschaft Berlin: Liste der Diplomaten-Kennzeichen in Deutschland",
     license="CC BY", covers="Diplomatic codes 0-<code> and the countries they stand for", url=DIPLOMATS_URL, version="status 2012")
@@ -168,12 +170,20 @@ def main() -> int:
         extra = []
         if country == "de":
             extra = STATE_LEADERS + ([] if args.offline else diplomats())
+            wikipedia_codes: set[str] = set()
+            if not args.offline:
+                listed, revision = diplomats_wikipedia.fetch()
+                known = {c for c, _ in extra} | regular
+                more = [(f"0-{n}", f"Diplomaten: {name}") for n, name in sorted(listed.items(), key=lambda kv: int(kv[0]))
+                        if f"0-{n}" not in known]
+                wikipedia_codes = {c for c, _ in more}
+                extra += more
             if not args.offline and len(extra) < 100:
                 problems.append("de: diplomat list looks incomplete")
             clash = {c for c, _ in extra} & set(codes) | ({c for c, _ in extra} & regular)
             problems += [f"de: {c} duplicated" for c in sorted(clash)]
         leaders = {c for c, _ in STATE_LEADERS} if country == "de" else set()
-        diplomat_codes = {c for c, _ in extra} - leaders
+        diplomat_codes = {c for c, _ in extra} - leaders - (wikipedia_codes if country == "de" else set())
         pack["regions"] = regions + [{"code": c, "name": n, "special": True, "state": state_of(c, n)}
                                      for c, n in spec["regions"] + extra]
         for r in pack["regions"]:
@@ -181,6 +191,8 @@ def main() -> int:
                 common.tag(r, "maintainer")
             elif r["code"] in diplomat_codes:
                 common.tag(r, "berlin-diplomats")
+            elif country == "de" and r["code"] in wikipedia_codes:
+                common.tag(r, "wikipedia-diplomats")
             elif r.get("special"):
                 common.tag(r, spec["source"]["id"])
         common.keyify_states(pack)
@@ -196,6 +208,12 @@ def main() -> int:
         if country == "de":
             common.set_source(pack, **DIPLOMATS_SOURCE)
             common.set_source(pack, **LEADERS_SOURCE)
+            if wikipedia_codes:
+                common.set_source(
+                    pack, id="wikipedia-diplomats", name="Wikipedia: Diplomatenkennzeichen (Deutschland)",
+                    license="CC BY-SA 4.0", covers="Diplomatic codes the Berlin list lacks (Kosovo, Montenegro, newer states, "
+                    "international organisations 170 to 199 and 300 and up); the article cites the Federal Ministry of Transport",
+                    url=ARTICLE_URL, version=f"revision {revision}")
         common.dump_pack(path, pack)
         print(f"{country}: {len(spec['regions'])} special plates", file=sys.stderr)
     for p in problems:

@@ -44,10 +44,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
@@ -105,19 +106,24 @@ fun CodeBadge(code: String, found: Boolean, modifier: Modifier = Modifier, large
     }
 }
 
-/** The origin town with the code letters in the accent colour, bold and underlined: Köthen. */
+/**
+ * The origin town with the code letters in the accent colour and a little heavier: Köthen. Colour
+ * alone is not enough for everybody, so the weight is a second cue and a screen reader is told
+ * which letters make the code.
+ */
 @Composable
 fun OriginText(region: Region, modifier: Modifier = Modifier) {
     val town = region.origin ?: return
     val marked = region.originHighlight().toSet()
-    val accent = SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold, textDecoration = TextDecoration.Underline)
+    val accent = SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+    val spoken = stringResource(R.string.origin_letters, town, marked.sorted().joinToString(" ") { town[it].uppercase() })
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         SymbolIcon(R.drawable.ic_city, stringResource(R.string.origin_label), size = 20.dp)
         Text(buildAnnotatedString {
             town.forEachIndexed { i, ch ->
                 if (i in marked) withStyle(accent) { append(ch) } else append(ch)
             }
-        }, style = MaterialTheme.typography.titleMedium)
+        }, Modifier.semantics { contentDescription = spoken }, style = MaterialTheme.typography.titleMedium)
     }
 }
 

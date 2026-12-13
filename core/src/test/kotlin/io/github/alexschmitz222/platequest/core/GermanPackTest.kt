@@ -71,7 +71,7 @@ class GermanPackTest {
     @Test fun `special plates are bonus entries from the FZV`() {
         val special = german.regions.filter { it.special }
         // 24 FZV codes, 0-1 to 0-4 and 156 diplomatic country codes (Berlin open data, status 2012)
-        assertEquals(184, special.size)
+        assertEquals(246, special.size)
         assertEquals("Diplomaten: USA", special.single { it.code == "0-17" }.name)
         assertEquals("Bundesweit", special.single { it.code == "BD 16" }.stateLabel)
         for (code in listOf("Y", "THW", "BP", "X", "1-1", "NRW", "BD 4", "BD 8", "0-1", "0-4")) assertTrue(special.any { it.code == code }, code)
