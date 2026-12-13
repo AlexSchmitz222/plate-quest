@@ -1,0 +1,24 @@
+# Plate Quest – notes for Claude Code
+
+Android app (Kotlin, Jetpack Compose) for collecting licence-plate origins, with Android Auto
+voice input. English name Plate Quest, German name Kennzeichenatlas (the launcher label is
+translated on purpose, unlike the extensions). Application ID
+`io.github.alexschmitz222.platequest`; may be changed until the first Play Store release.
+
+## Decisions
+
+- Fully offline, no INTERNET permission, no analytics, no cloud backup (JSON export only).
+- minSdk 29 (Android 10). Languages: system default, German, English (in-app switch).
+- Country packs as JSON assets: DE, AT, CH, FR regional; NL and BE only as a country
+  collection (their plates carry no region). Sources and licences are stated in each pack.
+- Android Auto: voice reply through a messaging-style notification; read-only car screens
+  on top. For own use via Android Auto developer settings.
+- In-app icons come from Material Design Icons (Pictogrammers); the plate icon is drawn in
+  that style.
+- `core/` is pure Kotlin/JVM without Android imports; Android code goes in `app/`.
+
+## Environment
+
+JDK 21 in `~/.local/share/jdk`, Android SDK in `~/Android/Sdk`. Set `JAVA_HOME` before
+`./gradlew`; `tools/build.sh` does that. The shared extension tooling (`check_conventions.py`,
+the extension `build.sh`) does not apply here.

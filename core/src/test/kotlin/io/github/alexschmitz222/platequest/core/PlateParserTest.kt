@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+package io.github.alexschmitz222.platequest.core
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+
+class PlateParserTest {
+    private val b = Region("B", "Berlin")
+    private val m = Region("M", "München")
+    private val ma = Region("MA", "Mannheim")
+    private val mb = Region("MB", "Miesbach")
+    private val ab = Region("AB", "Aschaffenburg")
+    private val a = Region("A", "Augsburg")
+    private val ul = Region("UL", "Ulm")
+    private val gue = Region("GÜ", "Güstrow")
+    private val mue = Region("MÜ", "Mühldorf am Inn")
+    private val hs = Region("HS", "Heinsberg")
+    private val parser = PlateParser(listOf(b, m, ma, mb, ab, a, ul, gue, mue, hs))
+
+    private fun match(input: String) = (parser.parse(input) as? ParseResult.Match)?.region
+
+    @Test fun `plate with spaces`() = assertEquals(m, match("M AB 123"))
+    @Test fun `plate with dashes and lower case`() = assertEquals(mb, match("mb-xy-1234"))
+    @Test fun `code and digits only`() = assertEquals(b, match("B 12"))
+    @Test fun `code alone`() = assertEquals(mb, match("mb"))
+    @Test fun `umlaut codes`() = assertEquals(gue, match("gü ab 1"))
+    @Test fun `electric and historic suffix is ignored`() = assertEquals(m, match("M AB 123E"))
+    @Test fun `two letter code with series run together`() = assertEquals(mb, match("MB12"))
+
+    @Test fun `run together code is ambiguous`() {
+        val result = parser.parse("MAB123")
+        assertIs<ParseResult.Ambiguous>(result)
+        assertEquals(listOf(m, ma), result.candidates)
+    }
+
+    @Test fun `exact code beats run together reading`() = assertEquals(ab, match("AB123"))
+
+    @Test fun `separated first token must be a code`() =
+        assertIs<ParseResult.NotFound>(parser.parse("ZZ AB 123"))
+
+    @Test fun `place name`() = assertEquals(m, match("München"))
+    @Test fun `place name without umlaut`() = assertEquals(m, match("Munchen"))
+    @Test fun `place name with filler word`() = assertEquals(mb, match("Landkreis Miesbach"))
+    @Test fun `place name beats code reading`() = assertEquals(ul, match("Ulm"))
+    @Test fun `partial place name`() = assertEquals(mue, match("Mühldorf"))
+    @Test fun `eszett`() = assertEquals(gue, match("Güstrow"))
+
+    @Test fun `spelled out with german alphabet`() = assertEquals(mb, match("Martha Berta 12"))
+    @Test fun `spelled out with nato alphabet`() = assertEquals(hs, match("Hotel Sierra 5"))
+    @Test fun `spelled out run together reading`() {
+        assertIs<ParseResult.Ambiguous>(parser.parse("Martha Anton Berta 12"))
+    }
+
+    @Test fun `spelled out with umlaut word`() = assertEquals(gue, match("Gustav Übermut 3"))
+
+    @Test fun `unknown`() = assertIs<ParseResult.NotFound>(parser.parse("Atlantis"))
+    @Test fun `blank`() = assertIs<ParseResult.NotFound>(parser.parse("  "))
+    @Test fun `digits only`() = assertIs<ParseResult.NotFound>(parser.parse("123"))
+}

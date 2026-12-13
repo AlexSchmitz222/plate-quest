@@ -1,0 +1,10 @@
+dist/
+*.zip
+!releases/*.zip
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+.idea/
+*.iml

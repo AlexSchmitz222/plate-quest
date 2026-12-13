@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Logo: licence-plate shape with a check mark, drawn in the style of Material Design Icons (Pictogrammers, pictogrammers.com), on a rounded tile -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#2190a4"/>
+  <path fill="#ffffff" fill-rule="evenodd" transform="translate(24 24) scale(3.3333)" d="M4 5H20A2 2 0 0 1 22 7V17A2 2 0 0 1 20 19H4A2 2 0 0 1 2 17V7A2 2 0 0 1 4 5ZM7 7V17H20V7ZM9.7 12.6L10.8 11.5L12.4 13.1L16.4 9.1L17.5 10.2L12.4 15.3Z"/>
+</svg>

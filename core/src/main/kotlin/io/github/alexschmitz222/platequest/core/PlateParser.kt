@@ -1,0 +1,108 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+package io.github.alexschmitz222.platequest.core
+
+import java.text.Normalizer
+import java.util.Locale
+
+/** What a piece of typed or spoken text turned out to mean. */
+sealed interface ParseResult {
+    /** Exactly one region was recognised. */
+    data class Match(val region: Region) : ParseResult
+
+    /** More than one region fits, the user has to pick. */
+    data class Ambiguous(val candidates: List<Region>) : ParseResult
+
+    /** Nothing in the known regions fits. */
+    data class NotFound(val input: String) : ParseResult
+}
+
+/**
+ * Turns free text ("M AB 123", "mab123", "Kreis Miesbach", "Martha Anton Berta 12") into a
+ * [Region] of the given set. Only the origin code is looked at, the rest of a plate is dropped.
+ */
+class PlateParser(regions: Collection<Region>) {
+    private val byCode: Map<String, Region> = regions.associateBy { it.code.uppercase(Locale.ROOT) }
+    private val foldedNames: List<Pair<Region, String>> = regions.map { it to foldName(it.name) }
+
+    fun parse(input: String): ParseResult {
+        val tokens = TOKEN_SPLIT.split(input.trim()).filter { it.isNotEmpty() }
+        if (tokens.isEmpty()) return ParseResult.NotFound(input)
+
+        val spelled = spelledOut(tokens)
+        val words = spelled ?: tokens
+        val hasDigit = words.any { token -> token.any { it.isDigit() } }
+
+        if (hasDigit || spelled != null) return parsePlate(words, input)
+
+        // Letters only: a whole code first, then a place name, then a code run together.
+        val joined = words.joinToString("").uppercase(Locale.ROOT)
+        if (words.size == 1) byCode[joined]?.let { return ParseResult.Match(it) }
+        val byName = parseName(input)
+        if (byName !is ParseResult.NotFound) return byName
+        return parsePlate(words, input)
+    }
+
+    private fun parsePlate(tokens: List<String>, input: String): ParseResult {
+        val first = tokens.first().uppercase(Locale.ROOT)
+        val letters = first.takeWhile { it.isLetter() }
+        if (letters.isEmpty()) return ParseResult.NotFound(input)
+        // "M AB 123": the first token alone is the code. "MAB 123" / "MAB123": it may be run together.
+        val separated = first.length == letters.length && tokens.size > 1 && tokens[1].first().isLetter()
+
+        byCode[letters]?.let { return ParseResult.Match(it) }
+        if (separated) return ParseResult.NotFound(input)
+
+        // Run together ("MAB123"): the code is a 1-3 letter prefix, 1-2 letters may follow.
+        val candidates = (1..minOf(MAX_CODE, letters.length - 1))
+            .filter { letters.length - it in 1..MAX_SERIES }
+            .mapNotNull { byCode[letters.take(it)] }
+        return when (candidates.size) {
+            0 -> ParseResult.NotFound(input)
+            1 -> ParseResult.Match(candidates.single())
+            else -> ParseResult.Ambiguous(candidates)
+        }
+    }
+
+    private fun parseName(input: String): ParseResult {
+        val query = foldName(input)
+        if (query.isEmpty()) return ParseResult.NotFound(input)
+        val exact = foldedNames.filter { it.second == query }.map { it.first }
+        val hits = exact.ifEmpty {
+            val queryWords = query.split(' ')
+            foldedNames.filter { (_, name) -> name.split(' ').toSet().containsAll(queryWords) }.map { it.first }
+        }
+        return when (hits.size) {
+            0 -> ParseResult.NotFound(input)
+            1 -> ParseResult.Match(hits.single())
+            else -> ParseResult.Ambiguous(hits)
+        }
+    }
+
+    /** All non-digit tokens are alphabet words: returns the letters followed by the digit tokens. */
+    private fun spelledOut(tokens: List<String>): List<String>? {
+        val letters = StringBuilder()
+        val rest = mutableListOf<String>()
+        for (token in tokens) {
+            if (token.any { it.isDigit() }) { rest += token; continue }
+            val letter = SpellingAlphabet.letterFor(token) ?: return null
+            if (rest.isNotEmpty()) return null
+            letters.append(letter)
+        }
+        if (letters.isEmpty()) return null
+        return listOf(letters.toString()) + rest
+    }
+
+    private companion object {
+        const val MAX_CODE = 3
+        const val MAX_SERIES = 2
+        val TOKEN_SPLIT = Regex("[^\\p{L}\\p{N}]+")
+        val NAME_NOISE = setOf("kreis", "landkreis", "stadtkreis", "stadt", "lk", "sk", "der", "die", "das")
+
+        /** Lower case, no diacritics, no administrative filler words. */
+        fun foldName(name: String): String {
+            val plain = Normalizer.normalize(name.lowercase(Locale.ROOT).replace("ß", "ss"), Normalizer.Form.NFD)
+                .filter { Character.getType(it) != Character.NON_SPACING_MARK.toInt() }
+            return TOKEN_SPLIT.split(plain).filter { it.isNotEmpty() && it !in NAME_NOISE }.joinToString(" ")
+        }
+    }
+}
