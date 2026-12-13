@@ -84,6 +84,7 @@ private fun PlateInfo(country: Country) {
                 Text(stringResource(R.string.plate_info_title), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
                 SymbolIcon(R.drawable.ic_chevron_right, null, Modifier.rotate(if (open) 90f else 0f))
             }
+            if (open) PlatePreview(country, Modifier.fillMaxWidth())
             if (open) Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }

@@ -60,6 +60,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - More German special plates: BD 4, BD 8 and BD 16 (FZV), the head of state plates 0-1 to 0-4 and
   the diplomatic country codes 0-10 to 0-201 (Berlin open data, CC BY, status 2012). The car
   screens list them under "Bundesweit" and "Diplomaten" and sort numbers numerically.
+- A drawn sample plate per country in that explanation, with the real background colour (yellow
+  in the Netherlands, red characters in Belgium) and the collected part underlined.
 - A short explanation of how a plate is built for every country (collapsible, German and English),
   open by default for the Netherlands and Belgium, where it also tells why there is only one entry.
 - Codes shared by two states (BK) are listed in both states.

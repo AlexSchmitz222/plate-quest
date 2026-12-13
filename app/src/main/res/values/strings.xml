@@ -131,4 +131,5 @@
     <string name="online_map_failed">The map could not be loaded.</string>
     <string name="car_more">More: %1$d</string>
     <string name="plate_info_title">How plates are built</string>
+    <string name="plate_preview_marked">Underlined: %1$s is what you collect</string>
 </resources>

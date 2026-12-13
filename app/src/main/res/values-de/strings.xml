@@ -131,4 +131,5 @@
     <string name="online_map_failed">Die Karte konnte nicht geladen werden.</string>
     <string name="car_more">Weitere: %1$d</string>
     <string name="plate_info_title">So sind Kennzeichen aufgebaut</string>
+    <string name="plate_preview_marked">Unterstrichen: %1$s wird gesammelt</string>
 </resources>
