@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import io.github.alexschmitz222.platequest.core.Atlas
 import io.github.alexschmitz222.platequest.core.AtlasExport
+import io.github.alexschmitz222.platequest.core.AtlasImport
 import io.github.alexschmitz222.platequest.core.Country
 import io.github.alexschmitz222.platequest.core.GeoPack
 import io.github.alexschmitz222.platequest.core.ParseResult
@@ -45,7 +46,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     var atlas: Atlas by mutableStateOf(store.load()); private set
     var outcome: Outcome? by mutableStateOf(null); private set
     /** Result of the last backup action, as a string resource. */
-    var notice: Int? by mutableStateOf(null); private set
+    var notice: Notice? by mutableStateOf(null); private set
     var defaultCode: String? by mutableStateOf(store.defaultCountry); private set
     var themeMode: ThemeMode by mutableStateOf(ThemeMode.of(store.themeMode)); private set
     var dynamicColors: Boolean by mutableStateOf(store.dynamicColors); private set
@@ -129,16 +130,21 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     fun exportTo(uri: Uri) {
         notice = runCatching {
             app.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(AtlasExport.export(atlas).toByteArray()) }
-        }.fold({ R.string.export_done }, { R.string.export_failed })
+        }.fold({ Notice(R.string.export_done) }, { Notice(R.string.export_failed) })
     }
 
-    /** Merges a backup into the collection; nothing is lost. */
+    /** Merges a backup into the collection; nothing is lost. Reads this app's backups and other apps' exports. */
     fun importFrom(uri: Uri) {
         notice = runCatching {
             val text = app.contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() }
-            atlas = atlas.merge(AtlasExport.import(text))
+            val result = AtlasImport.read(text, countries.ifEmpty { packs.map { it.toCountry(languageCode()) } })
+            atlas = atlas.merge(result.atlas)
             store.save(atlas)
-        }.fold({ R.string.import_done }, { R.string.import_failed })
+            result
+        }.fold({ r ->
+            if (r.skipped.isEmpty()) Notice(R.string.import_count, r.imported)
+            else Notice(R.string.import_count_skipped, r.imported, r.skipped.size, r.skipped.take(6).joinToString(", "))
+        }, { Notice(R.string.import_failed) })
     }
 
     fun chooseTheme(mode: ThemeMode) { themeMode = mode; store.themeMode = mode.key }
@@ -154,6 +160,9 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
 
     fun dismissNotice() { notice = null }
 }
+
+/** A message for a snackbar: a string resource with its format arguments. */
+class Notice(val res: Int, vararg val args: Any)
 
 /** The system language, whatever the app currently forces on its own context. */
 fun systemLocale(): Locale = Resources.getSystem().configuration.locales[0]

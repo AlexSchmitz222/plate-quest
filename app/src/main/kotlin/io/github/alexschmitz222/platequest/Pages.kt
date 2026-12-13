@@ -157,7 +157,7 @@ fun BackupPage(vm: AtlasViewModel, onBack: () -> Unit) {
     val snackbar = remember { SnackbarHostState() }
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri -> uri?.let(vm::exportTo) }
     val import = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::importFrom) }
-    val notice = vm.notice?.let { stringResource(it) }
+    val notice = vm.notice?.let { stringResource(it.res, *it.args) }
     LaunchedEffect(notice) {
         notice?.let { snackbar.showSnackbar(it); vm.dismissNotice() }
     }

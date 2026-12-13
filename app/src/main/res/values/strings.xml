@@ -26,7 +26,7 @@
     <string name="export_done">Backup saved.</string>
     <string name="export_failed">The backup could not be saved.</string>
     <string name="import_done">Backup imported and merged with your collection.</string>
-    <string name="import_failed">This file is not a Plate Quest backup.</string>
+    <string name="import_failed">This file is not a known backup.</string>
     <string name="licence_app">© 2026 Alex Schmitz. Code: PolyForm Noncommercial 1.0.0 (polyformproject.org/licenses/noncommercial/1.0.0). Data, texts and graphics: CC BY-NC 4.0 (creativecommons.org/licenses/by-nc/4.0). Neither is an OSI open source licence.</string>
     <string name="licence_icons">The launcher icon is derived from Material Design Icons by Pictogrammers, Apache-2.0.</string>
     <string name="nav_capture">Capture</string>
@@ -56,7 +56,7 @@
     <string name="export_title">Export</string>
     <string name="export_text">Save your collection as a file.</string>
     <string name="import_title">Import</string>
-    <string name="import_text">Merge a backup into your collection. Nothing gets lost.</string>
+    <string name="import_text">Merge a backup of this app or an export of the “License Plate Collection” app. Nothing gets lost.</string>
     <string name="overall">of %1$d found</string>
     <string name="seen_again">Seen again</string>
     <string name="seen_times">Seen %d times</string>
@@ -98,4 +98,6 @@
     <string name="speak">Speak</string>
     <string name="speak_prompt">Say a plate, e.g. “Martha Anton Berta”</string>
     <string name="share_progress">Share progress</string>
+    <string name="import_count">Imported %1$d finds.</string>
+    <string name="import_count_skipped">Imported %1$d finds. %2$d could not be matched: %3$s</string>
 </resources>
