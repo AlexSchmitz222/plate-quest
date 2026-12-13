@@ -11,3 +11,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Project skeleton with the platform-independent `core` module.
 - `PlateParser`: recognises the origin code from plates ("M AB 123", "MAB123"), place names
   ("Landkreis Miesbach") and spelled-out letters ("Martha Anton Berta 12").
+- `Country` and `Atlas`: immutable collection of sightings with per-country progress and the
+  list of missing regions; countries without regions (NL, BE) count as one item.

@@ -1,0 +1,56 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+package io.github.alexschmitz222.platequest.core
+
+/** One spotted origin. [regionCode] is `null` for a country without regions. */
+data class Sighting(val countryCode: String, val regionCode: String?, val firstSeenMillis: Long, val count: Int = 1)
+
+/** Collected versus collectable within one country. */
+data class Progress(val found: Int, val total: Int) {
+    val fraction: Double get() = if (total == 0) 0.0 else found.toDouble() / total
+    val complete: Boolean get() = total > 0 && found == total
+}
+
+/** Immutable set of sightings. Every change returns a new collection. */
+class Atlas private constructor(private val sightings: Map<Pair<String, String?>, Sighting>) {
+    constructor() : this(emptyMap())
+
+    val all: List<Sighting> get() = sightings.values.sortedBy { it.firstSeenMillis }
+
+    /** Records a sighting of [region]; a repeat only raises the count and keeps the first date. */
+    fun mark(country: Country, region: Region, nowMillis: Long): Atlas {
+        require(region in country.regions) { "${region.code} is not part of ${country.code}" }
+        return add(country.code, region.code, nowMillis)
+    }
+
+    /** Records a sighting of a country without regions. */
+    fun markCountry(country: Country, nowMillis: Long): Atlas {
+        require(!country.hasRegions) { "${country.code} has regions, mark one of them" }
+        return add(country.code, null, nowMillis)
+    }
+
+    /** Removes a sighting, e.g. after a mistaken entry. */
+    fun unmark(countryCode: String, regionCode: String?): Atlas =
+        Atlas(sightings - (countryCode to regionCode))
+
+    fun isFound(countryCode: String, regionCode: String?): Boolean = (countryCode to regionCode) in sightings
+
+    fun progress(country: Country): Progress {
+        if (!country.hasRegions) return Progress(if (isFound(country.code, null)) 1 else 0, 1)
+        return Progress(country.regions.count { isFound(country.code, it.code) }, country.regions.size)
+    }
+
+    /** Regions of [country] not found yet, in pack order. */
+    fun missing(country: Country): List<Region> = country.regions.filterNot { isFound(country.code, it.code) }
+
+    private fun add(countryCode: String, regionCode: String?, nowMillis: Long): Atlas {
+        val key = countryCode to regionCode
+        val old = sightings[key]
+        val next = old?.copy(count = old.count + 1) ?: Sighting(countryCode, regionCode, nowMillis)
+        return Atlas(sightings + (key to next))
+    }
+
+    companion object {
+        fun of(sightings: List<Sighting>): Atlas =
+            Atlas(sightings.associateBy { it.countryCode to it.regionCode })
+    }
+}
