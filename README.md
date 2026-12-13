@@ -7,7 +7,13 @@ road, track your progress per country and region, and enter finds by voice throu
 Auto while driving. Fully offline: no account, no backend, no internet permission.
 
 Status: early development. The platform-independent core (`core/`) and a first app screen
-(`app/`) exist; country packs and Android Auto are still missing.
+(`app/`) exist; the German country pack is included; other countries and Android Auto are still missing.
+
+## Data sources
+
+- Germany: Kraftfahrt-Bundesamt, *Kfz-Kennzeichen und auslaufende Kennzeichen in Deutschland*
+  (source: Verkehrsblatt, status 16 April 2026). The KBA permits reproduction and distribution
+  with attribution. Only the currently assignable codes are included, not the expiring ones.
 
 ## Development
 
@@ -16,6 +22,7 @@ Needs JDK 21 and the Android SDK (platform 37.2).
 ```
 tools/build.sh test    # unit tests of the core
 tools/build.sh debug   # tests and debug APK
+python3 tools/packs/build_de.py   # rebuild the German pack (needs pdftotext)
 ```
 
 ## License

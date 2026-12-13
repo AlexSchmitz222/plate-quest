@@ -22,6 +22,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   JSON persistence in app-private storage; English and German strings, no INTERNET
   permission, cloud backup and device transfer excluded.
 
+- German country pack (716 codes) from the official KBA leaflet of 16 April 2026, built by
+  `tools/packs/build_de.py`, which also cross-checks the codes against Wikidata and corrects
+  three typos of the source (Kelheim, Rastatt, Bad Windsheim).
+
 ### Changed
 
 - Licence changed from GPL-2.0-or-later to PolyForm Noncommercial 1.0.0 for the code and

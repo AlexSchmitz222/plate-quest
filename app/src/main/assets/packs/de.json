@@ -1,0 +1,2875 @@
+{
+ "code": "DE",
+ "name": {
+  "en": "Germany",
+  "de": "Deutschland"
+ },
+ "source": "Kraftfahrt-Bundesamt, Kfz-Kennzeichen und auslaufende Kennzeichen in Deutschland, Stand 2026-04-16 (source: Verkehrsblatt), reproduced with attribution",
+ "license": "CC-BY-NC-4.0 (KBA permits reproduction with attribution)",
+ "regions": [
+  {
+   "code": "A",
+   "name": "Augsburg"
+  },
+  {
+   "code": "AA",
+   "name": "Ostalbkreis"
+  },
+  {
+   "code": "AB",
+   "name": "Aschaffenburg"
+  },
+  {
+   "code": "ABG",
+   "name": "Altenburger Land"
+  },
+  {
+   "code": "ABI",
+   "name": "Anhalt-Bitterfeld"
+  },
+  {
+   "code": "AC",
+   "name": "Aachen"
+  },
+  {
+   "code": "AE",
+   "name": "Vogtlandkreis"
+  },
+  {
+   "code": "AH",
+   "name": "Borken"
+  },
+  {
+   "code": "AIB",
+   "name": "München / Rosenheim"
+  },
+  {
+   "code": "AIC",
+   "name": "Aichach-Friedberg"
+  },
+  {
+   "code": "AK",
+   "name": "Altenkirchen (Westerwald)"
+  },
+  {
+   "code": "ALF",
+   "name": "Hildesheim"
+  },
+  {
+   "code": "ALZ",
+   "name": "Aschaffenburg"
+  },
+  {
+   "code": "AM",
+   "name": "Amberg, Stadt"
+  },
+  {
+   "code": "AN",
+   "name": "Ansbach"
+  },
+  {
+   "code": "ANA",
+   "name": "Erzgebirgskreis"
+  },
+  {
+   "code": "ANG",
+   "name": "Uckermark"
+  },
+  {
+   "code": "ANK",
+   "name": "Vorpommern-Greifswald"
+  },
+  {
+   "code": "AP",
+   "name": "Weimarer Land"
+  },
+  {
+   "code": "APD",
+   "name": "Weimarer Land"
+  },
+  {
+   "code": "ARN",
+   "name": "Ilm-Kreis"
+  },
+  {
+   "code": "ART",
+   "name": "Kyffhäuserkreis"
+  },
+  {
+   "code": "AS",
+   "name": "Amberg-Sulzbach"
+  },
+  {
+   "code": "ASL",
+   "name": "Salzlandkreis"
+  },
+  {
+   "code": "ASZ",
+   "name": "Erzgebirgskreis"
+  },
+  {
+   "code": "AT",
+   "name": "Mecklenburgische Seenplatte"
+  },
+  {
+   "code": "AU",
+   "name": "Erzgebirgskreis"
+  },
+  {
+   "code": "AUR",
+   "name": "Aurich"
+  },
+  {
+   "code": "AW",
+   "name": "Ahrweiler"
+  },
+  {
+   "code": "AZ",
+   "name": "Alzey-Worms"
+  },
+  {
+   "code": "AZE",
+   "name": "Anhalt-Bitterfeld"
+  },
+  {
+   "code": "AÖ",
+   "name": "Altötting"
+  },
+  {
+   "code": "B",
+   "name": "Berlin"
+  },
+  {
+   "code": "BA",
+   "name": "Bamberg"
+  },
+  {
+   "code": "BAD",
+   "name": "Baden-Baden, Stadt"
+  },
+  {
+   "code": "BAR",
+   "name": "Barnim"
+  },
+  {
+   "code": "BB",
+   "name": "Böblingen"
+  },
+  {
+   "code": "BBG",
+   "name": "Salzlandkreis"
+  },
+  {
+   "code": "BC",
+   "name": "Biberach"
+  },
+  {
+   "code": "BCH",
+   "name": "Neckar-Odenwald-Kreis"
+  },
+  {
+   "code": "BE",
+   "name": "Warendorf"
+  },
+  {
+   "code": "BED",
+   "name": "Mittelsachsen"
+  },
+  {
+   "code": "BEL",
+   "name": "Potsdam-Mittelmark"
+  },
+  {
+   "code": "BER",
+   "name": "Barnim"
+  },
+  {
+   "code": "BF",
+   "name": "Steinfurt"
+  },
+  {
+   "code": "BGD",
+   "name": "Berchtesgadener Land"
+  },
+  {
+   "code": "BGL",
+   "name": "Berchtesgadener Land"
+  },
+  {
+   "code": "BH",
+   "name": "Ortenaukreis / Rastatt"
+  },
+  {
+   "code": "BI",
+   "name": "Bielefeld, Stadt"
+  },
+  {
+   "code": "BID",
+   "name": "Marburg-Biedenkopf"
+  },
+  {
+   "code": "BIN",
+   "name": "Mainz-Bingen"
+  },
+  {
+   "code": "BIR",
+   "name": "Birkenfeld"
+  },
+  {
+   "code": "BIT",
+   "name": "Eifelkreis Bitburg-Prüm"
+  },
+  {
+   "code": "BIW",
+   "name": "Bautzen"
+  },
+  {
+   "code": "BK",
+   "name": "Börde / Rems-Murr-Kreis / Schwäbisch Hall"
+  },
+  {
+   "code": "BKS",
+   "name": "Bernkastel-Wittlich"
+  },
+  {
+   "code": "BL",
+   "name": "Zollernalbkreis"
+  },
+  {
+   "code": "BLB",
+   "name": "Siegen-Wittgenstein"
+  },
+  {
+   "code": "BLK",
+   "name": "Burgenlandkreis"
+  },
+  {
+   "code": "BM",
+   "name": "Rhein-Erft-Kreis"
+  },
+  {
+   "code": "BN",
+   "name": "Bonn, Stadt"
+  },
+  {
+   "code": "BNA",
+   "name": "Leipzig"
+  },
+  {
+   "code": "BO",
+   "name": "Bochum, Stadt"
+  },
+  {
+   "code": "BOG",
+   "name": "Straubing-Bogen"
+  },
+  {
+   "code": "BOH",
+   "name": "Borken"
+  },
+  {
+   "code": "BOR",
+   "name": "Borken"
+  },
+  {
+   "code": "BOT",
+   "name": "Bottrop, Stadt"
+  },
+  {
+   "code": "BR",
+   "name": "Landkreis Karlsruhe"
+  },
+  {
+   "code": "BRA",
+   "name": "Wesermarsch"
+  },
+  {
+   "code": "BRB",
+   "name": "Brandenburg, Stadt"
+  },
+  {
+   "code": "BRG",
+   "name": "Jerichower Land"
+  },
+  {
+   "code": "BRK",
+   "name": "Bad Kissingen"
+  },
+  {
+   "code": "BRL",
+   "name": "Goslar"
+  },
+  {
+   "code": "BRV",
+   "name": "Rotenburg (Wümme)"
+  },
+  {
+   "code": "BS",
+   "name": "Braunschweig, Stadt"
+  },
+  {
+   "code": "BSB",
+   "name": "Osnabrück"
+  },
+  {
+   "code": "BSK",
+   "name": "Oder-Spree"
+  },
+  {
+   "code": "BT",
+   "name": "Bayreuth"
+  },
+  {
+   "code": "BTF",
+   "name": "Anhalt-Bitterfeld"
+  },
+  {
+   "code": "BUL",
+   "name": "Amberg-Sulzbach / Schwandorf"
+  },
+  {
+   "code": "BZ",
+   "name": "Bautzen"
+  },
+  {
+   "code": "BÖ",
+   "name": "Börde"
+  },
+  {
+   "code": "BÜD",
+   "name": "Wetteraukreis"
+  },
+  {
+   "code": "BÜR",
+   "name": "Paderborn"
+  },
+  {
+   "code": "BÜS",
+   "name": "Konstanz, Gemeinde Büsingen am Hochrhein"
+  },
+  {
+   "code": "BÜZ",
+   "name": "Rostock, Landkreis"
+  },
+  {
+   "code": "C",
+   "name": "Chemnitz, Stadt"
+  },
+  {
+   "code": "CA",
+   "name": "Oberspreewald-Lausitz"
+  },
+  {
+   "code": "CAS",
+   "name": "Recklinghausen"
+  },
+  {
+   "code": "CB",
+   "name": "Cottbus, Stadt"
+  },
+  {
+   "code": "CE",
+   "name": "Celle"
+  },
+  {
+   "code": "CHA",
+   "name": "Cham"
+  },
+  {
+   "code": "CLP",
+   "name": "Cloppenburg"
+  },
+  {
+   "code": "CLZ",
+   "name": "Goslar"
+  },
+  {
+   "code": "CO",
+   "name": "Zulassungsstelle Coburg, Zweckverband"
+  },
+  {
+   "code": "COC",
+   "name": "Cochem-Zell"
+  },
+  {
+   "code": "COE",
+   "name": "Coesfeld"
+  },
+  {
+   "code": "CR",
+   "name": "Schwäbisch Hall"
+  },
+  {
+   "code": "CUX",
+   "name": "Cuxhaven"
+  },
+  {
+   "code": "CW",
+   "name": "Calw"
+  },
+  {
+   "code": "D",
+   "name": "Düsseldorf, Stadt"
+  },
+  {
+   "code": "DA",
+   "name": "Darmstadt"
+  },
+  {
+   "code": "DAH",
+   "name": "Dachau"
+  },
+  {
+   "code": "DAN",
+   "name": "Lüchow-Dannenberg"
+  },
+  {
+   "code": "DAU",
+   "name": "Vulkaneifel"
+  },
+  {
+   "code": "DBR",
+   "name": "Rostock, Landkreis"
+  },
+  {
+   "code": "DD",
+   "name": "Dresden, Stadt"
+  },
+  {
+   "code": "DE",
+   "name": "Dessau-Roßlau, Stadt"
+  },
+  {
+   "code": "DEG",
+   "name": "Deggendorf"
+  },
+  {
+   "code": "DEL",
+   "name": "Delmenhorst, Stadt"
+  },
+  {
+   "code": "DGF",
+   "name": "Dingolfing-Landau"
+  },
+  {
+   "code": "DH",
+   "name": "Diepholz"
+  },
+  {
+   "code": "DI",
+   "name": "Darmstadt-Dieburg"
+  },
+  {
+   "code": "DIL",
+   "name": "Lahn-Dill-Kreis"
+  },
+  {
+   "code": "DIN",
+   "name": "Wesel"
+  },
+  {
+   "code": "DIZ",
+   "name": "Rhein-Lahn-Kreis"
+  },
+  {
+   "code": "DKB",
+   "name": "Ansbach"
+  },
+  {
+   "code": "DL",
+   "name": "Mittelsachsen"
+  },
+  {
+   "code": "DLG",
+   "name": "Dillingen an der Donau"
+  },
+  {
+   "code": "DM",
+   "name": "Mecklenburgische Seenplatte"
+  },
+  {
+   "code": "DN",
+   "name": "Düren"
+  },
+  {
+   "code": "DO",
+   "name": "Dortmund, Stadt"
+  },
+  {
+   "code": "DON",
+   "name": "Donau-Ries in Donauwörth"
+  },
+  {
+   "code": "DS",
+   "name": "Schwarzwald-Baar-Kreis"
+  },
+  {
+   "code": "DT",
+   "name": "Lippe"
+  },
+  {
+   "code": "DU",
+   "name": "Duisburg, Stadt"
+  },
+  {
+   "code": "DUD",
+   "name": "Göttingen"
+  },
+  {
+   "code": "DW",
+   "name": "Sächsische Schweiz-Osterzgebirge"
+  },
+  {
+   "code": "DZ",
+   "name": "Nordsachsen"
+  },
+  {
+   "code": "DÜW",
+   "name": "Bad Dürkheim"
+  },
+  {
+   "code": "E",
+   "name": "Essen, Stadt"
+  },
+  {
+   "code": "EA",
+   "name": "Wartburgkreis"
+  },
+  {
+   "code": "EB",
+   "name": "Nordsachsen"
+  },
+  {
+   "code": "EBE",
+   "name": "Ebersberg"
+  },
+  {
+   "code": "EBN",
+   "name": "Haßberge"
+  },
+  {
+   "code": "EBS",
+   "name": "Bayreuth / Forchheim / Kulmbach"
+  },
+  {
+   "code": "ECK",
+   "name": "Rendsburg-Eckernförde"
+  },
+  {
+   "code": "ED",
+   "name": "Erding"
+  },
+  {
+   "code": "EE",
+   "name": "Elbe-Elster"
+  },
+  {
+   "code": "EF",
+   "name": "Erfurt, Stadt"
+  },
+  {
+   "code": "EG",
+   "name": "Rottal-Inn"
+  },
+  {
+   "code": "EH",
+   "name": "Oder-Spree"
+  },
+  {
+   "code": "EI",
+   "name": "Eichstätt"
+  },
+  {
+   "code": "EIC",
+   "name": "Eichsfeld"
+  },
+  {
+   "code": "EIL",
+   "name": "Mansfeld-Südharz"
+  },
+  {
+   "code": "EIN",
+   "name": "Northeim"
+  },
+  {
+   "code": "EIS",
+   "name": "Saale-Holzland-Kreis"
+  },
+  {
+   "code": "EL",
+   "name": "Emsland"
+  },
+  {
+   "code": "EM",
+   "name": "Emmendingen"
+  },
+  {
+   "code": "EMD",
+   "name": "Emden, Stadt"
+  },
+  {
+   "code": "EMS",
+   "name": "Rhein-Lahn-Kreis"
+  },
+  {
+   "code": "EN",
+   "name": "Ennepe-Ruhr-Kreis"
+  },
+  {
+   "code": "ER",
+   "name": "Erlangen, Stadt"
+  },
+  {
+   "code": "ERB",
+   "name": "Odenwaldkreis"
+  },
+  {
+   "code": "ERH",
+   "name": "Erlangen-Höchstadt"
+  },
+  {
+   "code": "ERK",
+   "name": "Heinsberg"
+  },
+  {
+   "code": "ERZ",
+   "name": "Erzgebirgskreis"
+  },
+  {
+   "code": "ES",
+   "name": "Esslingen"
+  },
+  {
+   "code": "ESB",
+   "name": "Amberg-Sulzbach / Bayreuth / Neustadt a. d. Waldnaab / Nürnberger Land"
+  },
+  {
+   "code": "ESW",
+   "name": "Werra-Meißner-Kreis"
+  },
+  {
+   "code": "EU",
+   "name": "Euskirchen"
+  },
+  {
+   "code": "EW",
+   "name": "Barnim"
+  },
+  {
+   "code": "F",
+   "name": "Frankfurt/Main, Stadt"
+  },
+  {
+   "code": "FB",
+   "name": "Wetteraukreis in Friedberg Hessen"
+  },
+  {
+   "code": "FD",
+   "name": "Fulda"
+  },
+  {
+   "code": "FDB",
+   "name": "Aichach-Friedberg"
+  },
+  {
+   "code": "FDS",
+   "name": "Freudenstadt"
+  },
+  {
+   "code": "FEU",
+   "name": "Ansbach"
+  },
+  {
+   "code": "FF",
+   "name": "Frankfurt (Oder), Stadt"
+  },
+  {
+   "code": "FFB",
+   "name": "Fürstenfeldbruck"
+  },
+  {
+   "code": "FG",
+   "name": "Mittelsachsen"
+  },
+  {
+   "code": "FI",
+   "name": "Elbe-Elster"
+  },
+  {
+   "code": "FKB",
+   "name": "Waldeck-Frankenberg"
+  },
+  {
+   "code": "FL",
+   "name": "Flensburg"
+  },
+  {
+   "code": "FLÖ",
+   "name": "Mittelsachsen"
+  },
+  {
+   "code": "FN",
+   "name": "Bodenseekreis"
+  },
+  {
+   "code": "FO",
+   "name": "Forchheim"
+  },
+  {
+   "code": "FOR",
+   "name": "Spree-Neiße"
+  },
+  {
+   "code": "FR",
+   "name": "Freiburg im Breisgau, Stadt / Breisgau-Hochschwarzwald"
+  },
+  {
+   "code": "FRG",
+   "name": "Freyung-Grafenau"
+  },
+  {
+   "code": "FRI",
+   "name": "Friesland"
+  },
+  {
+   "code": "FRW",
+   "name": "Märkisch-Oderland"
+  },
+  {
+   "code": "FS",
+   "name": "Freising / Moosburg"
+  },
+  {
+   "code": "FT",
+   "name": "Frankenthal (Pfalz), Stadt"
+  },
+  {
+   "code": "FTL",
+   "name": "Sächsische Schweiz-Osterzgebirge"
+  },
+  {
+   "code": "FW",
+   "name": "Oder-Spree"
+  },
+  {
+   "code": "FZ",
+   "name": "Schwalm-Eder-Kreis"
+  },
+  {
+   "code": "FÜ",
+   "name": "Fürth"
+  },
+  {
+   "code": "FÜS",
+   "name": "Ostallgäu"
+  },
+  {
+   "code": "G",
+   "name": "Gera, Stadt"
+  },
+  {
+   "code": "GA",
+   "name": "Altmarkkreis Salzwedel"
+  },
+  {
+   "code": "GAN",
+   "name": "Northeim"
+  },
+  {
+   "code": "GAP",
+   "name": "Garmisch-Partenkirchen"
+  },
+  {
+   "code": "GC",
+   "name": "Zwickau"
+  },
+  {
+   "code": "GD",
+   "name": "Ostalbkreis"
+  },
+  {
+   "code": "GDB",
+   "name": "Nordwestmecklenburg"
+  },
+  {
+   "code": "GE",
+   "name": "Gelsenkirchen, Stadt"
+  },
+  {
+   "code": "GEL",
+   "name": "Kleve"
+  },
+  {
+   "code": "GEO",
+   "name": "Haßberge / Schweinfurt"
+  },
+  {
+   "code": "GER",
+   "name": "Germersheim"
+  },
+  {
+   "code": "GF",
+   "name": "Gifhorn"
+  },
+  {
+   "code": "GG",
+   "name": "Groß-Gerau"
+  },
+  {
+   "code": "GHA",
+   "name": "Leipzig"
+  },
+  {
+   "code": "GHC",
+   "name": "Wittenberg"
+  },
+  {
+   "code": "GI",
+   "name": "Gießen"
+  },
+  {
+   "code": "GK",
+   "name": "Heinsberg"
+  },
+  {
+   "code": "GL",
+   "name": "Rheinisch-Bergischer Kreis"
+  },
+  {
+   "code": "GLA",
+   "name": "Recklinghausen"
+  },
+  {
+   "code": "GM",
+   "name": "Oberbergischer Kreis"
+  },
+  {
+   "code": "GMN",
+   "name": "Vorpommern-Rügen"
+  },
+  {
+   "code": "GN",
+   "name": "Main-Kinzig-Kreis"
+  },
+  {
+   "code": "GNT",
+   "name": "Jerichower Land"
+  },
+  {
+   "code": "GOA",
+   "name": "Rhein-Hunsrück-Kreis"
+  },
+  {
+   "code": "GOH",
+   "name": "Rhein-Lahn-Kreis"
+  },
+  {
+   "code": "GP",
+   "name": "Göppingen"
+  },
+  {
+   "code": "GR",
+   "name": "Görlitz"
+  },
+  {
+   "code": "GRA",
+   "name": "Freyung-Grafenau"
+  },
+  {
+   "code": "GRH",
+   "name": "Meißen"
+  },
+  {
+   "code": "GRI",
+   "name": "Rottal-Inn"
+  },
+  {
+   "code": "GRM",
+   "name": "Leipzig"
+  },
+  {
+   "code": "GRZ",
+   "name": "Greiz"
+  },
+  {
+   "code": "GS",
+   "name": "Goslar"
+  },
+  {
+   "code": "GT",
+   "name": "Gütersloh"
+  },
+  {
+   "code": "GTH",
+   "name": "Gotha"
+  },
+  {
+   "code": "GUB",
+   "name": "Spree-Neiße"
+  },
+  {
+   "code": "GUN",
+   "name": "Weißenburg-Gunzenhausen"
+  },
+  {
+   "code": "GV",
+   "name": "Rhein-Kreis Neuss"
+  },
+  {
+   "code": "GVM",
+   "name": "Nordwestmecklenburg"
+  },
+  {
+   "code": "GW",
+   "name": "Vorpommern-Greifswald"
+  },
+  {
+   "code": "GZ",
+   "name": "Günzburg"
+  },
+  {
+   "code": "GÖ",
+   "name": "Göttingen"
+  },
+  {
+   "code": "GÜ",
+   "name": "Landkreis Rostock"
+  },
+  {
+   "code": "H",
+   "name": "Hannover"
+  },
+  {
+   "code": "HA",
+   "name": "Hagen, Stadt"
+  },
+  {
+   "code": "HAB",
+   "name": "Bad Kissingen"
+  },
+  {
+   "code": "HAL",
+   "name": "Halle, Stadt"
+  },
+  {
+   "code": "HAM",
+   "name": "Hamm, Stadt"
+  },
+  {
+   "code": "HAS",
+   "name": "Haßberge"
+  },
+  {
+   "code": "HB",
+   "name": "Freie Hansestadt Bremen"
+  },
+  {
+   "code": "HBN",
+   "name": "Hildburghausen"
+  },
+  {
+   "code": "HBS",
+   "name": "Harz"
+  },
+  {
+   "code": "HC",
+   "name": "Mittelsachsen"
+  },
+  {
+   "code": "HCH",
+   "name": "Freudenstadt / Zollernalbkreis"
+  },
+  {
+   "code": "HD",
+   "name": "Heidelberg, Stadt / Rhein-Neckar-Kreis"
+  },
+  {
+   "code": "HDH",
+   "name": "Heidenheim"
+  },
+  {
+   "code": "HDL",
+   "name": "Börde"
+  },
+  {
+   "code": "HE",
+   "name": "Helmstedt"
+  },
+  {
+   "code": "HEB",
+   "name": "Nürnberger Land"
+  },
+  {
+   "code": "HEF",
+   "name": "Hersfeld-Rotenburg"
+  },
+  {
+   "code": "HEI",
+   "name": "Dithmarschen"
+  },
+  {
+   "code": "HER",
+   "name": "Herne, Stadt"
+  },
+  {
+   "code": "HET",
+   "name": "Mansfeld-Südharz"
+  },
+  {
+   "code": "HF",
+   "name": "Herford"
+  },
+  {
+   "code": "HG",
+   "name": "Hochtaunuskreis"
+  },
+  {
+   "code": "HGN",
+   "name": "Ludwigslust-Parchim"
+  },
+  {
+   "code": "HGW",
+   "name": "Hansestadt Greifswald"
+  },
+  {
+   "code": "HH",
+   "name": "Freie und Hansestadt Hamburg"
+  },
+  {
+   "code": "HHM",
+   "name": "Burgenlandkreis"
+  },
+  {
+   "code": "HI",
+   "name": "Hildesheim"
+  },
+  {
+   "code": "HIG",
+   "name": "Eichsfeld"
+  },
+  {
+   "code": "HIP",
+   "name": "Roth"
+  },
+  {
+   "code": "HK",
+   "name": "Heidekreis"
+  },
+  {
+   "code": "HL",
+   "name": "Hansestadt Lübeck"
+  },
+  {
+   "code": "HM",
+   "name": "Hameln-Pyrmont"
+  },
+  {
+   "code": "HMÜ",
+   "name": "Göttingen"
+  },
+  {
+   "code": "HN",
+   "name": "Heilbronn"
+  },
+  {
+   "code": "HO",
+   "name": "Hof"
+  },
+  {
+   "code": "HOG",
+   "name": "Kassel"
+  },
+  {
+   "code": "HOH",
+   "name": "Haßberge"
+  },
+  {
+   "code": "HOL",
+   "name": "Holzminden"
+  },
+  {
+   "code": "HOM",
+   "name": "Saarpfalz-Kreis außer Stadt St. Ingbert (IGB)"
+  },
+  {
+   "code": "HOR",
+   "name": "Freudenstadt"
+  },
+  {
+   "code": "HOT",
+   "name": "Zwickau"
+  },
+  {
+   "code": "HP",
+   "name": "Bergstraße"
+  },
+  {
+   "code": "HR",
+   "name": "Schwalm-Eder-Kreis"
+  },
+  {
+   "code": "HRO",
+   "name": "Hansestadt Rostock"
+  },
+  {
+   "code": "HS",
+   "name": "Heinsberg"
+  },
+  {
+   "code": "HSK",
+   "name": "Hochsauerlandkreis"
+  },
+  {
+   "code": "HST",
+   "name": "Hansestadt Stralsund, Stadt"
+  },
+  {
+   "code": "HU",
+   "name": "Hanau / Main-Kinzig-Kreis"
+  },
+  {
+   "code": "HV",
+   "name": "Stendal"
+  },
+  {
+   "code": "HVL",
+   "name": "Havelland"
+  },
+  {
+   "code": "HWI",
+   "name": "Hansestadt Wismar"
+  },
+  {
+   "code": "HX",
+   "name": "Höxter"
+  },
+  {
+   "code": "HY",
+   "name": "Bautzen"
+  },
+  {
+   "code": "HZ",
+   "name": "Harz"
+  },
+  {
+   "code": "HÖS",
+   "name": "Erlangen-Höchstadt"
+  },
+  {
+   "code": "IGB",
+   "name": "St. Ingbert, Stadt"
+  },
+  {
+   "code": "IK",
+   "name": "Ilm-Kreis"
+  },
+  {
+   "code": "IL",
+   "name": "Ilm-Kreis"
+  },
+  {
+   "code": "ILL",
+   "name": "Neu-Ulm"
+  },
+  {
+   "code": "IN",
+   "name": "Ingolstadt, Stadt"
+  },
+  {
+   "code": "IZ",
+   "name": "Steinburg"
+  },
+  {
+   "code": "J",
+   "name": "Jena, Stadt"
+  },
+  {
+   "code": "JB",
+   "name": "Teltow-Fläming"
+  },
+  {
+   "code": "JE",
+   "name": "Wittenberg"
+  },
+  {
+   "code": "JL",
+   "name": "Jerichower Land"
+  },
+  {
+   "code": "JÜL",
+   "name": "Düren"
+  },
+  {
+   "code": "K",
+   "name": "Köln, Stadt"
+  },
+  {
+   "code": "KA",
+   "name": "Karlsruhe"
+  },
+  {
+   "code": "KB",
+   "name": "Waldeck-Frankenberg"
+  },
+  {
+   "code": "KC",
+   "name": "Kronach"
+  },
+  {
+   "code": "KE",
+   "name": "Kempten (Allgäu), Stadt"
+  },
+  {
+   "code": "KEH",
+   "name": "Kelheim"
+  },
+  {
+   "code": "KEL",
+   "name": "Ortenaukreis"
+  },
+  {
+   "code": "KEM",
+   "name": "Bayreuth / Tirschenreuth"
+  },
+  {
+   "code": "KF",
+   "name": "Kaufbeuren, Stadt"
+  },
+  {
+   "code": "KG",
+   "name": "Bad Kissingen"
+  },
+  {
+   "code": "KH",
+   "name": "Bad Kreuznach"
+  },
+  {
+   "code": "KI",
+   "name": "Kiel"
+  },
+  {
+   "code": "KIB",
+   "name": "Donnersbergkreis"
+  },
+  {
+   "code": "KK",
+   "name": "Viersen"
+  },
+  {
+   "code": "KL",
+   "name": "Kaiserslautern"
+  },
+  {
+   "code": "KLE",
+   "name": "Kleve"
+  },
+  {
+   "code": "KLZ",
+   "name": "Altmarkkreis Salzwedel"
+  },
+  {
+   "code": "KM",
+   "name": "Bautzen"
+  },
+  {
+   "code": "KN",
+   "name": "Konstanz"
+  },
+  {
+   "code": "KO",
+   "name": "Koblenz, Stadt"
+  },
+  {
+   "code": "KR",
+   "name": "Krefeld, Stadt"
+  },
+  {
+   "code": "KRU",
+   "name": "Günzburg"
+  },
+  {
+   "code": "KS",
+   "name": "Kassel"
+  },
+  {
+   "code": "KT",
+   "name": "Kitzingen"
+  },
+  {
+   "code": "KU",
+   "name": "Kulmbach"
+  },
+  {
+   "code": "KUS",
+   "name": "Kusel"
+  },
+  {
+   "code": "KW",
+   "name": "Dahme-Spreewald"
+  },
+  {
+   "code": "KY",
+   "name": "Ostprignitz-Ruppin"
+  },
+  {
+   "code": "KYF",
+   "name": "Kyffhäuserkreis"
+  },
+  {
+   "code": "KÖN",
+   "name": "Rhön-Grabfeld"
+  },
+  {
+   "code": "KÖT",
+   "name": "Anhalt-Bitterfeld"
+  },
+  {
+   "code": "KÖZ",
+   "name": "Cham"
+  },
+  {
+   "code": "KÜN",
+   "name": "Hohenlohekreis"
+  },
+  {
+   "code": "L",
+   "name": "Leipzig"
+  },
+  {
+   "code": "LA",
+   "name": "Landshut"
+  },
+  {
+   "code": "LAN",
+   "name": "Dingolfing-Landau"
+  },
+  {
+   "code": "LAU",
+   "name": "Nürnberger Land"
+  },
+  {
+   "code": "LB",
+   "name": "Ludwigsburg"
+  },
+  {
+   "code": "LBS",
+   "name": "Saale-Orla-Kreis"
+  },
+  {
+   "code": "LBZ",
+   "name": "Ludwigslust-Parchim"
+  },
+  {
+   "code": "LC",
+   "name": "Dahme-Spreewald"
+  },
+  {
+   "code": "LD",
+   "name": "Landau in der Pfalz, Stadt"
+  },
+  {
+   "code": "LDK",
+   "name": "Lahn-Dill-Kreis in Wetzlar, Kreis"
+  },
+  {
+   "code": "LDS",
+   "name": "Dahme-Spreewald"
+  },
+  {
+   "code": "LE",
+   "name": "Lippe"
+  },
+  {
+   "code": "LEO",
+   "name": "Böblingen"
+  },
+  {
+   "code": "LER",
+   "name": "Leer"
+  },
+  {
+   "code": "LEV",
+   "name": "Leverkusen, Stadt"
+  },
+  {
+   "code": "LF",
+   "name": "Altötting / Berchtesgadener Land / Traunstein"
+  },
+  {
+   "code": "LG",
+   "name": "Lüneburg"
+  },
+  {
+   "code": "LH",
+   "name": "Coesfeld / Unna"
+  },
+  {
+   "code": "LI",
+   "name": "Lindau (Bodensee)"
+  },
+  {
+   "code": "LIB",
+   "name": "Elbe-Elster"
+  },
+  {
+   "code": "LIF",
+   "name": "Lichtenfels"
+  },
+  {
+   "code": "LIP",
+   "name": "Lippe"
+  },
+  {
+   "code": "LK",
+   "name": "Minden-Lübbecke"
+  },
+  {
+   "code": "LL",
+   "name": "Landsberg am Lech"
+  },
+  {
+   "code": "LM",
+   "name": "Limburg-Weilburg"
+  },
+  {
+   "code": "LN",
+   "name": "Dahme-Spreewald"
+  },
+  {
+   "code": "LOS",
+   "name": "Oder-Spree"
+  },
+  {
+   "code": "LP",
+   "name": "Soest"
+  },
+  {
+   "code": "LR",
+   "name": "Ortenaukreis"
+  },
+  {
+   "code": "LRO",
+   "name": "Rostock, Landkreis"
+  },
+  {
+   "code": "LSZ",
+   "name": "Unstrut-Hainich-Kreis"
+  },
+  {
+   "code": "LU",
+   "name": "Ludwigshafen am Rhein"
+  },
+  {
+   "code": "LUK",
+   "name": "Teltow-Fläming"
+  },
+  {
+   "code": "LUP",
+   "name": "Ludwigslust-Parchim"
+  },
+  {
+   "code": "LWL",
+   "name": "Ludwigslust-Parchim"
+  },
+  {
+   "code": "LÖ",
+   "name": "Lörrach"
+  },
+  {
+   "code": "LÖB",
+   "name": "Görlitz"
+  },
+  {
+   "code": "LÜN",
+   "name": "Unna"
+  },
+  {
+   "code": "M",
+   "name": "München"
+  },
+  {
+   "code": "MA",
+   "name": "Mannheim, Stadt"
+  },
+  {
+   "code": "MAB",
+   "name": "Erzgebirgskreis"
+  },
+  {
+   "code": "MAI",
+   "name": "Kelheim / Landshut"
+  },
+  {
+   "code": "MAK",
+   "name": "Wunsiedel i. Fichtelgebirge"
+  },
+  {
+   "code": "MAL",
+   "name": "Landshut / Straubing-Bogen"
+  },
+  {
+   "code": "MB",
+   "name": "Miesbach"
+  },
+  {
+   "code": "MC",
+   "name": "Mecklenburgische Seenplatte"
+  },
+  {
+   "code": "MD",
+   "name": "Magdeburg, Stadt"
+  },
+  {
+   "code": "ME",
+   "name": "Mettmann"
+  },
+  {
+   "code": "MED",
+   "name": "Dithmarschen"
+  },
+  {
+   "code": "MEG",
+   "name": "Schwalm-Eder-Kreis"
+  },
+  {
+   "code": "MEI",
+   "name": "Meißen"
+  },
+  {
+   "code": "MEK",
+   "name": "Erzgebirgskreis"
+  },
+  {
+   "code": "MEL",
+   "name": "Osnabrück"
+  },
+  {
+   "code": "MER",
+   "name": "Saalekreis"
+  },
+  {
+   "code": "MET",
+   "name": "Rhön-Grabfeld"
+  },
+  {
+   "code": "MG",
+   "name": "Mönchengladbach, Stadt"
+  },
+  {
+   "code": "MGH",
+   "name": "Main-Tauber-Kreis"
+  },
+  {
+   "code": "MGN",
+   "name": "Schmalkalden-Meiningen"
+  },
+  {
+   "code": "MH",
+   "name": "Mülheim an der Ruhr, Stadt"
+  },
+  {
+   "code": "MHL",
+   "name": "Unstrut-Hainich-Kreis"
+  },
+  {
+   "code": "MI",
+   "name": "Minden-Lübbecke"
+  },
+  {
+   "code": "MIL",
+   "name": "Miltenberg"
+  },
+  {
+   "code": "MK",
+   "name": "Märkischer Kreis"
+  },
+  {
+   "code": "MKK",
+   "name": "Main-Kinzig-Kreis"
+  },
+  {
+   "code": "ML",
+   "name": "Mansfeld-Südharz"
+  },
+  {
+   "code": "MM",
+   "name": "Memmingen, Stadt"
+  },
+  {
+   "code": "MN",
+   "name": "Unterallgäu"
+  },
+  {
+   "code": "MO",
+   "name": "Wesel"
+  },
+  {
+   "code": "MOD",
+   "name": "Ostallgäu"
+  },
+  {
+   "code": "MOL",
+   "name": "Märkisch-Oderland"
+  },
+  {
+   "code": "MON",
+   "name": "Aachen / Düren"
+  },
+  {
+   "code": "MOS",
+   "name": "Neckar-Odenwald-Kreis"
+  },
+  {
+   "code": "MQ",
+   "name": "Saalekreis"
+  },
+  {
+   "code": "MR",
+   "name": "Marburg-Biedenkopf"
+  },
+  {
+   "code": "MS",
+   "name": "Münster, Stadt"
+  },
+  {
+   "code": "MSE",
+   "name": "Mecklenburgische Seenplatte"
+  },
+  {
+   "code": "MSH",
+   "name": "Mansfeld-Südharz"
+  },
+  {
+   "code": "MSP",
+   "name": "Main-Spessart"
+  },
+  {
+   "code": "MST",
+   "name": "Mecklenburgische Seenplatte"
+  },
+  {
+   "code": "MTK",
+   "name": "Main-Taunus-Kreis"
+  },
+  {
+   "code": "MTL",
+   "name": "Leipzig"
+  },
+  {
+   "code": "MU",
+   "name": "Landkreis München"
+  },
+  {
+   "code": "MUC",
+   "name": "München, Stadt"
+  },
+  {
+   "code": "MW",
+   "name": "Mittelsachsen"
+  },
+  {
+   "code": "MY",
+   "name": "Mayen-Koblenz"
+  },
+  {
+   "code": "MYK",
+   "name": "Mayen-Koblenz"
+  },
+  {
+   "code": "MZ",
+   "name": "Mainz"
+  },
+  {
+   "code": "MZG",
+   "name": "Merzig-Wadern"
+  },
+  {
+   "code": "MÜ",
+   "name": "Mühldorf am Inn"
+  },
+  {
+   "code": "MÜB",
+   "name": "Bayreuth / Hof"
+  },
+  {
+   "code": "MÜL",
+   "name": "Breisgau-Hochschwarzwald"
+  },
+  {
+   "code": "MÜR",
+   "name": "Mecklenburgische Seenplatte"
+  },
+  {
+   "code": "N",
+   "name": "Nürnberg Stadt / Nürnberger Land"
+  },
+  {
+   "code": "NAB",
+   "name": "Amberg-Sulzbach / Schwandorf"
+  },
+  {
+   "code": "NAI",
+   "name": "Hof"
+  },
+  {
+   "code": "NAU",
+   "name": "Havelland"
+  },
+  {
+   "code": "NB",
+   "name": "Neubrandenburg, Stadt"
+  },
+  {
+   "code": "ND",
+   "name": "Neuburg-Schrobenhausen"
+  },
+  {
+   "code": "NDH",
+   "name": "Nordhausen"
+  },
+  {
+   "code": "NE",
+   "name": "Rhein-Kreis Neuss"
+  },
+  {
+   "code": "NEA",
+   "name": "Neustadt an der Aisch-Bad Windsheim"
+  },
+  {
+   "code": "NEB",
+   "name": "Burgenlandkreis"
+  },
+  {
+   "code": "NEC",
+   "name": "Zulassungsstelle Coburg, Zweckverband"
+  },
+  {
+   "code": "NEN",
+   "name": "Schwandorf"
+  },
+  {
+   "code": "NES",
+   "name": "Rhön-Grabfeld"
+  },
+  {
+   "code": "NEU",
+   "name": "Breisgau-Hochschwarzwald"
+  },
+  {
+   "code": "NEW",
+   "name": "Neustadt an der Waldnaab"
+  },
+  {
+   "code": "NF",
+   "name": "Nordfriesland"
+  },
+  {
+   "code": "NH",
+   "name": "Sonneberg"
+  },
+  {
+   "code": "NI",
+   "name": "Nienburg (Weser)"
+  },
+  {
+   "code": "NK",
+   "name": "Neunkirchen Saar"
+  },
+  {
+   "code": "NM",
+   "name": "Neumarkt in der Oberpfalz"
+  },
+  {
+   "code": "NMB",
+   "name": "Burgenlandkreis"
+  },
+  {
+   "code": "NMS",
+   "name": "Neumünster"
+  },
+  {
+   "code": "NOH",
+   "name": "Grafschaft Bentheim"
+  },
+  {
+   "code": "NOL",
+   "name": "Görlitz"
+  },
+  {
+   "code": "NOM",
+   "name": "Northeim"
+  },
+  {
+   "code": "NOR",
+   "name": "Aurich"
+  },
+  {
+   "code": "NP",
+   "name": "Ostprignitz-Ruppin"
+  },
+  {
+   "code": "NR",
+   "name": "Neuwied"
+  },
+  {
+   "code": "NT",
+   "name": "Esslingen"
+  },
+  {
+   "code": "NU",
+   "name": "Neu-Ulm"
+  },
+  {
+   "code": "NVP",
+   "name": "Vorpommern-Rügen"
+  },
+  {
+   "code": "NW",
+   "name": "Neustadt an der Weinstraße"
+  },
+  {
+   "code": "NWM",
+   "name": "Nordwestmecklenburg"
+  },
+  {
+   "code": "NY",
+   "name": "Görlitz"
+  },
+  {
+   "code": "NZ",
+   "name": "Mecklenburgische Seenplatte"
+  },
+  {
+   "code": "NÖ",
+   "name": "Donau-Ries"
+  },
+  {
+   "code": "OA",
+   "name": "Oberallgäu"
+  },
+  {
+   "code": "OAL",
+   "name": "Ostallgäu"
+  },
+  {
+   "code": "OB",
+   "name": "Oberhausen, Stadt"
+  },
+  {
+   "code": "OBB",
+   "name": "Miltenberg"
+  },
+  {
+   "code": "OBG",
+   "name": "Stendal"
+  },
+  {
+   "code": "OC",
+   "name": "Börde"
+  },
+  {
+   "code": "OCH",
+   "name": "Würzburg"
+  },
+  {
+   "code": "OD",
+   "name": "Stormarn"
+  },
+  {
+   "code": "OE",
+   "name": "Olpe"
+  },
+  {
+   "code": "OF",
+   "name": "Offenbach am Main"
+  },
+  {
+   "code": "OG",
+   "name": "Ortenaukreis"
+  },
+  {
+   "code": "OH",
+   "name": "Ostholstein"
+  },
+  {
+   "code": "OHA",
+   "name": "Göttingen"
+  },
+  {
+   "code": "OHV",
+   "name": "Oberhavel"
+  },
+  {
+   "code": "OHZ",
+   "name": "Osterholz"
+  },
+  {
+   "code": "OK",
+   "name": "Börde"
+  },
+  {
+   "code": "OL",
+   "name": "Oldenburg (Oldenburg)"
+  },
+  {
+   "code": "OP",
+   "name": "Leverkusen, Stadt"
+  },
+  {
+   "code": "OPR",
+   "name": "Ostprignitz-Ruppin"
+  },
+  {
+   "code": "OS",
+   "name": "Osnabrück"
+  },
+  {
+   "code": "OSL",
+   "name": "Oberspreewald-Lausitz"
+  },
+  {
+   "code": "OTW",
+   "name": "Neunkirchen"
+  },
+  {
+   "code": "OVI",
+   "name": "Schwandorf"
+  },
+  {
+   "code": "OVL",
+   "name": "Vogtlandkreis"
+  },
+  {
+   "code": "OVP",
+   "name": "Vorpommern-Greifswald"
+  },
+  {
+   "code": "OZ",
+   "name": "Nordsachsen"
+  },
+  {
+   "code": "P",
+   "name": "Potsdam, Stadt"
+  },
+  {
+   "code": "PA",
+   "name": "Passau"
+  },
+  {
+   "code": "PAF",
+   "name": "Pfaffenhofen a. d. Ilm"
+  },
+  {
+   "code": "PAN",
+   "name": "Rottal-Inn"
+  },
+  {
+   "code": "PAR",
+   "name": "Kelheim / Neumarkt i. d. Opf."
+  },
+  {
+   "code": "PB",
+   "name": "Paderborn"
+  },
+  {
+   "code": "PCH",
+   "name": "Ludwigslust-Parchim"
+  },
+  {
+   "code": "PE",
+   "name": "Peine"
+  },
+  {
+   "code": "PEG",
+   "name": "Bayreuth / Forchheim / Nürnberger Land"
+  },
+  {
+   "code": "PF",
+   "name": "Pforzheim, Stadt / Enzkreis"
+  },
+  {
+   "code": "PI",
+   "name": "Pinneberg"
+  },
+  {
+   "code": "PIR",
+   "name": "Sächsische Schweiz-Osterzgebirge"
+  },
+  {
+   "code": "PL",
+   "name": "Vogtlandkreis"
+  },
+  {
+   "code": "PLÖ",
+   "name": "Plön"
+  },
+  {
+   "code": "PM",
+   "name": "Potsdam-Mittelmark"
+  },
+  {
+   "code": "PN",
+   "name": "Saale-Orla-Kreis"
+  },
+  {
+   "code": "PR",
+   "name": "Prignitz"
+  },
+  {
+   "code": "PRÜ",
+   "name": "Eifelkreis Bitburg-Prüm"
+  },
+  {
+   "code": "PS",
+   "name": "Pirmasens, Stadt / Südwestpfalz"
+  },
+  {
+   "code": "PW",
+   "name": "Vorpommern-Greifswald"
+  },
+  {
+   "code": "PZ",
+   "name": "Uckermark"
+  },
+  {
+   "code": "QFT",
+   "name": "Saalekreis"
+  },
+  {
+   "code": "QLB",
+   "name": "Harz"
+  },
+  {
+   "code": "R",
+   "name": "Regensburg"
+  },
+  {
+   "code": "RA",
+   "name": "Rastatt"
+  },
+  {
+   "code": "RC",
+   "name": "Vogtlandkreis"
+  },
+  {
+   "code": "RD",
+   "name": "Rendsburg-Eckernförde"
+  },
+  {
+   "code": "RDG",
+   "name": "Vorpommern-Rügen"
+  },
+  {
+   "code": "RE",
+   "name": "Recklinghausen"
+  },
+  {
+   "code": "REG",
+   "name": "Regen"
+  },
+  {
+   "code": "REH",
+   "name": "Hof / Wunsiedel im Fichtelgebirge"
+  },
+  {
+   "code": "REI",
+   "name": "Berchtesgadener Land"
+  },
+  {
+   "code": "RG",
+   "name": "Meißen"
+  },
+  {
+   "code": "RH",
+   "name": "Roth"
+  },
+  {
+   "code": "RI",
+   "name": "Schaumburg"
+  },
+  {
+   "code": "RID",
+   "name": "Kelheim"
+  },
+  {
+   "code": "RIE",
+   "name": "Meißen"
+  },
+  {
+   "code": "RL",
+   "name": "Mittelsachsen"
+  },
+  {
+   "code": "RM",
+   "name": "Mecklenburgische Seenplatte"
+  },
+  {
+   "code": "RN",
+   "name": "Havelland"
+  },
+  {
+   "code": "RO",
+   "name": "Rosenheim"
+  },
+  {
+   "code": "ROD",
+   "name": "Cham / Schwandorf"
+  },
+  {
+   "code": "ROF",
+   "name": "Hersfeld-Rotenburg"
+  },
+  {
+   "code": "ROK",
+   "name": "Donnersbergkreis"
+  },
+  {
+   "code": "ROL",
+   "name": "Kelheim / Landshut"
+  },
+  {
+   "code": "ROS",
+   "name": "Rostock, Landkreis"
+  },
+  {
+   "code": "ROT",
+   "name": "Ansbach"
+  },
+  {
+   "code": "ROW",
+   "name": "Rotenburg (Wümme)"
+  },
+  {
+   "code": "RP",
+   "name": "Rhein-Pfalz-Kreis"
+  },
+  {
+   "code": "RS",
+   "name": "Remscheid, Stadt"
+  },
+  {
+   "code": "RSL",
+   "name": "Dessau-Roßlau, Stadt"
+  },
+  {
+   "code": "RT",
+   "name": "Reutlingen"
+  },
+  {
+   "code": "RU",
+   "name": "Saalfeld-Rudolstadt"
+  },
+  {
+   "code": "RV",
+   "name": "Ravensburg"
+  },
+  {
+   "code": "RW",
+   "name": "Rottweil"
+  },
+  {
+   "code": "RZ",
+   "name": "Herzogtum Lauenburg"
+  },
+  {
+   "code": "RÜD",
+   "name": "Rheingau-Taunus Kreis"
+  },
+  {
+   "code": "RÜG",
+   "name": "Vorpommern-Rügen"
+  },
+  {
+   "code": "S",
+   "name": "Stuttgart, Stadt"
+  },
+  {
+   "code": "SAB",
+   "name": "Trier-Saarburg"
+  },
+  {
+   "code": "SAD",
+   "name": "Schwandorf"
+  },
+  {
+   "code": "SAN",
+   "name": "Hof / Kronach / Kulmbach"
+  },
+  {
+   "code": "SAW",
+   "name": "Altmarkkreis Salzwedel"
+  },
+  {
+   "code": "SB",
+   "name": "Saarbrücken, Stadt und Stadtverband außer Völklingen, Stadt (VK)"
+  },
+  {
+   "code": "SBG",
+   "name": "Vorpommern-Greifswald"
+  },
+  {
+   "code": "SBK",
+   "name": "Salzlandkreis"
+  },
+  {
+   "code": "SC",
+   "name": "Schwabach, Stadt"
+  },
+  {
+   "code": "SCZ",
+   "name": "Saale-Orla-Kreis"
+  },
+  {
+   "code": "SDH",
+   "name": "Kyffhäuserkreis"
+  },
+  {
+   "code": "SDL",
+   "name": "Stendal"
+  },
+  {
+   "code": "SDT",
+   "name": "Uckermark"
+  },
+  {
+   "code": "SE",
+   "name": "Segeberg"
+  },
+  {
+   "code": "SEB",
+   "name": "Sächsische Schweiz-Osterzgebirge"
+  },
+  {
+   "code": "SEE",
+   "name": "Märkisch-Oderland"
+  },
+  {
+   "code": "SEF",
+   "name": "Neustadt a. d. Aisch-Bad Windsheim"
+  },
+  {
+   "code": "SEL",
+   "name": "Wunsiedel i. Fichtelgebirge"
+  },
+  {
+   "code": "SFB",
+   "name": "Oberspreewald-Lausitz"
+  },
+  {
+   "code": "SFT",
+   "name": "Salzlandkreis"
+  },
+  {
+   "code": "SG",
+   "name": "Solingen, Stadt"
+  },
+  {
+   "code": "SGH",
+   "name": "Mansfeld-Südharz"
+  },
+  {
+   "code": "SHA",
+   "name": "Schwäbisch Hall"
+  },
+  {
+   "code": "SHG",
+   "name": "Schaumburg"
+  },
+  {
+   "code": "SHK",
+   "name": "Saale-Holzland-Kreis"
+  },
+  {
+   "code": "SHL",
+   "name": "Suhl, Stadt"
+  },
+  {
+   "code": "SI",
+   "name": "Siegen-Wittgenstein"
+  },
+  {
+   "code": "SIG",
+   "name": "Sigmaringen"
+  },
+  {
+   "code": "SIM",
+   "name": "Rhein-Hunsrück-Kreis"
+  },
+  {
+   "code": "SK",
+   "name": "Saalekreis"
+  },
+  {
+   "code": "SL",
+   "name": "Schleswig-Flensburg"
+  },
+  {
+   "code": "SLE",
+   "name": "Düren / Euskirchen"
+  },
+  {
+   "code": "SLF",
+   "name": "Saalfeld-Rudolstadt"
+  },
+  {
+   "code": "SLG",
+   "name": "Ravensburg / Sigmaringen"
+  },
+  {
+   "code": "SLK",
+   "name": "Salzlandkreis"
+  },
+  {
+   "code": "SLN",
+   "name": "Altenburger Land"
+  },
+  {
+   "code": "SLS",
+   "name": "Saarlouis"
+  },
+  {
+   "code": "SLZ",
+   "name": "Wartburgkreis"
+  },
+  {
+   "code": "SLÜ",
+   "name": "Main-Kinzig-Kreis"
+  },
+  {
+   "code": "SM",
+   "name": "Schmalkalden-Meiningen"
+  },
+  {
+   "code": "SMÜ",
+   "name": "Augsburg"
+  },
+  {
+   "code": "SN",
+   "name": "Schwerin, Stadt"
+  },
+  {
+   "code": "SO",
+   "name": "Soest"
+  },
+  {
+   "code": "SOB",
+   "name": "Neuburg-Schrobenhausen"
+  },
+  {
+   "code": "SOG",
+   "name": "Weilheim-Schongau"
+  },
+  {
+   "code": "SOK",
+   "name": "Saale-Orla-Kreis"
+  },
+  {
+   "code": "SON",
+   "name": "Sonneberg"
+  },
+  {
+   "code": "SP",
+   "name": "Speyer, Stadt"
+  },
+  {
+   "code": "SPB",
+   "name": "Spree-Neiße"
+  },
+  {
+   "code": "SPN",
+   "name": "Spree-Neiße"
+  },
+  {
+   "code": "SR",
+   "name": "Straubing / Straubing-Bogen"
+  },
+  {
+   "code": "SRB",
+   "name": "Märkisch-Oderland"
+  },
+  {
+   "code": "SRO",
+   "name": "Saale-Holzland-Kreis"
+  },
+  {
+   "code": "ST",
+   "name": "Steinfurt"
+  },
+  {
+   "code": "STA",
+   "name": "Starnberg"
+  },
+  {
+   "code": "STB",
+   "name": "Ludwigslust-Parchim"
+  },
+  {
+   "code": "STD",
+   "name": "Stade"
+  },
+  {
+   "code": "STE",
+   "name": "Lichtenfels"
+  },
+  {
+   "code": "STL",
+   "name": "Erzgebirgskreis"
+  },
+  {
+   "code": "STO",
+   "name": "Konstanz / Sigmaringen"
+  },
+  {
+   "code": "SU",
+   "name": "Rhein-Sieg-Kreis"
+  },
+  {
+   "code": "SUL",
+   "name": "Amberg-Sulzbach"
+  },
+  {
+   "code": "SW",
+   "name": "Schweinfurt"
+  },
+  {
+   "code": "SWA",
+   "name": "Rheingau-Taunus-Kreis"
+  },
+  {
+   "code": "SY",
+   "name": "Diepholz"
+  },
+  {
+   "code": "SZ",
+   "name": "Salzgitter, Stadt"
+  },
+  {
+   "code": "SZB",
+   "name": "Erzgebirgskreis"
+  },
+  {
+   "code": "SÄK",
+   "name": "Waldshut"
+  },
+  {
+   "code": "SÖM",
+   "name": "Sömmerda"
+  },
+  {
+   "code": "SÜW",
+   "name": "Südliche Weinstraße"
+  },
+  {
+   "code": "TBB",
+   "name": "Main-Tauber-Kreis"
+  },
+  {
+   "code": "TDO",
+   "name": "Nordsachsen"
+  },
+  {
+   "code": "TE",
+   "name": "Steinfurt"
+  },
+  {
+   "code": "TET",
+   "name": "Rostock, Landkreis"
+  },
+  {
+   "code": "TF",
+   "name": "Teltow-Fläming"
+  },
+  {
+   "code": "TG",
+   "name": "Nordsachsen"
+  },
+  {
+   "code": "TIR",
+   "name": "Tirschenreuth"
+  },
+  {
+   "code": "TO",
+   "name": "Nordsachsen"
+  },
+  {
+   "code": "TP",
+   "name": "Uckermark"
+  },
+  {
+   "code": "TR",
+   "name": "Trier, Stadt und Trier-Saarburg"
+  },
+  {
+   "code": "TS",
+   "name": "Traunstein"
+  },
+  {
+   "code": "TT",
+   "name": "Bodenseekreis"
+  },
+  {
+   "code": "TUT",
+   "name": "Tuttlingen"
+  },
+  {
+   "code": "TÖL",
+   "name": "Bad Tölz-Wolfratshausen"
+  },
+  {
+   "code": "TÜ",
+   "name": "Tübingen"
+  },
+  {
+   "code": "UE",
+   "name": "Uelzen"
+  },
+  {
+   "code": "UEM",
+   "name": "Vorpommern-Greifswald"
+  },
+  {
+   "code": "UER",
+   "name": "Vorpommern-Greifswald"
+  },
+  {
+   "code": "UFF",
+   "name": "Neustadt a. d. Aisch-Bad Windsheim"
+  },
+  {
+   "code": "UH",
+   "name": "Unstrut-Hainich-Kreis"
+  },
+  {
+   "code": "UL",
+   "name": "Ulm, Stadt / Alb-Donaukreis"
+  },
+  {
+   "code": "UM",
+   "name": "Uckermark"
+  },
+  {
+   "code": "UN",
+   "name": "Unna"
+  },
+  {
+   "code": "USI",
+   "name": "Hochtaunuskreis"
+  },
+  {
+   "code": "V",
+   "name": "Vogtlandkreis"
+  },
+  {
+   "code": "VAI",
+   "name": "Ludwigsburg"
+  },
+  {
+   "code": "VB",
+   "name": "Vogelsbergkreis"
+  },
+  {
+   "code": "VEC",
+   "name": "Vechta"
+  },
+  {
+   "code": "VER",
+   "name": "Verden"
+  },
+  {
+   "code": "VG",
+   "name": "Vorpommern-Greifswald"
+  },
+  {
+   "code": "VIB",
+   "name": "Landshut / Rottal-Inn"
+  },
+  {
+   "code": "VIE",
+   "name": "Viersen"
+  },
+  {
+   "code": "VIT",
+   "name": "Regen"
+  },
+  {
+   "code": "VK",
+   "name": "Völklingen, Stadt"
+  },
+  {
+   "code": "VOH",
+   "name": "Neustadt a. d. Waldnaab"
+  },
+  {
+   "code": "VR",
+   "name": "Vorpommern-Rügen"
+  },
+  {
+   "code": "VS",
+   "name": "Schwarzwald-Baar-Kreis"
+  },
+  {
+   "code": "W",
+   "name": "Wuppertal, Stadt"
+  },
+  {
+   "code": "WA",
+   "name": "Waldeck-Frankenberg"
+  },
+  {
+   "code": "WAF",
+   "name": "Warendorf"
+  },
+  {
+   "code": "WAK",
+   "name": "Wartburgkreis"
+  },
+  {
+   "code": "WAN",
+   "name": "Herne, Stadt"
+  },
+  {
+   "code": "WAR",
+   "name": "Höxter"
+  },
+  {
+   "code": "WAT",
+   "name": "Bochum, Stadt"
+  },
+  {
+   "code": "WB",
+   "name": "Wittenberg"
+  },
+  {
+   "code": "WBG",
+   "name": "Wolfsburg, Stadt"
+  },
+  {
+   "code": "WBS",
+   "name": "Eichsfeld"
+  },
+  {
+   "code": "WDA",
+   "name": "Zwickau"
+  },
+  {
+   "code": "WE",
+   "name": "Weimar, Stadt"
+  },
+  {
+   "code": "WEL",
+   "name": "Limburg-Weilburg"
+  },
+  {
+   "code": "WEN",
+   "name": "Weiden in der Oberpfalz, Stadt"
+  },
+  {
+   "code": "WER",
+   "name": "Augsburg / Dillingen a. d. Donau"
+  },
+  {
+   "code": "WES",
+   "name": "Wesel"
+  },
+  {
+   "code": "WF",
+   "name": "Wolfenbüttel"
+  },
+  {
+   "code": "WG",
+   "name": "Ravensburg"
+  },
+  {
+   "code": "WHV",
+   "name": "Wilhelmshaven, Stadt"
+  },
+  {
+   "code": "WI",
+   "name": "Wiesbaden, Stadt"
+  },
+  {
+   "code": "WIL",
+   "name": "Bernkastel-Wittlich"
+  },
+  {
+   "code": "WIS",
+   "name": "Nordwestmecklenburg"
+  },
+  {
+   "code": "WIT",
+   "name": "Ennepe-Ruhr-Kreis"
+  },
+  {
+   "code": "WIZ",
+   "name": "Werra-Meißner-Kreis"
+  },
+  {
+   "code": "WK",
+   "name": "Ostprignitz-Ruppin"
+  },
+  {
+   "code": "WL",
+   "name": "Harburg"
+  },
+  {
+   "code": "WLG",
+   "name": "Vorpommern-Greifswald"
+  },
+  {
+   "code": "WM",
+   "name": "Weilheim-Schongau"
+  },
+  {
+   "code": "WMS",
+   "name": "Börde"
+  },
+  {
+   "code": "WN",
+   "name": "Rems-Murr-Kreis"
+  },
+  {
+   "code": "WND",
+   "name": "St. Wendel"
+  },
+  {
+   "code": "WO",
+   "name": "Worms, Stadt"
+  },
+  {
+   "code": "WOB",
+   "name": "Wolfsburg, Stadt"
+  },
+  {
+   "code": "WOH",
+   "name": "Kassel"
+  },
+  {
+   "code": "WOL",
+   "name": "Freudenstadt / Ortenaukreis"
+  },
+  {
+   "code": "WOR",
+   "name": "Bad Tölz-Wolfratshausen / München / Starnberg"
+  },
+  {
+   "code": "WOS",
+   "name": "Freyung-Grafenau"
+  },
+  {
+   "code": "WR",
+   "name": "Harz"
+  },
+  {
+   "code": "WRN",
+   "name": "Mecklenburgische Seenplatte"
+  },
+  {
+   "code": "WS",
+   "name": "Mühldorf am Inn / Rosenheim"
+  },
+  {
+   "code": "WSF",
+   "name": "Burgenlandkreis"
+  },
+  {
+   "code": "WST",
+   "name": "Ammerland"
+  },
+  {
+   "code": "WSW",
+   "name": "Görlitz"
+  },
+  {
+   "code": "WT",
+   "name": "Waldshut"
+  },
+  {
+   "code": "WTL",
+   "name": "Osnabrück"
+  },
+  {
+   "code": "WTM",
+   "name": "Wittmund"
+  },
+  {
+   "code": "WUG",
+   "name": "Weißenburg-Gunzenhausen"
+  },
+  {
+   "code": "WUN",
+   "name": "Wunsiedel im Fichtelgebirge"
+  },
+  {
+   "code": "WUR",
+   "name": "Leipzig"
+  },
+  {
+   "code": "WW",
+   "name": "Westerwald"
+  },
+  {
+   "code": "WZ",
+   "name": "Lahn-Dill-Kreis"
+  },
+  {
+   "code": "WZL",
+   "name": "Börde"
+  },
+  {
+   "code": "WÜ",
+   "name": "Würzburg"
+  },
+  {
+   "code": "WÜM",
+   "name": "Cham"
+  },
+  {
+   "code": "Z",
+   "name": "Zwickau"
+  },
+  {
+   "code": "ZE",
+   "name": "Anhalt-Bitterfeld"
+  },
+  {
+   "code": "ZEL",
+   "name": "Cochem-Zell"
+  },
+  {
+   "code": "ZI",
+   "name": "Görlitz"
+  },
+  {
+   "code": "ZIG",
+   "name": "Schwalm-Eder-Kreis"
+  },
+  {
+   "code": "ZP",
+   "name": "Erzgebirgskreis"
+  },
+  {
+   "code": "ZR",
+   "name": "Greiz"
+  },
+  {
+   "code": "ZS",
+   "name": "Teltow-Fläming"
+  },
+  {
+   "code": "ZW",
+   "name": "Südwestpfalz / Zweibrücken, Stadt"
+  },
+  {
+   "code": "ZZ",
+   "name": "Burgenlandkreis"
+  },
+  {
+   "code": "ÖHR",
+   "name": "Hohenlohekreis"
+  },
+  {
+   "code": "ÜB",
+   "name": "Ravensburg / Bodenseekreis / Sigmaringen"
+  }
+ ]
+}
