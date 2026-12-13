@@ -4613,112 +4613,134 @@
   {
    "code": "BD",
    "name": "Bundesorgane (Bundestag, Bundesrat, Bundesregierung, Ministerien, Zoll u. a.)",
-   "special": true
+   "special": true,
+   "state": "Landesweit"
   },
   {
    "code": "BG",
    "name": "Bundespolizei, alte Zeichen (nicht mehr zugeteilt, noch gültig)",
-   "special": true
+   "special": true,
+   "state": "Landesweit"
   },
   {
    "code": "BP",
    "name": "Bundespolizei",
-   "special": true
+   "special": true,
+   "state": "Landesweit"
   },
   {
    "code": "BW",
    "name": "Wasserstraßen- und Schifffahrtsverwaltung des Bundes",
-   "special": true
+   "special": true,
+   "state": "Landesweit"
   },
   {
    "code": "THW",
    "name": "Technisches Hilfswerk",
-   "special": true
+   "special": true,
+   "state": "Landesweit"
   },
   {
    "code": "Y",
    "name": "Bundeswehr",
-   "special": true
+   "special": true,
+   "state": "Landesweit"
   },
   {
    "code": "X",
    "name": "NATO-Hauptquartiere in Deutschland",
-   "special": true
+   "special": true,
+   "state": "Landesweit"
   },
   {
    "code": "BBL",
    "name": "Brandenburg: Landesregierung, Landtag und Polizei",
-   "special": true
+   "special": true,
+   "state": "Brandenburg"
   },
   {
    "code": "BWL",
    "name": "Baden-Württemberg: Landesregierung, Landtag und Polizei",
-   "special": true
+   "special": true,
+   "state": "Baden-Württemberg"
   },
   {
    "code": "BYL",
    "name": "Bayern: Landesregierung und Landtag",
-   "special": true
+   "special": true,
+   "state": "Bayern"
   },
   {
    "code": "HEL",
    "name": "Hessen: Landesregierung und Landtag",
-   "special": true
+   "special": true,
+   "state": "Hessen"
   },
   {
    "code": "LSA",
    "name": "Sachsen-Anhalt: Landesregierung, Landtag und Polizei",
-   "special": true
+   "special": true,
+   "state": "Sachsen-Anhalt"
   },
   {
    "code": "LSN",
    "name": "Sachsen: Landesregierung und Landtag",
-   "special": true
+   "special": true,
+   "state": "Sachsen"
   },
   {
    "code": "MVL",
    "name": "Mecklenburg-Vorpommern: Landesregierung und Landtag",
-   "special": true
+   "special": true,
+   "state": "Mecklenburg-Vorpommern"
   },
   {
    "code": "NL",
    "name": "Niedersachsen: Landesregierung und Landtag",
-   "special": true
+   "special": true,
+   "state": "Niedersachsen"
   },
   {
    "code": "NRW",
    "name": "Nordrhein-Westfalen: Landesregierung, Landtag und Polizei",
-   "special": true
+   "special": true,
+   "state": "Nordrhein-Westfalen"
   },
   {
    "code": "RPL",
    "name": "Rheinland-Pfalz: Landesregierung, Landtag und Polizei",
-   "special": true
+   "special": true,
+   "state": "Rheinland-Pfalz"
   },
   {
    "code": "SAL",
    "name": "Saarland: Landesregierung, Landtag und Polizei",
-   "special": true
+   "special": true,
+   "state": "Saarland"
   },
   {
    "code": "SH",
    "name": "Schleswig-Holstein: Landesregierung, Landtag und Polizei",
-   "special": true
+   "special": true,
+   "state": "Schleswig-Holstein"
   },
   {
    "code": "THL",
    "name": "Thüringen: Landesregierung und Landtag",
-   "special": true
+   "special": true,
+   "state": "Thüringen"
   },
   {
    "code": "0",
    "name": "Diplomatisches Corps und internationale Organisationen",
-   "special": true
+   "special": true,
+   "state": "Landesweit"
   },
   {
    "code": "1-1",
    "name": "Präsident des Deutschen Bundestages",
-   "special": true
+   "special": true,
+   "state": "Landesweit"
   }
  ]
 }

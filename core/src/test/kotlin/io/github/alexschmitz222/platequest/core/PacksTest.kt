@@ -20,7 +20,7 @@ class PacksTest {
     }
 
     @Test fun `austria and france name a state or region for every code`() {
-        for (name in listOf("at", "fr")) assertTrue(packs.getValue(name).regions.filter { !it.special }.all { !it.state.isNullOrBlank() }, name)
+        for (name in listOf("at", "fr")) assertTrue(packs.getValue(name).regions.all { !it.state.isNullOrBlank() }, name)
     }
 
     @Test fun `austria`() {

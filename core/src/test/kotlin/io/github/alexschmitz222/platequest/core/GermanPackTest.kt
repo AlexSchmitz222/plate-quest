@@ -48,7 +48,7 @@ class GermanPackTest {
         assertEquals("GÜ", ((parser.parse("gü ab 1")) as ParseResult.Match).region.code)
     }
 
-    @Test fun `every code has a state`() = assertTrue(pack.regions.filter { !it.special }.all { !it.state.isNullOrBlank() })
+    @Test fun `every code has a state`() = assertTrue(pack.regions.all { !it.state.isNullOrBlank() })
 
     @Test fun `state and origin of well known codes`() {
         val byCode = pack.regions.associateBy { it.code }
@@ -70,6 +70,8 @@ class GermanPackTest {
         val special = pack.regions.filter { it.special }
         assertEquals(22, special.size)
         for (code in listOf("Y", "THW", "BP", "X", "0", "1-1", "NRW")) assertTrue(special.any { it.code == code }, code)
+        assertEquals("Landesweit", special.single { it.code == "Y" }.state)
+        assertEquals("Brandenburg", special.single { it.code == "BBL" }.state)
         // B, HB, HH and BN are regular places, not special entries
         assertTrue(special.none { it.code in setOf("B", "HB", "HH", "BN") })
         assertEquals(ParseResult.Match(special.single { it.code == "Y" }), PlateParser(pack.regions).parse("Bundeswehr"))

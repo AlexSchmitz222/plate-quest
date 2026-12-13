@@ -500,82 +500,98 @@
   {
    "code": "A",
    "name": "Bundesorgane (Bundespräsident, Nationalrat, Bundesregierung u. a.)",
-   "special": true
+   "special": true,
+   "state": "Landesweit"
   },
   {
    "code": "N",
    "name": "Niederösterreich: Landesorgane",
-   "special": true
+   "special": true,
+   "state": "Niederösterreich"
   },
   {
    "code": "O",
    "name": "Oberösterreich: Landesorgane",
-   "special": true
+   "special": true,
+   "state": "Oberösterreich"
   },
   {
    "code": "ST",
    "name": "Steiermark: Landesorgane",
-   "special": true
+   "special": true,
+   "state": "Steiermark"
   },
   {
    "code": "V",
    "name": "Vorarlberg: Landesorgane",
-   "special": true
+   "special": true,
+   "state": "Vorarlberg"
   },
   {
    "code": "BD",
    "name": "Bundesbusdienst",
-   "special": true
+   "special": true,
+   "state": "Landesweit"
   },
   {
    "code": "BH",
    "name": "Bundesheer",
-   "special": true
+   "special": true,
+   "state": "Landesweit"
   },
   {
    "code": "BP",
    "name": "Bundespolizei",
-   "special": true
+   "special": true,
+   "state": "Landesweit"
   },
   {
    "code": "FV",
    "name": "Finanzverwaltung",
-   "special": true
+   "special": true,
+   "state": "Landesweit"
   },
   {
    "code": "FW",
    "name": "Feuerwehr",
-   "special": true
+   "special": true,
+   "state": "Landesweit"
   },
   {
    "code": "JW",
    "name": "Justizwache",
-   "special": true
+   "special": true,
+   "state": "Landesweit"
   },
   {
    "code": "PT",
    "name": "Post",
-   "special": true
+   "special": true,
+   "state": "Landesweit"
   },
   {
    "code": "CD",
    "name": "Diplomatisches Korps und internationale Organisationen",
-   "special": true
+   "special": true,
+   "state": "Landesweit"
   },
   {
    "code": "CC",
    "name": "Konsularkorps (Berufskonsuln)",
-   "special": true
+   "special": true,
+   "state": "Landesweit"
   },
   {
    "code": "WD",
    "name": "Diplomaten in Wien",
-   "special": true
+   "special": true,
+   "state": "Wien"
   },
   {
    "code": "WK",
    "name": "Konsularkorps in Wien",
-   "special": true
+   "special": true,
+   "state": "Wien"
   }
  ]
 }

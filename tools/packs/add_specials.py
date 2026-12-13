@@ -100,6 +100,13 @@ def page_codes(url: str, loose: set[str]) -> set[str]:
     return cells | {c.split(" ")[0] for c in cells} | words
 
 
+def state_of(code: str, name: str) -> str:
+    """The "district" of a special plate: its state if it belongs to one, otherwise nationwide."""
+    if ":" in name:  # "Brandenburg: Landesregierung, ..."
+        return name.split(":")[0]
+    return "Wien" if code in ("WD", "WK") else "Landesweit"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="skip the check against the source pages")
@@ -118,7 +125,8 @@ def main() -> int:
         if not args.offline:
             seen = page_codes(spec["url"], LOOSE[country])
             problems += [f"{country}: {c} not found on {spec['url']}" for c in codes if c not in seen]
-        pack["regions"] = regions + [{"code": c, "name": n, "special": True} for c, n in spec["regions"]]
+        pack["regions"] = regions + [{"code": c, "name": n, "special": True, "state": state_of(c, n)}
+                                     for c, n in spec["regions"]]
         source = re.sub(r" \| Special plates:.*$", "", pack["source"])
         pack["source"] = f"{source} | {spec['note']}"
         path.write_text(json.dumps(pack, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
