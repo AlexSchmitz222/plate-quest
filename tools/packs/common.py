@@ -123,6 +123,8 @@ def set_source(pack: dict, id: str, name: str, license: str, covers: str, url: s
     """
     entry = {k: v for k, v in dict(id=id, name=name, license=license, covers=covers, url=url, version=version).items() if v}
     sources = pack.setdefault("sources", [])
+    if "defaultSources" not in pack and sources:
+        pack["defaultSources"] = [sources[0]["id"]]  # stored implicitly: the first source is the default
     for i, old in enumerate(sources):
         if old["id"] == id:
             sources[i] = entry
