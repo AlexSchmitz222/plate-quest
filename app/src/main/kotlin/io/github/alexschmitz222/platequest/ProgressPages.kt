@@ -338,6 +338,9 @@ fun RanksPage(vm: AtlasViewModel, onBack: () -> Unit) {
     val motion = rememberMotion()
     // Now and then the car is a police car and the lorry an ambulance.
     val surprise = remember { kotlin.random.Random.nextInt(4) == 0 }
+    // The sound of the current rank's vehicle once when the page opens, and again whenever it is tapped.
+    val context = androidx.compose.ui.platform.LocalContext.current
+    androidx.compose.runtime.LaunchedEffect(Unit) { if (vm.vehicleSound) playVehicleSound(context, rankVehicle(current, surprise)) }
     val infinite = androidx.compose.animation.core.rememberInfiniteTransition(label = "road")
     val drive = infinite.animateFloat(0f, 1f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(900, easing = androidx.compose.animation.core.LinearEasing)), label = "road")
     val blink = infinite.animateFloat(0f, 10f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(10000, easing = androidx.compose.animation.core.LinearEasing)), label = "blink")
@@ -367,7 +370,13 @@ fun RanksPage(vm: AtlasViewModel, onBack: () -> Unit) {
                         if (here) RoadPiece(0.dp, if (arrived) 43.dp else hereH, lead, total, shift, done, roadColour, fadeEnd = !arrived, moving = !arrived, finish = arrived)
                         if (i == current + 1) RoadPiece(0.dp, tail, lead + hereH, total, shift, done, roadColour)
                         if (here) {
-                            VehicleIcon(rankVehicle(i, surprise), if (motion && !arrived) blink.value else 0f, Modifier.align(Alignment.TopCenter).offset(y = 28.dp).size(44.dp, 78.dp))
+                            VehicleIcon(
+                                rankVehicle(i, surprise), if (motion && !arrived) blink.value else 0f,
+                                Modifier.align(Alignment.TopCenter).offset(y = 28.dp).size(44.dp, 78.dp)
+                                    .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = stringResource(R.string.vehicle_sound)) {
+                                        if (vm.vehicleSound) playVehicleSound(context, rankVehicle(i, surprise))
+                                    },
+                            )
                         } else {
                             // One line through the dot: up to the stop before, down to the next one (the road replaces it next to the current rank).
                             if (i > 0 && i - 1 != current) Box(Modifier.align(Alignment.TopCenter).width(4.dp).height(18.dp).background(if (i <= current) done else open))

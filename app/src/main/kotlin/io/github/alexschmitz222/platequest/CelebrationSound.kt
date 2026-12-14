@@ -35,7 +35,7 @@ object CelebrationSound {
                 out[index] += tone * envelope * 0.3f
             }
         }
-        ShortArray(out.size) { (out[it].coerceIn(-1f, 1f) * Short.MAX_VALUE * 0.8f).toInt().toShort() }
+        ShortArray(out.size) { (out[it].coerceIn(-1f, 1f) * Short.MAX_VALUE * 0.6f).toInt().toShort() }
     }
 
     /** Plays the sound once, unless the phone is silent or on vibrate. */
@@ -49,7 +49,8 @@ object CelebrationSound {
             val track = AudioTrack.Builder()
                 .setAudioAttributes(
                     AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                        // The media stream, so that the volume keys of the phone change it (the notification stream was not what they control).
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
                         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build(),
                 )
                 .setAudioFormat(AudioFormat.Builder().setSampleRate(rate).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
@@ -63,6 +64,9 @@ object CelebrationSound {
                 override fun onPeriodicNotification(t: AudioTrack) = Unit
             })
             track.play()
+            // Release when done; the marker alone is not reliable, so a timer does the same.
+            val release = Runnable { runCatching { track.release() } }
+            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(release, data.size * 1000L / rate + 500)
         }
     }
 }

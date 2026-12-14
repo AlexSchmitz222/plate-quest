@@ -5,6 +5,17 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-15
+
+### Hinzugefügt
+
+- Auf der Rangseite spielt der Ton deines Fahrzeugs einmal beim Öffnen der Seite und bei jedem Tipp aufs Fahrzeug (mit dem Schalter „Überraschungstöne“).
+
+### Behoben
+
+- Die Fahrzeugtöne und der Konfetti-Ton folgen der Medienlautstärke des Handys (vorher liefen sie über einen Kanal, den die Lautstärketasten nicht steuern, und waren viel zu laut) und sind insgesamt leiser.
+- Mehrere Fahrzeuge können gleichzeitig Ton machen; vorher fehlte der Ton ab dem zweiten Fahrzeug. Die Sirenen gleiten jetzt weich (der Krankenwagen wechselt zwei Töne, die Polizei jault auf und ab).
+
 ## [0.7.0] - 2026-12-14
 
 ### Hinzugefügt

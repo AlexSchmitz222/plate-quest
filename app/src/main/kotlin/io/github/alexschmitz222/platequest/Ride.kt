@@ -216,6 +216,9 @@ private fun DrawScope.drawVehicle(v: Vehicle, t: Float) {
     }
 }
 
+/** Plays the sound of [vehicle] (also used by the Ranks page). */
+fun playVehicleSound(context: Context, vehicle: Vehicle) = VehicleSound.play(context, vehicle.ordinal)
+
 /** Engine and siren sounds, synthesised (no sound files): a pass-by whose pitch drops as the vehicle goes past. */
 private object VehicleSound {
     private const val RATE = 16000
@@ -232,6 +235,7 @@ private object VehicleSound {
         val noise = Random(v.ordinal + 1)
         var phase = 0.0
         var lowpass = 0f
+        var sirenFreq = 0f
         for (i in 0 until n) {
             val t = i.toFloat() / RATE
             val u = t / RIDE_SECONDS
@@ -256,11 +260,14 @@ private object VehicleSound {
                     s * 0.6f + horn * 0.35f * (square(2 * PI * 220f * t) + square(2 * PI * 277f * t)) * 0.5f
                 }
                 Vehicle.POLICE, Vehicle.AMBULANCE -> {
-                    val (lo, hi, period) = if (v == Vehicle.POLICE) Triple(620f, 820f, 0.55f) else Triple(435f, 580f, 0.8f)
-                    val freq = (if ((t % (period * 2)) < period) lo else hi) * doppler
-                    phase += 2 * PI * freq / RATE
-                    // A rounded square wave sounds like a siren, not a computer.
-                    (sin(phase).toFloat() + sin(phase * 3).toFloat() / 3f + sin(phase * 5).toFloat() / 5f) * 0.55f
+                    // The ambulance alternates two notes (about 435 and 580 Hz, the "Martinshorn"), the police car
+                    // wails up and down; the pitch always glides, so there are no clicks.
+                    val target = if (v == Vehicle.AMBULANCE) { if ((t % 1.6f) < 0.8f) 435f else 580f }
+                    else 620f + 280f * (0.5f - 0.5f * kotlin.math.cos(2 * PI * t / 1.2).toFloat())
+                    sirenFreq += (if (sirenFreq == 0f) 1f else 0.0015f) * (target - sirenFreq)
+                    phase += 2 * PI * sirenFreq * doppler / RATE
+                    // A little overtone makes it a horn, not a pure beep.
+                    (sin(phase).toFloat() + 0.28f * sin(phase * 2).toFloat() + 0.12f * sin(phase * 3).toFloat()) * 0.7f
                 }
                 Vehicle.PEDESTRIAN -> {
                     // Footsteps: soft thuds, three per second.
@@ -293,7 +300,8 @@ private object VehicleSound {
             }
             out[i] = sample * loud
         }
-        return ShortArray(n) { (out[it].coerceIn(-1f, 1f) * Short.MAX_VALUE * 0.7f).toInt().toShort() }
+        // Moderate (several vehicles can sound at once; the phone's volume keys do the rest) and softly limited, so that nothing clips.
+        return ShortArray(n) { (kotlin.math.tanh(out[it] * 1.2f) * Short.MAX_VALUE * 0.35f).toInt().toShort() }
     }
 
     private fun square(x: Double): Float = if (sin(x) >= 0) 1f else -1f

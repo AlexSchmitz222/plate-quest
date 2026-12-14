@@ -6,6 +6,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-15
+
+### Added
+
+- On the Ranks page the sound of your vehicle plays once when the page opens and again when you tap the vehicle (with the switch “Surprise sounds”).
+
+### Fixed
+
+- The vehicle sounds and the confetti sound follow the media volume of the phone (before they used a stream the volume keys did not control and were far too loud) and are quieter overall.
+- Several vehicles can sound at the same time; the sound of a second vehicle was missing before. The sirens glide smoothly now (the ambulance alternates two notes, the police car wails).
+
 ## [0.7.0] - 2026-12-14
 
 ### Added
