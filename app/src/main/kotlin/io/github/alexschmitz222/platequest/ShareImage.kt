@@ -199,11 +199,27 @@ object ShareImage {
         if (filled > 0f) canvas.drawRoundRect(RectF(MARGIN, top, MARGIN + track.width() * filled, top + height), r, r, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = TEAL })
     }
 
+    /** A scalloped disc, like the plaques in the sticker book. */
+    private fun drawPlaque(canvas: Canvas, cx: Float, cy: Float, r: Float) {
+        val teeth = 28
+        val path = android.graphics.Path()
+        for (i in 0..teeth * 2) {
+            val angle = Math.PI * i / teeth
+            val radius = if (i % 2 == 0) r else r * 0.88f
+            val x = cx + (radius * Math.cos(angle)).toFloat(); val y = cy + (radius * Math.sin(angle)).toFloat()
+            if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+        }
+        path.close()
+        canvas.drawPath(path, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = TEAL })
+        canvas.drawCircle(cx, cy, r * 0.68f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.WHITE; style = Paint.Style.STROKE; strokeWidth = r * 0.12f })
+        canvas.drawCircle(cx, cy, r * 0.2f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.WHITE })
+    }
+
     private fun drawGoals(canvas: Canvas, goals: List<String>, top: Float): Float {
         var y = top
         val text = paint(INK, 46f)
         for (g in goals) {
-            canvas.drawCircle(MARGIN + 18f, y - 16f, 18f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = TEAL })
+            drawPlaque(canvas, MARGIN + 24f, y - 16f, 24f)
             canvas.drawText(fit(g, text, WIDTH - 2 * MARGIN - 70f), MARGIN + 70f, y, text)
             y += 70f
         }

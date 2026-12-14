@@ -36,6 +36,12 @@ class AtlasTest {
         assertEquals(Progress(1, 1), Atlas().markCountry(nl, 1).progress(nl))
     }
 
+    @Test fun `restore puts a removed sighting back unchanged`() {
+        val note = Atlas().mark(de, m, 1).mark(de, m, 5).setNote("DE", "M", "A9")
+        val gone = note.unmark("DE", "M")
+        assertEquals(note.sighting("DE", "M"), gone.restore(note.sighting("DE", "M")!!).sighting("DE", "M"))
+    }
+
     @Test fun `unmark removes the sighting`() {
         val c = Atlas().mark(de, m, 1).unmark("DE", "M")
         assertFalse(c.isFound("DE", "M"))

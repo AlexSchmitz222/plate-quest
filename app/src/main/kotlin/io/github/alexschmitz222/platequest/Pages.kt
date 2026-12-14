@@ -3,6 +3,7 @@
 
 package io.github.alexschmitz222.platequest
 
+import androidx.compose.animation.AnimatedContent
 import android.app.Activity
 import android.Manifest
 import android.os.Build
@@ -62,7 +63,7 @@ import androidx.compose.ui.unit.dp
 
 /** Page frame with a back arrow. */
 @Composable
-private fun Page(
+internal fun Page(
     @StringRes title: Int,
     onBack: () -> Unit,
     snackbar: SnackbarHostState? = null,
@@ -117,6 +118,7 @@ private enum class SettingsGroup(@StringRes val title: Int, @DrawableRes val ico
     LOOK(R.string.settings_look, R.drawable.ic_palette),
     COLLECTING(R.string.settings_collecting, R.drawable.ic_flag_outline),
     ONLINE(R.string.settings_online, R.drawable.ic_map_marker_outline),
+    EFFECTS(R.string.settings_effects, R.drawable.ic_bell_outline),
     CAR(R.string.settings_car, R.drawable.ic_microphone),
     ABOUT(R.string.settings_about, R.drawable.ic_information_outline),
 }
@@ -128,8 +130,10 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
     BackHandler(group != null) { group = null }
     val current = group
     Page(current?.title ?: R.string.settings, { if (current == null) onBack() else group = null }) { padding ->
+        val motion = rememberMotion()
+        AnimatedContent(current, transitionSpec = slideTransition(motion) { g: SettingsGroup? -> g?.ordinal?.plus(1) ?: 0 }, label = "settings") { shown ->
         LazyColumn(Modifier.padding(padding)) {
-            when (current) {
+            when (shown) {
                 null -> {
                     SettingsGroup.entries.forEach { g -> item { LinkRow(g.icon, g.title) { group = g } } }
                     item { SectionTitle(R.string.feedback_section) }
@@ -171,14 +175,16 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
                 SettingsGroup.LOOK -> {
                     item { ThemeChoice(vm, Modifier.padding(horizontal = 16.dp)) }
                     item { DynamicColorsToggle(vm) }
+                    item { RankIconToggle(vm) }
                     item { SectionTitle(R.string.language_label) }
                     item { LanguageChoice(vm, Modifier.padding(horizontal = 16.dp)) }
                 }
                 SettingsGroup.COLLECTING -> {
                     item { SectionTitle(R.string.start_country) }
-                    item { CountryNamesToggle(vm) }
                     item { CountryChoice(vm, Modifier.padding(horizontal = 16.dp)) }
-                    item { CelebrationSoundToggle(vm) }
+                    item { CountryNamesToggle(vm) }
+                    item { TripModeToggle(vm) }
+                    item { ChillModeToggle(vm) }
                 }
                 SettingsGroup.ONLINE -> {
                     item { LocationToggle(vm) }
@@ -186,9 +192,13 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
                     item { UpdateCheckToggle(vm) }
                     item { UpdateNow(vm) }
                 }
+                SettingsGroup.EFFECTS -> {
+                    item { CelebrationSoundToggle(vm) }
+                    item { VehicleSoundToggle(vm) }
+                }
                 SettingsGroup.CAR -> {
                     item { CarVoiceToggle(vm) }
-                    if (vm.carVoice) item { ShowCarMessageButton(vm, Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) }
+                    item { ShowCarMessageButton(vm, Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) }
                 }
                 SettingsGroup.ABOUT -> {
             item { LinkRow(R.drawable.ic_backup_restore, R.string.import_export, onBackup) }
@@ -205,14 +215,28 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
             item {
                 val context = LocalContext.current
                 val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
-                ListItem(
-                    headlineContent = { Text(stringResource(R.string.app_name)) },
-                    supportingContent = { Text(stringResource(R.string.version, version)) },
-                    leadingContent = { SymbolIcon(R.drawable.ic_information_outline, null) },
-                )
+                var taps by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
+                val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+                Column {
+                    ListItem(
+                        headlineContent = { Text(stringResource(R.string.app_name)) },
+                        supportingContent = { Text(stringResource(R.string.version, version)) },
+                        leadingContent = { SymbolIcon(R.drawable.ic_information_outline, null) },
+                        // A hidden surprise; it is not announced as a button.
+                        modifier = Modifier.clickable(role = null) {
+                            taps++
+                            if (taps >= 5) {
+                                taps = 0; vm.startRide()
+                                haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                                vm.earn(io.github.alexschmitz222.platequest.core.Badge.RALLY)
+                            }
+                        },
+                    )
+                }
             }
                 }
             }
+        }
         }
     }
 }
@@ -460,12 +484,56 @@ internal fun CelebrationSoundToggle(vm: AtlasViewModel) {
     )
 }
 
+@Composable
+internal fun VehicleSoundToggle(vm: AtlasViewModel) {
+    ListItem(
+        headlineContent = { Text(stringResource(R.string.vehicle_sound)) },
+        supportingContent = { Text(stringResource(R.string.vehicle_sound_hint)) },
+        leadingContent = { SymbolIcon(R.drawable.ic_bell_outline, null) },
+        trailingContent = { Switch(vm.vehicleSound, null) },
+        modifier = Modifier.toggleable(vm.vehicleSound, role = Role.Switch, onValueChange = { vm.chooseVehicleSound(it) }),
+    )
+}
+
+@Composable
+internal fun ChillModeToggle(vm: AtlasViewModel, compact: Boolean = false) {
+    ListItem(
+        headlineContent = { Text(stringResource(R.string.chill_mode)) },
+        supportingContent = if (compact) null else { { Text(stringResource(R.string.chill_mode_hint)) } },
+        leadingContent = { SymbolIcon(R.drawable.ic_history, null) },
+        trailingContent = { Switch(vm.chillMode, null) },
+        modifier = Modifier.toggleable(vm.chillMode, role = Role.Switch, onValueChange = { vm.chooseChillMode(it) }),
+    )
+}
+
+@Composable
+internal fun RankIconToggle(vm: AtlasViewModel, compact: Boolean = false) {
+    ListItem(
+        headlineContent = { Text(stringResource(R.string.rank_icon)) },
+        supportingContent = if (compact) null else { { Text(stringResource(R.string.rank_icon_hint)) } },
+        leadingContent = { SymbolIcon(R.drawable.ic_medal_outline, null) },
+        trailingContent = { Switch(vm.rankIcon, null) },
+        modifier = Modifier.toggleable(vm.rankIcon, role = Role.Switch, onValueChange = { vm.chooseRankIcon(it) }),
+    )
+}
+
+@Composable
+internal fun TripModeToggle(vm: AtlasViewModel, compact: Boolean = false) {
+    ListItem(
+        headlineContent = { Text(stringResource(R.string.trip_mode)) },
+        supportingContent = if (compact) null else { { Text(stringResource(R.string.trip_mode_hint)) } },
+        leadingContent = { SymbolIcon(R.drawable.ic_flag_outline, null) },
+        trailingContent = { Switch(vm.tripMode, null) },
+        modifier = Modifier.toggleable(vm.tripMode, role = Role.Switch, onValueChange = { vm.chooseTripMode(it) }),
+    )
+}
+
 /** "Check for updates now": asks GitHub at once and says what it found; an update is only linked, never installed. */
 @Composable
 internal fun UpdateNow(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
     val status = vm.updateStatus
-    androidx.compose.foundation.layout.Column(modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    androidx.compose.foundation.layout.Column(modifier.softSize().padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         FilledTonalButton({ vm.checkUpdateNow() }, Modifier.fillMaxWidth().heightIn(min = 56.dp), enabled = status != AtlasViewModel.UpdateStatus.Checking) {
             SymbolIcon(R.drawable.ic_update, null, size = 20.dp)
             Spacer(Modifier.width(8.dp))
@@ -479,7 +547,7 @@ internal fun UpdateNow(vm: AtlasViewModel, modifier: Modifier = Modifier) {
             is AtlasViewModel.UpdateStatus.Newer -> stringResource(R.string.update_available, status.version.removePrefix("v"))
         }
         if (message != null) Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyMedium)
-        if (status is AtlasViewModel.UpdateStatus.Newer) {
+        Reveal(status is AtlasViewModel.UpdateStatus.Newer) {
             androidx.compose.material3.OutlinedButton({ uriHandler.openUri(UpdateCheck.RELEASES_PAGE) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text(stringResource(R.string.update_open))
             }
@@ -501,11 +569,12 @@ internal fun UpdateCheckToggle(vm: AtlasViewModel, compact: Boolean = false) {
 /** A big button that puts the Android Auto voice message on screen right now; only there while the feature is on. */
 @Composable
 internal fun ShowCarMessageButton(vm: AtlasViewModel, modifier: Modifier = Modifier) {
-    if (!vm.carVoice) return
-    androidx.compose.material3.FilledTonalButton({ vm.showCarMessage() }, modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-        SymbolIcon(R.drawable.ic_microphone, null, size = 20.dp)
-        Spacer(Modifier.width(8.dp))
-        Text(stringResource(R.string.car_show_now))
+    Reveal(vm.carVoice, modifier) {
+        androidx.compose.material3.FilledTonalButton({ vm.showCarMessage() }, Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+            SymbolIcon(R.drawable.ic_microphone, null, size = 20.dp)
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.car_show_now))
+        }
     }
 }
 

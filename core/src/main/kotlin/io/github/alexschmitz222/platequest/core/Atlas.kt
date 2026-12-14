@@ -50,6 +50,10 @@ class Atlas private constructor(private val sightings: Map<Pair<String, String?>
     fun unmark(countryCode: String, regionCode: String?): Atlas =
         Atlas(sightings - (countryCode to regionCode))
 
+    /** Puts a removed [sighting] back exactly as it was (count, dates, note, place); used by "Undo". */
+    fun restore(sighting: Sighting): Atlas =
+        Atlas(sightings + ((sighting.countryCode to sighting.regionCode) to sighting))
+
     /** Sets the note of a found region; a blank note clears it. Does nothing if it is not found. */
     fun setNote(countryCode: String, regionCode: String?, note: String): Atlas {
         val key = countryCode to regionCode

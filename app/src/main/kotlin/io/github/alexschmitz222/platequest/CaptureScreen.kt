@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package io.github.alexschmitz222.platequest
 
+import androidx.compose.animation.togetherWith
 import android.app.Activity
 import android.content.Intent
 import android.speech.RecognizerIntent
@@ -51,10 +52,10 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     var text by rememberSaveable { mutableStateOf("") }
     var sheet: Pair<Region, String>? by remember { mutableStateOf(null) }
     val country = vm.selected
-    Column(modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(modifier.softSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         UpdateBanner(vm, Modifier.padding(horizontal = 16.dp))
         CountryRow(vm)
-        Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(Modifier.padding(horizontal = 16.dp).softSize(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             if (country == null) { Text(stringResource(R.string.no_packs)); return@Column }
             if (!country.hasRegions) {
                 CountryOnly(vm)
@@ -105,16 +106,26 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                         SymbolIcon(R.drawable.ic_check, stringResource(R.string.add))
                     }
                 }
-                if (text.isNotBlank() && vm.outcome == null) LivePreview(vm, text) { vm.choose(it); text = "" }
+                Reveal(text.isNotBlank() && vm.outcome == null) { LivePreview(vm, text) { vm.choose(it); text = "" } }
+            QuipCard(vm, text)
                 // The result card is a confirmation, not a page: it goes away by itself.
                 val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+                val motion = rememberMotion()
                 LaunchedEffect(vm.outcome) {
                     if (vm.outcome is Outcome.Added) {
                         haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.Confirm)
                         delay(8000); vm.dismissOutcome()
                     }
                 }
-                when (val o = vm.outcome) {
+                androidx.compose.animation.AnimatedContent(
+                    vm.outcome,
+                    transitionSpec = {
+                        (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(220, delayMillis = 40)) togetherWith
+                            androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(110))) using
+                            androidx.compose.animation.SizeTransform(clip = false)
+                    },
+                    label = "outcome",
+                ) { o -> when (o) {
                     is Outcome.Added -> ResultCard(vm, o.region)
                     is Outcome.Missing -> Text(
                         stringResource(R.string.not_found, o.input),
@@ -134,8 +145,9 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                         }
                     }
                     null -> {}
-                }
+                } }
             }
+            TripCard(vm)
             // How a plate is built sits next to the place where plates are typed.
             PlateInfo(country, Modifier)
             // Easy to find without opening the settings: the voice message for the car.
@@ -224,7 +236,7 @@ private fun GroupProgress(vm: AtlasViewModel, country: Country, region: Region) 
             style = if (complete) MaterialTheme.typography.titleSmall else MaterialTheme.typography.bodyMedium,
             color = if (complete) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        AnimatedBar(p.found.toFloat() / p.total, Modifier.fillMaxWidth())
+        ProgressBar(p.found.toFloat() / p.total, Modifier.fillMaxWidth())
     }
 }
 

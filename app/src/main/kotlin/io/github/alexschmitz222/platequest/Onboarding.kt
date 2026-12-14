@@ -64,7 +64,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 
 /** The steps of the first start: one decision on each page, with what it means. */
-private enum class Step(@DrawableRes val icon: Int, @StringRes val title: Int) {
+private enum class Step(@DrawableRes val icon: Int, @StringRes val title: Int, val since: String? = null) {
     WELCOME(R.drawable.ic_launcher_foreground, R.string.welcome_title),
     COUNTRY(R.drawable.ic_home_outline, R.string.onboarding_country_title),
     PLACES(R.drawable.ic_map_marker_outline, R.string.onboarding_places_title),
@@ -72,9 +72,13 @@ private enum class Step(@DrawableRes val icon: Int, @StringRes val title: Int) {
     UPDATES(R.drawable.ic_update, R.string.onboarding_updates_title),
     CAR(R.drawable.ic_microphone, R.string.onboarding_car_title),
     LOOK(R.drawable.ic_palette, R.string.onboarding_look_title),
+    PLAY(R.drawable.ic_flag_outline, R.string.onboarding_play_title, since = "0.7.0"),
     TIPS(R.drawable.ic_information_outline, R.string.summary_tips),
     DONE(R.drawable.ic_check_circle, R.string.onboarding_done_title),
 }
+
+/** True when a version newer than [last] brought steps of its own: after an update only these are shown. */
+fun hasNewSteps(last: String): Boolean = Step.entries.any { it.since != null && io.github.alexschmitz222.platequest.core.Versions.isNewer(it.since, last) }
 
 /**
  * Shown after the installation and again from the settings. Every optional feature stays off until it
@@ -82,7 +86,9 @@ private enum class Step(@DrawableRes val icon: Int, @StringRes val title: Int) {
  */
 @Composable
 fun Onboarding(vm: AtlasViewModel) {
-    val steps = Step.entries
+    // After an update (tourSince is the version that was installed before) only the steps that came later.
+    val tour = vm.tourSince
+    val steps = if (tour == null) Step.entries else Step.entries.filter { it.since != null && io.github.alexschmitz222.platequest.core.Versions.isNewer(it.since, tour) }
     val pager = rememberPagerState { steps.size }
     val scope = rememberCoroutineScope()
     val page = pager.currentPage
@@ -96,7 +102,7 @@ fun Onboarding(vm: AtlasViewModel) {
                 if (!last) TextButton({ vm.finishOnboarding() }) { Text(stringResource(R.string.onboarding_skip)) }
             }
             HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth(), verticalAlignment = Alignment.Top) { i ->
-                StepPage(vm, steps[i])
+                StepPage(vm, steps[i], tour != null)
             }
             StepDots(
                 page, steps.size,
@@ -115,12 +121,13 @@ fun Onboarding(vm: AtlasViewModel) {
 }
 
 @Composable
-private fun StepPage(vm: AtlasViewModel, step: Step) {
+private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         StepIcon(step)
+        if (tour) Text(stringResource(R.string.onboarding_new), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         Text(stringResource(step.title), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
         when (step) {
             Step.WELCOME -> {
@@ -164,6 +171,13 @@ private fun StepPage(vm: AtlasViewModel, step: Step) {
                 Body(R.string.onboarding_look_text)
                 ThemeChoice(vm)
                 OutlinedCard(Modifier.fillMaxWidth()) { DynamicColorsToggle(vm, compact = true) }
+            }
+            Step.PLAY -> {
+                Body(R.string.onboarding_play_text)
+                OutlinedCard(Modifier.fillMaxWidth()) { ChillModeToggle(vm, compact = true) }
+                OutlinedCard(Modifier.fillMaxWidth()) { TripModeToggle(vm, compact = true) }
+                OutlinedCard(Modifier.fillMaxWidth()) { RankIconToggle(vm, compact = true) }
+                Details(R.string.onboarding_play_details)
             }
             Step.TIPS -> {
                 Tip(R.drawable.ic_microphone, stringResource(R.string.tip_shortcut, stringResource(R.string.shortcut_say_short)))

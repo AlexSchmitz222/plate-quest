@@ -5,6 +5,33 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-14
+
+### Hinzugefügt
+
+- Plakettenheft: Jeder Erfolg ist jetzt eine „Plakette“ im Stil einer Kfz-Plakette. Meilensteine (z. B. 100 Funde), Sammlungen (z. B. „Bayern komplett“ oder alle Ein-Buchstaben-Kennzeichen), ein Siegel für jedes komplette Land und versteckte Plaketten stehen auf einer Seite, dem Plakettenheft, in vier Gruppen. Offene Plaketten sind grau und zeigen ihren Fortschritt, erreichte werden bunt. Ein Rang nach Anzahl der Funde (vom Fahranfänger bis zur Kennzeichen-Legende) steht auf der Fortschrittskarte. Meilensteine zeigen mit höherer Stufe ein bis fünf Symbole (eins zentriert, zwei nebeneinander, Dreieck, Karo, Fünfeck), Staaten-Sammlungen die Flagge ihres Landes.
+- Elf weitere Kleinigkeiten: goldene Plaketten für die seltensten Plaketten (Bonus-Kennzeichen und die höchste Stufe jeder Reihe); eine Tagesserie (🔥, auf der Fortschrittsseite, mit Meilensteinen bei 3, 7 und 30 Tagen; ein verpasster Tag beendet nur die laufende Serie, nichts geht verloren); eine Reisepass-Seite je Land mit einem Stempel für jedes Unterscheidungszeichen; jeder neue Rang startet sein eigenes Fahrzeug; das geteilte Fortschrittsbild zeigt die Ziele als Plaketten.
+- Reisemodus (standardmäßig aus, Einstellungen, Sammeln): eine Karte „Reise starten/beenden“ auf der Erfassen-Seite; am Ende steht „12 neue Kennzeichen, 3 neue Länder“, teilbar als Text.
+- Chillmodus (Einstellungen, Sammeln): schaltet die Tagesserie aus (die Zeile und ihre Plaketten).
+- „Rang als App-Symbol“ (Einstellungen, Darstellung, standardmäßig aus): Das Startbildschirm-Symbol ändert seine Farbe mit deinem Rang. Das Symbol hat außerdem eine einfarbige Ebene für Android 13 und neuer.
+- Die Einführung hat einen neuen Schritt „So spielst du“ (Tagesserie, Reisemodus, Rang-Symbol, Widget). Nach einem Update öffnet sich die Einführung einmal und zeigt nur die Schritte, die seit der installierten Version neu sind.
+- Widget für den Startbildschirm mit Rang, Anzahl der Funde und dem, was zum nächsten Rang fehlt.
+- Die Töne haben eine eigene Gruppe „Töne und Effekte“ in den Einstellungen, mit eigenem Schalter für die Überraschungstöne.
+- Ein Tipp auf eine Plakette zeigt sie groß mit ihrem Status. Die Rangseite zeigt Punkte und nur das aktuelle Fahrzeug; die Straße bewegt sich darunter und beginnt an der Station davor.
+
+### Geändert
+
+- Die Rangseite ist eine Straße von Station zu Station: zu Fuß, Fahrrad, Traktor, Auto, Lastwagen, Sportwagen und ein goldener Oldtimer auf der Zielflagge beim höchsten Rang (danach keine Straße mehr). Die Straße läuft in einem Stück von der Station davor zur nächsten und blendet an beiden Enden aus.
+- Das App-Symbol zeigt „EU“ statt „MD“ auf dem Nummernschild.
+- Aufgeräumtere Fortschrittsseite: Sie zeigt nur das ausgewählte Land (seine Karte und die Plaketten, die am nächsten an der Fertigstellung sind) und die zuletzt erreichten Plaketten; alles andere ist einen Tipp weit weg: Alle Länder, das Plakettenheft und Ränge (der Weg vom Fahranfänger zur Kennzeichen-Legende mit einem Auto an deiner aktuellen Station). Die App merkt sich die Reihenfolge, in der Plaketten erreicht wurden.
+- Der „Boxenstopp“: Ein Fahrzeug, von oben gezeichnet, fährt in einer geraden Linie in zufälliger Richtung über den Bildschirm (alle fünf Taps kommt ein weiteres, mehrere können gleichzeitig fahren), hinterlässt zwei Reifenspuren, die verblassen, und macht sein eigenes Motor- oder Sirenengeräusch (derselbe Schalter wie der Konfetti-Ton; still, wenn das Handy lautlos oder auf Vibration steht).
+- Lebendiger, aber ruhig: weiche Übergänge zwischen den Bildschirmen und Einstellungsseiten, die Ergebniskarte klappt auf, Fortschrittsbalken und Ring laufen sanft ein (laufende Balken sind wellig). Ist „Animationen entfernen“ im System an, bewegt sich nichts. Die Welle baut sich nur einmal auf und steht dann still; leere, angefangene und volle Balken sind gleich dick. Was vorher einfach erschien oder verschwand (Live-Vorschau, Hinweise, Update-Karte, Auto-Nachricht-Knopf, Kennzeichen-Info, Kartenquelle, Update-Status), blendet jetzt weich ein und aus, die Pfeile der Gruppen drehen sich, und die Einstellungsgruppen gleiten wie die anderen Seiten.
+- Die obere Leiste verschwindet beim Runterscrollen und kommt bei der ersten Bewegung nach oben zurück.
+- Entfernen eines Fundes zeigt „… entfernt“ mit **Rückgängig**.
+- Auf Tablets und Falt-Geräten: Navigationsschiene statt unterer Leiste, ab 840 dp zeigt die Sammlung die Details neben der Liste.
+- Bessere Bedienung mit Screenreader (gefundene Regionen werden angesagt, größere Touch-Fläche beim Karten-Hinweis).
+- In der Sammlung verschwinden Länderauswahl, Listen/Karten-Umschalter, Suche und Filter beim Runterscrollen und kommen bei der ersten Bewegung nach oben sofort zurück.
+
 ## [0.6.1] - 2026-12-14
 
 ### Geändert

@@ -34,6 +34,7 @@ object PlateEntry {
         val now = System.currentTimeMillis()
         if (!country.hasRegions) {
             store.update { it.markCountry(country, now) }
+            refresh(context, store, packs, language, texts)
             return Result.CountryAdded(country)
         }
         return when (val r = pack.parser(language, texts).parse(text)) {
@@ -41,11 +42,17 @@ object PlateEntry {
                 val region = country.regions.first { it.code == r.region.code }
                 var repeat = false
                 store.update { atlas -> repeat = atlas.isFound(country.code, region.code); atlas.mark(country, region, now) }
+                refresh(context, store, packs, language, texts)
                 Result.Added(country, region, repeat)
             }
             is ParseResult.Ambiguous -> Result.Choose(country, r.candidates.mapNotNull { c -> country.regions.firstOrNull { it.code == c.code } })
             is ParseResult.NotFound -> Result.Missing(text)
         }
+    }
+
+    /** Keeps the widget and the launcher icon up to date when no screen is open. */
+    private fun refresh(context: Context, store: AtlasStore, packs: List<io.github.alexschmitz222.platequest.core.CountryPack>, language: String, texts: Map<String, io.github.alexschmitz222.platequest.core.LanguageTexts>) {
+        runCatching { PlateWidget.refresh(context, store.load(), packs.map { it.toCountry(language, texts) }) }
     }
 
     /** One line in the app's language (pass a localized context). */

@@ -10,6 +10,6 @@
         <intent
             android:action="io.github.alexschmitz222.platequest.action.SAY_PLATE"
             android:targetPackage="io.github.alexschmitz222.platequest"
-            android:targetClass="io.github.alexschmitz222.platequest.MainActivity" />
+            android:targetClass="io.github.alexschmitz222.platequest.AppActivity" />
     </shortcut>
 </shortcuts>

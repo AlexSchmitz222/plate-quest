@@ -37,7 +37,7 @@ translated on purpose, unlike the extensions). Application ID
 - Android Auto: voice reply through a messaging-style notification; read-only car screens
   on top. For own use via Android Auto developer settings.
 - In-app icons come from Material Design Icons (Pictogrammers); the plate icon is drawn in
-  that style.
+  that style. Exception, chosen by the owner: the sticker/plaque symbols are emoji (the MDI versions were hard to read).
 - `core/` is pure Kotlin/JVM without Android imports; Android code goes in `app/`.
 
 - Assistants: App Actions are not usable (en-US only, Play only, no Gemini, unchanged since 2024).
@@ -115,3 +115,12 @@ the extension `build.sh`) does not apply here.
   code that simply stands for its district (A = Augsburg) has no separate origin by design, which
   is why most German codes have none. Regions and landscapes the article names instead of a town
   are listed in `NOT_A_TOWN` and left out.
+- `AtlasViewModel`: its `init` block with the coroutines (widget refresh, update check, `announceUpdate`) must stay at the
+  END of the class. It runs at once (`Dispatchers.Main.immediate`) and reads properties declared above; a property
+  declared below it is still null then and the app crashes at start (this happened four times in 0.7.0 work).
+  Test a fresh install, an update (`last_seen_version` older) and an existing install after any change there.
+- Launcher icon: the real activity is `AppActivity`; the launcher entry is the alias `.MainActivity` (the old
+  component name, so icons placed earlier survive) and, with "Rank as app icon", one of `.IconRank0..6` instead.
+  Internal intents must target `AppActivity`, never the alias (it may be disabled).
+- The introduction (`Onboarding.kt`): a step with `since = "x.y.z"` is shown to updating users once; new installs see
+  every step. Add a step with the version that ships it.

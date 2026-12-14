@@ -14,6 +14,8 @@
     <string name="map_of">Karte von %1$s</string>
     <string name="other">Sonstige</string>
     <string name="mark_seen">Als gesehen markieren</string>
+    <string name="find_removed">%1$s entfernt</string>
+    <string name="undo">Rückgängig</string>
     <string name="remove_seen">Aus der Sammlung entfernen</string>
     <string name="pick_code">Welches Kennzeichen?</string>
     <string name="map_partial">Schraffiert: Von diesem Bezirk ist erst ein Teil der Kennzeichen gesammelt. Tippen, um eines zu wählen.</string>
@@ -27,7 +29,6 @@
     <string name="import_button">Backup importieren</string>
     <string name="export_done">Backup gespeichert.</string>
     <string name="export_failed">Das Backup konnte nicht gespeichert werden.</string>
-    <string name="import_done">Backup importiert und mit deiner Sammlung zusammengeführt.</string>
     <string name="import_failed">Diese Datei ist kein bekanntes Backup.</string>
     <string name="licence_app">© 2026 Alex Schmitz. Code: PolyForm Noncommercial 1.0.0 (polyformproject.org/licenses/noncommercial/1.0.0). Daten, Texte und Grafiken: CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0). Die Code-Lizenz ist keine OSI-Open-Source-Lizenz.</string>
     <string name="licence_maps">Nur genutzt, wenn Online-Karten eingeschaltet sind. Kartenkacheln: VersaTiles (tiles.versatiles.org) mit Daten © OpenStreetMap-Mitwirkende, ODbL 1.0 (openstreetmap.org/copyright). Die Kacheln werden nur angezeigt und sind nicht Teil der Daten dieser App. Kartenstil erzeugt mit VersaTiles Style (MIT) mit Noto-Sans-Schriften (SIL OFL 1.1); dargestellt mit MapLibre Native (BSD-2-Clause).</string>
@@ -48,7 +49,6 @@
     <string name="filter_found">Gefunden</string>
     <string name="filter_missing">Fehlend</string>
     <string name="search_regions">Suchen</string>
-    <string name="appearance">Darstellung</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Hell</string>
     <string name="theme_dark">Dunkel</string>
@@ -82,11 +82,12 @@
     <string name="last_seen">Zuletzt gesehen: %s</string>
     <string name="note">Notiz (z. B. wo du es gesehen hast)</string>
     <string name="map_tap_hint">Tippe auf einen Bezirk für Details</string>
-    <string name="achievements">Erfolge</string>
-    <string name="stat_countries">Länder</string>
+    <plurals name="stat_countries">
+        <item quantity="one">Land</item>
+        <item quantity="other">Länder</item>
+    </plurals>
     <string name="stat_sightings">Gesehen</string>
     <string name="stat_week">Diese Woche</string>
-    <string name="most_seen">Am häufigsten: %1$s (%2$d×)</string>
     <plurals name="goal_found">
         <item quantity="one">%d Herkunftsort finden</item>
         <item quantity="other">%d Herkunftsorte finden</item>
@@ -111,8 +112,6 @@
         <item quantity="one">%d Kennzeichen sehen</item>
         <item quantity="other">%d Kennzeichen sehen</item>
     </plurals>
-    <string name="show_all">Alle anzeigen</string>
-    <string name="show_less">Weniger anzeigen</string>
     <string name="share_find">Als Bild teilen</string>
     <string name="speak">Sprechen</string>
     <string name="speak_prompt">Kennzeichen sagen, z. B. „Martha Anton Berta“</string>
@@ -129,7 +128,7 @@
     <string name="shortcut_say_long">Ein Kennzeichen sagen und einsammeln</string>
     <string name="car_show_now">Nachricht jetzt anzeigen</string>
     <string name="country_names">Ländernamen</string>
-    <string name="country_names_hint">An zeigt Namen (Deutschland), aus zeigt die Kürzel (DE).</string>
+    <string name="country_names_hint">Zeigt Namen (Deutschland); ausgeschaltet nur die Kürzel (DE).</string>
     <string name="summary_title">Deine Einstellungen</string>
     <string name="summary_tips">Tipps</string>
     <string name="sum_lang_system">Die App nutzt «die Sprache deines Handys».</string>
@@ -167,7 +166,6 @@
     <string name="unknown_country">Kein Länderpaket für „%s“.</string>
     <string name="car_country">%s gesammelt</string>
     <string name="car_recent_title">Letzte Funde</string>
-    <string name="car_states">Bundesländer</string>
     <string name="car_nothing">Noch nichts gesammelt</string>
     <string name="car_collected">Gesammelt</string>
     <string name="car_not_yet">Noch nicht</string>
@@ -181,12 +179,9 @@
     <string name="zoom_out">Verkleinern</string>
     <string name="basemap">Basiskarte</string>
     <string name="map_attribution">© VersaTiles, © OpenStreetMap-Mitwirkende</string>
-    <string name="online_map_failed">Die Karte konnte nicht geladen werden.</string>
     <string name="car_more">Weitere: %1$d</string>
     <string name="plate_info_title">So sind Kennzeichen aufgebaut</string>
     <string name="plate_preview_marked">Unterstrichen: %1$s wird gesammelt</string>
-    <string name="collection_goals">Sammelziele</string>
-    <string name="collection_goals_none">Beginne ein Bundesland oder die Ein-Buchstaben-Kennzeichen eines Landes, dann erscheint es hier.</string>
     <string name="goal_state">%1$s (%2$s) abgeschlossen</string>
     <string name="goal_short_codes">Alle Kennzeichen mit einem Buchstaben (%1$s)</string>
     <string name="welcome_title">Willkommen beim Kennzeichenatlas</string>
@@ -221,13 +216,12 @@
     <string name="unfold_group">Aufklappen</string>
     <string name="reached_ok">Super</string>
     <string name="celebration_sound">Ton beim Konfetti</string>
-    <string name="celebration_sound_hint">Ein kurzer Tröten-Ton, wenn du einen Erfolg oder ein Sammelziel erreichst. Bleibt still, wenn das Handy lautlos oder auf Vibration steht.</string>
+    <string name="celebration_sound_hint">Ein kurzer Tröten-Ton, wenn du eine Plakette erreichst. Bleibt still, wenn das Handy lautlos oder auf Vibration steht.</string>
     <string name="update_check">Nach neuen Versionen suchen</string>
     <string name="update_check_hint">Standardmäßig aus. Fragt bei jedem Start bei GitHub nach einer neueren Version; GitHub sieht dann deine IP-Adresse. Es wird nichts heruntergeladen oder installiert.</string>
     <string name="update_available">Version %1$s ist verfügbar</string>
     <string name="update_open">Auf GitHub ansehen</string>
     <string name="update_dismiss">Ausblenden</string>
-    <string name="show_all_goals">Alle Sammelziele anzeigen</string>
     <string name="reset_section">Zurücksetzen</string>
     <string name="reset_app">App zurücksetzen</string>
     <string name="reset_title">App zurücksetzen?</string>
@@ -247,8 +241,8 @@
         <item quantity="other">Dasselbe Kennzeichen zweimal gesehen</item>
     </plurals>
     <plurals name="reached_title">
-        <item quantity="one">Neuer Erfolg</item>
-        <item quantity="other">Neue Erfolge</item>
+        <item quantity="one">Neue Plakette</item>
+        <item quantity="other">Neue Plaketten</item>
     </plurals>
     <string name="sum_updates_on">Auf neue Versionen wird «bei jedem Start» geprüft.</string>
     <string name="sum_updates_off">Auf neue Versionen wird «nicht» geprüft.</string>
@@ -263,4 +257,100 @@
     <string name="update_checking">Suche …</string>
     <string name="update_up_to_date">Du hast die neueste Version.</string>
     <string name="update_failed">GitHub ist nicht erreichbar. Prüfe deine Verbindung und versuche es noch einmal.</string>
+    <string name="rank_0">Fahranfänger</string>
+    <string name="rank_1">Beifahrer</string>
+    <string name="rank_2">Pendler</string>
+    <string name="rank_3">Tourenfahrer</string>
+    <string name="rank_4">Navigator</string>
+    <string name="rank_5">Rallye-Profi</string>
+    <string name="rank_6">Kennzeichen-Legende</string>
+    <string name="rank_next">Rang %1$s\nnoch %2$d bis %3$s</string>
+    <string name="rank_top">Rang %1$s · ganz oben!</string>
+    <string name="badges_title">Plakettenheft</string>
+    <string name="badge_hidden">Versteckte Plakette</string>
+    <string name="badge_poet">Kennzeichen-Poet</string>
+    <string name="badge_poet_text">Ein Kennzeichen mit Aussage eingetippt.</string>
+    <string name="badge_rally">Boxenstopp</string>
+    <string name="badge_rally_text">Der Versionszeile einen kräftigen Tipp gegeben.</string>
+    <string name="seal_complete">Komplett: %1$s</string>
+    <string name="quip_0">Einfach wie 1, 2, 3? Kein Kennzeichen, aber ein guter Anfang.</string>
+    <string name="quip_1">Sieht nach einem Testkennzeichen aus. Bitte nicht klauen.</string>
+    <string name="quip_2">Wer dieses Kennzeichen sieht, sollte vielleicht rechts ranfahren.</string>
+    <string name="quip_3">Kein Landkreis. Ein Gefühl.</string>
+    <string name="quip_4">Die Antwort auf alles, aber kein Landkreis.</string>
+    <string name="link_all_countries">Alle Länder</string>
+    <string name="ranks_title">Ränge</string>
+    <string name="ranks_hint">Dein Weg vom Fahranfänger zur Kennzeichen-Legende.</string>
+    <string name="rank_from">Ab %1$d Funden</string>
+    <string name="rank_here">Du bist hier</string>
+    <string name="rank_missing">Noch %1$d bis zur nächsten Station</string>
+    <string name="badges_all">Plakettenheft öffnen</string>
+    <string name="badges_latest">Zuletzt erreicht</string>
+    <string name="badges_none">Noch keine Plakette. Schließe ein Land ab oder probiere etwas Komisches aus.</string>
+    <string name="badges_next">Nächste Plaketten</string>
+    <string name="stickers_milestones">Meilensteine</string>
+    <string name="stickers_collections">Sammlungen</string>
+    <string name="stickers_countries">Länder</string>
+    <string name="stickers_hidden">Versteckt</string>
+    <string name="badge_complete">Durchgespielt</string>
+    <string name="badge_complete_text">Alle anderen Plaketten gesammelt.</string>
+    <string name="settings_effects">Töne und Effekte</string>
+    <string name="vehicle_sound">Überraschungstöne</string>
+    <string name="vehicle_sound_hint">Töne, die zu den kleinen Überraschungen in der App gehören. Bleibt still, wenn das Handy auf lautlos oder Vibration steht.</string>
+    <string name="trip_mode">Reisemodus</string>
+    <string name="trip_mode_hint">Standardmäßig aus. Fügt der Erfassen-Seite einen Knopf „Reise starten“ hinzu und fasst zusammen, was eine Reise gebracht hat: neue Kennzeichen, neue Länder.</string>
+    <string name="rank_reached">Neuer Rang: %1$s</string>
+    <string name="badge_night">Nachteule</string>
+    <string name="badge_night_text">Mitten in der Nacht ein Kennzeichen gefunden.</string>
+    <string name="badge_early">Frühaufsteher</string>
+    <string name="badge_early_text">Vor sieben Uhr morgens ein Kennzeichen gefunden.</string>
+    <string name="quip_5">Mia san mia.</string>
+    <string name="quip_6">Moin! Hier gibt es nur Seeluft.</string>
+    <string name="quip_7">Banken, Hochhäuser und ein sehr großer Flughafen.</string>
+    <string name="quip_8">Berlin: das Kennzeichen, das es nie eilig hat.</string>
+    <plurals name="goal_streak">
+        <item quantity="one">%d Tag in Folge</item>
+        <item quantity="other">%d Tage in Folge</item>
+    </plurals>
+    <string name="trip_title">Reise</string>
+    <string name="trip_idle">Starte eine Reise und sieh, was sie bringt.</string>
+    <string name="trip_running">Reise läuft. Alles, was du findest, zählt.</string>
+    <string name="trip_start">Reise starten</string>
+    <string name="trip_end">Reise beenden</string>
+    <string name="trip_done">Reise beendet</string>
+    <plurals name="trip_new_plates">
+        <item quantity="one">%d neues Kennzeichen</item>
+        <item quantity="other">%d neue Kennzeichen</item>
+    </plurals>
+    <plurals name="trip_new_countries">
+        <item quantity="one">%d neues Land</item>
+        <item quantity="other">%d neue Länder</item>
+    </plurals>
+    <plurals name="trip_seen_again">
+        <item quantity="one">%d Kennzeichen wiedergesehen</item>
+        <item quantity="other">%d Kennzeichen wiedergesehen</item>
+    </plurals>
+    <string name="passport_title">Reisepass</string>
+    <string name="widget_description">Dein Rang und wie weit es bis zum nächsten ist.</string>
+    <string name="widget_top">Höchster Rang erreicht</string>
+    <plurals name="widget_found">
+        <item quantity="one">%d Kennzeichen gefunden</item>
+        <item quantity="other">%d Kennzeichen gefunden</item>
+    </plurals>
+    <plurals name="widget_missing">
+        <item quantity="one">Noch %d bis zum nächsten Rang</item>
+        <item quantity="other">Noch %d bis zum nächsten Rang</item>
+    </plurals>
+    <string name="bonus_title">Was sind Bonus-Kennzeichen?</string>
+    <string name="bonus_explain">Manche Kennzeichen sind kein Landkreis: alte Unterscheidungszeichen von Kreisen, die es nicht mehr gibt, und Sonderkennzeichen wie Bundeswehr, Polizei oder Diplomaten. Sie zählen nicht zur Gesamtzahl, du kannst also nie ins Hintertreffen geraten, aber jedes gefundene ist ein Bonus obendrauf.</string>
+    <string name="chill_mode">Chillmodus</string>
+    <string name="chill_mode_hint">Keine Tagesserie: die Zeile auf der Fortschrittsseite und ihre Plaketten verschwinden. Es geht nichts verloren; schaltest du ihn aus, ist die Serie wieder da.</string>
+    <string name="sticker_earned">Erreicht</string>
+    <string name="sticker_open">Noch nicht erreicht. Fortschritt: %1$s</string>
+    <string name="rank_icon">Rang als App-Symbol</string>
+    <string name="rank_icon_hint">Das App-Symbol ändert seine Farbe mit deinem Rang (grau für Fahranfänger, gold für Kennzeichen-Legende). Manche Launcher zeigen es mit etwas Verzögerung, und eine selbst angelegte Verknüpfung muss eventuell neu angelegt werden.</string>
+    <string name="onboarding_play_title">So spielst du</string>
+    <string name="onboarding_play_text">Beim Sammeln gibt es eine Tagesserie und Plaketten. Magst du das nicht, schalte die Serie aus. Der Reisemodus fügt für eine Fahrt einen Start- und einen Endknopf hinzu und fasst sie am Ende zusammen.</string>
+    <string name="onboarding_play_details">„Rang als App-Symbol“ färbt das App-Symbol nach deinem Rang. Außerdem gibt es ein Widget für den Startbildschirm: Startbildschirm lange drücken und Widgets wählen.</string>
+    <string name="onboarding_new">Neu in dieser Version</string>
 </resources>

@@ -14,6 +14,8 @@
     <string name="map_of">Map of %1$s</string>
     <string name="other">Other</string>
     <string name="mark_seen">Mark as seen</string>
+    <string name="find_removed">%1$s removed</string>
+    <string name="undo">Undo</string>
     <string name="remove_seen">Remove from collection</string>
     <string name="close">Close</string>
     <string name="pick_code">Which plate code?</string>
@@ -27,7 +29,6 @@
     <string name="import_button">Import backup</string>
     <string name="export_done">Backup saved.</string>
     <string name="export_failed">The backup could not be saved.</string>
-    <string name="import_done">Backup imported and merged with your collection.</string>
     <string name="import_failed">This file is not a known backup.</string>
     <string name="licence_app">© 2026 Alex Schmitz. Code: PolyForm Noncommercial 1.0.0 (polyformproject.org/licenses/noncommercial/1.0.0). Data, texts and graphics: CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0). The code licence is not an OSI open source licence.</string>
     <string name="licence_maps">Only used when online maps are turned on. Map tiles: VersaTiles (tiles.versatiles.org) with data © OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright). The tiles are only displayed and are not part of this app\'s data. Map style generated with VersaTiles Style (MIT) with Noto Sans fonts (SIL OFL 1.1); drawn with MapLibre Native (BSD-2-Clause).</string>
@@ -48,7 +49,6 @@
     <string name="filter_found">Found</string>
     <string name="filter_missing">Missing</string>
     <string name="search_regions">Search</string>
-    <string name="appearance">Appearance</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
@@ -82,11 +82,12 @@
     <string name="last_seen">Last seen: %s</string>
     <string name="note">Note (e.g. where you saw it)</string>
     <string name="map_tap_hint">Tap a district for details</string>
-    <string name="achievements">Achievements</string>
-    <string name="stat_countries">Countries</string>
+    <plurals name="stat_countries">
+        <item quantity="one">Country</item>
+        <item quantity="other">Countries</item>
+    </plurals>
     <string name="stat_sightings">Sightings</string>
     <string name="stat_week">This week</string>
-    <string name="most_seen">Seen most: %1$s (%2$d×)</string>
     <plurals name="goal_found">
         <item quantity="one">Find %d origin</item>
         <item quantity="other">Find %d origins</item>
@@ -111,8 +112,6 @@
         <item quantity="one">Spot %d plate</item>
         <item quantity="other">Spot %d plates</item>
     </plurals>
-    <string name="show_all">Show all</string>
-    <string name="show_less">Show less</string>
     <string name="share_find">Share as picture</string>
     <string name="speak">Speak</string>
     <string name="speak_prompt">Say a plate, e.g. “Martha Anton Berta”</string>
@@ -129,7 +128,7 @@
     <string name="shortcut_say_long">Say a plate to collect it</string>
     <string name="car_show_now">Show the message now</string>
     <string name="country_names">Country names</string>
-    <string name="country_names_hint">On shows names (Germany), off shows the codes (DE).</string>
+    <string name="country_names_hint">Shows names (Germany); switched off, only the codes (DE).</string>
     <string name="summary_title">Your settings</string>
     <string name="summary_tips">Tips</string>
     <string name="sum_lang_system">The app uses «your phone\'s language».</string>
@@ -167,7 +166,6 @@
     <string name="unknown_country">No country pack for “%s”.</string>
     <string name="car_country">%s collected</string>
     <string name="car_recent_title">Recent finds</string>
-    <string name="car_states">States</string>
     <string name="car_nothing">Nothing collected yet</string>
     <string name="car_collected">Collected</string>
     <string name="car_not_yet">Not yet</string>
@@ -181,12 +179,9 @@
     <string name="zoom_out">Zoom out</string>
     <string name="basemap">Base map</string>
     <string name="map_attribution">© VersaTiles, © OpenStreetMap contributors</string>
-    <string name="online_map_failed">The map could not be loaded.</string>
     <string name="car_more">More: %1$d</string>
     <string name="plate_info_title">How plates are built</string>
     <string name="plate_preview_marked">Underlined: %1$s is what you collect</string>
-    <string name="collection_goals">Collection goals</string>
-    <string name="collection_goals_none">Start a state or the one-letter codes of a country and it shows up here.</string>
     <string name="goal_state">%1$s (%2$s) completed</string>
     <string name="goal_short_codes">All one-letter codes (%1$s)</string>
     <string name="welcome_title">Welcome to Plate Quest</string>
@@ -221,13 +216,12 @@
     <string name="unfold_group">Unfold</string>
     <string name="reached_ok">Great</string>
     <string name="celebration_sound">Sound with the confetti</string>
-    <string name="celebration_sound_hint">A short party horn when you reach an achievement or a goal. Stays silent when the phone is on silent or vibrate.</string>
+    <string name="celebration_sound_hint">A short party horn when you earn a sticker. Stays silent when the phone is on silent or vibrate.</string>
     <string name="update_check">Check for new versions</string>
     <string name="update_check_hint">Off by default. Asks GitHub at every start whether a newer release exists; GitHub then sees your IP address. Nothing is downloaded or installed.</string>
     <string name="update_available">Version %1$s is available</string>
     <string name="update_open">View on GitHub</string>
     <string name="update_dismiss">Dismiss</string>
-    <string name="show_all_goals">Show all collection goals</string>
     <string name="reset_section">Reset</string>
     <string name="reset_app">Reset app</string>
     <string name="reset_title">Reset the app?</string>
@@ -247,8 +241,8 @@
         <item quantity="other">Spot the same plate twice</item>
     </plurals>
     <plurals name="reached_title">
-        <item quantity="one">New achievement</item>
-        <item quantity="other">New achievements</item>
+        <item quantity="one">New sticker</item>
+        <item quantity="other">New stickers</item>
     </plurals>
     <string name="sum_updates_on">New versions are looked for «at every start».</string>
     <string name="sum_updates_off">New versions are «not» looked for.</string>
@@ -263,4 +257,100 @@
     <string name="update_checking">Checking …</string>
     <string name="update_up_to_date">You have the newest version.</string>
     <string name="update_failed">Could not reach GitHub. Check your connection and try again.</string>
+    <string name="rank_0">Learner driver</string>
+    <string name="rank_1">Co-driver</string>
+    <string name="rank_2">Commuter</string>
+    <string name="rank_3">Road tripper</string>
+    <string name="rank_4">Navigator</string>
+    <string name="rank_5">Rally pro</string>
+    <string name="rank_6">Plate legend</string>
+    <string name="rank_next">Rank %1$s\n%2$d more for %3$s</string>
+    <string name="rank_top">Rank %1$s · the top!</string>
+    <string name="badges_title">Sticker book</string>
+    <string name="badge_hidden">Hidden sticker</string>
+    <string name="badge_poet">Plate poet</string>
+    <string name="badge_poet_text">Typed a plate with something to say.</string>
+    <string name="badge_rally">Pit stop</string>
+    <string name="badge_rally_text">Gave the version line a good tap.</string>
+    <string name="seal_complete">Complete: %1$s</string>
+    <string name="quip_0">Easy as 1, 2, 3? Not a plate, but a good start.</string>
+    <string name="quip_1">Looks like a test plate. Please do not steal.</string>
+    <string name="quip_2">Whoever sees this plate should maybe pull over.</string>
+    <string name="quip_3">Not a district. A feeling.</string>
+    <string name="quip_4">The answer to everything, but no district.</string>
+    <string name="link_all_countries">All countries</string>
+    <string name="ranks_title">Ranks</string>
+    <string name="ranks_hint">Your road from learner driver to plate legend.</string>
+    <string name="rank_from">From %1$d finds</string>
+    <string name="rank_here">You are here</string>
+    <string name="rank_missing">%1$d more to the next stop</string>
+    <string name="badges_all">Open the sticker book</string>
+    <string name="badges_latest">Latest stickers</string>
+    <string name="badges_none">No sticker yet. Complete a country, or try something odd.</string>
+    <string name="badges_next">Next stickers</string>
+    <string name="stickers_milestones">Milestones</string>
+    <string name="stickers_collections">Collections</string>
+    <string name="stickers_countries">Countries</string>
+    <string name="stickers_hidden">Hidden</string>
+    <string name="badge_complete">Game complete</string>
+    <string name="badge_complete_text">Every other sticker is yours.</string>
+    <string name="settings_effects">Sounds and effects</string>
+    <string name="vehicle_sound">Surprise sounds</string>
+    <string name="vehicle_sound_hint">Sounds that belong to the little surprises in the app. Stays silent when the phone is on silent or vibrate.</string>
+    <string name="trip_mode">Trip mode</string>
+    <string name="trip_mode_hint">Off by default. Adds a Start trip button to the capture page and sums up what a trip brought: new plates, new countries.</string>
+    <string name="rank_reached">New rank: %1$s</string>
+    <string name="badge_night">Night owl</string>
+    <string name="badge_night_text">Found a plate in the small hours.</string>
+    <string name="badge_early">Early bird</string>
+    <string name="badge_early_text">Found a plate before seven in the morning.</string>
+    <string name="quip_5">Mia san mia.</string>
+    <string name="quip_6">Moin! Nothing here but sea air.</string>
+    <string name="quip_7">Banks, skyscrapers, and a very big airport.</string>
+    <string name="quip_8">Berlin: the plate that is never in a hurry.</string>
+    <plurals name="goal_streak">
+        <item quantity="one">%d day in a row</item>
+        <item quantity="other">%d days in a row</item>
+    </plurals>
+    <string name="trip_title">Trip</string>
+    <string name="trip_idle">Start a trip to see what it brings.</string>
+    <string name="trip_running">Trip running. Everything you find counts.</string>
+    <string name="trip_start">Start trip</string>
+    <string name="trip_end">End trip</string>
+    <string name="trip_done">Trip finished</string>
+    <plurals name="trip_new_plates">
+        <item quantity="one">%d new plate</item>
+        <item quantity="other">%d new plates</item>
+    </plurals>
+    <plurals name="trip_new_countries">
+        <item quantity="one">%d new country</item>
+        <item quantity="other">%d new countries</item>
+    </plurals>
+    <plurals name="trip_seen_again">
+        <item quantity="one">%d plate seen again</item>
+        <item quantity="other">%d plates seen again</item>
+    </plurals>
+    <string name="passport_title">Passport</string>
+    <string name="widget_description">Your rank and how far you are from the next one.</string>
+    <string name="widget_top">Top rank reached</string>
+    <plurals name="widget_found">
+        <item quantity="one">%d plate found</item>
+        <item quantity="other">%d plates found</item>
+    </plurals>
+    <plurals name="widget_missing">
+        <item quantity="one">%d more for the next rank</item>
+        <item quantity="other">%d more for the next rank</item>
+    </plurals>
+    <string name="bonus_title">What are bonus plates?</string>
+    <string name="bonus_explain">Some plates are not a district: retired codes of districts that no longer exist, and special plates such as army, police or diplomats. They are not part of the total, so you can never fall behind, but every one you find is a bonus on top.</string>
+    <string name="chill_mode">Chill mode</string>
+    <string name="chill_mode_hint">No day streak: the line on the progress page and its stickers disappear. Nothing is lost; switch it on again and the streak is back.</string>
+    <string name="sticker_earned">Earned</string>
+    <string name="sticker_open">Not yet earned. Progress: %1$s</string>
+    <string name="rank_icon">Rank as app icon</string>
+    <string name="rank_icon_hint">The app icon changes its colour with your rank (grey for a learner, gold for a plate legend). Some launchers show it a moment late, and a shortcut you placed yourself may need to be placed again.</string>
+    <string name="onboarding_play_title">Your way of playing</string>
+    <string name="onboarding_play_text">Collecting comes with a day streak and stickers. If that is not for you, switch the streak off. Trip mode adds a start and an end button for a drive and sums it up at the end.</string>
+    <string name="onboarding_play_details">“Rank as app icon” colours the app icon with your rank. There is also a widget for the home screen: long-press the home screen and choose Widgets.</string>
+    <string name="onboarding_new">New in this version</string>
 </resources>

@@ -5,6 +5,8 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -55,7 +57,9 @@ fun MapAttribution(modifier: Modifier = Modifier) {
         style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = modifier
-            .clickable { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(OSM_COPYRIGHT)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            .clickable(role = androidx.compose.ui.semantics.Role.Button) { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(OSM_COPYRIGHT)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            .heightIn(min = 48.dp)
+            .wrapContentHeight(androidx.compose.ui.Alignment.CenterVertically)
             .padding(horizontal = 4.dp, vertical = 2.dp),
     )
 }

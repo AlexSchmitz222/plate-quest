@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.ui.draw.clip
 import io.github.alexschmitz222.platequest.core.GeoPack
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.heightIn
@@ -48,6 +49,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -62,25 +66,29 @@ private enum class Filter { ALL, FOUND, MISSING }
 @Composable
 fun CollectionScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     var mapMode by rememberSaveable { mutableStateOf(false) }
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        CountryRow(vm)
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-            listOf(false to (R.drawable.ic_format_list_bulleted to R.string.list_view), true to (R.drawable.ic_map to R.string.map_view))
-                .forEachIndexed { i, (map, labelled) ->
-                    SegmentedButton(
-                        selected = mapMode == map,
-                        onClick = { mapMode = map },
-                        shape = SegmentedButtonDefaults.itemShape(i, 2),
-                        icon = { SymbolIcon(labelled.first, null, size = 18.dp) },
-                    ) { Text(stringResource(labelled.second)) }
-                }
+    // Country chips and the list/map switch; in the list they scroll away with it, which gives the list more room.
+    val header: @Composable () -> Unit = {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            CountryRow(vm)
+            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+                listOf(false to (R.drawable.ic_format_list_bulleted to R.string.list_view), true to (R.drawable.ic_map to R.string.map_view))
+                    .forEachIndexed { i, (map, labelled) ->
+                        SegmentedButton(
+                            selected = mapMode == map,
+                            onClick = { mapMode = map },
+                            shape = SegmentedButtonDefaults.itemShape(i, 2),
+                            icon = { SymbolIcon(labelled.first, null, size = 18.dp) },
+                        ) { Text(stringResource(labelled.second)) }
+                    }
+            }
         }
-        val country = vm.selected
-        when {
-            country != null && !country.hasRegions -> PlateInfo(country)
-            mapMode -> AtlasMap(vm)
-            else -> RegionList(vm)
-        }
+    }
+    val country = vm.selected
+    if (country != null && country.hasRegions && !mapMode) {
+        RegionList(vm, header, modifier)
+    } else Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        header()
+        if (country != null && !country.hasRegions) PlateInfo(country) else AtlasMap(vm)
     }
 }
 
@@ -90,17 +98,17 @@ fun PlateInfo(country: Country, modifier: Modifier = Modifier.padding(horizontal
     val text = country.description ?: return
     var open by rememberSaveable(country.code) { mutableStateOf(!country.hasRegions) }
     ElevatedCard(
-        modifier.fillMaxWidth().animateContentSize().clickable { open = !open },
+        modifier.fillMaxWidth().animateContentSize().clickable(onClickLabel = stringResource(if (open) R.string.fold_group else R.string.unfold_group)) { open = !open },
         shape = MaterialTheme.shapes.large,
     ) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 SymbolIcon(R.drawable.ic_information_outline, null)
                 Text(stringResource(R.string.plate_info_title), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-                SymbolIcon(R.drawable.ic_chevron_right, null, Modifier.rotate(if (open) 90f else 0f))
+                SymbolIcon(R.drawable.ic_chevron_right, null, Modifier.rotate(animatedRotation(open)))
             }
-            if (open) PlatePreview(country, Modifier.fillMaxWidth())
-            if (open) Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Reveal(open) { PlatePreview(country, Modifier.fillMaxWidth()) }
+            Reveal(open) { Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
     }
 }
@@ -160,15 +168,15 @@ private fun AtlasMap(vm: AtlasViewModel) {
                     ZoomButtons(zoom)
                 }
             }
-            if (online) MapAttribution()
+            Reveal(online) { MapAttribution() }
             if (scene.shapes.any { it.role == io.github.alexschmitz222.platequest.core.ShapeRole.PARTIAL }) {
                 Text(stringResource(R.string.map_partial), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             val context = LocalContext.current
             val shareTitle = stringResource(R.string.share_progress)
             androidx.compose.material3.OutlinedButton({
-                val stats = Achievements.stats(vm.atlas, vm.countries, System.currentTimeMillis(), vm.defaultCode)
-                val goals = reachedTitles(context, Achievements.all(stats))
+                val stats = vm.stats()
+                val goals = reachedTitles(context, vm.goals(stats))
                 ShareImage.shareProgress(
                     context, ShareImage.renderProgress(country, geo, found, p, goals),
                     "plate-quest-${country.code.lowercase()}", shareTitle,
@@ -185,11 +193,11 @@ private fun AtlasMap(vm: AtlasViewModel) {
 }
 
 @Composable
-private fun RegionList(vm: AtlasViewModel) {
+private fun RegionList(vm: AtlasViewModel, header: @Composable () -> Unit, modifier: Modifier = Modifier) {
     val country = vm.selected ?: return
     var filter by rememberSaveable { mutableIntStateOf(0) }
     var query by rememberSaveable { mutableStateOf("") }
-    var sheet: Region? by remember { mutableStateOf(null) }
+    var sheet: Region? by remember(country.code) { mutableStateOf(null) }
     // Everything starts folded and only one state is open at a time; a search shows every match.
     var openState by rememberSaveable { mutableStateOf<String?>(null) }
     // A country without states (CZ, CH, IE) has its regular codes in one group without a state, next to
@@ -202,22 +210,54 @@ private fun RegionList(vm: AtlasViewModel) {
         Pair(listOfNotNull(loose) + all.filter { it !== loose }, loose)
     }
     val geo = vm.geo(country)
-    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedTextField(
-            query, { query = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            placeholder = { Text(stringResource(R.string.search_regions)) },
-            leadingIcon = { SymbolIcon(R.drawable.ic_magnify, null) },
-            trailingIcon = {
-                if (query.isNotEmpty()) androidx.compose.material3.IconButton({ query = "" }) { SymbolIcon(R.drawable.ic_close, stringResource(R.string.clear)) }
-            },
-            singleLine = true, shape = MaterialTheme.shapes.extraLarge,
-        )
-        Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(R.string.filter_all, R.string.filter_found, R.string.filter_missing).forEachIndexed { i, label ->
-                FilterChip(filter == i, { filter = i }, label = { Text(stringResource(label)) })
+    // The header (chips, switch, search, filters) leaves with a scroll down and returns at once with the first
+    // scroll up, not only at the top of the list, like the bars of YouTube or Gmail.
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    val headerHeight = remember { intArrayOf(0) }
+    var offset by androidx.compose.runtime.remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
+    val connection = remember {
+        object : androidx.compose.ui.input.nestedscroll.NestedScrollConnection {
+            override fun onPreScroll(available: androidx.compose.ui.geometry.Offset, source: androidx.compose.ui.input.nestedscroll.NestedScrollSource): androidx.compose.ui.geometry.Offset {
+                // Nothing to hide when the list fits on the screen.
+                if (available.y < 0 && !listState.canScrollForward && offset == 0f) return androidx.compose.ui.geometry.Offset.Zero
+                val old = offset
+                offset = (offset + available.y).coerceIn(-headerHeight[0].toFloat(), 0f)
+                return androidx.compose.ui.geometry.Offset(0f, offset - old)
             }
         }
-        LazyColumn(Modifier.fillMaxSize()) {
+    }
+    // From 840 dp (Material 3 "expanded") the details open next to the list instead of in a sheet.
+    val wide = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 840
+    androidx.compose.foundation.layout.Row(modifier.fillMaxSize()) {
+    Column(Modifier.weight(1f).fillMaxHeight().nestedScroll(connection)) {
+        Box(
+            Modifier.clipToBounds().layout { measurable, constraints ->
+                val placeable = measurable.measure(constraints.copy(minHeight = 0, maxHeight = androidx.compose.ui.unit.Constraints.Infinity))
+                headerHeight[0] = placeable.height
+                val shown = (placeable.height + offset.toInt()).coerceAtLeast(0)
+                layout(placeable.width, shown) { placeable.placeRelative(0, offset.toInt()) }
+            },
+        ) {
+            Column {
+                header()
+                OutlinedTextField(
+                    query, { query = it }, Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp),
+                    placeholder = { Text(stringResource(R.string.search_regions)) },
+                    leadingIcon = { SymbolIcon(R.drawable.ic_magnify, null) },
+                    trailingIcon = {
+                        if (query.isNotEmpty()) androidx.compose.material3.IconButton({ query = "" }) { SymbolIcon(R.drawable.ic_close, stringResource(R.string.clear)) }
+                    },
+                    singleLine = true, shape = MaterialTheme.shapes.extraLarge,
+                )
+                Row(Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf(R.string.filter_all, R.string.filter_found, R.string.filter_missing).forEachIndexed { i, label ->
+                        FilterChip(filter == i, { filter = i }, label = { Text(stringResource(label)) })
+                    }
+                }
+            }
+        }
+    LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = listState) {
+        run {
             groups.forEach { g ->
                 val entries = g.entries.filter { e ->
                     (filter == Filter.ALL.ordinal || (filter == Filter.FOUND.ordinal) == e.found) &&
@@ -231,7 +271,7 @@ private fun RegionList(vm: AtlasViewModel) {
                     val open = query.isNotBlank() || key == openState
                     Surface(color = MaterialTheme.colorScheme.surface) {
                         Surface(
-                            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).clickable(
+                            Modifier.animateItem().fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).clickable(
                                 onClickLabel = stringResource(if (open) R.string.fold_group else R.string.unfold_group),
                             ) { openState = if (key == openState) null else key },
                             shape = MaterialTheme.shapes.large,
@@ -242,7 +282,7 @@ private fun RegionList(vm: AtlasViewModel) {
                             Row(Modifier.heightIn(min = 56.dp).padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Text(g.state ?: stringResource(R.string.other), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                                 if (p.total > 0) Text(stringResource(R.string.progress_format, p.found, p.total), style = MaterialTheme.typography.titleSmall)
-                                SymbolIcon(R.drawable.ic_chevron_right, null, Modifier.size(32.dp).rotate(if (open) 90f else 0f).padding(start = 4.dp))
+                                SymbolIcon(R.drawable.ic_chevron_right, null, Modifier.size(32.dp).rotate(animatedRotation(open)).padding(start = 4.dp))
                             }
                         }
                     }
@@ -255,19 +295,28 @@ private fun RegionList(vm: AtlasViewModel) {
                         trailingContent = if (e.found || geo != null) {
                             {
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                    if (e.found) SymbolIcon(R.drawable.ic_check_circle, null, tint = MaterialTheme.colorScheme.primary)
+                                    if (e.found) SymbolIcon(R.drawable.ic_check_circle, stringResource(R.string.filter_found), tint = MaterialTheme.colorScheme.primary)
                                     if (geo != null) RegionThumb(geo, e.region)
                                 }
                             }
                         } else null,
                         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
-                        modifier = Modifier.clickable { sheet = e.region },
+                        modifier = Modifier.animateItem().clickable { sheet = e.region },
                     )
                 }
             }
         }
     }
-    sheet?.let { RegionSheet(vm, country, it) { sheet = null } }
+    }
+    val open = sheet
+    if (wide && open != null) androidx.compose.material3.Surface(Modifier.weight(1f).fillMaxHeight(), color = MaterialTheme.colorScheme.surfaceContainerLow) {
+        Column {
+            androidx.compose.material3.IconButton({ sheet = null }, Modifier.align(Alignment.End)) { SymbolIcon(R.drawable.ic_close, stringResource(R.string.close)) }
+            RegionDetail(vm, country, open, { sheet = null })
+        }
+    }
+    }
+    if (!wide) sheet?.let { RegionSheet(vm, country, it) { sheet = null } }
 }
 
 /**

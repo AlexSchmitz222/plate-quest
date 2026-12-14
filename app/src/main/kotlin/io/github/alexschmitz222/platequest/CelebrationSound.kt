@@ -39,7 +39,10 @@ object CelebrationSound {
     }
 
     /** Plays the sound once, unless the phone is silent or on vibrate. */
-    fun play(context: Context) {
+    fun play(context: Context) = playSamples(context, samples, RATE)
+
+    /** Plays [data] (16-bit mono at [rate]) once, with the same rules. */
+    fun playSamples(context: Context, data: ShortArray, rate: Int) {
         val audio = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
         if (audio.ringerMode != AudioManager.RINGER_MODE_NORMAL) return
         runCatching {
@@ -49,12 +52,12 @@ object CelebrationSound {
                         .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
                         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build(),
                 )
-                .setAudioFormat(AudioFormat.Builder().setSampleRate(RATE).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
+                .setAudioFormat(AudioFormat.Builder().setSampleRate(rate).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
                 .setTransferMode(AudioTrack.MODE_STATIC)
-                .setBufferSizeInBytes(samples.size * 2)
+                .setBufferSizeInBytes(data.size * 2)
                 .build()
-            track.write(samples, 0, samples.size)
-            track.setNotificationMarkerPosition(samples.size - 1)
+            track.write(data, 0, data.size)
+            track.setNotificationMarkerPosition(data.size - 1)
             track.setPlaybackPositionUpdateListener(object : AudioTrack.OnPlaybackPositionUpdateListener {
                 override fun onMarkerReached(t: AudioTrack) { t.release() }
                 override fun onPeriodicNotification(t: AudioTrack) = Unit

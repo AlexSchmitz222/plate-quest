@@ -6,6 +6,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-14
+
+### Added
+
+- Sticker book: every achievement is now a “sticker” in the style of a car plaque. Milestones (like 100 finds), collections (like “Bavaria complete” or all one-letter codes), a seal for every completed country and hidden stickers live on one page, the sticker book, in four groups. Open stickers are grey and show their progress; earned ones turn to colour. A rank by number of finds (Learner driver to Plate legend) shows on the progress card. Milestones show one to five symbols the higher the level (one centred, two side by side, a triangle, a diamond, a pentagon), state collections show the flag of their country.
+- Eleven more touches: gold plaques for the rarest stickers (bonus plates and the highest level of every row); a day streak (🔥, shown on the progress page, with milestones at 3, 7 and 30 days; missing a day only ends the current streak, nothing is taken away); a passport page per country with a stamp for every plate code; every new rank starts its own vehicle, which also drives along the road on the Ranks page; the shared progress picture shows the goals as plaques.
+- Trip mode (off by default, Settings, Collecting): a Start/End trip card on the capture page; at the end it sums up “12 new plates, 3 new countries” and shares it as text.
+- Chill mode (Settings, Collecting): switches the day streak off (the line and its stickers).
+- “Rank as app icon” (Settings, Appearance, off by default): the launcher icon changes its colour with your rank. The icon also has a themed (monochrome) layer for Android 13 and later.
+- The introduction has a new step “Your way of playing” (day streak, trip mode, rank icon, widget). After an update the introduction opens once with only the steps that are new since the installed version.
+- Home-screen widget with your rank, your number of finds and what is missing for the next rank.
+- The sounds have their own settings group “Sounds and effects”, with a separate switch for the surprise sounds.
+- A tap on a sticker shows it large with its status. The Ranks page shows dots with only the current vehicle; the road moves under it and starts at the stop before.
+
+### Changed
+
+- The Ranks page is a road from one stop to the next: on foot, by bike, tractor, car, lorry, sports car, and a golden classic car standing on the finish flag at the top rank (no road after it). The road runs in one piece from the previous stop to the next and fades out at both ends.
+- The app icon shows “EU” on the plate instead of “MD”.
+- Tidier progress page: it shows only the selected country (its card and the stickers closest to done) and the latest stickers; everything else is one tap away: All countries, the sticker book and Ranks (the road from Learner driver to Plate legend with a car on your current stop). The app remembers the order in which stickers were earned.
+- The “pit stop” surprise: a vehicle, drawn from above, drives a straight line across the screen in a random direction (every five taps start another one, and several can drive at the same time), leaves two tyre stripes that fade away, and makes its own engine or siren sound (the same switch as the confetti sound; silent when the phone is on silent or vibrate).
+- More life, little noise: the three main screens and the settings pages slide a tenth of the width with a fade when you switch; the result card unfolds; the rows of the collection list slide when a group opens; progress bars and the overall ring ease to their value from empty with a soft spring. Bars under way are wavy (Material 3 Expressive): the wave builds up once while the bar fills and then stands still; empty, started and complete bars have the same thickness. Everything that used to pop in or out (live preview, hints, update card, car message button, plate info, map credit, update status) now fades and unfolds, the foldable chevrons turn, and the settings groups slide like the other pages. Nothing moves when the system has animations turned off.
+- The top bar leaves with a scroll down and returns with the first scroll up (Material 3 “enter always”).
+- Removing a find (from the details or the result card) shows “… removed” with **Undo**, which restores it exactly (count, dates, note and place); the details close so the message is visible.
+- Windows 600 dp wide and more (tablets, foldables) get a navigation rail instead of the bottom bar, capture and progress stay in a readable column, and from 840 dp the collection list shows a region's details next to it instead of in a sheet (Material 3 list-detail).
+- Screen readers hear that a region in the list is found (before only its colour and a silent tick told); the map attribution link has a 48 dp touch target and a button role; the plate-info card announces fold/unfold.
+- In the collection list the country chips, the list/map switch, the search field and the filters scroll away when you scroll down, so the list has more room, and come back at the first scroll up, not only at the top of the list.
+
 ## [0.6.1] - 2026-12-14
 
 ### Changed

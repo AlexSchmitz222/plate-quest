@@ -198,11 +198,16 @@ fun RegionFacts(region: Region, modifier: Modifier = Modifier) {
 
 /** Details of one region with the action to mark or remove it. */
 @Composable
-fun RegionSheet(vm: AtlasViewModel, country: Country, region: Region, onClose: () -> Unit) {
+fun RegionSheet(vm: AtlasViewModel, country: Country, region: Region, onClose: () -> Unit) =
+    ModalBottomSheet(onDismissRequest = onClose) { RegionDetail(vm, country, region, onClose) }
+
+/** The content of [RegionSheet]; wide windows show it as a pane next to the list instead of in a sheet. */
+@Composable
+fun RegionDetail(vm: AtlasViewModel, country: Country, region: Region, onClose: () -> Unit, modifier: Modifier = Modifier) {
     val found = vm.atlas.isFound(country.code, region.code)
-    ModalBottomSheet(onDismissRequest = onClose) {
+    run {
         Column(
-            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp),
+            modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             // The place of a find is only drawn on the map when the user asks for it.
@@ -235,7 +240,7 @@ fun RegionSheet(vm: AtlasViewModel, country: Country, region: Region, onClose: (
                     SymbolIcon(R.drawable.ic_share_variant_outline, null, size = 18.dp)
                     Text(title, Modifier.padding(start = 8.dp))
                 }
-                FilledTonalButton({ vm.toggle(region, country) }, Modifier.fillMaxWidth()) {
+                FilledTonalButton({ vm.toggle(region, country); onClose() }, Modifier.fillMaxWidth()) {
                     SymbolIcon(R.drawable.ic_delete_outline, null, size = 18.dp)
                     Text(stringResource(R.string.remove_seen), Modifier.padding(start = 8.dp))
                 }
@@ -337,6 +342,8 @@ fun ReachedDialog(vm: AtlasViewModel) {
                     val title = when (r) {
                         is Reached.Achievement -> achievementTitle(context, r.kind, r.target)
                         is Reached.Goal -> goalTitle(context, r.kind, r.state, r.countryCode)
+                        is Reached.Badge -> context.getString(r.badge.nameRes())
+                        is Reached.Rank -> context.getString(R.string.rank_reached, context.getString(rankRes(r.rank)))
                     }
                     androidx.compose.foundation.layout.Row(
                         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
@@ -357,10 +364,13 @@ fun ReachedDialog(vm: AtlasViewModel) {
 /** A newer release exists (found by the optional update check): a card with a link to the release page. */
 @Composable
 fun UpdateBanner(vm: AtlasViewModel, modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) {
-    val version = vm.availableUpdate ?: return
+    val shownVersion = vm.availableUpdate
+    // Keep the last version while the card folds away.
+    var version by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(shownVersion ?: "") }
+    if (shownVersion != null) version = shownVersion
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-    androidx.compose.material3.Card(
-        modifier.fillMaxWidth(),
+    Reveal(shownVersion != null, modifier) { androidx.compose.material3.Card(
+        Modifier.fillMaxWidth(),
         shape = androidx.compose.material3.MaterialTheme.shapes.large,
         colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = androidx.compose.material3.MaterialTheme.colorScheme.tertiaryContainer),
     ) {
@@ -378,7 +388,7 @@ fun UpdateBanner(vm: AtlasViewModel, modifier: androidx.compose.ui.Modifier = an
                 }
             }
         }
-    }
+    } }
 }
 
 /** The changes since the last start, shown once after an update. */

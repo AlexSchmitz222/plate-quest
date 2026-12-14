@@ -35,7 +35,29 @@ data class RecentFind(val country: Country, val region: Region?, val millis: Lon
 sealed interface Reached {
     data class Achievement(val kind: AchievementKind, val target: Int) : Reached
     data class Goal(val kind: GoalKind, val countryCode: String, val state: String?) : Reached
+    data class Badge(val badge: io.github.alexschmitz222.platequest.core.Badge) : Reached
+    /** A new rank (index into the rank titles, 1 and up; the first rank is the start). */
+    data class Rank(val rank: Int) : Reached
 }
+
+/** A stable text for what was reached, to keep a history of it. */
+fun Reached.key(): String = when (this) {
+    is Reached.Achievement -> "A\t${kind.name}\t$target"
+    is Reached.Goal -> "G\t${kind.name}\t$countryCode\t${state.orEmpty()}"
+    is Reached.Badge -> "B\t${badge.id}"
+    is Reached.Rank -> "R\t$rank"
+}
+
+fun parseReached(key: String): Reached? = runCatching {
+    val p = key.split('\t')
+    when (p[0]) {
+        "A" -> Reached.Achievement(AchievementKind.valueOf(p[1]), p[2].toInt())
+        "G" -> Reached.Goal(GoalKind.valueOf(p[1]), p[2], p[3].ifEmpty { null })
+        "B" -> io.github.alexschmitz222.platequest.core.Badge.of(p[1])?.let { Reached.Badge(it) }
+        "R" -> Reached.Rank(p[1].toInt())
+        else -> null
+    }
+}.getOrNull()
 
 /** What the entry field last produced. */
 sealed interface Outcome {
@@ -60,15 +82,24 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
 
     var atlas: Atlas by mutableStateOf(store.load()); private set
 
-    init {
-        // The car's voice reply and an assistant store finds while the app may be open (split screen).
-        viewModelScope.launch { AtlasStore.revision.collect { atlas = store.load() } }
-        checkForUpdate()
+    fun stats() = Achievements.stats(atlas, countries, System.currentTimeMillis(), defaultCode, bestStreak = store.bestStreak)
+
+    /** The launcher icon follows the rank (declared early: the first refresh below reads it). */
+    var rankIcon by mutableStateOf(store.rankIcon); private set
+
+    /** The widget shows the same numbers as the progress page; refresh it whenever the finds or the language change. */
+    private fun refreshWidget() {
+        PlateWidget.refresh(app, atlas, countries)
+        // The longest streak is kept even if finds are removed later (the stats take the larger value).
+        val streak = Achievements.stats(atlas, countries, System.currentTimeMillis(), defaultCode, bestStreak = store.bestStreak).streak
+        if (streak > store.bestStreak) store.bestStreak = streak
     }
+
+    /** After an update: the version installed before; the introduction then shows only the steps that are new since. */
+    var tourSince: String? by mutableStateOf(null); private set
     /** The releases to show once on the first start after an update; empty otherwise. */
     var whatsNew: List<ChangelogRelease> by mutableStateOf(emptyList()); private set
     fun dismissWhatsNew() { whatsNew = emptyList() }
-    init { announceUpdate() }
 
     private fun announceUpdate() {
         val current = currentVersion()
@@ -77,6 +108,8 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         store.lastSeenVersion = current
         // A fresh install has nothing to announce; an update from before this feature has no stored version.
         if (last == null && !store.onboarded) return
+        // An existing install is shown only what is new in the introduction (once).
+        if (last != null && (store.onboarded || store.load().all.isNotEmpty()) && hasNewSteps(last)) tourSince = last
         whatsNew = loadChangelog(app, languageCode())
             .filter { !Versions.isNewer(it.version, current) && (last == null || Versions.isNewer(it.version, last)) }
             .let { if (last == null) it.take(1) else it }
@@ -152,11 +185,22 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         celebrate { atlas = store.update { it.markCountry(country, System.currentTimeMillis()) } }
     }
 
+    /** The find that was just removed (with its code for the message), until the Undo snackbar is gone. */
+    var removedFind: Pair<io.github.alexschmitz222.platequest.core.Sighting, String>? by mutableStateOf(null); private set
+    fun clearRemoved() { removedFind = null }
+    fun undoRemove() {
+        val (sighting, _) = removedFind ?: return
+        removedFind = null
+        atlas = store.update { it.restore(sighting) }
+    }
+
     /** Marks a region as seen or, if it was found already, removes it again (mistaken entry). */
     fun toggle(region: Region, country: Country? = selected) {
         country ?: return
         if (atlas.isFound(country.code, region.code)) {
+            val gone = atlas.sighting(country.code, region.code)
             atlas = store.update { it.unmark(country.code, region.code) }
+            if (gone != null) removedFind = gone to region.code
             if ((outcome as? Outcome.Added)?.region == region) outcome = null
         } else mark(country, region)
     }
@@ -164,11 +208,29 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** Bumped whenever a new achievement is reached; the app plays the confetti for it. */
     var celebrations by mutableStateOf(0); private set
 
+    /** The hidden badges earned so far (ids). */
+    var badges by mutableStateOf(store.badges); private set
+
+    /** Every sticker except the hidden "game completed" one is earned. */
+    private fun gameComplete(): Boolean =
+        goals(stats()).all { it.unlocked } &&
+            CollectionGoals.all(atlas, countries).all { it.complete } &&
+            countries.all { c -> atlas.progress(c).let { it.total > 0 && it.found >= it.total } } &&
+            io.github.alexschmitz222.platequest.core.Badge.entries.filter { it != io.github.alexschmitz222.platequest.core.Badge.COMPLETE }.all { it.id in badges }
+
     /** Everything that counts as reached right now, to see what a change added. */
     private fun reachedNow(): Set<Reached> =
-        Achievements.all(Achievements.stats(atlas, countries, System.currentTimeMillis(), defaultCode)).filter { it.unlocked }
+        goals(stats()).filter { it.unlocked }
             .map { Reached.Achievement(it.kind, it.target) }.toSet() +
-            CollectionGoals.all(atlas, countries).filter { it.complete }.map { Reached.Goal(it.kind, it.country.code, it.state) }
+            CollectionGoals.all(atlas, countries).filter { it.complete }.map { Reached.Goal(it.kind, it.country.code, it.state) } +
+            badges.mapNotNull { io.github.alexschmitz222.platequest.core.Badge.of(it) }.map { Reached.Badge(it) } +
+            (1..io.github.alexschmitz222.platequest.core.Ranks.of(countries.sumOf { atlas.progress(it).found })).map { Reached.Rank(it) }
+
+    /** Chill mode: no day streak (declared before [reachedLog], whose first fill reads it). */
+    var chillMode by mutableStateOf(store.chillMode); private set
+
+    /** Everything reached so far, oldest first (the badges page shows the latest). Filled with what is reached on the first start of this feature. */
+    var reachedLog: List<String> by mutableStateOf(store.reachedLog ?: reachedNow().map { it.key() }.also { store.reachedLog = it }); private set
 
     /** What the last confetti was for; the app shows it in a dialog until it is dismissed. */
     var reached: List<Reached> by mutableStateOf(emptyList()); private set
@@ -178,10 +240,42 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     private fun celebrate(change: () -> Unit) {
         val before = reachedNow()
         change()
-        val added = reachedNow() - before
+        if (gameComplete() && io.github.alexschmitz222.platequest.core.Badge.COMPLETE.id !in badges) { badges = badges + io.github.alexschmitz222.platequest.core.Badge.COMPLETE.id; store.badges = badges }
+        // What was reached before (and perhaps lost again by a removal) is not celebrated a second time.
+        val added = (reachedNow() - before).filter { it.key() !in reachedLog }.toSet()
         if (added.isNotEmpty()) {
+            reachedLog = reachedLog + added.map { it.key() }
+            store.reachedLog = reachedLog
             reached = added.toList()
             celebrations++
+            // A new rank gets its own vehicle.
+            added.filterIsInstance<Reached.Rank>().maxOfOrNull { it.rank }?.let { startRide(rankVehicle(it, kotlin.random.Random.nextInt(4) == 0).ordinal, sound = vehicleSound) }
+        }
+    }
+
+    /** Earns a hidden badge (once); that plays the confetti like an achievement. */
+    fun earn(badge: io.github.alexschmitz222.platequest.core.Badge) {
+        if (badge.id in badges) return
+        celebrate { badges = badges + badge.id; store.badges = badges }
+    }
+
+    /** Bumped for every ride of the "pit stop" surprise; the app drives a vehicle across the screen. */
+    var rides by mutableStateOf(0); private set
+    var ridePlayed = 0
+
+    /** Which vehicle (index, or null for a random one) and whether it makes a sound, per ride. */
+    class RideRequest(val vehicle: Int?, val sound: Boolean)
+    val rideRequests = HashMap<Int, RideRequest>()
+    fun startRide(vehicle: Int? = null, sound: Boolean = true) {
+        rides++
+        rideRequests[rides] = RideRequest(vehicle, sound)
+        rideRequests.keys.removeAll { it < rides - 20 }
+    }
+
+    /** All the vehicles one after the other (the Konami code on the progress page). */
+    fun parade() {
+        viewModelScope.launch {
+            for (i in Vehicle.entries.indices) { startRide(i, sound = i == 0); kotlinx.coroutines.delay(500) }
         }
     }
 
@@ -196,6 +290,10 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
             if (place != null && stored.sighting(country.code, region.code) == null) marked.setLocation(country.code, region.code, place.first, place.second)
             else marked
         }
+        // A find in the small hours or early in the morning earns a hidden sticker.
+        val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+        val timeBadge = when (hour) { in 0..4 -> io.github.alexschmitz222.platequest.core.Badge.NIGHT; in 5..6 -> io.github.alexschmitz222.platequest.core.Badge.EARLY; else -> null }
+        if (timeBadge != null && timeBadge.id !in badges) { badges = badges + timeBadge.id; store.badges = badges }
     }
 
     var countryNames by mutableStateOf(store.countryNames); private set
@@ -204,6 +302,32 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     var onlineMaps by mutableStateOf(store.onlineMaps); private set
 
     var celebrationSound by mutableStateOf(store.celebrationSound); private set
+    var vehicleSound by mutableStateOf(store.vehicleSound); private set
+    fun chooseVehicleSound(on: Boolean) { vehicleSound = on; store.vehicleSound = on }
+
+    /** Chill mode: the day streak (line and stickers) is switched off. */
+    fun chooseRankIcon(on: Boolean) { rankIcon = on; store.rankIcon = on; refreshWidget() }
+    fun chooseChillMode(on: Boolean) { chillMode = on; store.chillMode = on }
+
+    /** The milestone stickers that count (the streak ones only when chill mode is off). */
+    fun goals(stats: io.github.alexschmitz222.platequest.core.Stats) =
+        Achievements.all(stats).filter { !chillMode || it.kind != io.github.alexschmitz222.platequest.core.AchievementKind.STREAK }
+
+    var tripMode by mutableStateOf(store.tripMode); private set
+    fun chooseTripMode(on: Boolean) { tripMode = on; store.tripMode = on; if (!on) { tripStart = null; store.tripStart = null } }
+
+    /** When the running trip started, or null. */
+    var tripStart: Long? by mutableStateOf(store.tripStart); private set
+    fun startTrip() { val now = System.currentTimeMillis(); tripStart = now; store.tripStart = now }
+
+    /** The summary shown when a trip ends, until it is dismissed. */
+    var tripResult: io.github.alexschmitz222.platequest.core.TripSummary? by mutableStateOf(null); private set
+    fun endTrip() {
+        tripStart?.let { tripResult = io.github.alexschmitz222.platequest.core.Trips.summary(atlas, it) }
+        tripStart = null; store.tripStart = null
+    }
+    fun dismissTripResult() { tripResult = null }
+
     fun chooseCelebrationSound(on: Boolean) { celebrationSound = on; store.celebrationSound = on }
 
     var updateCheck by mutableStateOf(store.updateCheck); private set
@@ -288,7 +412,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     fun sharedTextHandled() { sharedText = null }
 
     fun finishOnboarding() {
-        onboarded = true; store.onboarded = true; onboardingOpen = false
+        onboarded = true; store.onboarded = true; onboardingOpen = false; tourSince = null
         defaultCode?.let { selectedCode = it }
     }
 
@@ -362,6 +486,15 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     }.take(limit)
 
     fun dismissNotice() { notice = null }
+    // Starts last: these run at once (Dispatchers.Main.immediate) and read properties declared above, so every
+    // property must exist by now. Keep this block at the end of the class.
+    init {
+        viewModelScope.launch { androidx.compose.runtime.snapshotFlow { atlas to countries }.collect { refreshWidget() } }
+        // The car's voice reply and an assistant store finds while the app may be open (split screen).
+        viewModelScope.launch { AtlasStore.revision.collect { atlas = store.load() } }
+        checkForUpdate()
+        announceUpdate()
+    }
 }
 
 /** A message for a snackbar: a string resource with its format arguments. */

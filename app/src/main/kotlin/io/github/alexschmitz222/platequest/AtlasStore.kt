@@ -136,6 +136,51 @@ class AtlasStore(private val context: Context) {
         get() = preferences.getString("last_seen_version", null)
         set(value) = preferences.edit().putString("last_seen_version", value).apply()
 
+    /** Ids of the hidden badges that were earned, oldest first ([io.github.alexschmitz222.platequest.core.Badge]). */
+    var badges: List<String>
+        get() = preferences.getString("badges_ordered", "").orEmpty().split(',').filter { it.isNotEmpty() }
+        set(value) = preferences.edit().putString("badges_ordered", value.joinToString(",")).apply()
+
+    /** What the home-screen widget shows: rank, count and what is missing for the next rank (written by the app). */
+    var widgetLines: List<String>
+        get() = (preferences.getString("widget_lines", null) ?: "").split('\n')
+        set(value) = preferences.edit().putString("widget_lines", value.joinToString("\n")).apply()
+
+    /** The longest day streak so far (kept when finds are removed or the dates of a find move on). */
+    var bestStreak: Int
+        get() = preferences.getInt("best_streak", 0)
+        set(value) = preferences.edit().putInt("best_streak", value).apply()
+
+    /** The launcher icon follows the rank. */
+    var rankIcon: Boolean
+        get() = preferences.getBoolean("rank_icon", false)
+        set(value) = preferences.edit().putBoolean("rank_icon", value).apply()
+
+    /** Chill mode: no day streak (neither the line nor its stickers). */
+    var chillMode: Boolean
+        get() = preferences.getBoolean("chill_mode", false)
+        set(value) = preferences.edit().putBoolean("chill_mode", value).apply()
+
+    /** Play the engine or siren sound of the surprise vehicles. */
+    var vehicleSound: Boolean
+        get() = preferences.getBoolean("vehicle_sound", true)
+        set(value) = preferences.edit().putBoolean("vehicle_sound", value).apply()
+
+    /** The trip mode (a start button and a summary on the capture page) is switched on. */
+    var tripMode: Boolean
+        get() = preferences.getBoolean("trip_mode", false)
+        set(value) = preferences.edit().putBoolean("trip_mode", value).apply()
+
+    /** When the running trip started, or null. */
+    var tripStart: Long?
+        get() = preferences.getLong("trip_start", -1L).takeIf { it >= 0 }
+        set(value) = preferences.edit().apply { if (value == null) remove("trip_start") else putLong("trip_start", value) }.apply()
+
+    /** Keys of everything that was reached (badges), oldest first; null before this was recorded. */
+    var reachedLog: List<String>?
+        get() = preferences.getString("reached_log", null)?.split('\n')?.filter { it.isNotEmpty() }
+        set(value) = preferences.edit().putString("reached_log", value?.joinToString("\n")).apply()
+
     /** The first-start screen was shown. */
     var onboarded: Boolean
         get() = preferences.getBoolean("onboarded", false)

@@ -29,6 +29,9 @@ enum class AchievementKind {
 
     /** The same plate seen a second time (target 1). */
     SEEN_AGAIN,
+
+    /** The longest run of days in a row with a find. */
+    STREAK,
 }
 
 /** One goal: [current] of [target], unlocked when it is reached. */
@@ -56,6 +59,8 @@ data class Stats(
     val places: Int = 0,
     /** Finds seen more than once. */
     val repeated: Int = 0,
+    /** The longest run of days in a row with a find or a sighting. */
+    val streak: Int = 0,
 )
 
 object Achievements {
@@ -69,12 +74,19 @@ object Achievements {
         AchievementKind.FIRST_ABROAD to listOf(1),
         AchievementKind.FIRST_PLACE to listOf(1),
         AchievementKind.SEEN_AGAIN to listOf(1),
+        AchievementKind.STREAK to listOf(3, 7, 30),
     )
+
+    /** Where [target] stands among the targets of [kind]: its index and the number of targets (for symbols that grow with the level). */
+    fun tier(kind: AchievementKind, target: Int): Pair<Int, Int> {
+        val list = targets.getValue(kind)
+        return list.indexOf(target).coerceAtLeast(0) to list.size
+    }
 
     private const val WEEK = 7L * 24 * 60 * 60 * 1000
 
     /** [homeCode] is the home country; finds elsewhere count as "abroad" (nothing does while it is null). */
-    fun stats(atlas: Atlas, countries: List<Country>, nowMillis: Long, homeCode: String? = null): Stats {
+    fun stats(atlas: Atlas, countries: List<Country>, nowMillis: Long, homeCode: String? = null, zone: java.time.ZoneId = java.time.ZoneId.systemDefault(), bestStreak: Int = 0): Stats {
         val progress = countries.map { atlas.progress(it) }
         val all = atlas.all
         return Stats(
@@ -92,6 +104,7 @@ object Achievements {
             abroad = if (homeCode == null) 0 else all.count { it.countryCode != homeCode },
             places = all.count { it.hasLocation },
             repeated = all.count { it.count > 1 },
+            streak = maxOf(bestStreak, Streaks.longest(Streaks.days(all, zone))),
         )
     }
 
@@ -107,6 +120,7 @@ object Achievements {
             AchievementKind.FIRST_ABROAD to stats.abroad,
             AchievementKind.FIRST_PLACE to stats.places,
             AchievementKind.SEEN_AGAIN to stats.repeated,
+            AchievementKind.STREAK to stats.streak,
         )
         return AchievementKind.entries.flatMap { kind ->
             targets.getValue(kind).map { Achievement(kind, it, current.getValue(kind)) }

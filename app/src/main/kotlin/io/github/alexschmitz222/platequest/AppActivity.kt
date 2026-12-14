@@ -12,7 +12,8 @@ import androidx.activity.viewModels
 import androidx.lifecycle.viewmodel.compose.viewModel
 import java.util.Locale
 
-class MainActivity : ComponentActivity() {
+/** The app's only screen. The launcher entry is the alias ".MainActivity" (see the manifest), so that icons placed before the rank icons existed keep working. */
+class AppActivity : ComponentActivity() {
     override fun attachBaseContext(base: Context) {
         val chosen = AtlasStore(base).language
         if (chosen == null) { Locale.setDefault(systemLocale()); super.attachBaseContext(base); return }
