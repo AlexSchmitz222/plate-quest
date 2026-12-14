@@ -18,6 +18,7 @@ import io.github.alexschmitz222.platequest.core.GeoPack
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ElevatedCard
@@ -189,17 +190,21 @@ private fun RegionList(vm: AtlasViewModel) {
                 stickyHeader(key = "h-${g.state}") {
                     val key = g.state.orEmpty()
                     val open = query.isNotBlank() || key !in folded
-                    Surface(
-                        Modifier.fillMaxWidth().clickable(onClickLabel = stringResource(if (open) R.string.fold_group else R.string.unfold_group)) {
-                            folded = if (key in folded) folded - key else folded + key
-                        },
-                        color = MaterialTheme.colorScheme.surface,
-                    ) {
-                        val p = g.progress
-                        Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text(g.state ?: stringResource(R.string.other), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-                            if (p.total > 0) Text(stringResource(R.string.progress_format, p.found, p.total), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            SymbolIcon(R.drawable.ic_chevron_right, null, Modifier.rotate(if (open) 90f else 0f).padding(start = 8.dp))
+                    Surface(color = MaterialTheme.colorScheme.surface) {
+                        Surface(
+                            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).clickable(
+                                onClickLabel = stringResource(if (open) R.string.fold_group else R.string.unfold_group),
+                            ) { folded = if (key in folded) folded - key else folded + key },
+                            shape = MaterialTheme.shapes.large,
+                            color = MaterialTheme.colorScheme.secondaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                        ) {
+                            val p = g.progress
+                            Row(Modifier.heightIn(min = 56.dp).padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text(g.state ?: stringResource(R.string.other), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                                if (p.total > 0) Text(stringResource(R.string.progress_format, p.found, p.total), style = MaterialTheme.typography.titleSmall)
+                                SymbolIcon(R.drawable.ic_chevron_right, null, Modifier.size(32.dp).rotate(if (open) 90f else 0f).padding(start = 4.dp))
+                            }
                         }
                     }
                 }
