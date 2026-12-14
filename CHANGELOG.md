@@ -6,6 +6,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-14
+
+### Added
+
+- First-start screen: choose the home country and the optional features (dynamic colours, places, online maps,
+  Android Auto voice input). Installations that already have finds skip it. A button in the settings shows it again.
+
+### Fixed
+
+- The big result card after adding a plate disappears after a few seconds (or when typing again) instead of staying.
+
 ## [0.2.1] - 2026-12-14
 
 ### Fixed

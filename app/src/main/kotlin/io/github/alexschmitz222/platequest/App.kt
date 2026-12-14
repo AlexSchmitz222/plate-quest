@@ -36,6 +36,8 @@ fun PlateQuestApp(vm: AtlasViewModel) {
     var tab by rememberSaveable { mutableStateOf(Tab.CAPTURE) }
     var page: Page? by rememberSaveable { mutableStateOf(null) }
 
+    // Existing installs (with finds) skip the first-start screen.
+    if (vm.onboardingOpen || (!vm.onboarded && vm.atlas.all.isEmpty())) { Onboarding(vm); return }
     BackHandler(page != null) { page = if (page == Page.SETTINGS) null else Page.SETTINGS }
     when (page) {
         Page.SETTINGS -> SettingsPage(vm, { page = null }, { page = Page.BACKUP }, { page = Page.LICENCES })

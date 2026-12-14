@@ -29,6 +29,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import kotlinx.coroutines.delay
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -70,7 +72,7 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                 val canSpeak = remember { speechIntent.resolveActivity(context.packageManager) != null }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
-                        text, { text = it }, Modifier.weight(1f),
+                        text, { text = it; if (it.isNotEmpty()) vm.dismissOutcome() }, Modifier.weight(1f),
                         placeholder = { Text(stringResource(R.string.plate_hint)) },
                         leadingIcon = { SymbolIcon(R.drawable.ic_magnify, null) },
                         trailingIcon = if (canSpeak) {
@@ -91,6 +93,10 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                     }
                 }
                 if (text.isNotBlank() && vm.outcome == null) LivePreview(vm, text) { vm.choose(it); text = "" }
+                // The result card is a confirmation, not a page: it goes away by itself.
+                LaunchedEffect(vm.outcome) {
+                    if (vm.outcome is Outcome.Added) { delay(8000); vm.dismissOutcome() }
+                }
                 when (val o = vm.outcome) {
                     is Outcome.Added -> ResultCard(vm, o.region)
                     is Outcome.Missing -> Text(

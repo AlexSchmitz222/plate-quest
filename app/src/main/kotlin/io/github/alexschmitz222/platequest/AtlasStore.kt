@@ -74,4 +74,9 @@ class AtlasStore(private val context: Context) {
     var onlineMaps: Boolean
         get() = preferences.getBoolean("online_maps", false)
         set(value) = preferences.edit().putBoolean("online_maps", value).apply()
+
+    /** The first-start screen was shown. */
+    var onboarded: Boolean
+        get() = preferences.getBoolean("onboarded", false)
+        set(value) = preferences.edit().putBoolean("onboarded", value).apply()
 }

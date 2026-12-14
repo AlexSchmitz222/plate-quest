@@ -137,6 +137,18 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
 
     var onlineMaps by mutableStateOf(store.onlineMaps); private set
 
+    var onboarded by mutableStateOf(store.onboarded); private set
+
+    /** True while the first-start screen is shown on request (settings) as well as on the first start. */
+    var onboardingOpen by mutableStateOf(false); private set
+
+    fun finishOnboarding() { onboarded = true; store.onboarded = true; onboardingOpen = false }
+
+    fun repeatOnboarding() { onboardingOpen = true }
+
+    /** Hides the result of the last entry (the big card, "not found", the choice list). */
+    fun dismissOutcome() { outcome = null }
+
     fun chooseOnlineMaps(on: Boolean) { onlineMaps = on; store.onlineMaps = on }
 
     var carVoice by mutableStateOf(store.carVoice); private set
