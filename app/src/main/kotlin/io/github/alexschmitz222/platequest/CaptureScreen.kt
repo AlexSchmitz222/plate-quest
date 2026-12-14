@@ -186,7 +186,10 @@ private fun RecentFinds(vm: AtlasViewModel, onOpen: (Region, String) -> Unit) {
             ListItem(
                 headlineContent = { Text(region?.name ?: find.country.name) },
                 supportingContent = {
-                    Text(DateUtils.getRelativeTimeSpanString(find.millis, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString())
+                    Column {
+                        if (region?.origin != null) OriginLabel(region)
+                        Text(DateUtils.getRelativeTimeSpanString(find.millis, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString())
+                    }
                 },
                 leadingContent = {
                     if (region != null) CodeBadge(region.code, true)

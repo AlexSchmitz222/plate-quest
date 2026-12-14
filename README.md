@@ -73,6 +73,7 @@ Needs JDK 21 and the Android SDK (platform 37.2).
 ```
 tools/build.sh test    # unit tests of the core
 tools/build.sh debug   # tests and debug APK
+tools/build.sh release # tests and a signed, minified APK in dist/ (needs keystore.properties, not in git)
 python3 tools/packs/build_de.py   # rebuild a country pack (de needs pdftotext; also at, ch, fr)
 python3 tools/packs/enrich_de.py  # then add state and origin to the German pack
 python3 tools/packs/add_specials.py   # last: add the special plates (bonus) to the de and at packs

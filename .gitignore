@@ -12,3 +12,4 @@ __pycache__/
 *.py[cod]
 .claude/settings.local.json
 tools/map/node_modules/
+keystore.properties

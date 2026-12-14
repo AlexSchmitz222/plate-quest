@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# Usage: tools/build.sh [test|debug]
+# Usage: tools/build.sh [test|debug|release]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -14,5 +14,10 @@ case "${1:-test}" in
     test) ./gradlew test --console=plain ;;
     debug) ./gradlew test :app:assembleDebug --console=plain
            echo "APK: app/build/outputs/apk/debug/app-debug.apk" ;;
+    release) ./gradlew test :app:assembleRelease --console=plain
+             mkdir -p dist
+             version=$(sed -n 's/.*versionName = "\(.*\)"/\1/p' app/build.gradle.kts)
+             cp app/build/outputs/apk/release/app-release.apk "dist/plate-quest-$version.apk"
+             echo "APK: dist/plate-quest-$version.apk" ;;
     *) echo "Unknown mode: $1" >&2; exit 2 ;;
 esac
