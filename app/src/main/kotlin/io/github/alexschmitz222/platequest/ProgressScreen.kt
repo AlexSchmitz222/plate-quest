@@ -226,7 +226,7 @@ private fun CollectionGoalsCard(vm: AtlasViewModel) {
 
 /** A progress bar that glides to its value instead of jumping. */
 @Composable
-private fun AnimatedBar(fraction: Float, modifier: Modifier) {
+internal fun AnimatedBar(fraction: Float, modifier: Modifier) {
     val shown by animateFloatAsState(fraction, label = "bar")
     LinearProgressIndicator(progress = { shown }, modifier, gapSize = 0.dp, drawStopIndicator = {})
 }

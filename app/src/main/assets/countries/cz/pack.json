@@ -35,10 +35,12 @@
    },
    {
     "text": "A",
-    "collected": true
+    "collected": true,
+    "joined": true
    },
    {
-    "text": "2 3456"
+    "text": "2 3456",
+    "joined": true
    }
   ]
  },

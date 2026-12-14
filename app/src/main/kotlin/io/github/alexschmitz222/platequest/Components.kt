@@ -44,6 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -255,7 +256,7 @@ private fun SightingDetails(
     val format = remember { java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM) }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            AssistChip({}, label = { Text(stringResource(R.string.seen_times, sighting.count)) },
+            AssistChip({}, label = { Text(pluralStringResource(R.plurals.seen_times, sighting.count, sighting.count)) },
                 leadingIcon = { SymbolIcon(R.drawable.ic_check_circle, null, size = 18.dp) })
             AssistChip({}, label = { Text(format.format(sighting.firstSeenMillis)) },
                 leadingIcon = { SymbolIcon(R.drawable.ic_history, null, size = 18.dp) })

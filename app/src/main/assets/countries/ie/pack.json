@@ -31,14 +31,16 @@
   "eu": "IRL",
   "parts": [
    {
-    "text": "241"
+    "text": "241-"
    },
    {
     "text": "D",
-    "collected": true
+    "collected": true,
+    "joined": true
    },
    {
-    "text": "12345"
+    "text": "-12345",
+    "joined": true
    }
   ]
  },

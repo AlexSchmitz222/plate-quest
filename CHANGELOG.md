@@ -8,9 +8,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Introduction in steps instead of the single first-start screen: welcome (with the language), home country,
+  places, online maps, Android Auto voice input, appearance and a page of tips. One decision per page, each
+  with what it means (what is stored, which permission is asked for, what the map server sees); swipe or use
+  the buttons, “Skip” keeps the defaults. Screen readers hear “Step 3 of 7: Remember places?” on each page.
+- The result card after a new find shows how far its state or country is (“26 of 151 in Bavaria”, a bar,
+  “Bavaria complete!” for the last one).
 - Four countries with regions and maps: Czechia (the region letter is the second character, “1A2 3456”), Romania (county codes), Bulgaria (province codes; the Cyrillic letters are typed as their Latin look-alikes) and Ireland (county letters after the year, “241-D-12345”; LK, TN, TS and WD from before 2014 as a bonus). Codes from the English Wikipedia (checked against Wikidata), names from Wikidata, maps from Natural Earth.
 - Ten countries collected as a whole, as their plates show no region: Italy, Spain, Portugal, Hungary, Denmark, Sweden, Finland, Luxembourg, Lithuania, Estonia.
 - A country without states shows its list directly, without a group to unfold.
+- Confetti when a new achievement or collection goal is reached (skipped when animations are off).
+- The state groups in the collection list start folded; only one is open at a time.
 - AppFunction `collectPlate` (Android 16 and later): an assistant such as Gemini can hand the app a plate (“M AB 123”, “Martha Berta”, a place name) with an optional country; the find is stored and the answer says what was collected. Only system assistants may call it. Gemini itself lists only apps in Google's Connected Apps programme (Play release required), so for now it is ready but not reachable from Gemini.
 - Assistant entry points: an app shortcut “Say a plate” (long-press the icon; it opens the speech recogniser at once, and an assistant can open it by name) and text shared to the app lands in the capture field (nothing is added without a tap). There is no official voice command for a free “enter plate X” in a third-party collection app, so this is the closest reliable route.
 - State body plates: the digit after a state code is its own bonus entry (NRW 5 and NRW 6 interior ministry with police, NRW 8 interior ministry with civil protection, NRW 3 state chancellery, BWL 4, BYL 7, ...), 79 in all for the 13 states with their own code. Typing “NRW 5-1234” finds the entry. Source: German Wikipedia (CC BY-SA); NRW has a rule of its own, the other states only a recommended assignment, which the source entry says.
@@ -19,16 +27,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Live search: places that merely contain the text inside a word ("Altmarkkreis" for "kre") only appear when nothing starts with it.
 - Small touches: the info card on the capture page lines up with the other cards and folds smoothly, progress bars glide to their value, a short vibration confirms a new find.
-
-### Added
-
-- Confetti when a new achievement or collection goal is reached (skipped when animations are off).
-- The state groups in the collection list start folded; only one is open at a time.
-
-### Changed
-
+- Finds from the last minute say “just now”; a single sighting says “Seen once”.
+- The sample plates of Czechia and Ireland are drawn as one piece (“1A2 3456”, “241-D-12345”) instead of
+  with gaps around the code.
+- The online maps text in the settings says where the map appears (beneath the regions and at saved places).
 - "How plates are built" moved from the collection to the capture page, which leaves room for the list;
-  the home country is always the first chip; the first-start screen is shorter; the logo's left circle has no centre.
+  the home country is always the first chip; the logo's left circle has no centre.
+- README screenshots retaken (English and German).
 
 ### Fixed
 

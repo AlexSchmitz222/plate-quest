@@ -16,11 +16,17 @@ data class PlateSample(
     /** The part that is collected, for the caption: the marked characters or the regional number. */
     val collected: String? get() = territorial ?: parts.firstOrNull { it.collected }?.text
 
-    /** The plain text of the sample, for screen readers. */
-    val text: String get() = (parts.filter { it.kind == PlatePart.Kind.TEXT }.map { it.text } + listOfNotNull(territorial)).joinToString(" ")
+    /** The plain text of the sample, for screen readers ("1A2 3456": joined parts without a space). */
+    val text: String get() = buildString {
+        parts.filter { it.kind == PlatePart.Kind.TEXT }.forEach { if (isNotEmpty() && !it.joined) append(' '); append(it.text) }
+        territorial?.let { if (isNotEmpty()) append(' '); append(it) }
+    }
 }
 
-/** One piece of a sample plate: characters, the seals of a German plate or a coat of arms. */
-data class PlatePart(val kind: Kind, val text: String = "", val collected: Boolean = false) {
+/**
+ * One piece of a sample plate: characters, the seals of a German plate or a coat of arms. A [joined]
+ * part follows the one before without a gap, so that a code inside a group can be marked ("1A2").
+ */
+data class PlatePart(val kind: Kind, val text: String = "", val collected: Boolean = false, val joined: Boolean = false) {
     enum class Kind { TEXT, SEALS, CREST }
 }

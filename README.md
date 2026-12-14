@@ -23,7 +23,20 @@ feature is an optional map of saved places that is off until you turn it on.
   Android 16 and later an AppFunction `collectPlate` that an assistant such as Gemini may call (Gemini
   only offers it to apps in Google's Connected Apps programme, which needs a Play release).
 - Import of collections from the “License Plate Collection” app, next to the app's own backup.
+- A short introduction on the first start: one decision per page (home country, places, online maps,
+  Android Auto voice input, appearance), each with what it means; everything optional stays off until chosen.
 - Light, dark and dynamic colours; German and English; JSON backup that merges when imported.
+
+Screenshots (sample collection; German versions in `docs/screenshots/de/`):
+
+<p>
+<img src="docs/screenshots/01-capture.png" alt="Capture: a new find with its district map and the progress in Bavaria" width="200">
+<img src="docs/screenshots/02-collection.png" alt="Collection: codes by state, Bavaria unfolded" width="200">
+<img src="docs/screenshots/07-collection-map.png" alt="Collection map of Germany with the found districts" width="200">
+<img src="docs/screenshots/08-find-details.png" alt="Details of a find with map, origin town, place and note" width="200">
+<img src="docs/screenshots/03-progress.png" alt="Progress per country" width="200">
+<img src="docs/screenshots/09-introduction.png" alt="First start: the welcome step of the introduction" width="200">
+</p>
 
 Android Auto, tested with the Desktop Head Unit (German interface):
 
@@ -36,8 +49,8 @@ Android Auto, tested with the Desktop Head Unit (German interface):
 <img src="docs/screenshots/car/06-state.png" alt="Android Auto: codes of a state" width="320">
 </p>
 
-Status: early development. The platform-independent core (`core/`) and a first app screen
-(`app/`) exist; packs for DE, AT, CH, FR, NL and BE are included.
+Status: in development, used on the author's own phone; not in the Play Store yet. The
+platform-independent core is in `core/`, the Android app in `app/`.
 
 ## Data sources
 

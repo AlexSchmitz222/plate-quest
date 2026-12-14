@@ -55,6 +55,7 @@ class PacksTest {
         assertEquals(14, cz.regions.size)
         assertEquals("Praha", cz.regions.single { it.code == "A" }.name)
         assertEquals("A", (cz.parser("cs", ShippedAssets.texts).parse("1A2 3456") as ParseResult.Match).region.code)
+        assertEquals("1A2 3456", cz.plate!!.text) // joined parts, no gaps around the code
         assertEquals("Prag", cz.toCountry("de", ShippedAssets.texts).regions.single { it.code == "A" }.name)
 
         val ro = packs.getValue("ro")
@@ -72,6 +73,7 @@ class PacksTest {
         assertEquals(setOf("LK", "TN", "TS", "WD"), ie.regions.filter { it.retired }.map { it.code }.toSet())
         assertEquals("Kerry", ie.regions.single { it.code == "KY" }.name)
         assertEquals("D", (ie.parser("en", ShippedAssets.texts).parse("241-D-12345") as ParseResult.Match).region.code)
+        assertEquals("241-D-12345", ie.plate!!.text)
     }
 
     @Test fun `netherlands and belgium are collected as a whole`() {

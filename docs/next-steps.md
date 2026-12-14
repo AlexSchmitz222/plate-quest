@@ -112,7 +112,7 @@ Research result 2026-12-14 (official pages, read on that day):
 - DONE (the goals use the same translated state names as the list): Part C: `COLLECTION` goals use the pack's state names. Bigger goals for 25 and 50 countries once more countries exist.
 - DONE: Find suggestions: the "contains" rank also matches inside words ("Altmarkkreis" for "kre"); decide
   whether to drop it.
-- `hosts_allowlist_sample` before a Play Store release; README screenshots are outdated.
+- `hosts_allowlist_sample` before a Play Store release. (README screenshots retaken on 2026-12-14.)
 
 ## 4. Housekeeping
 

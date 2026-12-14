@@ -36,6 +36,9 @@
     <string name="settings">Settings</string>
     <string name="back">Back</string>
     <string name="clear">Clear</string>
+    <string name="just_now">just now</string>
+    <string name="group_progress">%1$d of %2$d in %3$s</string>
+    <string name="group_complete">%s complete!</string>
     <string name="recent">Recently found</string>
     <string name="list_view">List</string>
     <string name="map_view">Map</string>
@@ -64,7 +67,10 @@
     <string name="import_text">Merge a backup of this app or an export of the “License Plate Collection” app. Nothing gets lost.</string>
     <string name="overall">of %1$d found</string>
     <string name="seen_again">Seen again</string>
-    <string name="seen_times">Seen %d times</string>
+    <plurals name="seen_times">
+        <item quantity="one">Seen once</item>
+        <item quantity="other">Seen %d times</item>
+    </plurals>
     <string name="last_seen">Last seen: %s</string>
     <string name="note">Note (e.g. where you saw it)</string>
     <string name="map_tap_hint">Tap a district for details</string>
@@ -94,7 +100,7 @@
         <item quantity="other">Find %d bonus codes</item>
     </plurals>
     <plurals name="goal_sightings">
-        <item quantity="one">Spot %d plates</item>
+        <item quantity="one">Spot %d plate</item>
         <item quantity="other">Spot %d plates</item>
     </plurals>
     <string name="show_all">Show all</string>
@@ -136,7 +142,7 @@
     <string name="car_retired">Retired</string>
     <string name="car_all_found">All found</string>
     <string name="online_maps">Online maps</string>
-    <string name="online_maps_hint">Off by default. Shows maps (VersaTiles, based on OpenStreetMap) for saved places. The map server then sees which area you look at and your IP address.</string>
+    <string name="online_maps_hint">Off by default. Shows a detailed map (VersaTiles, based on OpenStreetMap) beneath the regions and at saved places. The map server then sees which area you look at and your IP address.</string>
     <string name="zoom_in">Zoom in</string>
     <string name="zoom_out">Zoom out</string>
     <string name="basemap">Base map</string>
@@ -150,9 +156,32 @@
     <string name="goal_state">%1$s (%2$s) completed</string>
     <string name="goal_short_codes">All one-letter codes (%1$s)</string>
     <string name="welcome_title">Welcome to Plate Quest</string>
-    <string name="welcome_text">Your plates, collected on this device only. Pick your home country; the extras are optional and can be changed later.</string>
+    <string name="welcome_text">Collect where the plates around you come from: every new place of origin you spot fills your atlas and its map.</string>
     <string name="welcome_start">Let\'s go</string>
-    <string name="repeat_welcome">Show the welcome screen again</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_step">Step %1$d of %2$d: %3$s</string>
+    <string name="onboarding_welcome_privacy">Everything stays on this device: no account, no cloud, no tracking. The next steps set up the app, one decision each. All of them are optional and can be changed later.</string>
+    <string name="onboarding_country_title">Your home country</string>
+    <string name="onboarding_country_text">Plate Quest starts with this country and lists it first, so you can type a plate straight away. Voice input uses it too. Other countries are always one tap away, above the input field.</string>
+    <string name="onboarding_places_title">Remember places?</string>
+    <string name="onboarding_places_text">Plate Quest can note roughly where you spotted a plate, so you can look up later where you found it.</string>
+    <string name="onboarding_places_details">Only a rough place (about 1 km) is saved, only with new finds and only on this device. Android asks for the approximate location permission when you turn this on. You can remove the place of any find.</string>
+    <string name="onboarding_maps_title">Online maps?</string>
+    <string name="onboarding_maps_text">Without them, Plate Quest works fully offline and draws the regions on its own simple maps. With them, a detailed map with roads, rivers and towns lies beneath the regions and at saved places.</string>
+    <string name="onboarding_maps_details">The map comes from VersaTiles, with data from OpenStreetMap. Their server then sees your IP address and which area you look at. This is the only thing the app uses the internet for.</string>
+    <string name="onboarding_car_title">Collect while driving?</string>
+    <string name="onboarding_car_text">With Android Auto, the car reads out a message from Plate Quest. Answer it by voice, for example “M” or “Munich”, and the plate is collected; the app then tells you what it was.</string>
+    <string name="onboarding_car_details">This needs permission to show notifications, which Android asks for when you turn it on. The message works on the phone too. Android Auto only shows apps from outside the Play Store when “Unknown sources” is on in its developer settings. The car screens with your progress are there without this switch.</string>
+    <string name="onboarding_look_title">How it looks</string>
+    <string name="onboarding_look_text">Light, dark or like the system, and if you like, with the colours of your wallpaper (Android 12 and newer).</string>
+    <string name="onboarding_done_title">All set</string>
+    <string name="onboarding_done_text">Type or say a plate to collect it. A few tips:</string>
+    <string name="tip_shortcut">Long-press the app icon and choose “%s” to start right away with the microphone.</string>
+    <string name="tip_share">Share a plate as text from another app to look it up here.</string>
+    <string name="tip_backup">There is no cloud: save a backup now and then under Settings, Import / Export.</string>
+    <string name="tip_settings">Everything from these steps can be changed in the settings, where you can also show them again.</string>
+    <string name="repeat_welcome">Show the introduction again</string>
     <string name="open_big_map">Enlarge map</string>
     <string name="fold_group">Fold away</string>
     <string name="unfold_group">Unfold</string>

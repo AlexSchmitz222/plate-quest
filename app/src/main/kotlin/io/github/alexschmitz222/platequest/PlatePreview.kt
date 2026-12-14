@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -66,12 +67,11 @@ fun PlatePreview(country: Country, modifier: Modifier = Modifier) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             plate.euLetters?.let { EuStrip(it) }
-            Row(
-                Modifier.padding(horizontal = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                plate.parts.forEach { PartView(it, ink) }
+            Row(Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                plate.parts.forEachIndexed { i, part ->
+                    if (i > 0 && !part.joined) Spacer(Modifier.width(8.dp))
+                    PartView(part, ink)
+                }
             }
             plate.territorial?.let { TerritorialBand(it) }
         }

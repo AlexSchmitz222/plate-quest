@@ -86,50 +86,18 @@ private fun LinkRow(@DrawableRes icon: Int, @StringRes title: Int, onClick: () -
 /** "Einstellungen": appearance, language, start country and the way to the other pages. */
 @Composable
 fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, onLicences: () -> Unit) {
-    val activity = LocalContext.current as? Activity
     Page(R.string.settings, onBack) { padding ->
         LazyColumn(Modifier.padding(padding)) {
             item { SectionTitle(R.string.appearance) }
-            item {
-                val modes = listOf(
-                    Triple(ThemeMode.SYSTEM, R.drawable.ic_theme_light_dark, R.string.theme_system),
-                    Triple(ThemeMode.LIGHT, R.drawable.ic_white_balance_sunny, R.string.theme_light),
-                    Triple(ThemeMode.DARK, R.drawable.ic_weather_night, R.string.theme_dark),
-                )
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-                    modes.forEachIndexed { i, (mode, icon, label) ->
-                        SegmentedButton(
-                            selected = vm.themeMode == mode,
-                            onClick = { vm.chooseTheme(mode) },
-                            shape = SegmentedButtonDefaults.itemShape(i, modes.size),
-                            icon = { SymbolIcon(icon, null, size = 18.dp) },
-                        ) { Text(stringResource(label)) }
-                    }
-                }
-            }
-            toggleItems(vm)
+            item { ThemeChoice(vm, Modifier.padding(horizontal = 16.dp)) }
+            item { DynamicColorsToggle(vm) }
+            item { LocationToggle(vm) }
+            item { OnlineMapsToggle(vm) }
+            item { CarVoiceToggle(vm) }
             item { SectionTitle(R.string.language_label) }
-            item {
-                val options = listOf<Pair<String?, Int>>(null to R.string.language_system, "de" to R.string.language_de, "en" to R.string.language_en)
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-                    options.forEachIndexed { i, (code, label) ->
-                        SegmentedButton(
-                            selected = vm.language == code,
-                            onClick = { vm.chooseLanguage(code); activity?.recreate() },
-                            shape = SegmentedButtonDefaults.itemShape(i, options.size),
-                            icon = { if (i == 0) SymbolIcon(R.drawable.ic_translate, null, size = 18.dp) },
-                        ) { Text(stringResource(label)) }
-                    }
-                }
-            }
+            item { LanguageChoice(vm, Modifier.padding(horizontal = 16.dp)) }
             item { SectionTitle(R.string.start_country) }
-            item {
-                FlowRow(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    vm.countries.forEach { c ->
-                        FilterChip(vm.defaultCode == c.code, { vm.toggleDefault(c) }, label = { Text(flag(c.code) + "  " + c.code) })
-                    }
-                }
-            }
+            item { CountryChoice(vm, Modifier.padding(horizontal = 16.dp)) }
             item {
                 androidx.compose.material3.TextButton({ vm.repeatOnboarding() }, Modifier.padding(horizontal = 8.dp)) {
                     Text(stringResource(R.string.repeat_welcome))
@@ -245,61 +213,118 @@ fun LicencesPage(vm: AtlasViewModel, onBack: () -> Unit) {
     }
 }
 
-/** The switches shared by the settings page and the first-start screen. */
-internal fun androidx.compose.foundation.lazy.LazyListScope.toggleItems(vm: AtlasViewModel, compact: Boolean = false) {
-    item {
-        val supported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-        ListItem(
-            headlineContent = { Text(stringResource(R.string.dynamic_colors)) },
-            supportingContent = if (compact) null else { { Text(stringResource(if (supported) R.string.dynamic_colors_hint else R.string.dynamic_unsupported)) } },
-            leadingContent = { SymbolIcon(R.drawable.ic_palette_swatch, null) },
-            trailingContent = { Switch(vm.dynamicColors && supported, null, enabled = supported) },
-            modifier = Modifier.toggleable(vm.dynamicColors && supported, enabled = supported, role = Role.Switch, onValueChange = vm::chooseDynamicColors),
-        )
-    }
-    item {
-        val context = LocalContext.current
-        val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            vm.chooseRememberLocation(granted)
+// The choices below are shared by the settings page and the first-start steps (Onboarding.kt).
+
+/** System, light or dark. */
+@Composable
+internal fun ThemeChoice(vm: AtlasViewModel, modifier: Modifier = Modifier) {
+    val modes = listOf(
+        Triple(ThemeMode.SYSTEM, R.drawable.ic_theme_light_dark, R.string.theme_system),
+        Triple(ThemeMode.LIGHT, R.drawable.ic_white_balance_sunny, R.string.theme_light),
+        Triple(ThemeMode.DARK, R.drawable.ic_weather_night, R.string.theme_dark),
+    )
+    SingleChoiceSegmentedButtonRow(modifier.fillMaxWidth()) {
+        modes.forEachIndexed { i, (mode, icon, label) ->
+            SegmentedButton(
+                selected = vm.themeMode == mode,
+                onClick = { vm.chooseTheme(mode) },
+                shape = SegmentedButtonDefaults.itemShape(i, modes.size),
+                icon = { SymbolIcon(icon, null, size = 18.dp) },
+            ) { Text(stringResource(label)) }
         }
-        val onLocation = { on: Boolean ->
-            if (!on) vm.chooseRememberLocation(false)
-            else if (LocationHelper.hasPermission(context)) vm.chooseRememberLocation(true)
-            else permission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
-        }
-        ListItem(
-            modifier = Modifier.toggleable(vm.rememberLocation, role = Role.Switch, onValueChange = onLocation),
-            headlineContent = { Text(stringResource(R.string.remember_location)) },
-            supportingContent = if (compact) null else { { Text(stringResource(R.string.remember_location_hint)) } },
-            leadingContent = { SymbolIcon(R.drawable.ic_map_marker_outline, null) },
-            trailingContent = { Switch(vm.rememberLocation, null) },
-        )
     }
-    item {
-        ListItem(
-            headlineContent = { Text(stringResource(R.string.online_maps)) },
-            supportingContent = if (compact) null else { { Text(stringResource(R.string.online_maps_hint)) } },
-            leadingContent = { SymbolIcon(R.drawable.ic_map, null) },
-            trailingContent = { Switch(vm.onlineMaps, null) },
-            modifier = Modifier.toggleable(vm.onlineMaps, role = Role.Switch, onValueChange = { vm.chooseOnlineMaps(it) }),
-        )
-    }
-    item {
-        val context = LocalContext.current
-        val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            vm.chooseCarVoice(granted)
+}
+
+/** System language, German or English; the activity is recreated so that every text follows. */
+@Composable
+internal fun LanguageChoice(vm: AtlasViewModel, modifier: Modifier = Modifier) {
+    val activity = LocalContext.current as? Activity
+    val options = listOf<Pair<String?, Int>>(null to R.string.language_system, "de" to R.string.language_de, "en" to R.string.language_en)
+    SingleChoiceSegmentedButtonRow(modifier.fillMaxWidth()) {
+        options.forEachIndexed { i, (code, label) ->
+            SegmentedButton(
+                selected = vm.language == code,
+                onClick = { if (vm.language != code) { vm.chooseLanguage(code); activity?.recreate() } },
+                shape = SegmentedButtonDefaults.itemShape(i, options.size),
+                icon = { if (i == 0) SymbolIcon(R.drawable.ic_translate, null, size = 18.dp) },
+            ) { Text(stringResource(label)) }
         }
-        val onCarVoice = { on: Boolean ->
-            if (!on) vm.chooseCarVoice(false)
-            else if (CarVoice.canNotify(context)) vm.chooseCarVoice(true)
-            else permission.launch(Manifest.permission.POST_NOTIFICATIONS)
-        }
-        ListItem(
-            modifier = Modifier.toggleable(vm.carVoice, role = Role.Switch, onValueChange = onCarVoice),
-            headlineContent = { Text(stringResource(R.string.car_voice)) },
-            supportingContent = if (compact) null else { { Text(stringResource(R.string.car_voice_hint)) } },
-            leadingContent = { SymbolIcon(R.drawable.ic_microphone, null) },
-            trailingContent = { Switch(vm.carVoice, null) },
-        )
     }
+}
+
+/** The home country as chips: codes in the settings, flag and name (sorted by name) on the first start. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun CountryChoice(vm: AtlasViewModel, modifier: Modifier = Modifier, names: Boolean = false) {
+    val countries = if (names) remember(vm.countries) { vm.countries.sortedWith(compareBy(java.text.Collator.getInstance()) { it.name }) } else vm.countries
+    FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        countries.forEach { c ->
+            FilterChip(vm.defaultCode == c.code, { vm.toggleDefault(c) }, label = { Text(flag(c.code) + "  " + if (names) c.name else c.code) })
+        }
+    }
+}
+
+@Composable
+internal fun DynamicColorsToggle(vm: AtlasViewModel, compact: Boolean = false) {
+    val supported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    ListItem(
+        headlineContent = { Text(stringResource(R.string.dynamic_colors)) },
+        supportingContent = if (compact && supported) null else { { Text(stringResource(if (supported) R.string.dynamic_colors_hint else R.string.dynamic_unsupported)) } },
+        leadingContent = { SymbolIcon(R.drawable.ic_palette_swatch, null) },
+        trailingContent = { Switch(vm.dynamicColors && supported, null, enabled = supported) },
+        modifier = Modifier.toggleable(vm.dynamicColors && supported, enabled = supported, role = Role.Switch, onValueChange = vm::chooseDynamicColors),
+    )
+}
+
+/** Turning it on asks for the approximate location permission first. */
+@Composable
+internal fun LocationToggle(vm: AtlasViewModel, compact: Boolean = false) {
+    val context = LocalContext.current
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        vm.chooseRememberLocation(granted)
+    }
+    val onLocation = { on: Boolean ->
+        if (!on) vm.chooseRememberLocation(false)
+        else if (LocationHelper.hasPermission(context)) vm.chooseRememberLocation(true)
+        else permission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+    }
+    ListItem(
+        modifier = Modifier.toggleable(vm.rememberLocation, role = Role.Switch, onValueChange = onLocation),
+        headlineContent = { Text(stringResource(R.string.remember_location)) },
+        supportingContent = if (compact) null else { { Text(stringResource(R.string.remember_location_hint)) } },
+        leadingContent = { SymbolIcon(R.drawable.ic_map_marker_outline, null) },
+        trailingContent = { Switch(vm.rememberLocation, null) },
+    )
+}
+
+@Composable
+internal fun OnlineMapsToggle(vm: AtlasViewModel, compact: Boolean = false) {
+    ListItem(
+        headlineContent = { Text(stringResource(R.string.online_maps)) },
+        supportingContent = if (compact) null else { { Text(stringResource(R.string.online_maps_hint)) } },
+        leadingContent = { SymbolIcon(R.drawable.ic_map, null) },
+        trailingContent = { Switch(vm.onlineMaps, null) },
+        modifier = Modifier.toggleable(vm.onlineMaps, role = Role.Switch, onValueChange = { vm.chooseOnlineMaps(it) }),
+    )
+}
+
+/** Turning it on asks for the notification permission first (Android 13 and newer). */
+@Composable
+internal fun CarVoiceToggle(vm: AtlasViewModel, compact: Boolean = false) {
+    val context = LocalContext.current
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        vm.chooseCarVoice(granted)
+    }
+    val onCarVoice = { on: Boolean ->
+        if (!on) vm.chooseCarVoice(false)
+        else if (CarVoice.canNotify(context)) vm.chooseCarVoice(true)
+        else permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
+    ListItem(
+        modifier = Modifier.toggleable(vm.carVoice, role = Role.Switch, onValueChange = onCarVoice),
+        headlineContent = { Text(stringResource(R.string.car_voice)) },
+        supportingContent = if (compact) null else { { Text(stringResource(R.string.car_voice_hint)) } },
+        leadingContent = { SymbolIcon(R.drawable.ic_microphone, null) },
+        trailingContent = { Switch(vm.carVoice, null) },
+    )
 }

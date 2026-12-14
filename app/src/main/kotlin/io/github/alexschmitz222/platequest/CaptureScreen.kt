@@ -41,7 +41,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import io.github.alexschmitz222.platequest.core.Country
 import io.github.alexschmitz222.platequest.core.Region
+import io.github.alexschmitz222.platequest.core.byState
 
 /** "Erfassen": type or say a plate, see where it comes from. */
 @Composable
@@ -193,7 +195,32 @@ private fun ResultCard(vm: AtlasViewModel, region: Region) {
                 RegionFacts(region, Modifier.weight(1f))
                 IconButton({ vm.toggle(region) }) { SymbolIcon(R.drawable.ic_undo, stringResource(R.string.remove_seen)) }
             }
+            GroupProgress(vm, country, region)
         }
+    }
+}
+
+/**
+ * Where the find leaves the user: "3 of 26 in Bavaria" (the region's state, or the whole country if it
+ * has none), and a cheer when the last one of the group was found. Bonus entries count towards nothing.
+ */
+@Composable
+private fun GroupProgress(vm: AtlasViewModel, country: Country, region: Region) {
+    if (region.bonus) return
+    val groups = remember(vm.atlas, country) { vm.atlas.byState(country) }
+    val group = groups.firstOrNull { g -> g.state != null && g.state == region.states.firstOrNull() }
+    val p = group?.progress ?: vm.atlas.progress(country)
+    if (p.total <= 1) return
+    val where = group?.state ?: country.name
+    val complete = p.found == p.total
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(
+            if (complete) stringResource(R.string.group_complete, where)
+            else stringResource(R.string.group_progress, p.found, p.total, where),
+            style = if (complete) MaterialTheme.typography.titleSmall else MaterialTheme.typography.bodyMedium,
+            color = if (complete) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        AnimatedBar(p.found.toFloat() / p.total, Modifier.fillMaxWidth())
     }
 }
 
@@ -210,7 +237,7 @@ private fun RecentFinds(vm: AtlasViewModel, onOpen: (Region, String) -> Unit) {
                 supportingContent = {
                     Column {
                         if (region?.origin != null) OriginLabel(region)
-                        Text(DateUtils.getRelativeTimeSpanString(find.millis, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString())
+                        Text(since(find.millis))
                     }
                 },
                 leadingContent = {
@@ -226,4 +253,12 @@ private fun RecentFinds(vm: AtlasViewModel, onOpen: (Region, String) -> Unit) {
             )
         }
     }
+}
+
+/** "just now" for the first minute, then "5 minutes ago", "yesterday", ... as the system says it. */
+@Composable
+private fun since(millis: Long): String {
+    val now = System.currentTimeMillis()
+    return if (now - millis < DateUtils.MINUTE_IN_MILLIS) stringResource(R.string.just_now)
+    else DateUtils.getRelativeTimeSpanString(millis, now, DateUtils.MINUTE_IN_MILLIS).toString()
 }

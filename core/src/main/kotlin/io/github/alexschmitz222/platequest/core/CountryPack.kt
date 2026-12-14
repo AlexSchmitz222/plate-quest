@@ -115,7 +115,7 @@ data class CountryPack(
                     "crest" -> PlatePart.Kind.CREST
                     else -> throw JsonException("unknown plate part")
                 }
-                PlatePart(kind, p["text"] as? String ?: "", p["collected"] == true)
+                PlatePart(kind, p["text"] as? String ?: "", p["collected"] == true, p["joined"] == true)
             }
             return PlateSample(
                 colour("background"),

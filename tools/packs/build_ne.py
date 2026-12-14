@@ -41,7 +41,7 @@ COUNTRIES = {
         "article": "Vehicle_registration_plates_of_the_Czech_Republic", "language": "cs", "name": "Česko",
         "adm0": "CZE", "lat": 49.8, "layout": "second-character", "qid": "Q213",
         "plate": {"background": "#FFFFFF", "ink": "#1B1B1B", "eu": "CZ",
-                  "parts": [{"text": "1"}, {"text": "A", "collected": True}, {"text": "2 3456"}]},
+                  "parts": [{"text": "1"}, {"text": "A", "collected": True, "joined": True}, {"text": "2 3456", "joined": True}]},
         "codes": {
             "A": ("CZ-10", ["CZ-PR"]), "S": ("CZ-20", ["CZ-ST"]), "C": ("CZ-31", ["CZ-JC"]), "P": ("CZ-32", ["CZ-PL"]),
             "K": ("CZ-41", ["CZ-KA"]), "U": ("CZ-42", ["CZ-US"]), "L": ("CZ-51", ["CZ-LI"]), "H": ("CZ-52", ["CZ-KR"]),
@@ -82,7 +82,7 @@ COUNTRIES = {
         "article": "Vehicle_registration_plates_of_the_Republic_of_Ireland", "language": "en", "name": "Ireland",
         "adm0": "IRL", "lat": 53.4, "layout": "after-number", "qid": "Q27",
         "plate": {"background": "#FFFFFF", "ink": "#1B1B1B", "eu": "IRL",
-                  "parts": [{"text": "241"}, {"text": "D", "collected": True}, {"text": "12345"}]},
+                  "parts": [{"text": "241-"}, {"text": "D", "collected": True, "joined": True}, {"text": "-12345", "joined": True}]},
         "codes": {
             "C": ("IE-CO", None), "CE": ("IE-CE", None), "CN": ("IE-CN", None), "CW": ("IE-CW", None), "D": ("IE-D", None),
             "DL": ("IE-DL", None), "G": ("IE-G", None), "KE": ("IE-KE", None), "KK": ("IE-KK", None), "KY": ("IE-KY", None),
