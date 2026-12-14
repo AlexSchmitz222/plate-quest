@@ -76,6 +76,18 @@ Research result 2026-12-14 (official pages, read on that day):
   capabilities, 3 example prompts, privacy policy, terms); testers must use @gmail.com accounts; users call the
   app by typing `@Name` in Gemini. The pages mention no voice input and no sideloaded apps. Local testing without
   Gemini works with `adb shell cmd app_function` (https://developer.android.com/ai/appfunctions/add-appfunctions).
+- App Actions in detail (reference pages read 2026-12-14): the built-in intents that take free text are
+  `CREATE_MESSAGE` (`message.text`), `CREATE_ITEM_LIST` / `UPDATE_ITEM_LIST` ("add an item to an existing list",
+  `itemList.itemListElement.name`), `GET_THING` (in-app search, `thing.name`); `OPEN_APP_FEATURE` takes only
+  inline inventory. `CREATE_THING` was deprecated on 2024-02-26 together with about 50 other BIIs, web inventory
+  and foreground App Actions (https://developer.android.com/develop/devices/assistant/release-notes, no entry
+  since). Example queries exist only for en-US (GET_THING also pt-BR); `OPEN_APP_FEATURE` lists no locale at all
+  for user invocation. No page mentions Gemini except the cars page. Static shortcuts are taken in by the
+  Assistant only from a Play Console upload; voice-opening a plain launcher shortcut is not documented.
+  Gemini sends messages only through Messages, WhatsApp and Phone (https://support.google.com/gemini/answer/13695044);
+  sharing shortcuts / Direct Share are a share sheet feature, not used by Gemini.
+  The only fitting idea is `UPDATE_ITEM_LIST` ("Hey Google, add M B to my plate list in Plate Quest"): English
+  only, needs a Play upload (internal testing is enough for the test tool) and is not documented for Gemini.
 - Consequence: an assistant voice command for this app needs a Play release first. Until then the shortcut,
   the share target and the car reply notification are what works.
 
