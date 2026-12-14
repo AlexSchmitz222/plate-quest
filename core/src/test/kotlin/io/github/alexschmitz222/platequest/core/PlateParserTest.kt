@@ -4,6 +4,7 @@ package io.github.alexschmitz222.platequest.core
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertTrue
 
 class PlateParserTest {
     private val b = Region("B", "Berlin")
@@ -112,5 +113,26 @@ class PlateParserNumericTest {
         val p = PlateParser(listOf(Region("M", "München"), Region("MB", "Miesbach")))
         assertEquals(listOf("MB"), p.suggest("MB AB 12").map { it.code })
         assertEquals(emptyList<Region>(), p.suggest(""))
+    }
+
+    @Test fun `a Czech plate carries the region as its second character`() {
+        val p = PlateParser(listOf(Region("A", "Hlavní město Praha"), Region("B", "Jihomoravský kraj")), PlateLayout.SECOND_CHARACTER)
+        assertEquals("A", (p.parse("1A2 3456") as ParseResult.Match).region.code)
+        assertEquals("B", (p.parse("5B7-1234") as ParseResult.Match).region.code)
+        assertEquals("B", (p.parse("B") as ParseResult.Match).region.code)
+        // the same input in a country with the code at the start finds nothing
+        assertTrue(PlateParser(listOf(Region("A", "Augsburg"))).parse("1A2 3456") is ParseResult.NotFound)
+    }
+
+    @Test fun `an Irish plate carries the county after the year`() {
+        val p = PlateParser(listOf(Region("D", "Dublin"), Region("KY", "Kerry")), PlateLayout.AFTER_NUMBER)
+        assertEquals("D", (p.parse("241-D-12345") as ParseResult.Match).region.code)
+        assertEquals("KY", (p.parse("08 KY 1234") as ParseResult.Match).region.code)
+        assertEquals("KY", (p.parse("Kerry") as ParseResult.Match).region.code)
+    }
+
+    @Test fun `the layout is read from the pack`() {
+        assertEquals(PlateLayout.AFTER_NUMBER, PlateLayout.of("after-number"))
+        assertEquals(PlateLayout.START, PlateLayout.of(null))
     }
 }

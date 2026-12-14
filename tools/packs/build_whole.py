@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-"""Writes the packs of countries that are collected as a whole (NL, BE).
+"""Writes the packs of countries that are collected as a whole.
 
-Dutch and Belgian plates carry no regional code (Dutch ones show only a serial number, Belgian
-ones a serial number under the Belgian flag), so there are no regions to collect: the country
-counts as one item. The packs contain no third-party data.
+Their current plates carry no regional code, only a serial number issued for the whole country
+(Netherlands, Belgium, Italy, Spain, Portugal, Hungary, Denmark, Sweden, Finland, Luxembourg,
+Lithuania, Estonia; checked against the English Wikipedia articles "Vehicle registration plates of
+<country>" on 2026-12-14), so there are no regions to collect: the country counts as one item. The
+packs contain no third-party data; the sample plate (`plate`) is written by hand and kept.
 """
 import sys
 from pathlib import Path
@@ -12,7 +14,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import common  # noqa: E402
 
-COUNTRIES = {"nl": ("nl", "Nederland"), "be": ("nl", "België")}  # code: (language, name)
+COUNTRIES = {  # code: (language, name)
+    "nl": ("nl", "Nederland"), "be": ("nl", "België"), "it": ("it", "Italia"), "es": ("es", "España"),
+    "pt": ("pt", "Portugal"), "hu": ("hu", "Magyarország"), "dk": ("da", "Danmark"), "se": ("sv", "Sverige"),
+    "fi": ("fi", "Suomi"), "lu": ("lb", "Lëtzebuerg"), "lt": ("lt", "Lietuva"), "ee": ("et", "Eesti"),
+}
 
 
 def main() -> int:

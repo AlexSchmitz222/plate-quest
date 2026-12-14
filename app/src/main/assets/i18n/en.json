@@ -39,6 +39,42 @@
    "name": "Belgium",
    "description": "Belgian plates (e.g. 1-ABC-123) are issued for the whole country by the DIV and carry no region or place. The plate belongs to the owner, not to the car, and moves with them to a new vehicle. So there is nothing to collect per region: the country counts as one entry."
   },
+  "BG": {
+   "name": "Bulgaria",
+   "description": "A Bulgarian plate starts with the province code (CA 1234 AB for Sofia). It is written in Cyrillic letters that look like Latin ones, so type what you see: CA, PB, TX.",
+   "names": {
+    "A": "Burgas",
+    "B": "Varna",
+    "BH": "Vidin",
+    "BP": "Vratsa",
+    "BT": "Veliko Tarnovo",
+    "C": "Sofia City Province",
+    "CA": "Sofia City Province",
+    "CB": "Sofia City Province",
+    "CC": "Silistra",
+    "CH": "Sliven",
+    "CM": "Smolyan",
+    "CO": "Sofia Province",
+    "CT": "Stara Zagora",
+    "E": "Blagoevgrad",
+    "EB": "Gabrovo",
+    "EH": "Pleven",
+    "H": "Shumen",
+    "K": "Kardzhali",
+    "KH": "Kyustendil",
+    "M": "Montana",
+    "OB": "Lovech",
+    "P": "Ruse",
+    "PA": "Pazardzhik",
+    "PB": "Plovdiv",
+    "PK": "Pernik",
+    "PP": "Razgrad",
+    "T": "Targovishte",
+    "TX": "Dobrich",
+    "X": "Haskovo",
+    "Y": "Yambol"
+   }
+  },
   "CH": {
    "name": "Switzerland",
    "description": "A Swiss plate shows the two-letter abbreviation of the canton that issued it, followed by a number of up to six digits (ZH 123456). The canton abbreviations are the codes you collect here.",
@@ -51,6 +87,26 @@
    },
    "states": {
     "nationwide": "Nationwide"
+   }
+  },
+  "CZ": {
+   "name": "Czechia",
+   "description": "A Czech plate (1A2 3456) shows the region (kraj) as its second character: A is Prague, B South Moravia, T Moravia-Silesia. These 14 letters are what you collect.",
+   "names": {
+    "A": "Prague",
+    "B": "South Moravian Region",
+    "C": "South Bohemian Region",
+    "E": "Pardubice Region",
+    "H": "Hradec Králové Region",
+    "J": "Vysočina Region",
+    "K": "Karlovy Vary Region",
+    "L": "Liberec Region",
+    "M": "Olomouc Region",
+    "P": "Plzeň Region",
+    "S": "Central Bohemian Region",
+    "T": "Moravian-Silesian Region",
+    "U": "Ústí nad Labem Region",
+    "Z": "Zlín Region"
    }
   },
   "DE": {
@@ -422,6 +478,22 @@
     "thueringen": "Thuringia"
    }
   },
+  "DK": {
+   "name": "Denmark",
+   "description": "Danish plates (AB 12 345) are a serial with no connection to a place. So the country counts as one entry."
+  },
+  "EE": {
+   "name": "Estonia",
+   "description": "Since 2013 Estonian plates (123 ABC) no longer show the region. So the country counts as one entry."
+  },
+  "ES": {
+   "name": "Spain",
+   "description": "Since 2000 Spanish plates (1234 BCD) are issued in one series for the whole country and tell nothing about the province. So the country counts as one entry."
+  },
+  "FI": {
+   "name": "Finland",
+   "description": "Since 1989 Finnish plates (ABC-123) have no connection with a place, except that Åland has its own plates. So the country counts as one entry."
+  },
   "FR": {
    "name": "France",
    "description": "Since 2009 French plates look like AB-123-CD. The letters and digits are issued in a fixed sequence and say nothing about where the car is registered. Next to them sits the territorial identifier: the logo of a region and the number of one of its départements, which the owner may choose freely. You collect these département numbers (e.g. 75 for Paris). Older plates (123 ABC 75) end in the département number.",
@@ -437,9 +509,44 @@
     "nationwide": "Nationwide"
    }
   },
+  "HU": {
+   "name": "Hungary",
+   "description": "Hungarian combinations have no connection with a place. So the country counts as one entry."
+  },
+  "IE": {
+   "name": "Ireland",
+   "description": "An Irish plate shows the year, the county and a number (241-D-12345 is Dublin, 2024). The county letters in the middle are what you collect; LK, TN, TS and WD were used until 2014 and count as a bonus."
+  },
+  "IT": {
+   "name": "Italy",
+   "description": "Italian plates have shown no place of origin since 1994 (AB 123 CD); the province code on the right band is optional. So the country counts as one entry."
+  },
+  "LT": {
+   "name": "Lithuania",
+   "description": "Lithuanian plates (ABC 123) have used no regional code since 2004. So the country counts as one entry."
+  },
+  "LU": {
+   "name": "Luxembourg",
+   "description": "Luxembourg's yellow plates are issued nationally and give no indication of a region. So the country counts as one entry."
+  },
   "NL": {
    "name": "Netherlands",
    "description": "Dutch plates carry no region. The RDW issues the combinations of letters and digits (like 12-AB-34) in one sequence for the whole country, and the pattern only tells when a plate was issued. So there is nothing to collect per region: the country counts as one entry."
+  },
+  "PT": {
+   "name": "Portugal",
+   "description": "Portuguese plates (AA-00-AA) have no link to a place. So the country counts as one entry."
+  },
+  "RO": {
+   "name": "Romania",
+   "description": "A Romanian plate starts with the county code (CJ 12 ABC for Cluj; B for Bucharest), the same letters as the official county abbreviation.",
+   "names": {
+    "B": "Bucharest"
+   }
+  },
+  "SE": {
+   "name": "Sweden",
+   "description": "Swedish plates (ABC 12A) have no connection with a place; county letters only existed before 1974. So the country counts as one entry."
   }
  }
 }

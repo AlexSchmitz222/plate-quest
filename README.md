@@ -13,6 +13,8 @@ feature is an optional map of saved places that is off until you turn it on.
 - **Collection**: all codes by state, as a list or as a tappable map; a date, a counter and a note
   per find; share a find as a picture.
 - **Progress**: per country, statistics and achievements.
+- **Countries**: Germany, Austria, Switzerland, France, Czechia, Romania, Bulgaria and Ireland by
+  region; twelve more European countries as a whole.
 - Optional online maps (VersaTiles, based on OpenStreetMap, off by default): the district on a base map; a saved place is only drawn when asked for.
 - Optional places: remember roughly where a plate was spotted (off by default, see Data and privacy).
 - Android Auto: optional voice input through a notification that the car reads out, plus read-only
@@ -57,6 +59,11 @@ Status: early development. The platform-independent core (`core/`) and a first a
   are the plate codes. Open government data, attribution required.
 - France: INSEE, Code officiel géographique (list of départements), Licence Ouverte 2.0 (Etalab).
   French plates show the département number in the regional band.
+- Czechia, Romania, Bulgaria, Ireland: the codes from the English Wikipedia articles *Vehicle
+  registration plates of …* (CC BY-SA 4.0, revision in the pack), checked against Wikidata; region
+  names from Wikidata (CC0); maps from Natural Earth (public domain).
+- Italy, Spain, Portugal, Hungary, Denmark, Sweden, Finland, Luxembourg, Lithuania, Estonia (and the
+  Netherlands and Belgium): their plates show no region, so each counts as one entry; no external data.
 
 ## Data and privacy
 

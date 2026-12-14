@@ -1,0 +1,17 @@
+{
+ "code": "PT",
+ "language": "pt",
+ "name": "Portugal",
+ "license": "CC-BY-SA-4.0",
+ "plate": {
+  "background": "#FFFFFF",
+  "ink": "#1B1B1B",
+  "eu": "P",
+  "parts": [
+   {
+    "text": "AA-00-AA"
+   }
+  ]
+ },
+ "regions": []
+}

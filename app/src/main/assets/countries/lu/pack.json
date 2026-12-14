@@ -1,0 +1,17 @@
+{
+ "code": "LU",
+ "language": "lb",
+ "name": "Lëtzebuerg",
+ "license": "CC-BY-SA-4.0",
+ "plate": {
+  "background": "#F7C600",
+  "ink": "#1B1B1B",
+  "eu": "L",
+  "parts": [
+   {
+    "text": "AB 1234"
+   }
+  ]
+ },
+ "regions": []
+}

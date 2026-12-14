@@ -4,7 +4,6 @@ package io.github.alexschmitz222.platequest
 import android.content.Context
 import io.github.alexschmitz222.platequest.core.Country
 import io.github.alexschmitz222.platequest.core.ParseResult
-import io.github.alexschmitz222.platequest.core.PlateParser
 import io.github.alexschmitz222.platequest.core.Region
 
 /**
@@ -37,7 +36,7 @@ object PlateEntry {
             store.save(store.load().markCountry(country, now))
             return Result.CountryAdded(country)
         }
-        return when (val r = PlateParser(pack.searchRegions(language, texts)).parse(text)) {
+        return when (val r = pack.parser(language, texts).parse(text)) {
             is ParseResult.Match -> {
                 val region = country.regions.first { it.code == r.region.code }
                 val atlas = store.load()

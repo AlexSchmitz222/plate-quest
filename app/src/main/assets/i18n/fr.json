@@ -4,14 +4,56 @@
   "BE": {
    "name": "Belgique"
   },
+  "BG": {
+   "name": "Bulgarie"
+  },
   "CH": {
    "name": "Suisse"
+  },
+  "CZ": {
+   "name": "Tchéquie"
+  },
+  "DK": {
+   "name": "Danemark"
+  },
+  "EE": {
+   "name": "Estonie"
+  },
+  "ES": {
+   "name": "Espagne"
+  },
+  "FI": {
+   "name": "Finlande"
   },
   "FR": {
    "name": "France"
   },
+  "HU": {
+   "name": "Hongrie"
+  },
+  "IE": {
+   "name": "Irlande"
+  },
+  "IT": {
+   "name": "Italie"
+  },
+  "LT": {
+   "name": "Lituanie"
+  },
+  "LU": {
+   "name": "Luxembourg"
+  },
   "NL": {
    "name": "Pays-Bas"
+  },
+  "PT": {
+   "name": "Portugal"
+  },
+  "RO": {
+   "name": "Roumanie"
+  },
+  "SE": {
+   "name": "Suède"
   }
  }
 }

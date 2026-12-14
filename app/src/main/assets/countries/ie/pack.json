@@ -1,0 +1,183 @@
+{
+ "code": "IE",
+ "language": "en",
+ "name": "Ireland",
+ "license": "CC-BY-SA-4.0",
+ "sources": [
+  {
+   "id": "wikipedia",
+   "name": "Wikipedia: Vehicle registration plates of the Republic of Ireland",
+   "license": "CC BY-SA 4.0",
+   "covers": "Plate codes and the regions they stand for",
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Republic_of_Ireland",
+   "version": "revision 1378565489"
+  },
+  {
+   "id": "wikidata",
+   "name": "Wikidata: labels of the ISO 3166-2 subdivisions",
+   "license": "CC0 1.0",
+   "covers": "Region names in the country's language, English and German",
+   "url": "https://www.wikidata.org"
+  }
+ ],
+ "defaultSources": [
+  "wikipedia",
+  "wikidata"
+ ],
+ "layout": "after-number",
+ "plate": {
+  "background": "#FFFFFF",
+  "ink": "#1B1B1B",
+  "eu": "IRL",
+  "parts": [
+   {
+    "text": "241"
+   },
+   {
+    "text": "D",
+    "collected": true
+   },
+   {
+    "text": "12345"
+   }
+  ]
+ },
+ "regions": [
+  {
+   "code": "C",
+   "name": "Cork"
+  },
+  {
+   "code": "CE",
+   "name": "Clare"
+  },
+  {
+   "code": "CN",
+   "name": "Cavan"
+  },
+  {
+   "code": "CW",
+   "name": "Carlow"
+  },
+  {
+   "code": "D",
+   "name": "Dublin"
+  },
+  {
+   "code": "DL",
+   "name": "Donegal"
+  },
+  {
+   "code": "G",
+   "name": "Galway"
+  },
+  {
+   "code": "KE",
+   "name": "Kildare"
+  },
+  {
+   "code": "KK",
+   "name": "Kilkenny"
+  },
+  {
+   "code": "KY",
+   "name": "Kerry"
+  },
+  {
+   "code": "L",
+   "name": "Limerick"
+  },
+  {
+   "code": "LD",
+   "name": "Longford"
+  },
+  {
+   "code": "LH",
+   "name": "Louth"
+  },
+  {
+   "code": "LM",
+   "name": "Leitrim"
+  },
+  {
+   "code": "LS",
+   "name": "Laois"
+  },
+  {
+   "code": "MH",
+   "name": "Meath"
+  },
+  {
+   "code": "MN",
+   "name": "Monaghan"
+  },
+  {
+   "code": "MO",
+   "name": "Mayo"
+  },
+  {
+   "code": "OY",
+   "name": "Offaly"
+  },
+  {
+   "code": "RN",
+   "name": "Roscommon"
+  },
+  {
+   "code": "SO",
+   "name": "Sligo"
+  },
+  {
+   "code": "T",
+   "name": "Tipperary"
+  },
+  {
+   "code": "W",
+   "name": "Waterford"
+  },
+  {
+   "code": "WH",
+   "name": "Westmeath"
+  },
+  {
+   "code": "WW",
+   "name": "Wicklow"
+  },
+  {
+   "code": "WX",
+   "name": "Wexford"
+  },
+  {
+   "code": "LK",
+   "name": "Limerick (county council, until 2014)",
+   "retired": true,
+   "src": [
+    "wikipedia"
+   ]
+  },
+  {
+   "code": "TN",
+   "name": "North Tipperary (until 2014)",
+   "retired": true,
+   "src": [
+    "wikipedia"
+   ]
+  },
+  {
+   "code": "TS",
+   "name": "South Tipperary (until 2014)",
+   "retired": true,
+   "src": [
+    "wikipedia"
+   ]
+  },
+  {
+   "code": "WD",
+   "name": "Waterford (county council, until 2014)",
+   "retired": true,
+   "src": [
+    "wikipedia"
+   ]
+  }
+ ]
+}

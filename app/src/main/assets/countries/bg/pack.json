@@ -1,0 +1,163 @@
+{
+ "code": "BG",
+ "language": "bg",
+ "name": "България",
+ "license": "CC-BY-SA-4.0",
+ "sources": [
+  {
+   "id": "wikipedia",
+   "name": "Wikipedia: Vehicle registration plates of Bulgaria",
+   "license": "CC BY-SA 4.0",
+   "covers": "Plate codes and the regions they stand for (Cyrillic letters stored as their Latin look-alikes)",
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bulgaria",
+   "version": "revision 1389347934"
+  },
+  {
+   "id": "wikidata",
+   "name": "Wikidata: labels of the ISO 3166-2 subdivisions",
+   "license": "CC0 1.0",
+   "covers": "Region names in the country's language, English and German",
+   "url": "https://www.wikidata.org"
+  }
+ ],
+ "defaultSources": [
+  "wikipedia",
+  "wikidata"
+ ],
+ "plate": {
+  "background": "#FFFFFF",
+  "ink": "#1B1B1B",
+  "eu": "BG",
+  "parts": [
+   {
+    "text": "CA",
+    "collected": true
+   },
+   {
+    "text": "1234 AB"
+   }
+  ]
+ },
+ "regions": [
+  {
+   "code": "A",
+   "name": "Бургас"
+  },
+  {
+   "code": "B",
+   "name": "Варна"
+  },
+  {
+   "code": "BH",
+   "name": "Видин"
+  },
+  {
+   "code": "BP",
+   "name": "Враца"
+  },
+  {
+   "code": "BT",
+   "name": "Велико Търново"
+  },
+  {
+   "code": "C",
+   "name": "София Столица"
+  },
+  {
+   "code": "CA",
+   "name": "София Столица"
+  },
+  {
+   "code": "CB",
+   "name": "София Столица"
+  },
+  {
+   "code": "CC",
+   "name": "Силистра"
+  },
+  {
+   "code": "CH",
+   "name": "Сливен"
+  },
+  {
+   "code": "CM",
+   "name": "Смолян"
+  },
+  {
+   "code": "CO",
+   "name": "Софийска област"
+  },
+  {
+   "code": "CT",
+   "name": "Стара Загора"
+  },
+  {
+   "code": "E",
+   "name": "Благоевград"
+  },
+  {
+   "code": "EB",
+   "name": "Габрово"
+  },
+  {
+   "code": "EH",
+   "name": "Плевен"
+  },
+  {
+   "code": "H",
+   "name": "Шумен"
+  },
+  {
+   "code": "K",
+   "name": "Кърджали"
+  },
+  {
+   "code": "KH",
+   "name": "Кюстендил"
+  },
+  {
+   "code": "M",
+   "name": "Монтана"
+  },
+  {
+   "code": "OB",
+   "name": "Ловеч"
+  },
+  {
+   "code": "P",
+   "name": "Русе"
+  },
+  {
+   "code": "PA",
+   "name": "Пазарджик"
+  },
+  {
+   "code": "PB",
+   "name": "Пловдив"
+  },
+  {
+   "code": "PK",
+   "name": "Перник"
+  },
+  {
+   "code": "PP",
+   "name": "Разград"
+  },
+  {
+   "code": "T",
+   "name": "Търговище"
+  },
+  {
+   "code": "TX",
+   "name": "Добрич"
+  },
+  {
+   "code": "X",
+   "name": "Хасково"
+  },
+  {
+   "code": "Y",
+   "name": "Ямбол"
+  }
+ ]
+}

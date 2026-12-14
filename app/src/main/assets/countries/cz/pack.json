@@ -1,0 +1,103 @@
+{
+ "code": "CZ",
+ "language": "cs",
+ "name": "Česko",
+ "license": "CC-BY-SA-4.0",
+ "sources": [
+  {
+   "id": "wikipedia",
+   "name": "Wikipedia: Vehicle registration plates of the Czech Republic",
+   "license": "CC BY-SA 4.0",
+   "covers": "Plate codes and the regions they stand for",
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Czech_Republic",
+   "version": "revision 1372467542"
+  },
+  {
+   "id": "wikidata",
+   "name": "Wikidata: labels of the ISO 3166-2 subdivisions",
+   "license": "CC0 1.0",
+   "covers": "Region names in the country's language, English and German",
+   "url": "https://www.wikidata.org"
+  }
+ ],
+ "defaultSources": [
+  "wikipedia",
+  "wikidata"
+ ],
+ "layout": "second-character",
+ "plate": {
+  "background": "#FFFFFF",
+  "ink": "#1B1B1B",
+  "eu": "CZ",
+  "parts": [
+   {
+    "text": "1"
+   },
+   {
+    "text": "A",
+    "collected": true
+   },
+   {
+    "text": "2 3456"
+   }
+  ]
+ },
+ "regions": [
+  {
+   "code": "A",
+   "name": "Praha"
+  },
+  {
+   "code": "B",
+   "name": "Jihomoravský kraj"
+  },
+  {
+   "code": "C",
+   "name": "Jihočeský kraj"
+  },
+  {
+   "code": "E",
+   "name": "Pardubický kraj"
+  },
+  {
+   "code": "H",
+   "name": "Královéhradecký kraj"
+  },
+  {
+   "code": "J",
+   "name": "Kraj Vysočina"
+  },
+  {
+   "code": "K",
+   "name": "Karlovarský kraj"
+  },
+  {
+   "code": "L",
+   "name": "Liberecký kraj"
+  },
+  {
+   "code": "M",
+   "name": "Olomoucký kraj"
+  },
+  {
+   "code": "P",
+   "name": "Plzeňský kraj"
+  },
+  {
+   "code": "S",
+   "name": "Středočeský kraj"
+  },
+  {
+   "code": "T",
+   "name": "Moravskoslezský kraj"
+  },
+  {
+   "code": "U",
+   "name": "Ústecký kraj"
+  },
+  {
+   "code": "Z",
+   "name": "Zlínský kraj"
+  }
+ ]
+}

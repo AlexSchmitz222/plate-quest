@@ -9,13 +9,73 @@
    "name": "Belgien",
    "description": "Belgische Kennzeichen (z. B. 1-ABC-123) werden vom DIV für das ganze Land vergeben und enthalten weder Region noch Ort. Das Kennzeichen gehört dem Halter, nicht dem Auto, und zieht mit ihm auf ein neues Fahrzeug um. Pro Region gibt es also nichts zu sammeln: Das Land zählt als ein Eintrag."
   },
+  "BG": {
+   "name": "Bulgarien",
+   "description": "Ein bulgarisches Kennzeichen beginnt mit dem Kürzel der Provinz (CA 1234 AB für Sofia). Es steht in kyrillischen Buchstaben, die wie lateinische aussehen, also einfach abtippen: CA, PB, TX.",
+   "names": {
+    "A": "Burgas",
+    "B": "Warna",
+    "BH": "Widin",
+    "BP": "Wraza",
+    "BT": "Weliko Tarnowo",
+    "C": "Oblast Sofia-Stadt",
+    "CA": "Oblast Sofia-Stadt",
+    "CB": "Oblast Sofia-Stadt",
+    "CC": "Silistra",
+    "CH": "Sliwen",
+    "CM": "Smoljan",
+    "CO": "Oblast Sofia",
+    "CT": "Stara Sagora",
+    "E": "Blagoewgrad",
+    "EB": "Gabrowo",
+    "EH": "Plewen",
+    "H": "Schumen",
+    "K": "Kardschali",
+    "KH": "Kjustendil",
+    "M": "Montana",
+    "OB": "Lowetsch",
+    "P": "Russe",
+    "PA": "Pasardschik",
+    "PB": "Plowdiw",
+    "PK": "Pernik",
+    "PP": "Rasgrad",
+    "T": "Targowischte",
+    "TX": "Dobritsch",
+    "X": "Chaskowo",
+    "Y": "Jambol"
+   }
+  },
   "CH": {
    "name": "Schweiz",
    "description": "Ein Schweizer Kontrollschild zeigt das Kürzel des Kantons, der es ausgegeben hat, und eine Nummer mit bis zu sechs Ziffern (ZH 123456). Gesammelt werden hier die Kantonskürzel."
   },
+  "CZ": {
+   "name": "Tschechien",
+   "description": "Ein tschechisches Kennzeichen (1A2 3456) zeigt die Region (kraj) an zweiter Stelle: A ist Prag, B Südmähren, T Mährisch-Schlesien. Gesammelt werden diese 14 Buchstaben.",
+   "names": {
+    "A": "Prag",
+    "P": "Region Pilsen"
+   }
+  },
   "DE": {
    "name": "Deutschland",
    "description": "Ein deutsches Kennzeichen beginnt mit dem Unterscheidungszeichen des Landkreises oder der Stadt, in der das Fahrzeug zugelassen ist (ein bis drei Buchstaben, z. B. M für München, MB für Miesbach). Danach folgen die Plakette mit Landeswappen und Siegel der Zulassungsbehörde und ein bis zwei Buchstaben mit bis zu vier Ziffern (M AB 1234). Gesammelt wird das Unterscheidungszeichen: Es steht für den Kreis, nicht für das einzelne Auto. Kennzeichen von Bund, Ländern, Bundeswehr und Diplomaten zählen als Bonus."
+  },
+  "DK": {
+   "name": "Dänemark",
+   "description": "Dänische Kennzeichen (AB 12 345) sind eine fortlaufende Nummer ohne Bezug zu einem Ort. Das Land zählt deshalb als ein Eintrag."
+  },
+  "EE": {
+   "name": "Estland",
+   "description": "Estnische Kennzeichen (123 ABC) zeigen seit 2013 keine Region mehr. Das Land zählt deshalb als ein Eintrag."
+  },
+  "ES": {
+   "name": "Spanien",
+   "description": "Spanische Kennzeichen (1234 BCD) werden seit 2000 landesweit in einer Reihe vergeben und verraten keine Provinz. Das Land zählt deshalb als ein Eintrag."
+  },
+  "FI": {
+   "name": "Finnland",
+   "description": "Finnische Kennzeichen (ABC-123) haben seit 1989 keinen Bezug zu einem Ort; nur Åland hat eigene Kennzeichen. Das Land zählt deshalb als ein Eintrag."
   },
   "FR": {
    "name": "Frankreich",
@@ -32,9 +92,44 @@
     "nationwide": "Landesweit"
    }
   },
+  "HU": {
+   "name": "Ungarn",
+   "description": "Ungarische Kombinationen haben keinen Bezug zu einem Ort. Das Land zählt deshalb als ein Eintrag."
+  },
+  "IE": {
+   "name": "Irland",
+   "description": "Ein irisches Kennzeichen zeigt Jahr, County und Nummer (241-D-12345 ist Dublin, 2024). Gesammelt werden die County-Buchstaben in der Mitte; LK, TN, TS und WD gab es bis 2014, sie zählen als Bonus."
+  },
+  "IT": {
+   "name": "Italien",
+   "description": "Italienische Kennzeichen zeigen seit 1994 keinen Herkunftsort mehr (AB 123 CD); das Provinzkürzel im rechten Feld ist freiwillig. Das Land zählt deshalb als ein Eintrag."
+  },
+  "LT": {
+   "name": "Litauen",
+   "description": "Litauische Kennzeichen (ABC 123) tragen seit 2004 keinen Regionalcode mehr. Das Land zählt deshalb als ein Eintrag."
+  },
+  "LU": {
+   "name": "Luxemburg",
+   "description": "Die gelben Kennzeichen Luxemburgs werden landesweit vergeben und verraten keine Region. Das Land zählt deshalb als ein Eintrag."
+  },
   "NL": {
    "name": "Niederlande",
    "description": "Niederländische Kennzeichen enthalten keine Region. Die RDW vergibt die Kombinationen aus Buchstaben und Ziffern (z. B. 12-AB-34) landesweit in einer Reihe, und das Muster verrät nur, wann ein Kennzeichen ausgegeben wurde. Pro Region gibt es also nichts zu sammeln: Das Land zählt als ein Eintrag."
+  },
+  "PT": {
+   "name": "Portugal",
+   "description": "Portugiesische Kennzeichen (AA-00-AA) haben keinen Bezug zu einem Ort. Das Land zählt deshalb als ein Eintrag."
+  },
+  "RO": {
+   "name": "Rumänien",
+   "description": "Ein rumänisches Kennzeichen beginnt mit dem Kürzel des Kreises (CJ 12 ABC für Cluj; B für Bukarest), denselben Buchstaben wie die amtliche Kreisabkürzung.",
+   "names": {
+    "B": "Bukarest"
+   }
+  },
+  "SE": {
+   "name": "Schweden",
+   "description": "Schwedische Kennzeichen (ABC 12A) haben keinen Bezug zu einem Ort; Buchstaben für die Provinz gab es nur vor 1974. Das Land zählt deshalb als ein Eintrag."
   }
  }
 }

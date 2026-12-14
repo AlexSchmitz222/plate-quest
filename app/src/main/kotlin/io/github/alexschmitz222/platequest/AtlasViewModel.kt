@@ -57,7 +57,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     private var parsers: Map<String, PlateParser> = buildParsers()
     val selected: Country? get() = countries.firstOrNull { it.code == selectedCode }
 
-    private fun buildParsers() = packs.associate { it.code to PlateParser(it.searchRegions(languageCode(), texts)) }
+    private fun buildParsers() = packs.associate { it.code to it.parser(languageCode(), texts) }
 
     private fun languageCode() = language ?: systemLocale().language
 

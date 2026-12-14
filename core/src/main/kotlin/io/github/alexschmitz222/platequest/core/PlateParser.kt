@@ -4,6 +4,27 @@ package io.github.alexschmitz222.platequest.core
 import java.text.Normalizer
 import java.util.Locale
 
+/** Where the regional code sits on a plate of a country. */
+enum class PlateLayout {
+    /** At the start, as in most countries ("M AB 123", "CJ 12 ABC"). */
+    START,
+
+    /** The second character of the first group, in Czechia: "1A2 3456" is A, Prague. */
+    SECOND_CHARACTER,
+
+    /** After the year, in Ireland: "241-D-12345" is D, Dublin. */
+    AFTER_NUMBER;
+
+    companion object {
+        fun of(name: String?): PlateLayout = when (name) {
+            null, "", "start" -> START
+            "second-character" -> SECOND_CHARACTER
+            "after-number" -> AFTER_NUMBER
+            else -> throw JsonException("unknown plate layout: $name")
+        }
+    }
+}
+
 /** What a piece of typed or spoken text turned out to mean. */
 sealed interface ParseResult {
     /** Exactly one region was recognised. */
@@ -21,7 +42,7 @@ sealed interface ParseResult {
  * [Region] of the given set. A code may be listed more than once with names in several languages:
  * all names are searched, the first region with a code is the one returned. Only the origin code is looked at, the rest of a plate is dropped.
  */
-class PlateParser(regions: Collection<Region>) {
+class PlateParser(regions: Collection<Region>, private val layout: PlateLayout = PlateLayout.START) {
     private val byCode: Map<String, Region> = regions.distinctBy { it.code.uppercase(Locale.ROOT) }.associateBy { it.code.uppercase(Locale.ROOT) }
     private val foldedNames: List<Pair<Region, String>> = regions.map { it to foldName(it.name) }
 
@@ -100,6 +121,13 @@ class PlateParser(regions: Collection<Region>) {
         // A state body plate: "NRW 5-1234" is the code "NRW 5" (the digit before the hyphen), also "BD 4-123".
         if (first.length == letters.length && tokens.size > 1 && tokens[1].all { it.isDigit() }) {
             byCode["$letters ${tokens[1]}"]?.takeIf { it.special }?.let { return ParseResult.Match(it) }
+        }
+        // Countries whose code is not at the start of the plate.
+        if (letters.isEmpty() && layout == PlateLayout.SECOND_CHARACTER && Regex("\\d\\p{L}[\\p{L}\\d]?").matches(first)) {
+            byCode[first[1].toString()]?.let { return ParseResult.Match(it) }
+        }
+        if (letters.isEmpty() && layout == PlateLayout.AFTER_NUMBER && first.all { it.isDigit() } && tokens.size > 1) {
+            byCode[tokens[1].uppercase(Locale.ROOT)]?.let { return ParseResult.Match(it) }
         }
         // Other special codes may be digits.
         if (letters.isEmpty()) return byCode[first]?.takeIf { it.special }?.let { ParseResult.Match(it) } ?: ParseResult.NotFound(input)

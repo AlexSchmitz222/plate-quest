@@ -1,0 +1,17 @@
+{
+ "code": "FI",
+ "language": "fi",
+ "name": "Suomi",
+ "license": "CC-BY-SA-4.0",
+ "plate": {
+  "background": "#FFFFFF",
+  "ink": "#1B1B1B",
+  "eu": "FIN",
+  "parts": [
+   {
+    "text": "ABC-123"
+   }
+  ]
+ },
+ "regions": []
+}

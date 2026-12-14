@@ -141,7 +141,7 @@ def tag(region: dict, *ids: str) -> None:
     region["src"] = list(ids)
 
 
-PACK_KEYS = ("code", "language", "name", "license", "sources", "defaultSources", "plate", "states", "regions")
+PACK_KEYS = ("code", "language", "name", "license", "sources", "defaultSources", "layout", "plate", "states", "regions")
 
 
 def normalise_sources(pack: dict) -> None:

@@ -9,7 +9,7 @@ import kotlin.test.assertTrue
 /** Structural checks of every shipped pack (built by `tools/packs/build_*.py`). */
 class PacksTest {
     private fun load(name: String) = CountryPack.parse(File("../app/src/main/assets/countries/$name/pack.json").readText())
-    private val packs = listOf("de", "at", "ch", "fr").associateWith(::load)
+    private val packs = listOf("de", "at", "ch", "fr", "cz", "ro", "bg", "ie").associateWith(::load)
 
     @Test fun `every pack states source and licence and has unique codes`() {
         for ((name, pack) in packs) {
@@ -50,8 +50,32 @@ class PacksTest {
         assertEquals("Paris", fr.regions.single { it.code == "75" }.name)
     }
 
+    @Test fun `czechia, romania, bulgaria and ireland have their regions and the right plate layout`() {
+        val cz = packs.getValue("cz")
+        assertEquals(14, cz.regions.size)
+        assertEquals("Praha", cz.regions.single { it.code == "A" }.name)
+        assertEquals("A", (cz.parser("cs", ShippedAssets.texts).parse("1A2 3456") as ParseResult.Match).region.code)
+        assertEquals("Prag", cz.toCountry("de", ShippedAssets.texts).regions.single { it.code == "A" }.name)
+
+        val ro = packs.getValue("ro")
+        assertEquals(42, ro.regions.size)
+        assertEquals("Cluj", ro.regions.single { it.code == "CJ" }.name)
+        assertEquals("CJ", (ro.parser("ro", ShippedAssets.texts).parse("CJ 12 ABC") as ParseResult.Match).region.code)
+
+        val bg = packs.getValue("bg")
+        assertEquals(30, bg.regions.size)  // 28 provinces, Sofia city has three codes
+        assertEquals(setOf("C", "CA", "CB"), bg.toCountry("en", ShippedAssets.texts).regions.filter { it.name == "Sofia City Province" }.map { it.code }.toSet())
+        assertEquals("PB", (bg.parser("de", ShippedAssets.texts).parse("PB 1234 AB") as ParseResult.Match).region.code)
+
+        val ie = packs.getValue("ie")
+        assertEquals(26, ie.regions.count { !it.retired })
+        assertEquals(setOf("LK", "TN", "TS", "WD"), ie.regions.filter { it.retired }.map { it.code }.toSet())
+        assertEquals("Kerry", ie.regions.single { it.code == "KY" }.name)
+        assertEquals("D", (ie.parser("en", ShippedAssets.texts).parse("241-D-12345") as ParseResult.Match).region.code)
+    }
+
     @Test fun `netherlands and belgium are collected as a whole`() {
-        for (name in listOf("nl", "be")) {
+        for (name in listOf("nl", "be", "it", "es", "pt", "hu", "dk", "se", "fi", "lu", "lt", "ee")) {
             val country = load(name).toCountry("de")
             assertEquals(false, country.hasRegions, name)
             val atlas = Atlas().markCountry(country, 1)
@@ -69,7 +93,10 @@ class PacksTest {
     }
 
     @Test fun `every country has a sample plate and a description and name in every shipped language`() {
-        assertEquals(listOf("at", "be", "ch", "de", "fr", "nl"), ShippedAssets.countryCodes)
+        assertEquals(
+            listOf("at", "be", "bg", "ch", "cz", "de", "dk", "ee", "es", "fi", "fr", "hu", "ie", "it", "lt", "lu", "nl", "pt", "ro", "se"),
+            ShippedAssets.countryCodes,
+        )
         for ((name, pack) in ShippedAssets.packs) {
             assertTrue(pack.plate != null && pack.plate.parts.isNotEmpty(), name)
             for (language in listOf("en", "de")) {

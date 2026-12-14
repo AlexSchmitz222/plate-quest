@@ -50,7 +50,7 @@ abstract class BasePlateAppFunctionService : AppFunctionService() {
      *
      * @param plate The plate as the user said or typed it: the whole plate ("M AB 123", "NRW 5-1234"), only the
      *   code ("MB"), a place name ("Miesbach") or letters spelled with a spelling alphabet ("Martha Berta").
-     * @param country Optional ISO code of the country the plate is from (DE, AT, CH, FR, NL, BE). Leave it out
+     * @param country Optional ISO code of the country the plate is from (for example DE, AT, CZ, IE). Leave it out
      *   to use the user's start country.
      * @return What was collected, or why nothing was.
      */

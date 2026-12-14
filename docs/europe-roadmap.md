@@ -35,11 +35,26 @@ sources); the app shows them under Settings, Licences.
 6. **Process**: per country a script in `tools/packs/`, a source statement in the pack, a sample
    plate and an English text; German and other languages follow the key based i18n files.
 
-## Next step
+## Survey (2026-12-14)
 
-Measure, per country, what a free source offers (codes, names, regions, geometry) and record
-source, licence and status here before building a pack. Nothing below is verified yet.
+Checked against the English Wikipedia articles "Vehicle registration plates of <country>" and the
+official pages named below. Geometry for first-level regions comes from Natural Earth admin 1
+(public domain, confirmed on naturalearthdata.com/about/terms-of-use); region names from Wikidata
+labels of the ISO 3166-2 subdivisions (CC0).
 
-| Country | Plate has region | Candidate sources to check | Status |
-|---|---|---|---|
-| Italy, Spain, Poland, Czechia, Slovakia, Hungary, Denmark, Sweden, Norway, Finland, Ireland, UK, Portugal, Greece, Romania, Bulgaria, Croatia, Slovenia | to find out | official registers, Wikidata dump, Eurostat GISCO / Natural Earth geometry | unchecked |
+| Country | Plate has region | Codes | Geometry | Status |
+|---|---|---|---|---|
+| Czechia | yes, 2nd character = kraj (1A2 3456) | en Wikipedia, Wikidata P395 | Natural Earth | built (`build_ne.py`) |
+| Romania | yes, county (CJ 12 ABC) | en Wikipedia; equal to ISO 3166-2 | Natural Earth (geo-spatial.org is CC BY-SA, ANCPI terms unread) | built |
+| Bulgaria | yes, province, Cyrillic look-alikes (CA 1234 AB) | en Wikipedia, Wikidata P395 | Natural Earth (data.egov.bg not reachable) | built |
+| Ireland | yes, county after the year (241-D-12345); LK, TN, TS, WD until 2014 | en Wikipedia, Wikidata P395 | Natural Earth (Tailte Éireann county data: "No licence specified") | built |
+| Italy, Spain, Portugal, Hungary, Denmark, Sweden, Finland, Luxembourg, Lithuania, Estonia | no | none needed | none | built as whole countries (`build_whole.py`) |
+| Poland | yes, powiat (2-3 letters, ~400 codes) | official regulation (ISAP behind a CAPTCHA; Polish legal texts are not copyrighted) | needs powiat shapes: GUGiK PRG, licence page not reached | open |
+| Slovakia | district codes until 2022, non-regional since 2023 | en Wikipedia | needs okres shapes (ÚGKK terms unread) | open; codes would all be "retired" |
+| Croatia | yes, town codes (ZG, ST, ...), NN 130/2017 annex lists towns per code | official regulation | no matching boundaries found (codes are groups of towns) | open |
+| Slovenia | yes, region codes (LJ, MB, ...) | en Wikipedia (official PDF unread) | GURS not reachable | open |
+| Norway, Greece, Serbia, Ukraine, United Kingdom | yes (UK: memory tag = region of the former DVLA office) | to check | to check (UK areas match no administrative unit) | open |
+| Latvia | unclear | | | open |
+
+Delivery: 20 packs are still small (CZ/RO/BG/IE maps are a few hundred KiB together), so they stay
+in the APK for now; the question comes back with Poland and beyond.
