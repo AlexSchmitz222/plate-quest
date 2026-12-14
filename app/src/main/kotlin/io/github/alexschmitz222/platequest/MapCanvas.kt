@@ -125,7 +125,7 @@ fun MapCanvas(scene: MapScene, description: String, modifier: Modifier = Modifie
         fun lineOf(role: ShapeRole) = when {
             overBasemap && role != ShapeRole.CONTEXT -> colors.primary
             // Faint when the whole country is in view, stronger the closer one looks.
-            overBasemap -> androidx.compose.ui.graphics.lerp(colors.outline.copy(alpha = 0.8f), colors.onSurface.copy(alpha = 0.7f), ((zoom - 1f) / 3f).coerceIn(0f, 1f))
+            overBasemap -> androidx.compose.ui.graphics.lerp(colors.outline.copy(alpha = 0.3f), colors.onSurface.copy(alpha = 0.7f), ((zoom - 1f) / 3f).coerceIn(0f, 1f))
             borders -> colors.outline.copy(alpha = 0.6f)
             // Without borders only the outline of the district stays; neighbours get a faint line to tell them apart.
             role == ShapeRole.CONTEXT -> colors.outline.copy(alpha = 0.6f)

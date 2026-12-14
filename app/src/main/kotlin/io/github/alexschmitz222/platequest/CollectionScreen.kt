@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.draw.clip
 import io.github.alexschmitz222.platequest.core.GeoPack
@@ -58,7 +59,6 @@ fun CollectionScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     var mapMode by rememberSaveable { mutableStateOf(false) }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         CountryRow(vm)
-        vm.selected?.let { PlateInfo(it) }
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
             listOf(false to (R.drawable.ic_format_list_bulleted to R.string.list_view), true to (R.drawable.ic_map to R.string.map_view))
                 .forEachIndexed { i, (map, labelled) ->
@@ -70,6 +70,7 @@ fun CollectionScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                     ) { Text(stringResource(labelled.second)) }
                 }
         }
+        if (!mapMode) vm.selected?.let { PlateInfo(it) }
         if (mapMode) AtlasMap(vm) else RegionList(vm)
     }
 }
@@ -120,12 +121,15 @@ private fun AtlasMap(vm: AtlasViewModel) {
             }
             val description = stringResource(R.string.map_of, country.name)
             val camera = scene.camera
-            ZoomableMap(scene, if (online) camera else null, description, onTap = onTap)
-            if (vm.onlineMaps) {
-                FilterChip(basemap, { basemap = !basemap }, label = { Text(stringResource(R.string.basemap)) },
-                    leadingIcon = { SymbolIcon(R.drawable.ic_map, null, size = 18.dp) })
-                if (online) MapAttribution()
+            ZoomableMap(scene, if (online) camera else null, description, onTap = onTap) { zoom ->
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    if (vm.onlineMaps) FilterChip(basemap, { basemap = !basemap }, label = { Text(stringResource(R.string.basemap)) },
+                        leadingIcon = { SymbolIcon(R.drawable.ic_map, null, size = 18.dp) })
+                    Spacer(Modifier.weight(1f))
+                    ZoomButtons(zoom)
+                }
             }
+            if (online) MapAttribution()
             val context = LocalContext.current
             val shareTitle = stringResource(R.string.share_progress)
             androidx.compose.material3.OutlinedButton({
