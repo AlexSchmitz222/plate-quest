@@ -15,8 +15,8 @@ android {
         applicationId = "io.github.alexschmitz222.platequest"
         minSdk = 29
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.2.1"
     }
 
     // Local release signing: keystore.properties (not in git) points to a key outside the repository.

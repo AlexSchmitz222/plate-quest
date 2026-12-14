@@ -39,6 +39,8 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -111,7 +113,8 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
                     headlineContent = { Text(stringResource(R.string.dynamic_colors)) },
                     supportingContent = { Text(stringResource(if (supported) R.string.dynamic_colors_hint else R.string.dynamic_unsupported)) },
                     leadingContent = { SymbolIcon(R.drawable.ic_palette_swatch, null) },
-                    trailingContent = { Switch(vm.dynamicColors && supported, vm::chooseDynamicColors, enabled = supported) },
+                    trailingContent = { Switch(vm.dynamicColors && supported, null, enabled = supported) },
+                    modifier = Modifier.toggleable(vm.dynamicColors && supported, enabled = supported, role = Role.Switch, onValueChange = vm::chooseDynamicColors),
                 )
             }
             item {
@@ -119,17 +122,17 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
                 val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
                     vm.chooseRememberLocation(granted)
                 }
+                val onLocation = { on: Boolean ->
+                    if (!on) vm.chooseRememberLocation(false)
+                    else if (LocationHelper.hasPermission(context)) vm.chooseRememberLocation(true)
+                    else permission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+                }
                 ListItem(
+                    modifier = Modifier.toggleable(vm.rememberLocation, role = Role.Switch, onValueChange = onLocation),
                     headlineContent = { Text(stringResource(R.string.remember_location)) },
                     supportingContent = { Text(stringResource(R.string.remember_location_hint)) },
                     leadingContent = { SymbolIcon(R.drawable.ic_map_marker_outline, null) },
-                    trailingContent = {
-                        Switch(vm.rememberLocation, { on ->
-                            if (!on) vm.chooseRememberLocation(false)
-                            else if (LocationHelper.hasPermission(context)) vm.chooseRememberLocation(true)
-                            else permission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
-                        })
-                    },
+                    trailingContent = { Switch(vm.rememberLocation, null) },
                 )
             }
             item {
@@ -137,7 +140,8 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
                     headlineContent = { Text(stringResource(R.string.online_maps)) },
                     supportingContent = { Text(stringResource(R.string.online_maps_hint)) },
                     leadingContent = { SymbolIcon(R.drawable.ic_map, null) },
-                    trailingContent = { Switch(vm.onlineMaps, { vm.chooseOnlineMaps(it) }) },
+                    trailingContent = { Switch(vm.onlineMaps, null) },
+                    modifier = Modifier.toggleable(vm.onlineMaps, role = Role.Switch, onValueChange = { vm.chooseOnlineMaps(it) }),
                 )
             }
             item {
@@ -145,17 +149,17 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
                 val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
                     vm.chooseCarVoice(granted)
                 }
+                val onCarVoice = { on: Boolean ->
+                    if (!on) vm.chooseCarVoice(false)
+                    else if (CarVoice.canNotify(context)) vm.chooseCarVoice(true)
+                    else permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
                 ListItem(
+                    modifier = Modifier.toggleable(vm.carVoice, role = Role.Switch, onValueChange = onCarVoice),
                     headlineContent = { Text(stringResource(R.string.car_voice)) },
                     supportingContent = { Text(stringResource(R.string.car_voice_hint)) },
                     leadingContent = { SymbolIcon(R.drawable.ic_microphone, null) },
-                    trailingContent = {
-                        Switch(vm.carVoice, { on ->
-                            if (!on) vm.chooseCarVoice(false)
-                            else if (CarVoice.canNotify(context)) vm.chooseCarVoice(true)
-                            else permission.launch(Manifest.permission.POST_NOTIFICATIONS)
-                        })
-                    },
+                    trailingContent = { Switch(vm.carVoice, null) },
                 )
             }
             item { SectionTitle(R.string.language_label) }

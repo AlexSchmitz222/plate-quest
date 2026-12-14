@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-14
+
+### Fixed
+
+- Settings switches are one toggle per row with the row's name, so a screen reader announces "Online maps, switch, off"
+  instead of an unnamed switch; the whole row can be tapped.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added
