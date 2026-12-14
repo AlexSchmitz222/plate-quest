@@ -39,7 +39,8 @@ fun MapCanvas(scene: MapScene, description: String, modifier: Modifier = Modifie
     ) else mapOf(
         ShapeRole.HIGHLIGHT to colors.primary,
         ShapeRole.FOUND to colors.primary,
-        ShapeRole.CONTEXT to colors.surfaceContainerHighest,
+        // Without borders (thumbnails) the neighbours are only outlined.
+        ShapeRole.CONTEXT to if (borders) colors.surfaceContainerHighest else Color.Transparent,
     )
     // Paths in scene units, built once per scene and scaled when drawn.
     val paths = remember(scene) {
@@ -76,7 +77,7 @@ fun MapCanvas(scene: MapScene, description: String, modifier: Modifier = Modifie
                     overBasemap -> colors.outline.copy(alpha = 0.8f)
                     borders -> colors.outline.copy(alpha = 0.6f)
                     // Without borders only the outline of the district stays; neighbours get a faint line to tell them apart.
-                    role == ShapeRole.CONTEXT -> colors.outline.copy(alpha = 0.35f)
+                    role == ShapeRole.CONTEXT -> colors.outline.copy(alpha = 0.6f)
                     else -> fill.getValue(role)
                 }
                 val width = if (overBasemap && role != ShapeRole.CONTEXT) 2.dp else 0.8.dp
