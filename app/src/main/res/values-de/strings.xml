@@ -111,6 +111,8 @@
     <string name="place_unknown">Kein aktueller Ort bekannt. Schalte die Standortermittlung ein und versuche es erneut.</string>
     <string name="open_in_map_app">In einer Karten-App öffnen</string>
     <string name="remove_place">Ort entfernen</string>
+    <string name="shortcut_say_short">Kennzeichen sagen</string>
+    <string name="shortcut_say_long">Ein Kennzeichen sagen und einsammeln</string>
     <string name="car_voice">Android-Auto-Spracheingabe</string>
     <string name="car_voice_hint">Zeigt eine Nachricht, die du per Sprache beantworten kannst, im Auto oder am Handy: Kennzeichen sagen, um es zu sammeln.</string>
     <string name="car_channel">Spracheingabe</string>

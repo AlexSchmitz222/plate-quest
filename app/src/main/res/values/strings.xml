@@ -111,6 +111,8 @@
     <string name="place_unknown">No recent place known. Turn on location in the system and try again.</string>
     <string name="open_in_map_app">Open in a map app</string>
     <string name="remove_place">Remove place</string>
+    <string name="shortcut_say_short">Say a plate</string>
+    <string name="shortcut_say_long">Say a plate to collect it</string>
     <string name="car_voice">Android Auto voice input</string>
     <string name="car_voice_hint">Shows a message you can answer by voice, in the car or on the phone: say a plate to collect it.</string>
     <string name="car_channel">Voice input</string>

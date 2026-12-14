@@ -153,6 +153,15 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** True while the first-start screen is shown on request (settings) as well as on the first start. */
     var onboardingOpen by mutableStateOf(false); private set
 
+    /** Set by an app shortcut ("Say a plate"): the capture page opens the speech recogniser once. */
+    var voiceRequested by mutableStateOf(false); private set
+    /** Set by sharing text to the app: put into the capture field, nothing is added without a tap. */
+    var sharedText by mutableStateOf<String?>(null); private set
+    fun requestVoice() { voiceRequested = true }
+    fun voiceHandled() { voiceRequested = false }
+    fun shareText(text: String) { sharedText = text.trim().take(80).ifEmpty { null } }
+    fun sharedTextHandled() { sharedText = null }
+
     fun finishOnboarding() { onboarded = true; store.onboarded = true; onboardingOpen = false }
 
     fun repeatOnboarding() { onboardingOpen = true }

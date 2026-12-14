@@ -39,6 +39,8 @@ Gemini / assistant (see section 1), what the search showed:
 
 ## 1. Gemini / Google Assistant on the phone
 
+DONE (0254634 and after): the shortcut `say_plate` (res/xml/shortcuts.xml, action `...action.SAY_PLATE`) and the SEND text/plain filter. Checked on the emulator: shared text fills the field; the shortcut intent reaches the capture page, but the emulator has no speech recogniser, so the spoken part still needs a real phone. Whether Gemini opens the shortcut by name (“open Say a plate in Plate Quest”) also needs a phone. The messaging-target idea and AppFunctions stay unverified/open.
+
 Goal: say a plate to the assistant on the phone and have it collected without opening the app (in the
 car this works through the voice reply notification, see `CarVoice.kt`).
 

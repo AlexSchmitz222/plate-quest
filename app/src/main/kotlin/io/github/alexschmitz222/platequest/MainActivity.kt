@@ -2,6 +2,7 @@
 package io.github.alexschmitz222.platequest
 
 import android.content.Context
+import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -28,12 +29,30 @@ class MainActivity : ComponentActivity() {
         vm.reload()
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handle(intent)
+    }
+
+    /** Entry points for assistants and shortcuts: "Say a plate" and text shared to the app. */
+    private fun handle(intent: Intent?) {
+        when (intent?.action) {
+            ACTION_SAY_PLATE -> vm.requestVoice()
+            Intent.ACTION_SEND -> intent.getStringExtra(Intent.EXTRA_TEXT)?.let { vm.shareText(it) }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         ShareImage.appName = getString(R.string.app_name)
+        handle(intent)
         setContent {
             PlateQuestTheme(vm.themeMode, vm.dynamicColors) { PlateQuestApp(vm) }
         }
+    }
+
+    companion object {
+        const val ACTION_SAY_PLATE = "io.github.alexschmitz222.platequest.action.SAY_PLATE"
     }
 }

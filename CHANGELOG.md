@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Assistant entry points: an app shortcut “Say a plate” (long-press the icon; it opens the speech recogniser at once, and an assistant can open it by name) and text shared to the app lands in the capture field (nothing is added without a tap). There is no official voice command for a free “enter plate X” in a third-party collection app, so this is the closest reliable route.
 - State body plates: the digit after a state code is its own bonus entry (NRW 5 and NRW 6 interior ministry with police, NRW 8 interior ministry with civil protection, NRW 3 state chancellery, BWL 4, BYL 7, ...), 79 in all for the 13 states with their own code. Typing “NRW 5-1234” finds the entry. Source: German Wikipedia (CC BY-SA); NRW has a rule of its own, the other states only a recommended assignment, which the source entry says.
 
 ### Changed

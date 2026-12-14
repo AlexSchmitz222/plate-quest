@@ -36,6 +36,11 @@ fun PlateQuestApp(vm: AtlasViewModel) {
     var tab by rememberSaveable { mutableStateOf(Tab.CAPTURE) }
     var page: Page? by rememberSaveable { mutableStateOf(null) }
 
+    // A shortcut or shared text always lands on the capture page.
+    androidx.compose.runtime.LaunchedEffect(vm.voiceRequested, vm.sharedText) {
+        if (vm.voiceRequested || vm.sharedText != null) { tab = Tab.CAPTURE; page = null }
+    }
+
     // Existing installs (with finds) skip the first-start screen.
     if (vm.onboardingOpen || (!vm.onboarded && vm.atlas.all.isEmpty())) { Onboarding(vm); return }
     androidx.compose.foundation.layout.Box {

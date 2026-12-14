@@ -70,6 +70,16 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                     }
                 }
                 val canSpeak = remember { speechIntent.resolveActivity(context.packageManager) != null }
+                LaunchedEffect(vm.voiceRequested) {
+                    if (vm.voiceRequested) {
+                        vm.voiceHandled()
+                        if (canSpeak) {
+                            speechIntent.putExtra(RecognizerIntent.EXTRA_PROMPT, context.getString(R.string.speak_prompt))
+                            speech.launch(speechIntent)
+                        }
+                    }
+                }
+                LaunchedEffect(vm.sharedText) { vm.sharedText?.let { text = it; vm.sharedTextHandled() } }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         text, { text = it; if (it.isNotEmpty()) vm.dismissOutcome() }, Modifier.weight(1f),

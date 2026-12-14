@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="say_plate"
+        android:enabled="true"
+        android:icon="@drawable/ic_microphone"
+        android:shortcutShortLabel="@string/shortcut_say_short"
+        android:shortcutLongLabel="@string/shortcut_say_long">
+        <intent
+            android:action="io.github.alexschmitz222.platequest.action.SAY_PLATE"
+            android:targetPackage="io.github.alexschmitz222.platequest"
+            android:targetClass="io.github.alexschmitz222.platequest.MainActivity" />
+    </shortcut>
+</shortcuts>
