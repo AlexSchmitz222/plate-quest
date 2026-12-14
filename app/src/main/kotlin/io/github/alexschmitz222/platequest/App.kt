@@ -28,7 +28,7 @@ private enum class Tab(@DrawableRes val icon: Int, @StringRes val label: Int) {
     PROGRESS(R.drawable.ic_trophy, R.string.nav_progress),
 }
 
-private enum class Page { SETTINGS, BACKUP, LICENCES }
+private enum class Page { SETTINGS, BACKUP, LICENCES, CHANGELOG }
 
 /** Three main screens behind a bottom bar; settings and its sub-pages replace them. */
 @Composable
@@ -46,9 +46,10 @@ fun PlateQuestApp(vm: AtlasViewModel) {
     androidx.compose.foundation.layout.Box {
     BackHandler(page != null) { page = if (page == Page.SETTINGS) null else Page.SETTINGS }
     when (page) {
-        Page.SETTINGS -> SettingsPage(vm, { page = null }, { page = Page.BACKUP }, { page = Page.LICENCES })
+        Page.SETTINGS -> SettingsPage(vm, { page = null }, { page = Page.BACKUP }, { page = Page.LICENCES }, { page = Page.CHANGELOG })
         Page.BACKUP -> BackupPage(vm) { page = Page.SETTINGS }
         Page.LICENCES -> LicencesPage(vm) { page = Page.SETTINGS }
+        Page.CHANGELOG -> ChangelogPage { page = Page.SETTINGS }
         null -> Scaffold(
             topBar = {
                 CenterAlignedTopAppBar(

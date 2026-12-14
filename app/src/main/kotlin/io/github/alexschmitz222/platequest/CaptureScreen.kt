@@ -137,6 +137,8 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
             }
             // How a plate is built sits next to the place where plates are typed.
             PlateInfo(country, Modifier)
+            // Easy to find without opening the settings: the voice message for the car.
+            ShowCarMessageButton(vm)
             RecentFinds(vm) { region, code -> sheet = region to code }
         }
     }

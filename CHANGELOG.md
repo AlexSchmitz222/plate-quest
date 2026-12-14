@@ -6,6 +6,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-14
+
+### Added
+
+- “What's new” page in the settings shows this changelog (English), taken from `CHANGELOG.md` at build time.
+- The country chips show the full names by default; a switch in the settings (and in the introduction's home country step) changes them to the codes (DE, BE, ...).
+- The introduction has a page of tips of its own and a last page that tells the settings you chose in plain sentences (language, home country, names or codes, places, online maps, car voice, look).
+- The “Show the message now” button is on the capture page too, so it can be reached without the settings. Both buttons are only shown while the Android Auto voice input switch is on.
+
+### Changed
+
+- “Start country” is called “Home country” (“Heimatland”) in the settings, as in the introduction.
+- Buttons that looked like plain text are real buttons now: the car message and “Show the introduction again” in the settings, “Show all” on the progress page and “Save place” in the details; the first two are wide with a symbol and at least 56 dp high.
+- “Show the introduction again” moved to the end of the settings, under its own “Introduction” heading.
+
 ## [0.5.0] - 2026-12-14
 
 ### Added

@@ -16,9 +16,12 @@ android {
         applicationId = "io.github.alexschmitz222.platequest"
         minSdk = 29
         targetSdk = 36
-        versionCode = 7
-        versionName = "0.5.0"
+        versionCode = 8
+        versionName = "0.5.1"
     }
+
+    // The changelog is shown in the app: it is copied into the assets at build time, so there is one source.
+    sourceSets.getByName("main").assets.srcDir("build/generated/changelog")
 
     // Local release signing: keystore.properties (not in git) points to a key outside the repository.
     val signing = rootProject.file("keystore.properties").takeIf { it.exists() }?.let { f ->
@@ -66,3 +69,9 @@ dependencies {
     // The native renderer is a separate artifact; OpenGL ES runs everywhere, including the emulator.
     implementation("org.maplibre.nativeffi:maplibre-native-ffi-runtime-opengl-android:0.202611.0")
 }
+
+val copyChangelog = tasks.register<Copy>("copyChangelog") {
+    from(rootProject.file("CHANGELOG.md"))
+    into(layout.buildDirectory.dir("generated/changelog"))
+}
+tasks.named("preBuild") { dependsOn(copyChangelog) }

@@ -45,6 +45,21 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 
@@ -56,6 +71,7 @@ private enum class Step(@DrawableRes val icon: Int, @StringRes val title: Int) {
     MAPS(R.drawable.ic_map, R.string.onboarding_maps_title),
     CAR(R.drawable.ic_microphone, R.string.onboarding_car_title),
     LOOK(R.drawable.ic_palette, R.string.onboarding_look_title),
+    TIPS(R.drawable.ic_information_outline, R.string.summary_tips),
     DONE(R.drawable.ic_check_circle, R.string.onboarding_done_title),
 }
 
@@ -114,7 +130,8 @@ private fun StepPage(vm: AtlasViewModel, step: Step) {
             }
             Step.COUNTRY -> {
                 Body(R.string.onboarding_country_text)
-                CountryChoice(vm, names = true)
+                OutlinedCard(Modifier.fillMaxWidth()) { CountryNamesToggle(vm, compact = true) }
+                CountryChoice(vm)
             }
             Step.PLACES -> {
                 Body(R.string.onboarding_places_text)
@@ -136,15 +153,53 @@ private fun StepPage(vm: AtlasViewModel, step: Step) {
                 ThemeChoice(vm)
                 OutlinedCard(Modifier.fillMaxWidth()) { DynamicColorsToggle(vm, compact = true) }
             }
-            Step.DONE -> {
-                Body(R.string.onboarding_done_text)
+            Step.TIPS -> {
                 Tip(R.drawable.ic_microphone, stringResource(R.string.tip_shortcut, stringResource(R.string.shortcut_say_short)))
                 Tip(R.drawable.ic_share_variant_outline, stringResource(R.string.tip_share))
                 Tip(R.drawable.ic_backup_restore, stringResource(R.string.tip_backup))
                 Tip(R.drawable.ic_cog, stringResource(R.string.tip_settings))
             }
+            Step.DONE -> {
+                Body(R.string.onboarding_done_text)
+                Summary(vm)
+            }
         }
     }
+}
+
+/** What was chosen in the steps, told in plain sentences, so it can be checked once more before starting. */
+@Composable
+private fun Summary(vm: AtlasViewModel) {
+    val home = vm.countries.firstOrNull { it.code == vm.defaultCode }
+    val look = stringResource(when (vm.themeMode) { ThemeMode.LIGHT -> R.string.sum_look_light; ThemeMode.DARK -> R.string.sum_look_dark; else -> R.string.sum_look_system }) +
+        if (vm.dynamicColors) " " + stringResource(R.string.sum_dynamic_on) else ""
+    val rows = listOf(
+        R.drawable.ic_translate to stringResource(when (vm.language) { "de" -> R.string.sum_lang_de; "en" -> R.string.sum_lang_en; else -> R.string.sum_lang_system }),
+        R.drawable.ic_home_outline to if (home != null) stringResource(R.string.sum_home_set, flag(home.code) + " " + home.name) else stringResource(R.string.sum_home_none),
+        R.drawable.ic_flag_outline to stringResource(if (vm.countryNames) R.string.sum_names_on else R.string.sum_names_off),
+        R.drawable.ic_map_marker_outline to stringResource(if (vm.rememberLocation) R.string.sum_places_on else R.string.sum_places_off),
+        R.drawable.ic_map to stringResource(if (vm.onlineMaps) R.string.sum_maps_on else R.string.sum_maps_off),
+        R.drawable.ic_microphone to stringResource(if (vm.carVoice) R.string.sum_car_on else R.string.sum_car_off),
+        R.drawable.ic_palette to look,
+    )
+    Text(stringResource(R.string.summary_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+    rows.forEach { (icon, text) ->
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            SymbolIcon(icon, null, tint = MaterialTheme.colorScheme.primary)
+            Marked(text)
+        }
+    }
+}
+
+/** A sentence with «marked» words in bold and the primary colour (bold, so colour is not the only cue). */
+@Composable
+private fun Marked(text: String) {
+    val parts = Regex("«([^»]*)»|([^«]+)").findAll(text).map { it.groupValues[1].ifEmpty { null } to it.groupValues[2].ifEmpty { null } }.toList()
+    Text(buildAnnotatedString {
+        parts.forEach { (mark, plain) ->
+            if (mark != null) withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)) { append(mark) } else append(plain)
+        }
+    }, style = MaterialTheme.typography.bodyMedium)
 }
 
 /** The step's symbol in a round tile; the first step shows the app's own icon. */

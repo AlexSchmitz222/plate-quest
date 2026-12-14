@@ -17,7 +17,10 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -40,6 +43,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import io.github.alexschmitz222.platequest.core.Changelog
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -85,7 +91,7 @@ private fun LinkRow(@DrawableRes icon: Int, @StringRes title: Int, onClick: () -
 
 /** "Einstellungen": appearance, language, start country and the way to the other pages. */
 @Composable
-fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, onLicences: () -> Unit) {
+fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, onLicences: () -> Unit, onChangelog: () -> Unit) {
     Page(R.string.settings, onBack) { padding ->
         LazyColumn(Modifier.padding(padding)) {
             item { SectionTitle(R.string.appearance) }
@@ -94,19 +100,16 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
             item { LocationToggle(vm) }
             item { OnlineMapsToggle(vm) }
             item { CarVoiceToggle(vm) }
-            if (vm.carVoice) item { ShowCarMessageButton(vm, Modifier.padding(horizontal = 8.dp)) }
+            if (vm.carVoice) item { ShowCarMessageButton(vm, Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) }
             item { SectionTitle(R.string.language_label) }
             item { LanguageChoice(vm, Modifier.padding(horizontal = 16.dp)) }
             item { SectionTitle(R.string.start_country) }
+            item { CountryNamesToggle(vm) }
             item { CountryChoice(vm, Modifier.padding(horizontal = 16.dp)) }
-            item {
-                androidx.compose.material3.TextButton({ vm.repeatOnboarding() }, Modifier.padding(horizontal = 8.dp)) {
-                    Text(stringResource(R.string.repeat_welcome))
-                }
-            }
             item { SectionTitle(R.string.data) }
             item { LinkRow(R.drawable.ic_backup_restore, R.string.import_export, onBackup) }
             item { LinkRow(R.drawable.ic_scale_balance, R.string.licences, onLicences) }
+            item { LinkRow(R.drawable.ic_history, R.string.changelog, onChangelog) }
             item {
                 val context = LocalContext.current
                 val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
@@ -115,6 +118,14 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
                     supportingContent = { Text(stringResource(R.string.version, version)) },
                     leadingContent = { SymbolIcon(R.drawable.ic_information_outline, null) },
                 )
+            }
+            item { SectionTitle(R.string.introduction) }
+            item {
+                androidx.compose.material3.OutlinedButton({ vm.repeatOnboarding() }, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).heightIn(min = 56.dp)) {
+                    SymbolIcon(R.drawable.ic_information_outline, null, size = 20.dp)
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.repeat_welcome))
+                }
             }
         }
     }
@@ -151,6 +162,32 @@ fun BackupPage(vm: AtlasViewModel, onBack: () -> Unit) {
                     Text(stringResource(R.string.import_text), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     FilledTonalButton({ import.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) {
                         Text(stringResource(R.string.import_button))
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** "Neuigkeiten": the changelog of the app, as written in CHANGELOG.md (English). */
+@Composable
+fun ChangelogPage(onBack: () -> Unit) {
+    val context = LocalContext.current
+    val releases = remember { runCatching { Changelog.parse(context.assets.open("CHANGELOG.md").use { it.readBytes().decodeToString() }) }.getOrDefault(emptyList()) }
+    Page(R.string.changelog, onBack) { padding ->
+        LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            item { Text(stringResource(R.string.changelog_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            items(releases, key = { it.version }) { r ->
+                ElevatedCard(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large) {
+                    Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            listOfNotNull(r.version, r.date).joinToString("  ·  "),
+                            Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium,
+                        )
+                        r.sections.forEach { section ->
+                            Text(section.title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 4.dp))
+                            section.items.forEach { Text("•  $it", style = MaterialTheme.typography.bodyMedium) }
+                        }
                     }
                 }
             }
@@ -253,16 +290,29 @@ internal fun LanguageChoice(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     }
 }
 
-/** The home country as chips: codes in the settings, flag and name (sorted by name) on the first start. */
+/** The home country as chips: flag and name (sorted by name) or flag and code, as chosen. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun CountryChoice(vm: AtlasViewModel, modifier: Modifier = Modifier, names: Boolean = false) {
+internal fun CountryChoice(vm: AtlasViewModel, modifier: Modifier = Modifier) {
+    val names = vm.countryNames
     val countries = if (names) remember(vm.countries) { vm.countries.sortedWith(compareBy(java.text.Collator.getInstance()) { it.name }) } else vm.countries
     FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         countries.forEach { c ->
             FilterChip(vm.defaultCode == c.code, { vm.toggleDefault(c) }, label = { Text(flag(c.code) + "  " + if (names) c.name else c.code) })
         }
     }
+}
+
+/** Country names (Germany) or codes (DE) on the chips. */
+@Composable
+internal fun CountryNamesToggle(vm: AtlasViewModel, compact: Boolean = false) {
+    ListItem(
+        headlineContent = { Text(stringResource(R.string.country_names)) },
+        supportingContent = if (compact) null else { { Text(stringResource(R.string.country_names_hint)) } },
+        leadingContent = { SymbolIcon(R.drawable.ic_flag_outline, null) },
+        trailingContent = { Switch(vm.countryNames, null) },
+        modifier = Modifier.toggleable(vm.countryNames, role = Role.Switch, onValueChange = vm::chooseCountryNames),
+    )
 }
 
 @Composable
@@ -309,27 +359,33 @@ internal fun OnlineMapsToggle(vm: AtlasViewModel, compact: Boolean = false) {
     )
 }
 
-/** Puts the voice message on screen right now, e.g. after it was swiped away or the phone restarted. */
+/** A big button that puts the Android Auto voice message on screen right now; only there while the feature is on. */
 @Composable
 internal fun ShowCarMessageButton(vm: AtlasViewModel, modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    androidx.compose.material3.TextButton({ vm.showCarMessage() }, modifier, enabled = CarVoice.canNotify(context)) {
+    if (!vm.carVoice) return
+    androidx.compose.material3.FilledTonalButton({ vm.showCarMessage() }, modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+        SymbolIcon(R.drawable.ic_microphone, null, size = 20.dp)
+        Spacer(Modifier.width(8.dp))
         Text(stringResource(R.string.car_show_now))
+    }
+}
+
+/** The switch logic shared by the toggle and the buttons: turning on asks for the notification permission when it is missing. */
+@Composable
+internal fun rememberCarVoiceSwitch(vm: AtlasViewModel): (Boolean) -> Unit {
+    val context = LocalContext.current
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> vm.chooseCarVoice(granted) }
+    return { on: Boolean ->
+        if (!on) vm.chooseCarVoice(false)
+        else if (CarVoice.canNotify(context)) vm.chooseCarVoice(true)
+        else permission.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 }
 
 /** Turning it on asks for the notification permission first (Android 13 and newer). */
 @Composable
 internal fun CarVoiceToggle(vm: AtlasViewModel, compact: Boolean = false) {
-    val context = LocalContext.current
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        vm.chooseCarVoice(granted)
-    }
-    val onCarVoice = { on: Boolean ->
-        if (!on) vm.chooseCarVoice(false)
-        else if (CarVoice.canNotify(context)) vm.chooseCarVoice(true)
-        else permission.launch(Manifest.permission.POST_NOTIFICATIONS)
-    }
+    val onCarVoice = rememberCarVoiceSwitch(vm)
     ListItem(
         modifier = Modifier.toggleable(vm.carVoice, role = Role.Switch, onValueChange = onCarVoice),
         headlineContent = { Text(stringResource(R.string.car_voice)) },

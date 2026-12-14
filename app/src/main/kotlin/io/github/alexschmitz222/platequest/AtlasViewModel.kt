@@ -159,6 +159,9 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         }
     }
 
+    var countryNames by mutableStateOf(store.countryNames); private set
+    fun chooseCountryNames(on: Boolean) { countryNames = on; store.countryNames = on }
+
     var onlineMaps by mutableStateOf(store.onlineMaps); private set
 
     var onboarded by mutableStateOf(store.onboarded); private set

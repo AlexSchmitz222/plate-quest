@@ -27,7 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.material3.TextButton
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -170,7 +170,7 @@ private fun AchievementsCard(goals: List<Achievement>) {
                     if (!g.unlocked) Text("${g.current}/${g.target}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            TextButton({ showAll = !showAll }, Modifier.fillMaxWidth()) {
+            androidx.compose.material3.OutlinedButton({ showAll = !showAll }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text(stringResource(if (showAll) R.string.show_less else R.string.show_all))
             }
         }

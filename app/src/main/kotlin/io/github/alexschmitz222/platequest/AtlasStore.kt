@@ -89,6 +89,11 @@ class AtlasStore(private val context: Context) {
         get() = preferences.getBoolean("car_voice", false)
         set(value) = preferences.edit().putBoolean("car_voice", value).apply()
 
+    /** Country chips show the full name (true, the default) or the code (DE, BE, ...). */
+    var countryNames: Boolean
+        get() = preferences.getBoolean("country_names", true)
+        set(value) = preferences.edit().putBoolean("country_names", value).apply()
+
     /** True while the voice message on screen was put there by the Android Auto connection (not by hand). */
     var carAutoShown: Boolean
         get() = preferences.getBoolean("car_auto_shown", false)

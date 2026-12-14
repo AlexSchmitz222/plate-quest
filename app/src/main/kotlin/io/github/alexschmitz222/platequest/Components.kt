@@ -84,7 +84,7 @@ fun CountryRow(vm: AtlasViewModel, modifier: Modifier = Modifier) {
             FilterChip(
                 selected = c.code == vm.selected?.code,
                 onClick = { vm.select(c) },
-                label = { Text(flag(c.code) + "  " + c.code) },
+                label = { Text(flag(c.code) + "  " + if (vm.countryNames) c.name else c.code) },
             )
         }
     }
@@ -290,7 +290,7 @@ private fun SightingDetails(
             }
         } else if (canLocate) {
             val none = stringResource(R.string.place_unknown)
-            androidx.compose.material3.TextButton({
+            androidx.compose.material3.OutlinedButton({
                 if (!onSaveHere()) android.widget.Toast.makeText(context, none, android.widget.Toast.LENGTH_SHORT).show()
             }) {
                 SymbolIcon(R.drawable.ic_map_marker_outline, null, size = 18.dp)
