@@ -15,6 +15,28 @@ State at the end of the session of 2026-12-14: release 0.3.1 is on GitHub (signe
 - Break the country codes down further, e.g. NRW 5 vs NRW 8 (the "regierungsbezirk" level inside a state).
 - DONE: Logo: remove the centre circle of the left circle on the plate.
 
+## 0b. Research notes (2026-12-14)
+
+State body plates ("NRW 5" Innenministerium, "NRW 8" Katastrophenschutz; the user wants this level, also for the other states):
+- Official source found: Runderlass NRW "Zuteilung von amtlichen Kennzeichen fuer Behoerdenfahrzeuge" (MBl. NRW. 1998 S. 1362,
+  https://recht.nrw.de/mblnrw/1998-s1362-1). It only gives number ranges (8000 to 8999 disaster control, 300 to 399 and
+  3000 to 3999 police, 100 to 199 upper and middle state authorities, 200 to 299 lower authorities); it does not
+  name "NRW 5". A newer version may exist on recht.nrw.de (MBl. NRW. 2025 file "zuteilung-von-amtlichen-kennzeichen-fuer-behoerden").
+- The assignment "4, 5, 6 Innenministerium (Polizei), 7, 8 Innenministerium (Katastrophenschutz)" was only seen on a
+  commercial insurance site (verivox.de): not usable as a source for the packs. Find the official list per state
+  (state ministry decrees) or the German Wikipedia article on authority plates (CC BY-SA), then add the series as
+  bonus entries with a source, the way the BD plates are (`bd_wikipedia.py`).
+
+Gemini / assistant (see section 1), what the search showed:
+- Official: Android docs list built-in intents and "custom action" intents for navigation apps (Android Auto
+  too) and App Actions for Cars through `shortcuts.xml` capabilities; nothing official was found for a free
+  "enter plate X" command from a third-party collection app.
+- Reported only by blogs / a beta: AppFunctions as the successor path for Gemini agents, Android 17 custom
+  capability schemas, Android Auto 18.2 beta flags for AppFunctions. Verify in Google's current docs before building.
+- Sources: https://developer.android.com/develop/devices/assistant/cars,
+  https://developer.android.com/develop/devices/assistant/intents-assistant-nav-app,
+  https://www.androidsage.com/2026/11/13/android-auto-18-2/
+
 ## 1. Gemini / Google Assistant on the phone
 
 Goal: say a plate to the assistant on the phone and have it collected without opening the app (in the
