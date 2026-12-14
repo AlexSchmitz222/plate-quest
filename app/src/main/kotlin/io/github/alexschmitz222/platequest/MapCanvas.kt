@@ -13,7 +13,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.runtime.rememberUpdatedState
@@ -57,6 +59,20 @@ internal fun clipToRect(points: FloatArray, left: Float, top: Float, right: Floa
     return input
 }
 
+private val HATCH_GAP = 6.dp
+
+/** Diagonal lines [gap] apart inside [path], limited to the box (left, top, right, bottom): "partly collected". */
+private fun DrawScope.hatch(path: Path, left: Float, top: Float, right: Float, bottom: Float, gap: Float, width: Float, color: Color) {
+    if (right <= left || bottom <= top) return
+    clipPath(path) {
+        var c = Math.floor(((left + top) / gap).toDouble()).toFloat() * gap
+        while (c <= right + bottom) {
+            drawLine(color, Offset(c - top, top), Offset(c - bottom, bottom), strokeWidth = width)
+            c += gap
+        }
+    }
+}
+
 /** Above this zoom the shapes are drawn in screen pixels instead of scene units. */
 private const val DEVICE_SPACE_ZOOM = 2.5f
 
@@ -72,10 +88,12 @@ fun MapCanvas(scene: MapScene, description: String, modifier: Modifier = Modifie
     val fill = if (overBasemap) mapOf(
         ShapeRole.HIGHLIGHT to colors.primary.copy(alpha = 0.35f),
         ShapeRole.FOUND to colors.primary.copy(alpha = 0.35f),
+        ShapeRole.PARTIAL to colors.primary.copy(alpha = 0.12f),
         ShapeRole.CONTEXT to Color.Transparent,
     ) else mapOf(
         ShapeRole.HIGHLIGHT to colors.primary,
         ShapeRole.FOUND to colors.primary,
+        ShapeRole.PARTIAL to colors.primary.copy(alpha = 0.15f),
         // Without borders (thumbnails) the neighbours are only outlined.
         ShapeRole.CONTEXT to if (borders) colors.surfaceContainerHighest else Color.Transparent,
     )
@@ -136,6 +154,11 @@ fun MapCanvas(scene: MapScene, description: String, modifier: Modifier = Modifie
             translate(pan.x, pan.y) { scale(k, k, pivot = Offset.Zero) {
                 for ((role, path) in paths) {
                     drawPath(path, fill.getValue(role))
+                    if (role == ShapeRole.PARTIAL) {
+                        val b = path.getBounds()
+                        hatch(path, maxOf(b.left, -pan.x / k), maxOf(b.top, -pan.y / k), minOf(b.right, (size.width - pan.x) / k),
+                            minOf(b.bottom, (size.height - pan.y) / k), HATCH_GAP.toPx() / k, 1.2.dp.toPx() / k, colors.primary)
+                    }
                     drawPath(path, lineOf(role), style = Stroke(width = widthOf(role).toPx() / k))
                 }
             } }
@@ -158,6 +181,11 @@ fun MapCanvas(scene: MapScene, description: String, modifier: Modifier = Modifie
                     }
                 }
                 drawPath(moved, fill.getValue(shape.role))
+                if (shape.role == ShapeRole.PARTIAL) {
+                    val m = moved.getBounds()
+                    hatch(moved, maxOf(m.left, 0f), maxOf(m.top, 0f), minOf(m.right, size.width), minOf(m.bottom, size.height),
+                        HATCH_GAP.toPx(), 1.2.dp.toPx(), colors.primary)
+                }
                 drawPath(moved, lineOf(shape.role), style = Stroke(width = widthOf(shape.role).toPx()))
             }
         }

@@ -101,9 +101,19 @@ class GeoPackTest {
     @Test fun `unknown code has no scene`() = assertNull(MapScenes.forRegion(GeoPack.parse(tiny), "ZZ"))
 
     @Test fun `atlas marks the districts of found codes`() {
-        val scene = MapScenes.atlas(GeoPack.parse(tiny), setOf("BB"))
+        // AB is a special code over both districts and does not count.
+        val scene = MapScenes.atlas(GeoPack.parse(tiny), setOf("BB"), countedCodes = setOf("AA", "BB"))
         assertEquals(ShapeRole.FOUND, scene.shapes.single { it.id == "B" }.role)
         assertEquals(ShapeRole.CONTEXT, scene.shapes.single { it.id == "A" }.role)
+    }
+
+    @Test fun `a district with several codes is partial until all are found`() {
+        val geo = GeoPack.parse(tiny)
+        fun role(found: Set<String>) = MapScenes.atlas(geo, found).shapes.single { it.id == "B" }.role
+        assertEquals(ShapeRole.PARTIAL, role(setOf("BB")))   // BB and AB stand for B
+        assertEquals(ShapeRole.PARTIAL, role(setOf("AB")))
+        assertEquals(ShapeRole.FOUND, role(setOf("BB", "AB")))
+        assertEquals(ShapeRole.CONTEXT, role(emptySet()))
     }
 
     @Test fun `scene keeps the requested proportions`() {

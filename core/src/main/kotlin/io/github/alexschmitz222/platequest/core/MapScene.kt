@@ -59,6 +59,9 @@ enum class ShapeRole {
     /** A collected district, in the atlas. */
     FOUND,
 
+    /** A district with several plate codes of which only some are collected (drawn hatched). */
+    PARTIAL,
+
     /** Neighbours and not yet collected districts. */
     CONTEXT,
 }
@@ -138,15 +141,29 @@ object MapScenes {
         return MapScene(view.aspect.toFloat(), around + shapes, null)
     }
 
-    /** The whole country; districts of the collected plate codes are marked as found. */
-    fun atlas(geo: GeoPack, foundCodes: Set<String>, aspect: Double? = null, mercator: Boolean = false): MapScene {
+    /**
+     * The whole country. A district is found when all its plate codes are collected, partial when only
+     * some are. Only [countedCodes] count (the regular codes; special and retired ones never make a
+     * district incomplete), all codes if null; a district with none of them uses all its codes.
+     */
+    fun atlas(
+        geo: GeoPack, foundCodes: Set<String>, aspect: Double? = null, mercator: Boolean = false,
+        countedCodes: Set<String>? = null,
+    ): MapScene {
         val all = geo.districts.values
         val bounds = all.map { it.bounds }.reduce(Bounds::union)
         val projection: MapProjection = if (mercator) WebMercatorProjection else EquirectangularProjection((bounds.minLat + bounds.maxLat) / 2)
         val view = view(bounds, projection, aspect, margin = 0.02)
-        val found = foundCodes.flatMap { geo.codes[it].orEmpty() }.toSet()
         val shapes = all.map {
-            SceneShape(it.id, if (it.id in found) ShapeRole.FOUND else ShapeRole.CONTEXT, view.rings(it, projection))
+            val all = geo.codesOf(it.id)
+            val counted = all.filter { c -> countedCodes == null || c in countedCodes }.ifEmpty { all }
+            val have = counted.count { c -> c in foundCodes }
+            val role = when {
+                have == 0 -> ShapeRole.CONTEXT
+                have == counted.size -> ShapeRole.FOUND
+                else -> ShapeRole.PARTIAL
+            }
+            SceneShape(it.id, role, view.rings(it, projection))
         }
         return MapScene(view.aspect.toFloat(), shapes, null, if (mercator) camera(view) else null)
     }

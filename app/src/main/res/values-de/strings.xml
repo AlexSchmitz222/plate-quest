@@ -15,6 +15,8 @@
     <string name="other">Sonstige</string>
     <string name="mark_seen">Als gesehen markieren</string>
     <string name="remove_seen">Aus der Sammlung entfernen</string>
+    <string name="pick_code">Welches Kennzeichen?</string>
+    <string name="map_partial">Schraffiert: Von diesem Bezirk ist erst ein Teil der Kennzeichen gesammelt. Tippen, um eines zu wählen.</string>
     <string name="close">Schließen</string>
     <string name="start_country">Startland</string>
     <string name="language_label">Sprache</string>

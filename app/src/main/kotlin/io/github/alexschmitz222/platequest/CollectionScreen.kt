@@ -5,6 +5,7 @@ package io.github.alexschmitz222.platequest
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.animation.animateContentSize
@@ -116,16 +117,38 @@ private fun AtlasMap(vm: AtlasViewModel) {
     // The base map is optional on top of the online maps switch, and only drawn while that is on.
     var basemap by rememberSaveable { mutableStateOf(true) }
     val online = vm.onlineMaps && basemap
-    val scene = remember(geo, found, online) { io.github.alexschmitz222.platequest.core.MapScenes.atlas(geo, found, mercator = online) }
+    val counted = remember(country) { country.regions.filter { !it.bonus }.map { it.code }.toSet() }
+    val scene = remember(geo, found, online) { io.github.alexschmitz222.platequest.core.MapScenes.atlas(geo, found, mercator = online, countedCodes = counted) }
     val p = vm.atlas.progress(country)
     var sheet: Region? by remember { mutableStateOf(null) }
+    // A district with several plate codes: pick which one to open.
+    var choices: List<Region> by remember { mutableStateOf(emptyList()) }
+    if (choices.isNotEmpty()) androidx.compose.material3.AlertDialog(
+        onDismissRequest = { choices = emptyList() },
+        title = { Text(stringResource(R.string.pick_code)) },
+        text = {
+            Column {
+                choices.forEach { r ->
+                    ListItem(
+                        headlineContent = { Text(r.name) },
+                        leadingContent = { Text(r.code, style = MaterialTheme.typography.titleMedium) },
+                        trailingContent = if (found.contains(r.code)) { { SymbolIcon(R.drawable.ic_check_circle, stringResource(R.string.filter_found)) } } else null,
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        modifier = Modifier.clickable { sheet = r; choices = emptyList() },
+                    )
+                }
+            }
+        },
+        confirmButton = { androidx.compose.material3.TextButton({ choices = emptyList() }) { Text(stringResource(R.string.close)) } },
+    )
     ElevatedCard(Modifier.padding(horizontal = 16.dp).verticalScroll(rememberScrollState()), shape = MaterialTheme.shapes.large) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.progress_format, p.found, p.total), style = MaterialTheme.typography.titleLarge)
             val onTap = { shape: io.github.alexschmitz222.platequest.core.SceneShape ->
-                // Prefer a regular code over a special one that shares the district.
-                sheet = geo.codesOf(shape.id).mapNotNull { c -> country.regions.firstOrNull { it.code == c } }
-                    .sortedBy { it.bonus }.firstOrNull()
+                // Prefer regular codes over special ones that share the district; several regular ones are offered.
+                val all = geo.codesOf(shape.id).mapNotNull { c -> country.regions.firstOrNull { it.code == c } }.sortedBy { it.bonus }
+                val regular = all.filter { !it.bonus }
+                if (regular.size > 1) choices = regular else sheet = all.firstOrNull()
             }
             val description = stringResource(R.string.map_of, country.name)
             val camera = scene.camera
@@ -138,6 +161,9 @@ private fun AtlasMap(vm: AtlasViewModel) {
                 }
             }
             if (online) MapAttribution()
+            if (scene.shapes.any { it.role == io.github.alexschmitz222.platequest.core.ShapeRole.PARTIAL }) {
+                Text(stringResource(R.string.map_partial), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             val context = LocalContext.current
             val shareTitle = stringResource(R.string.share_progress)
             androidx.compose.material3.OutlinedButton({

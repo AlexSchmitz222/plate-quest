@@ -16,6 +16,8 @@
     <string name="mark_seen">Mark as seen</string>
     <string name="remove_seen">Remove from collection</string>
     <string name="close">Close</string>
+    <string name="pick_code">Which plate code?</string>
+    <string name="map_partial">Hatched: only some of this district\'s plate codes are collected. Tap it to choose one.</string>
     <string name="start_country">Start country</string>
     <string name="language_label">Language</string>
     <string name="language_system">System</string>

@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with what it means (what is stored, which permission is asked for, what the map server sees); swipe or use
   the buttons, “Skip” keeps the defaults. Screen readers hear “Step 3 of 7: Remember places?” on each page.
 - Quick settings tile “Car voice input”: shows or hides the Android Auto voice message without opening the app (if the notification permission is missing, the tile opens the app).
+- Partly collected districts are hatched on the collection map (and in the shared progress picture): a district with several plate codes (Sofia: C, CA, CB; in Germany and Austria old and new codes of the same area) is only filled once all its regular codes are found. Tapping such a district asks which code to open. Special and retired codes never count.
 - The result card after a new find shows how far its state or country is (“26 of 151 in Bavaria”, a bar,
   “Bavaria complete!” for the last one).
 - Four countries with regions and maps: Czechia (the region letter is the second character, “1A2 3456”), Romania (county codes), Bulgaria (province codes; the Cyrillic letters are typed as their Latin look-alikes) and Ireland (county letters after the year, “241-D-12345”; LK, TN, TS and WD from before 2014 as a bonus). Codes from the English Wikipedia (checked against Wikidata), names from Wikidata, maps from Natural Earth.

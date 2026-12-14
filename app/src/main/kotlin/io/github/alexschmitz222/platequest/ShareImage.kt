@@ -117,6 +117,21 @@ object ShareImage {
     /** One line of the overall picture: a country and how far along it is. */
     class CountryLine(val flag: String, val name: String, val found: Int, val total: Int)
 
+    /** Diagonal teal lines inside a partly collected district. */
+    private fun hatch(canvas: Canvas, path: Path, width: Float) {
+        val bounds = RectF().also { path.computeBounds(it, true) }
+        val gap = width / 160f
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = TEAL; style = Paint.Style.STROKE; strokeWidth = gap / 4 }
+        canvas.save()
+        canvas.clipPath(path)
+        var c = bounds.left + bounds.top
+        while (c <= bounds.right + bounds.bottom) {
+            canvas.drawLine(c - bounds.top, bounds.top, c - bounds.bottom, bounds.bottom, paint)
+            c += gap
+        }
+        canvas.restore()
+    }
+
     /** The picture of a country's progress: the map with the found districts, the numbers, goals reached. */
     fun renderProgress(country: Country, geo: GeoPack, found: Set<String>, progress: Progress, goals: List<String>): Bitmap {
         val bitmap = Bitmap.createBitmap(WIDTH, 1700, Bitmap.Config.ARGB_8888)
@@ -126,7 +141,7 @@ object ShareImage {
         val title = paint(INK, 62f, bold = true)
         canvas.drawText(fit("${flag(country.code)} ${country.name}", title, WIDTH - 2 * MARGIN), MARGIN, 200f, title)
 
-        val scene = MapScenes.atlas(geo, found)
+        val scene = MapScenes.atlas(geo, found, countedCodes = country.regions.filter { !it.bonus }.map { it.code }.toSet())
         val maxW = WIDTH - 2 * MARGIN
         val maxH = 880f
         val w = minOf(maxW, maxH / scene.aspect)
@@ -209,8 +224,9 @@ object ShareImage {
                     close()
                 }
             }
-            fill.color = if (shape.role == ShapeRole.CONTEXT) NEIGHBOUR else TEAL
+            fill.color = if (shape.role == ShapeRole.CONTEXT || shape.role == ShapeRole.PARTIAL) NEIGHBOUR else TEAL
             canvas.drawPath(path, fill)
+            if (shape.role == ShapeRole.PARTIAL) hatch(canvas, path, width)
             canvas.drawPath(path, line)
         }
     }
