@@ -88,6 +88,12 @@ Research result 2026-12-14 (official pages, read on that day):
   sharing shortcuts / Direct Share are a share sheet feature, not used by Gemini.
   The only fitting idea is `UPDATE_ITEM_LIST` ("Hey Google, add M B to my plate list in Plate Quest"): English
   only, needs a Play upload (internal testing is enough for the test tool) and is not documented for Gemini.
+- DONE: AppFunction `collectPlate(plate, country?)` (`PlateAppFunctions.kt`), checked on the `pq_test37`
+  emulator (Android 17) with `adb shell cmd app_function execute-app-function`: M AB 123, Martha Berta,
+  NRW 5-1234, W 12345 (AT), an unknown code and an unknown country give the right answers, the finds appear in
+  the app. Android 16 (`pq_test36`) has the service but no shell command; Android 14 starts normally.
+  Open: Gemini access (Connected Apps preview, needs a Play release); without a country the start country is
+  used, there is no search across countries.
 - Consequence: an assistant voice command for this app needs a Play release first. Until then the shortcut,
   the share target and the car reply notification are what works.
 

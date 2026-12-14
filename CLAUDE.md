@@ -40,6 +40,13 @@ translated on purpose, unlike the extensions). Application ID
   that style.
 - `core/` is pure Kotlin/JVM without Android imports; Android code goes in `app/`.
 
+- Assistants: App Actions are not usable (en-US only, Play only, no Gemini, unchanged since 2024).
+  `PlateAppFunctions.kt` declares the AppFunction `collectPlate` (androidx.appfunctions 1.0.0, KSP
+  generates `PlateQuestAppFunctionService` and `assets/plate_quest_app_functions.xml`); Gemini reaches it
+  only through the Connected Apps Platform preview after a Play release. `PlateEntry` is the shared
+  "enter a plate outside the screens" logic of the car reply and the AppFunction. Test with
+  `adb shell cmd app_function` on an emulator with Android 17 (`pq_test37`; the Android 16 image has
+  the service but not the shell command).
 - Release APK: `tools/build.sh release` signs with `keystore.properties` (not in git; key in
   `~/.android/platequest-release.jks`, back it up), R8 on, arm64 only (about 17 MB); the emulator (x86_64) runs
   the debug build. Uninstall one build before installing the other (signatures differ).

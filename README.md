@@ -17,6 +17,9 @@ feature is an optional map of saved places that is off until you turn it on.
 - Optional places: remember roughly where a plate was spotted (off by default, see Data and privacy).
 - Android Auto: optional voice input through a notification that the car reads out, plus read-only
   screens for progress, missing codes and the latest finds.
+- Assistants: an app shortcut “Say a plate”, text shared to the app fills the capture field, and on
+  Android 16 and later an AppFunction `collectPlate` that an assistant such as Gemini may call (Gemini
+  only offers it to apps in Google's Connected Apps programme, which needs a Play release).
 - Import of collections from the “License Plate Collection” app, next to the app's own backup.
 - Light, dark and dynamic colours; German and English; JSON backup that merges when imported.
 
@@ -64,7 +67,8 @@ area is shown and the device's IP address; with it off, the app makes no network
 The only optional sensitive feature is *Remember where I spot plates* (Settings, off by default):
 once turned on, the app asks for the approximate location permission and stores, with a new find,
 the last position the system already knows, rounded to about 1 km. It never starts location
-tracking itself. A stored place can be removed per find, and it is part of the JSON backup and
+tracking itself. The AppFunction (Android 16+) can only be called by system assistants that Android
+grants the permission to; it stores the find on the device and returns what was found. A stored place can be removed per find, and it is part of the JSON backup and
 of nothing else.
 
 ## Development

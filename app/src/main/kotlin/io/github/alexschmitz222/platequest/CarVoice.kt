@@ -16,9 +16,6 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.Person
 import androidx.core.app.RemoteInput
 import androidx.core.content.ContextCompat
-import io.github.alexschmitz222.platequest.core.Atlas
-import io.github.alexschmitz222.platequest.core.ParseResult
-import io.github.alexschmitz222.platequest.core.PlateParser
 import java.util.Locale
 
 /**
@@ -38,7 +35,7 @@ object CarVoice {
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
     /** Context with the language the user chose in the app, as the notification texts need it. */
-    private fun localized(context: Context): Context {
+    internal fun localized(context: Context): Context {
         val chosen = AtlasStore(context).language ?: return context
         val config = Configuration(context.resources.configuration).apply { setLocale(Locale.forLanguageTag(chosen)) }
         return context.createConfigurationContext(config)
@@ -93,33 +90,7 @@ object CarVoice {
     }
 
     /** Parses a spoken or typed plate for the start country, stores a find and says what happened. */
-    fun answer(context: Context, text: String): String {
-        val ctx = localized(context)
-        val store = AtlasStore(context)
-        val language = store.language ?: systemLocale().language
-        val packs = store.loadPacks()
-        val pack = packs.firstOrNull { it.code == store.defaultCountry } ?: packs.firstOrNull()
-            ?: return ctx.getString(R.string.no_packs)
-        val texts = store.loadTexts()
-        val country = pack.toCountry(language, texts)
-        if (!country.hasRegions) {
-            store.save(store.load().markCountry(country, System.currentTimeMillis()))
-            return ctx.getString(R.string.car_country, country.name)
-        }
-        return when (val r = PlateParser(pack.searchRegions(language, texts)).parse(text)) {
-            is ParseResult.Match -> {
-                val region = country.regions.first { it.code == r.region.code }
-                val atlas: Atlas = store.load()
-                val repeat = atlas.isFound(country.code, region.code)
-                store.save(atlas.mark(country, region, System.currentTimeMillis()))
-                val details = listOfNotNull(region.stateLabel, region.origin).joinToString(" · ")
-                val line = "${region.code}: ${region.name}" + if (details.isEmpty()) "" else " ($details)"
-                if (repeat) ctx.getString(R.string.car_again, line) else ctx.getString(R.string.car_added, line)
-            }
-            is ParseResult.Ambiguous -> ctx.getString(R.string.car_choose, r.candidates.take(4).joinToString(", ") { it.code })
-            is ParseResult.NotFound -> ctx.getString(R.string.car_missing, text)
-        }
-    }
+    fun answer(context: Context, text: String): String = PlateEntry.message(localized(context), PlateEntry.enter(context, text))
 }
 
 /** Receives the voice reply from the car (or the notification shade). */

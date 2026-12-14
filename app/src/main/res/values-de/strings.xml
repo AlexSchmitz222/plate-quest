@@ -124,6 +124,7 @@
     <string name="car_again">Wieder gesehen: %s</string>
     <string name="car_choose">Mehrere Treffer: %s. Bitte genauer.</string>
     <string name="car_missing">„%s“ nicht gefunden. Nochmal versuchen.</string>
+    <string name="unknown_country">Kein Länderpaket für „%s“.</string>
     <string name="car_country">%s gesammelt</string>
     <string name="car_recent_title">Letzte Funde</string>
     <string name="car_states">Bundesländer</string>

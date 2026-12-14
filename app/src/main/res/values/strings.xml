@@ -124,6 +124,7 @@
     <string name="car_again">Seen again: %s</string>
     <string name="car_choose">Several matches: %s. Please say more.</string>
     <string name="car_missing">Did not find “%s”. Try again.</string>
+    <string name="unknown_country">No country pack for “%s”.</string>
     <string name="car_country">%s collected</string>
     <string name="car_recent_title">Recent finds</string>
     <string name="car_states">States</string>

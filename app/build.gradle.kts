@@ -3,6 +3,7 @@ import java.util.Properties
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
+    id("com.google.devtools.ksp")
 }
 
 android {
@@ -53,6 +54,9 @@ kotlin { jvmToolchain(21) }
 dependencies {
     implementation(project(":core"))
     implementation("androidx.car.app:app:1.7.0")
+    // AppFunctions: lets an assistant (Gemini) call "enter a plate" on Android 16 and up.
+    implementation("androidx.appfunctions:appfunctions:1.0.0")
+    ksp("androidx.appfunctions:appfunctions-compiler:1.0.0")
     implementation(platform("androidx.compose:compose-bom:2026.12.00"))
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.ui:ui")
