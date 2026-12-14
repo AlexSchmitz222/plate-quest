@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Confetti when a new achievement or collection goal is reached (skipped when animations are off).
-- The state groups in the collection list can be folded away.
+- The state groups in the collection list start folded; only one is open at a time.
 
 ### Changed
 

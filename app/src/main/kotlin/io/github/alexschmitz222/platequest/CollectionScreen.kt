@@ -159,8 +159,8 @@ private fun RegionList(vm: AtlasViewModel) {
     var filter by rememberSaveable { mutableIntStateOf(0) }
     var query by rememberSaveable { mutableStateOf("") }
     var sheet: Region? by remember { mutableStateOf(null) }
-    // States whose list is folded away; a search shows everything.
-    var folded by rememberSaveable { mutableStateOf(listOf<String>()) }
+    // Everything starts folded and only one state is open at a time; a search shows every match.
+    var openState by rememberSaveable { mutableStateOf<String?>(null) }
     val groups = remember(vm.atlas, country) { vm.atlas.byState(country) }
     val geo = vm.geo(country)
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -189,12 +189,12 @@ private fun RegionList(vm: AtlasViewModel) {
                 if (entries.isEmpty()) return@forEach
                 stickyHeader(key = "h-${g.state}") {
                     val key = g.state.orEmpty()
-                    val open = query.isNotBlank() || key !in folded
+                    val open = query.isNotBlank() || key == openState
                     Surface(color = MaterialTheme.colorScheme.surface) {
                         Surface(
                             Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).clickable(
                                 onClickLabel = stringResource(if (open) R.string.fold_group else R.string.unfold_group),
-                            ) { folded = if (key in folded) folded - key else folded + key },
+                            ) { openState = if (key == openState) null else key },
                             shape = MaterialTheme.shapes.large,
                             color = MaterialTheme.colorScheme.secondaryContainer,
                             contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -208,7 +208,7 @@ private fun RegionList(vm: AtlasViewModel) {
                         }
                     }
                 }
-                items(if (query.isNotBlank() || g.state.orEmpty() !in folded) entries else emptyList(), key = { "${g.state}-${it.region.code}" }) { e ->
+                items(if (query.isNotBlank() || g.state.orEmpty() == openState) entries else emptyList(), key = { "${g.state}-${it.region.code}" }) { e ->
                     ListItem(
                         headlineContent = { Text(e.region.name) },
                         supportingContent = e.region.origin?.let { { OriginLabel(e.region) } },
