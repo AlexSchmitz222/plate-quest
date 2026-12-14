@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-14
+
+### Added
+
+- The “What's new” page has a short German summary per version (`CHANGELOG.de.md`) when the app is in German; other languages show the full English list.
+
 ## [0.5.1] - 2026-12-14
 
 ### Added

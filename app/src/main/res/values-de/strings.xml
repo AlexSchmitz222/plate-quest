@@ -145,7 +145,7 @@
     <string name="sum_look_dark">Die App ist «dunkel».</string>
     <string name="sum_dynamic_on">Sie nutzt «die Farben deines Hintergrundbilds».</string>
     <string name="changelog">Neuigkeiten</string>
-    <string name="changelog_note">Was sich in jeder Version geändert hat. Die Liste ist auf Englisch geschrieben.</string>
+    <string name="changelog_note">Was sich in jeder Version geändert hat. Eine Kurzfassung auf Deutsch; die vollständige Liste gibt es auf Englisch.</string>
     <string name="car_tile">Sprache im Auto</string>
     <string name="car_voice">Android-Auto-Spracheingabe</string>
     <string name="car_voice_hint">Zeigt eine Nachricht, die du per Sprache beantworten kannst, im Auto oder am Handy: Kennzeichen sagen, um es zu sammeln. Sie sollte von selbst erscheinen, wenn Android Auto sich verbindet; der Knopf darunter und eine Kachel in den Schnellen Einstellungen zeigen sie sofort.</string>

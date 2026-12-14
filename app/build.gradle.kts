@@ -16,8 +16,8 @@ android {
         applicationId = "io.github.alexschmitz222.platequest"
         minSdk = 29
         targetSdk = 36
-        versionCode = 8
-        versionName = "0.5.1"
+        versionCode = 9
+        versionName = "0.5.2"
     }
 
     // The changelog is shown in the app: it is copied into the assets at build time, so there is one source.
@@ -71,7 +71,7 @@ dependencies {
 }
 
 val copyChangelog = tasks.register<Copy>("copyChangelog") {
-    from(rootProject.file("CHANGELOG.md"))
+    from(rootProject.file("CHANGELOG.md"), rootProject.file("CHANGELOG.de.md"))
     into(layout.buildDirectory.dir("generated/changelog"))
 }
 tasks.named("preBuild") { dependsOn(copyChangelog) }

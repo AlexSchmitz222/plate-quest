@@ -173,7 +173,11 @@ fun BackupPage(vm: AtlasViewModel, onBack: () -> Unit) {
 @Composable
 fun ChangelogPage(onBack: () -> Unit) {
     val context = LocalContext.current
-    val releases = remember { runCatching { Changelog.parse(context.assets.open("CHANGELOG.md").use { it.readBytes().decodeToString() }) }.getOrDefault(emptyList()) }
+    // German has a short summary of its own; every other language gets the full English list.
+    val german = context.resources.configuration.locales[0].language == "de"
+    val releases = remember(german) {
+        runCatching { Changelog.parse(context.assets.open(if (german) "CHANGELOG.de.md" else "CHANGELOG.md").use { it.readBytes().decodeToString() }) }.getOrDefault(emptyList())
+    }
     Page(R.string.changelog, onBack) { padding ->
         LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item { Text(stringResource(R.string.changelog_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
