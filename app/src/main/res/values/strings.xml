@@ -150,4 +150,5 @@
     <string name="welcome_text">Collect where the plates around you come from. Everything stays on this device: no account, no cloud. Choose your home country and which optional features you want; you can change all of this later in the settings.</string>
     <string name="welcome_start">Let\'s go</string>
     <string name="repeat_welcome">Show the welcome screen again</string>
+    <string name="open_big_map">Enlarge map</string>
 </resources>

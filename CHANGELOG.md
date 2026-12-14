@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Tapping the map in the details opens a large map with zoom buttons (and the base map when online maps are on).
+
 ## [0.3.0] - 2026-12-14
 
 ### Added

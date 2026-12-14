@@ -26,6 +26,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.foundation.clickable
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.IconButton
@@ -143,10 +144,26 @@ fun OriginLabel(region: Region, modifier: Modifier = Modifier, style: TextStyle 
 fun RegionMap(region: Region, geo: GeoPack?, modifier: Modifier = Modifier, online: Boolean = false, place: Pair<Double, Double>? = null) {
     val scene = remember(geo, region.code, online, place) { geo?.let { MapScenes.forRegion(it, region.code, mercator = online, place = place) } } ?: return
     val description = stringResource(R.string.map_of, region.name)
+    var big by remember { mutableStateOf(false) }
+    if (big) {
+        androidx.compose.ui.window.Dialog({ big = false }, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+            Surface(Modifier.fillMaxWidth().padding(8.dp), shape = MaterialTheme.shapes.extraLarge) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(region.name, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+                        androidx.compose.material3.IconButton({ big = false }) { SymbolIcon(R.drawable.ic_close, stringResource(R.string.close)) }
+                    }
+                    ZoomableMap(scene, if (online) scene.camera else null, description, Modifier.clip(MaterialTheme.shapes.large)) { zoom -> ZoomButtons(zoom) }
+                    if (online) MapAttribution()
+                }
+            }
+        }
+    }
     Column(modifier) {
         val camera = scene.camera
-        if (online && camera != null) SceneOnBasemap(scene, camera, description, Modifier.clip(MaterialTheme.shapes.large))
-        else MapCanvas(scene, description, Modifier.clip(MaterialTheme.shapes.large))
+        val open = Modifier.clip(MaterialTheme.shapes.large).clickable(onClickLabel = stringResource(R.string.open_big_map)) { big = true }
+        if (online && camera != null) SceneOnBasemap(scene, camera, description, open)
+        else MapCanvas(scene, description, open)
         Text(
             geo!!.attribution,
             Modifier.padding(start = 8.dp, top = 4.dp),
