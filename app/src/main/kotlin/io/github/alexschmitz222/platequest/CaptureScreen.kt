@@ -23,6 +23,9 @@ import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.ui.graphics.Color
+import io.github.alexschmitz222.platequest.core.ParseResult
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -88,6 +91,7 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                         SymbolIcon(R.drawable.ic_check, stringResource(R.string.add))
                     }
                 }
+                if (text.isNotBlank() && vm.outcome == null) LivePreview(vm, text) { vm.choose(it); text = "" }
                 when (val o = vm.outcome) {
                     is Outcome.Added -> ResultCard(vm, o.region)
                     is Outcome.Missing -> Text(
@@ -115,6 +119,32 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     }
     sheet?.let { (region, code) ->
         vm.countries.firstOrNull { it.code == code }?.let { c -> RegionSheet(vm, c, region) { sheet = null } }
+    }
+}
+
+/** What the text typed so far would add, with the district map; nothing is stored until it is confirmed. */
+@Composable
+private fun LivePreview(vm: AtlasViewModel, text: String, onPick: (Region) -> Unit) {
+    val country = vm.selected ?: return
+    val regions = when (val r = vm.preview(text)) {
+        is ParseResult.Match -> listOf(r.region)
+        is ParseResult.Ambiguous -> r.candidates.take(5)
+        else -> return
+    }
+    val geo = vm.geo(country)
+    ElevatedCard(shape = MaterialTheme.shapes.large) {
+        Column(Modifier.padding(vertical = 4.dp)) {
+            regions.forEach { r ->
+                ListItem(
+                    headlineContent = { Text(r.name) },
+                    supportingContent = (r.origin ?: r.stateLabel)?.let { { Text(it) } },
+                    leadingContent = { CodeBadge(r.code, vm.atlas.isFound(country.code, r.code)) },
+                    trailingContent = if (geo != null) { { RegionThumb(geo, r, size = 72.dp) } } else null,
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier.clickable { onPick(r) },
+                )
+            }
+        }
     }
 }
 
@@ -166,7 +196,11 @@ private fun RecentFinds(vm: AtlasViewModel, onOpen: (Region, String) -> Unit) {
                     if (region != null) CodeBadge(region.code, true)
                     else Text(flag(find.country.code), style = MaterialTheme.typography.headlineMedium)
                 },
-                trailingContent = { Text(find.country.code, color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                trailingContent = {
+                    val geo = if (region != null) vm.geo(find.country) else null
+                    if (geo != null && region != null) RegionThumb(geo, region, country = find.country.code)
+                    else Text(find.country.code, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                },
                 modifier = Modifier.clickable(enabled = region != null) { region?.let { onOpen(it, find.country.code) } },
             )
         }

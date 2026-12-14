@@ -7,6 +7,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -45,6 +46,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.draw.rotate
 import io.github.alexschmitz222.platequest.core.Country
@@ -214,15 +216,25 @@ private fun RegionList(vm: AtlasViewModel) {
     sheet?.let { RegionSheet(vm, country, it) { sheet = null } }
 }
 
-/** Small map of a region's district shape alone for the list rows; nothing for codes without a shape. */
+/**
+ * Small map of a region's district shape alone for the list rows; nothing for codes without a shape.
+ * [country] puts the country's flag into the top left corner (for lists that mix countries).
+ */
 @Composable
-private fun RegionThumb(geo: GeoPack, region: Region) {
+internal fun RegionThumb(geo: GeoPack, region: Region, country: String? = null, size: Dp = 56.dp) {
     // Nationwide codes (army, police, diplomats, ...) have no district: show the whole country.
     val scene = remember(geo, region.code) {
         val scenes = io.github.alexschmitz222.platequest.core.MapScenes
         scenes.outline(geo, region.code, neighbours = true) ?: if (region.special && !region.retired) scenes.outline(geo, null) else null
     } ?: return
-    Box(Modifier.size(56.dp).clip(MaterialTheme.shapes.extraSmall).border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.extraSmall)) {
+    Box(Modifier.size(size).clip(MaterialTheme.shapes.extraSmall).border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.extraSmall)) {
         MapCanvas(scene, stringResource(R.string.map_of, region.name), borders = false)
+        if (country != null) {
+            Text(
+                flag(country), Modifier.align(Alignment.TopStart).padding(2.dp)
+                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.7f), MaterialTheme.shapes.extraSmall).padding(horizontal = 2.dp),
+                style = MaterialTheme.typography.labelSmall,
+            )
+        }
     }
 }

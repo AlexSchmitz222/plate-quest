@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Live search on the capture screen: while typing, the origin that would be added is shown with its district
+  map (tap to add it); the latest finds also show their district map with the country's flag in the corner.
 - Special plate series for Switzerland (military, diplomatic, consular, administrative, garage) and France
   (garage, provisional, diplomatic, consular), from Wikipedia (CC BY-SA 4.0).
 - The numbered BD plates of the federal bodies (BD 1 to BD 26) from the German Wikipedia (CC BY-SA 4.0); the
