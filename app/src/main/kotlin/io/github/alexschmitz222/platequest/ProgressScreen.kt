@@ -37,6 +37,7 @@ import androidx.compose.ui.platform.LocalContext
 import io.github.alexschmitz222.platequest.core.Achievement
 import io.github.alexschmitz222.platequest.core.AchievementKind
 import io.github.alexschmitz222.platequest.core.Achievements
+import io.github.alexschmitz222.platequest.core.CollectionGoal
 import io.github.alexschmitz222.platequest.core.CollectionGoals
 import io.github.alexschmitz222.platequest.core.GoalKind
 import io.github.alexschmitz222.platequest.core.Country
@@ -48,7 +49,7 @@ fun ProgressScreen(vm: AtlasViewModel, onOpen: (Country) -> Unit, modifier: Modi
     val progress = vm.countries.associateWith { vm.atlas.progress(it) }
     val found = progress.values.sumOf { it.found }
     val total = progress.values.sumOf { it.total }
-    val stats = remember(vm.atlas, vm.countries) { Achievements.stats(vm.atlas, vm.countries, System.currentTimeMillis()) }
+    val stats = remember(vm.atlas, vm.countries, vm.defaultCode) { Achievements.stats(vm.atlas, vm.countries, System.currentTimeMillis(), vm.defaultCode) }
     val goals = remember(stats) { Achievements.all(stats) }
     LazyColumn(modifier, contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
@@ -157,7 +158,7 @@ private fun AchievementsCard(goals: List<Achievement>) {
             val shown = if (showAll) goals.sortedByDescending { it.unlocked }
             else goals.groupBy { it.kind }.values.mapNotNull { list -> list.firstOrNull { !it.unlocked } ?: list.last() }
             shown.forEach { g ->
-                val title = context.resources.getQuantityString(g.kind.titleRes(), g.target, g.target)
+                val title = achievementTitle(context, g.kind, g.target)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     SymbolIcon(
                         if (g.unlocked) R.drawable.ic_check_circle else R.drawable.ic_medal_outline, null,
@@ -177,6 +178,14 @@ private fun AchievementsCard(goals: List<Achievement>) {
     }
 }
 
+internal fun achievementTitle(context: android.content.Context, kind: AchievementKind, target: Int): String =
+    context.resources.getQuantityString(kind.titleRes(), target, target)
+
+internal fun goalTitle(context: android.content.Context, kind: GoalKind, state: String?, countryCode: String): String = when (kind) {
+    GoalKind.STATE -> context.getString(R.string.goal_state, state.orEmpty(), countryCode)
+    GoalKind.SHORT_CODES -> context.getString(R.string.goal_short_codes, countryCode)
+}
+
 internal fun AchievementKind.titleRes(): Int = when (this) {
     AchievementKind.FOUND -> R.plurals.goal_found
     AchievementKind.COUNTRIES -> R.plurals.goal_countries
@@ -184,6 +193,9 @@ internal fun AchievementKind.titleRes(): Int = when (this) {
     AchievementKind.COMPLETED_STATES -> R.plurals.goal_completed_states
     AchievementKind.BONUS -> R.plurals.goal_bonus
     AchievementKind.SIGHTINGS -> R.plurals.goal_sightings
+    AchievementKind.FIRST_ABROAD -> R.plurals.goal_first_abroad
+    AchievementKind.FIRST_PLACE -> R.plurals.goal_first_place
+    AchievementKind.SEEN_AGAIN -> R.plurals.goal_seen_again
 }
 
 /** Titles of the highest goal reached in each kind, at most four, for the share pictures. */
@@ -198,7 +210,11 @@ private fun CollectionGoalsCard(vm: AtlasViewModel) {
     val all = remember(vm.atlas, vm.countries) { CollectionGoals.all(vm.atlas, vm.countries) }
     if (all.isEmpty()) return
     val done = all.count { it.complete }
-    val next = all.filter { !it.complete && it.found > 0 }.sortedByDescending { it.fraction }.take(5)
+    var showAll by rememberSaveable { mutableStateOf(false) }
+    // Collapsed: the unfinished goals that are started, closest to done first; expanded: every goal, finished ones first.
+    val shown = if (showAll) all.sortedWith(compareByDescending<CollectionGoal> { it.complete }.thenByDescending { it.fraction })
+    else all.filter { !it.complete && it.found > 0 }.sortedByDescending { it.fraction }.take(5)
+    val context = LocalContext.current
     ElevatedCard(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -206,19 +222,22 @@ private fun CollectionGoalsCard(vm: AtlasViewModel) {
                 Text(stringResource(R.string.collection_goals), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                 Text(stringResource(R.string.progress_format, done, all.size), style = MaterialTheme.typography.titleMedium)
             }
-            if (next.isEmpty()) Text(stringResource(R.string.collection_goals_none), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            next.forEach { g ->
-                val title = when (g.kind) {
-                    GoalKind.STATE -> stringResource(R.string.goal_state, g.state.orEmpty(), g.country.code)
-                    GoalKind.SHORT_CODES -> stringResource(R.string.goal_short_codes, g.country.code)
-                }
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Row {
-                        Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                        Text("${g.found}/${g.total}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (shown.isEmpty()) Text(stringResource(R.string.collection_goals_none), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            shown.forEach { g ->
+                val title = goalTitle(context, g.kind, g.state, g.country.code)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    if (g.complete) SymbolIcon(R.drawable.ic_check_circle, null, tint = MaterialTheme.colorScheme.primary)
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Row {
+                            Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                            if (!g.complete) Text("${g.found}/${g.total}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        if (!g.complete) AnimatedBar(g.fraction, Modifier.fillMaxWidth().height(6.dp))
                     }
-                    AnimatedBar(g.fraction, Modifier.fillMaxWidth().height(6.dp))
                 }
+            }
+            androidx.compose.material3.OutlinedButton({ showAll = !showAll }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text(stringResource(if (showAll) R.string.show_less else R.string.show_all_goals))
             }
         }
     }

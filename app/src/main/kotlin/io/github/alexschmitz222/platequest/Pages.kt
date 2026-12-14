@@ -42,6 +42,10 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -99,8 +103,11 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
             item { DynamicColorsToggle(vm) }
             item { LocationToggle(vm) }
             item { OnlineMapsToggle(vm) }
+            item { UpdateCheckToggle(vm) }
+            item { UpdateNow(vm) }
             item { CarVoiceToggle(vm) }
             if (vm.carVoice) item { ShowCarMessageButton(vm, Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) }
+            item { CelebrationSoundToggle(vm) }
             item { SectionTitle(R.string.language_label) }
             item { LanguageChoice(vm, Modifier.padding(horizontal = 16.dp)) }
             item { SectionTitle(R.string.start_country) }
@@ -110,6 +117,14 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
             item { LinkRow(R.drawable.ic_backup_restore, R.string.import_export, onBackup) }
             item { LinkRow(R.drawable.ic_scale_balance, R.string.licences, onLicences) }
             item { LinkRow(R.drawable.ic_history, R.string.changelog, onChangelog) }
+            item {
+                val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.github_link)) },
+                    leadingContent = { SymbolIcon(R.drawable.ic_open_in_new, null) },
+                    modifier = Modifier.clickable { uriHandler.openUri(UpdateCheck.REPO) },
+                )
+            }
             item {
                 val context = LocalContext.current
                 val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
@@ -126,6 +141,31 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.repeat_welcome))
                 }
+            }
+            item { SectionTitle(R.string.reset_section) }
+            item {
+                var confirm by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+                androidx.compose.material3.OutlinedButton(
+                    { confirm = true }, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).heightIn(min = 56.dp),
+                    colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.error),
+                ) {
+                    SymbolIcon(R.drawable.ic_delete_outline, null, size = 20.dp)
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.reset_app))
+                }
+                if (confirm) androidx.compose.material3.AlertDialog(
+                    onDismissRequest = { confirm = false },
+                    icon = { SymbolIcon(R.drawable.ic_delete_outline, null, tint = MaterialTheme.colorScheme.error) },
+                    title = { Text(stringResource(R.string.reset_title)) },
+                    text = { Text(stringResource(R.string.reset_text)) },
+                    confirmButton = {
+                        androidx.compose.material3.TextButton({ confirm = false; vm.resetApp() }) {
+                            Text(stringResource(R.string.reset_confirm), color = MaterialTheme.colorScheme.error)
+                        }
+                    },
+                    dismissButton = { androidx.compose.material3.TextButton({ confirm = false }) { Text(stringResource(R.string.reset_cancel)) } },
+                )
             }
         }
     }
@@ -360,6 +400,55 @@ internal fun OnlineMapsToggle(vm: AtlasViewModel, compact: Boolean = false) {
         leadingContent = { SymbolIcon(R.drawable.ic_map, null) },
         trailingContent = { Switch(vm.onlineMaps, null) },
         modifier = Modifier.toggleable(vm.onlineMaps, role = Role.Switch, onValueChange = { vm.chooseOnlineMaps(it) }),
+    )
+}
+
+@Composable
+internal fun CelebrationSoundToggle(vm: AtlasViewModel) {
+    ListItem(
+        headlineContent = { Text(stringResource(R.string.celebration_sound)) },
+        supportingContent = { Text(stringResource(R.string.celebration_sound_hint)) },
+        leadingContent = { SymbolIcon(R.drawable.ic_bell_outline, null) },
+        trailingContent = { Switch(vm.celebrationSound, null) },
+        modifier = Modifier.toggleable(vm.celebrationSound, role = Role.Switch, onValueChange = { vm.chooseCelebrationSound(it) }),
+    )
+}
+
+/** "Check for updates now": asks GitHub at once and says what it found; an update is only linked, never installed. */
+@Composable
+internal fun UpdateNow(vm: AtlasViewModel, modifier: Modifier = Modifier) {
+    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+    val status = vm.updateStatus
+    androidx.compose.foundation.layout.Column(modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilledTonalButton({ vm.checkUpdateNow() }, Modifier.fillMaxWidth().heightIn(min = 56.dp), enabled = status != AtlasViewModel.UpdateStatus.Checking) {
+            SymbolIcon(R.drawable.ic_update, null, size = 20.dp)
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.update_now))
+        }
+        val message = when (status) {
+            AtlasViewModel.UpdateStatus.None -> null
+            AtlasViewModel.UpdateStatus.Checking -> stringResource(R.string.update_checking)
+            AtlasViewModel.UpdateStatus.UpToDate -> stringResource(R.string.update_up_to_date)
+            AtlasViewModel.UpdateStatus.Failed -> stringResource(R.string.update_failed)
+            is AtlasViewModel.UpdateStatus.Newer -> stringResource(R.string.update_available, status.version.removePrefix("v"))
+        }
+        if (message != null) Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyMedium)
+        if (status is AtlasViewModel.UpdateStatus.Newer) {
+            androidx.compose.material3.OutlinedButton({ uriHandler.openUri(UpdateCheck.RELEASES_PAGE) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.update_open))
+            }
+        }
+    }
+}
+
+@Composable
+internal fun UpdateCheckToggle(vm: AtlasViewModel, compact: Boolean = false) {
+    ListItem(
+        headlineContent = { Text(stringResource(R.string.update_check)) },
+        supportingContent = if (compact) null else { { Text(stringResource(R.string.update_check_hint)) } },
+        leadingContent = { SymbolIcon(R.drawable.ic_update, null) },
+        trailingContent = { Switch(vm.updateCheck, null) },
+        modifier = Modifier.toggleable(vm.updateCheck, role = Role.Switch, onValueChange = { vm.chooseUpdateCheck(it) }),
     )
 }
 

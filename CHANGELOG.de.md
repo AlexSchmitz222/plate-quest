@@ -5,6 +5,21 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-14
+
+### Neu
+
+- Das Konfetti kommt wie aus Tröten von unten, dauert länger und hat einen kurzen Ton (in den Einstellungen abschaltbar). Ein Fenster sagt, wofür es das Konfetti gibt.
+- „Alle Sammelziele anzeigen“ auf der Fortschrittsseite.
+- Optionale Update-Meldung (standardmäßig aus): Die App fragt bei jedem Start bei GitHub nach einer neuen Version und zeigt dann eine Karte mit Link (installiert wird nichts automatisch). Dazu ein Schritt in der Einführung, der Knopf „Jetzt nach Updates suchen“ und ein Link zum Projekt auf GitHub in den Einstellungen.
+- Kleine erste Erfolge: „5 Herkünfte finden“, „5 Kennzeichen eintragen“ und drei Premieren: erstes Kennzeichen aus einem anderen Land als dem Heimatland, erster Fund mit gespeichertem Ort, dasselbe Kennzeichen zweimal gesehen.
+- „App zurücksetzen“ am Ende der Einstellungen (mit Rückfrage): löscht alle Funde, Orte und Einstellungen und startet die Einführung neu.
+
+### Geändert
+
+- Das Fenster nach dem Konfetti heißt „Neuer Erfolg“ und zeigt direkt, was erreicht wurde.
+- Die Zusammenfassung der Einführung sagt „gespeichert“ statt „gemerkt“.
+
 ## [0.5.2] - 2026-12-14
 
 ### Neu

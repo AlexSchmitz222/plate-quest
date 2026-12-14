@@ -134,10 +134,10 @@
     <string name="sum_home_none">Du hast kein Heimatland gewählt.</string>
     <string name="sum_names_on">Länder werden «mit ihren Namen» angezeigt.</string>
     <string name="sum_names_off">Länder werden «als Kürzel» angezeigt (DE, BE, ...).</string>
-    <string name="sum_places_on">Orte neuer Funde werden «grob gemerkt».</string>
-    <string name="sum_places_off">Orte von Funden werden «nicht gemerkt».</string>
+    <string name="sum_places_on">Orte neuer Funde werden «grob gespeichert».</string>
+    <string name="sum_places_off">Orte von Funden werden «nicht gespeichert».</string>
     <string name="sum_maps_on">Online-Karten sind «eingeschaltet».</string>
-    <string name="sum_maps_off">Alles bleibt «offline»: keine Online-Karten.</string>
+    <string name="sum_maps_off">Online-Karten sind «aus».</string>
     <string name="sum_car_on">Die Sprach-Nachricht für Android Auto ist «eingeschaltet».</string>
     <string name="sum_car_off">Die Sprach-Nachricht für Android Auto ist «ausgeschaltet».</string>
     <string name="sum_look_system">Das Aussehen folgt «deinem Handy».</string>
@@ -197,7 +197,7 @@
     <string name="onboarding_places_details">Gespeichert wird nur ein grober Ort (ca. 1 km), nur bei neuen Funden und nur auf diesem Gerät. Android fragt beim Einschalten nach der Berechtigung für den ungefähren Standort. Den Ort eines Funds kannst du jederzeit entfernen.</string>
     <string name="onboarding_maps_title">Online-Karten?</string>
     <string name="onboarding_maps_text">Ohne sie arbeitet der Kennzeichenatlas ganz offline und zeichnet die Gebiete auf eigenen, schlichten Karten. Mit ihnen liegt unter den Gebieten und bei gespeicherten Orten eine genaue Karte mit Straßen, Flüssen und Orten.</string>
-    <string name="onboarding_maps_details">Die Karte kommt von VersaTiles, mit Daten von OpenStreetMap. Deren Server sieht dann deine IP-Adresse und welche Gegend du ansiehst. Nur dafür nutzt die App überhaupt das Internet.</string>
+    <string name="onboarding_maps_details">Die Karte kommt von VersaTiles, mit Daten von OpenStreetMap. Deren Server sieht dann deine IP-Adresse und welche Gegend du ansiehst.</string>
     <string name="onboarding_car_title">Beim Fahren sammeln?</string>
     <string name="onboarding_car_text">Mit Android Auto liest das Auto eine Nachricht vom Kennzeichenatlas vor. Antworte per Sprache, zum Beispiel „M“ oder „München“, und das Kennzeichen ist gesammelt; die App sagt dir dann, was es war.</string>
     <string name="onboarding_car_details">Dafür braucht die App die Berechtigung für Benachrichtigungen; Android fragt beim Einschalten danach. Die Nachricht funktioniert auch am Handy. Apps von außerhalb des Play Store zeigt Android Auto nur, wenn in seinen Entwicklereinstellungen „Unbekannte Quellen“ an ist. Die Auto-Bildschirme mit deinem Fortschritt gibt es auch ohne diesen Schalter.</string>
@@ -213,4 +213,45 @@
     <string name="open_big_map">Karte vergrößern</string>
     <string name="fold_group">Einklappen</string>
     <string name="unfold_group">Aufklappen</string>
+    <string name="reached_ok">Super</string>
+    <string name="celebration_sound">Ton beim Konfetti</string>
+    <string name="celebration_sound_hint">Ein kurzer Tröten-Ton, wenn du einen Erfolg oder ein Sammelziel erreichst. Bleibt still, wenn das Handy lautlos oder auf Vibration steht.</string>
+    <string name="update_check">Nach neuen Versionen suchen</string>
+    <string name="update_check_hint">Standardmäßig aus. Fragt bei jedem Start bei GitHub nach einer neueren Version; GitHub sieht dann deine IP-Adresse. Es wird nichts heruntergeladen oder installiert.</string>
+    <string name="update_available">Version %1$s ist verfügbar</string>
+    <string name="update_open">Auf GitHub ansehen</string>
+    <string name="update_dismiss">Ausblenden</string>
+    <string name="show_all_goals">Alle Sammelziele anzeigen</string>
+    <string name="reset_section">Zurücksetzen</string>
+    <string name="reset_app">App zurücksetzen</string>
+    <string name="reset_title">App zurücksetzen?</string>
+    <string name="reset_text">Das löscht alle Funde, gespeicherten Orte und Einstellungen auf diesem Gerät, und die Einführung startet neu. Das lässt sich nicht rückgängig machen. Wenn du deine Funde behalten willst, exportiere sie vorher unter „Import &amp; Export“.</string>
+    <string name="reset_confirm">Alles löschen</string>
+    <string name="reset_cancel">Abbrechen</string>
+    <plurals name="goal_first_abroad">
+        <item quantity="one">Erstes Kennzeichen aus einem anderen Land</item>
+        <item quantity="other">Erstes Kennzeichen aus einem anderen Land</item>
+    </plurals>
+    <plurals name="goal_first_place">
+        <item quantity="one">Erster Fund mit gespeichertem Ort</item>
+        <item quantity="other">Erster Fund mit gespeichertem Ort</item>
+    </plurals>
+    <plurals name="goal_seen_again">
+        <item quantity="one">Dasselbe Kennzeichen zweimal gesehen</item>
+        <item quantity="other">Dasselbe Kennzeichen zweimal gesehen</item>
+    </plurals>
+    <plurals name="reached_title">
+        <item quantity="one">Neuer Erfolg</item>
+        <item quantity="other">Neue Erfolge</item>
+    </plurals>
+    <string name="sum_updates_on">Auf neue Versionen wird «bei jedem Start» geprüft.</string>
+    <string name="sum_updates_off">Auf neue Versionen wird «nicht» geprüft.</string>
+    <string name="onboarding_updates_title">Nach Updates suchen?</string>
+    <string name="onboarding_updates_text">Der Kennzeichenatlas liegt in keinem App-Store und kann dir deshalb nicht von selbst sagen, dass es eine neue Version gibt. Auf Wunsch fragt er bei jedem Start bei GitHub nach einer neueren Version und zeigt dann eine Karte mit Link. In den Einstellungen kannst du auch von Hand nachsehen.</string>
+    <string name="onboarding_updates_details">GitHub sieht dann deine IP-Adresse. Es wird nichts heruntergeladen oder installiert: Ein Update installierst du selbst von der Release-Seite.</string>
+    <string name="github_link">Quellcode und Releases auf GitHub</string>
+    <string name="update_now">Jetzt nach Updates suchen</string>
+    <string name="update_checking">Suche …</string>
+    <string name="update_up_to_date">Du hast die neueste Version.</string>
+    <string name="update_failed">GitHub ist nicht erreichbar. Prüfe deine Verbindung und versuche es noch einmal.</string>
 </resources>

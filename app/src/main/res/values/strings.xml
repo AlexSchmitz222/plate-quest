@@ -137,7 +137,7 @@
     <string name="sum_places_on">Places of new finds are «remembered roughly».</string>
     <string name="sum_places_off">Places of finds are «not remembered».</string>
     <string name="sum_maps_on">Online maps are «on».</string>
-    <string name="sum_maps_off">Everything stays «offline»: no online maps.</string>
+    <string name="sum_maps_off">Online maps are «off».</string>
     <string name="sum_car_on">The voice message for Android Auto is «on».</string>
     <string name="sum_car_off">The voice message for Android Auto is «off».</string>
     <string name="sum_look_system">The look follows «your phone».</string>
@@ -197,7 +197,7 @@
     <string name="onboarding_places_details">Only a rough place (about 1 km) is saved, only with new finds and only on this device. Android asks for the approximate location permission when you turn this on. You can remove the place of any find.</string>
     <string name="onboarding_maps_title">Online maps?</string>
     <string name="onboarding_maps_text">Without them, Plate Quest works fully offline and draws the regions on its own simple maps. With them, a detailed map with roads, rivers and towns lies beneath the regions and at saved places.</string>
-    <string name="onboarding_maps_details">The map comes from VersaTiles, with data from OpenStreetMap. Their server then sees your IP address and which area you look at. This is the only thing the app uses the internet for.</string>
+    <string name="onboarding_maps_details">The map comes from VersaTiles, with data from OpenStreetMap. Their server then sees your IP address and which area you look at.</string>
     <string name="onboarding_car_title">Collect while driving?</string>
     <string name="onboarding_car_text">With Android Auto, the car reads out a message from Plate Quest. Answer it by voice, for example “M” or “Munich”, and the plate is collected; the app then tells you what it was.</string>
     <string name="onboarding_car_details">This needs permission to show notifications, which Android asks for when you turn it on. The message works on the phone too. Android Auto only shows apps from outside the Play Store when “Unknown sources” is on in its developer settings. The car screens with your progress are there without this switch.</string>
@@ -213,4 +213,45 @@
     <string name="open_big_map">Enlarge map</string>
     <string name="fold_group">Fold away</string>
     <string name="unfold_group">Unfold</string>
+    <string name="reached_ok">Great</string>
+    <string name="celebration_sound">Sound with the confetti</string>
+    <string name="celebration_sound_hint">A short party horn when you reach an achievement or a goal. Stays silent when the phone is on silent or vibrate.</string>
+    <string name="update_check">Check for new versions</string>
+    <string name="update_check_hint">Off by default. Asks GitHub at every start whether a newer release exists; GitHub then sees your IP address. Nothing is downloaded or installed.</string>
+    <string name="update_available">Version %1$s is available</string>
+    <string name="update_open">View on GitHub</string>
+    <string name="update_dismiss">Dismiss</string>
+    <string name="show_all_goals">Show all collection goals</string>
+    <string name="reset_section">Reset</string>
+    <string name="reset_app">Reset app</string>
+    <string name="reset_title">Reset the app?</string>
+    <string name="reset_text">This deletes all finds, saved places and settings on this device, and the introduction starts again. It cannot be undone. If you want to keep your finds, export them first under “Import &amp; export”.</string>
+    <string name="reset_confirm">Delete everything</string>
+    <string name="reset_cancel">Cancel</string>
+    <plurals name="goal_first_abroad">
+        <item quantity="one">First plate from another country</item>
+        <item quantity="other">First plate from another country</item>
+    </plurals>
+    <plurals name="goal_first_place">
+        <item quantity="one">First find with its place saved</item>
+        <item quantity="other">First find with its place saved</item>
+    </plurals>
+    <plurals name="goal_seen_again">
+        <item quantity="one">Spot the same plate twice</item>
+        <item quantity="other">Spot the same plate twice</item>
+    </plurals>
+    <plurals name="reached_title">
+        <item quantity="one">New achievement</item>
+        <item quantity="other">New achievements</item>
+    </plurals>
+    <string name="sum_updates_on">New versions are looked for «at every start».</string>
+    <string name="sum_updates_off">New versions are «not» looked for.</string>
+    <string name="onboarding_updates_title">Look for updates?</string>
+    <string name="onboarding_updates_text">Plate Quest is not in an app store, so it cannot tell you about new versions by itself. If you like, it asks GitHub at every start whether a newer release exists and shows a card with a link. You can also look by hand in the settings.</string>
+    <string name="onboarding_updates_details">GitHub then sees your IP address. Nothing is downloaded or installed: you install an update yourself from the release page.</string>
+    <string name="github_link">Source code and releases on GitHub</string>
+    <string name="update_now">Check for updates now</string>
+    <string name="update_checking">Checking …</string>
+    <string name="update_up_to_date">You have the newest version.</string>
+    <string name="update_failed">Could not reach GitHub. Check your connection and try again.</string>
 </resources>

@@ -52,6 +52,7 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     var sheet: Pair<Region, String>? by remember { mutableStateOf(null) }
     val country = vm.selected
     Column(modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        UpdateBanner(vm, Modifier.padding(horizontal = 16.dp))
         CountryRow(vm)
         Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             if (country == null) { Text(stringResource(R.string.no_packs)); return@Column }

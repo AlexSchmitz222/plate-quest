@@ -54,6 +54,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.alexschmitz222.platequest.core.Country
@@ -311,4 +312,68 @@ private fun shareFind(context: android.content.Context, vm: AtlasViewModel, coun
     val first = vm.atlas.sighting(country.code, region.code)?.firstSeenMillis
     val date = first?.let { java.text.DateFormat.getDateInstance(java.text.DateFormat.LONG).format(it) }
     ShareImage.share(context, country, region, vm.geo(country), date, title)
+}
+
+
+/** Tells what the confetti was for; it opens a moment after the confetti started so that the confetti is seen first. */
+@Composable
+fun ReachedDialog(vm: AtlasViewModel) {
+    val reached = vm.reached
+    if (reached.isEmpty()) return
+    var ready by androidx.compose.runtime.remember(reached) { androidx.compose.runtime.mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(reached) { kotlinx.coroutines.delay(1800); ready = true }
+    if (!ready) return
+    val context = androidx.compose.ui.platform.LocalContext.current
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = { vm.dismissReached() },
+        icon = { SymbolIcon(R.drawable.ic_medal_outline, null) },
+        title = { androidx.compose.material3.Text(context.resources.getQuantityString(R.plurals.reached_title, reached.size)) },
+        text = {
+            androidx.compose.foundation.layout.Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+                reached.forEach { r ->
+                    val title = when (r) {
+                        is Reached.Achievement -> achievementTitle(context, r.kind, r.target)
+                        is Reached.Goal -> goalTitle(context, r.kind, r.state, r.countryCode)
+                    }
+                    androidx.compose.foundation.layout.Row(
+                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
+                    ) {
+                        SymbolIcon(R.drawable.ic_check_circle, null, tint = androidx.compose.material3.MaterialTheme.colorScheme.primary)
+                        androidx.compose.material3.Text(title, style = androidx.compose.material3.MaterialTheme.typography.bodyLarge)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            androidx.compose.material3.TextButton({ vm.dismissReached() }) { androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.reached_ok)) }
+        },
+    )
+}
+
+/** A newer release exists (found by the optional update check): a card with a link to the release page. */
+@Composable
+fun UpdateBanner(vm: AtlasViewModel, modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) {
+    val version = vm.availableUpdate ?: return
+    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+    androidx.compose.material3.Card(
+        modifier.fillMaxWidth(),
+        shape = androidx.compose.material3.MaterialTheme.shapes.large,
+        colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = androidx.compose.material3.MaterialTheme.colorScheme.tertiaryContainer),
+    ) {
+        androidx.compose.foundation.layout.Column(Modifier.padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+            androidx.compose.material3.Text(
+                androidx.compose.ui.res.stringResource(R.string.update_available, version.removePrefix("v")),
+                style = androidx.compose.material3.MaterialTheme.typography.titleMedium,
+            )
+            androidx.compose.foundation.layout.Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+                androidx.compose.material3.FilledTonalButton({ uriHandler.openUri(UpdateCheck.RELEASES_PAGE) }, Modifier.heightIn(min = 48.dp)) {
+                    androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.update_open))
+                }
+                androidx.compose.material3.TextButton({ vm.dismissUpdate() }, Modifier.heightIn(min = 48.dp)) {
+                    androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.update_dismiss))
+                }
+            }
+        }
+    }
 }

@@ -8,7 +8,7 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <!-- Only for the optional voice reply notification (Android Auto), asked for when it is turned on. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Only used for the optional online maps (off by default); nothing else goes online. -->
+    <!-- Only used for the optional online maps and the optional daily check for a newer release on GitHub (both off by default); nothing else goes online. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-feature android:name="android.hardware.location" android:required="false" />
 

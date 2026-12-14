@@ -5,7 +5,7 @@
 *German name: Kennzeichenatlas.* Collect the origin codes of licence plates you spot on the
 road, track your progress per country and region, and enter finds by voice through Android
 Auto while driving. Offline by default: no account, no backend, no analytics; the only network
-feature is an optional map of saved places that is off until you turn it on.
+features are an optional map and an optional update notice, both off until you turn them on.
 
 ## Features
 
@@ -15,6 +15,9 @@ feature is an optional map of saved places that is off until you turn it on.
 - **Progress**: per country, statistics and achievements.
 - **Countries**: Germany, Austria, Switzerland, France, Czechia, Romania, Bulgaria and Ireland by
   region; twelve more European countries as a whole.
+- *Reset app* (Settings, with confirmation) deletes all finds, places and settings on the device.
+- Optional update notice (off by default): a card with a link when GitHub has a newer release, plus a button to look by hand and a link to the project.
+- Confetti shot up from three horns with a short party-horn sound (switchable) and a dialog that says what it is for.
 - Optional online maps (VersaTiles, based on OpenStreetMap, off by default): the district on a base map; a saved place is only drawn when asked for.
 - Optional places: remember roughly where a plate was spotted (off by default, see Data and privacy).
 - Android Auto: optional voice input through a notification that the car reads out, plus read-only
@@ -81,9 +84,9 @@ platform-independent core is in `core/`, the Android app in `app/`.
 ## Data and privacy
 
 Everything stays on the device; there is no account and no analytics. The app declares the
-internet permission for one optional feature only: *Online maps* (Settings, off by default) shows
+internet permission for two optional features only. *Online maps* (Settings, off by default) shows
 a VersaTiles base map (OpenStreetMap data) under the district shapes. While it is on, the tile server sees which
-area is shown and the device's IP address; with it off, the app makes no network request.
+area is shown and the device's IP address. *Check for new versions* (Settings, off by default) asks GitHub's public release API at every start whether a newer release exists (or on the button *Check for updates now*, which works with the switch off) and shows a card with a link; GitHub sees the IP address, and nothing is downloaded or installed. With both off, the app makes no network request.
 The only optional sensitive feature is *Remember where I spot plates* (Settings, off by default):
 once turned on, the app asks for the approximate location permission and stores, with a new find,
 the last position the system already knows, rounded to about 1 km. It never starts location

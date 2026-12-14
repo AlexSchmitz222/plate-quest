@@ -47,4 +47,26 @@ class AchievementsTest {
         assertFalse(ten.unlocked)
         assertEquals(0.2f, ten.fraction)
     }
+
+    @Test fun `firsts abroad, saved place and seen again`() {
+        val none = Achievements.all(Achievements.stats(Atlas().mark(de, m, 1), listOf(de, nl), 2, "DE"))
+        assertFalse(none.single { it.kind == AchievementKind.FIRST_ABROAD }.unlocked)
+        assertFalse(none.single { it.kind == AchievementKind.FIRST_PLACE }.unlocked)
+        assertFalse(none.single { it.kind == AchievementKind.SEEN_AGAIN }.unlocked)
+
+        val atlas = Atlas().mark(de, m, 1).mark(de, m, 2).markCountry(nl, 3).setLocation("DE", "M", 48.1, 11.5)
+        val goals = Achievements.all(Achievements.stats(atlas, listOf(de, nl), 4, "DE"))
+        assertTrue(goals.single { it.kind == AchievementKind.FIRST_ABROAD }.unlocked)
+        assertTrue(goals.single { it.kind == AchievementKind.FIRST_PLACE }.unlocked)
+        assertTrue(goals.single { it.kind == AchievementKind.SEEN_AGAIN }.unlocked)
+        // Without a home country nothing counts as abroad.
+        assertFalse(Achievements.all(Achievements.stats(atlas, listOf(de, nl), 4)).single { it.kind == AchievementKind.FIRST_ABROAD }.unlocked)
+    }
+
+    @Test fun `five plates entered unlocks the small goals`() {
+        val atlas = Atlas().mark(de, m, 1).mark(de, m, 2).mark(de, mb, 3).mark(de, b, 4).mark(de, b, 5)
+        val goals = Achievements.all(Achievements.stats(atlas, listOf(de), 6))
+        assertTrue(goals.single { it.kind == AchievementKind.SIGHTINGS && it.target == 5 }.unlocked)
+        assertFalse(goals.single { it.kind == AchievementKind.FOUND && it.target == 5 }.unlocked) // only 3 origins
+    }
 }

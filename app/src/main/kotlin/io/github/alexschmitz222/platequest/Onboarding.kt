@@ -69,6 +69,7 @@ private enum class Step(@DrawableRes val icon: Int, @StringRes val title: Int) {
     COUNTRY(R.drawable.ic_home_outline, R.string.onboarding_country_title),
     PLACES(R.drawable.ic_map_marker_outline, R.string.onboarding_places_title),
     MAPS(R.drawable.ic_map, R.string.onboarding_maps_title),
+    UPDATES(R.drawable.ic_update, R.string.onboarding_updates_title),
     CAR(R.drawable.ic_microphone, R.string.onboarding_car_title),
     LOOK(R.drawable.ic_palette, R.string.onboarding_look_title),
     TIPS(R.drawable.ic_information_outline, R.string.summary_tips),
@@ -143,6 +144,17 @@ private fun StepPage(vm: AtlasViewModel, step: Step) {
                 Details(R.string.onboarding_maps_details)
                 OutlinedCard(Modifier.fillMaxWidth()) { OnlineMapsToggle(vm, compact = true) }
             }
+            Step.UPDATES -> {
+                Body(R.string.onboarding_updates_text)
+                Details(R.string.onboarding_updates_details)
+                OutlinedCard(Modifier.fillMaxWidth()) { UpdateCheckToggle(vm, compact = true) }
+                val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+                androidx.compose.material3.OutlinedButton({ uriHandler.openUri(UpdateCheck.REPO) }, Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                    SymbolIcon(R.drawable.ic_open_in_new, null, size = 20.dp)
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.github_link))
+                }
+            }
             Step.CAR -> {
                 Body(R.string.onboarding_car_text)
                 Details(R.string.onboarding_car_details)
@@ -179,6 +191,7 @@ private fun Summary(vm: AtlasViewModel) {
         R.drawable.ic_flag_outline to stringResource(if (vm.countryNames) R.string.sum_names_on else R.string.sum_names_off),
         R.drawable.ic_map_marker_outline to stringResource(if (vm.rememberLocation) R.string.sum_places_on else R.string.sum_places_off),
         R.drawable.ic_map to stringResource(if (vm.onlineMaps) R.string.sum_maps_on else R.string.sum_maps_off),
+        R.drawable.ic_update to stringResource(if (vm.updateCheck) R.string.sum_updates_on else R.string.sum_updates_off),
         R.drawable.ic_microphone to stringResource(if (vm.carVoice) R.string.sum_car_on else R.string.sum_car_off),
         R.drawable.ic_palette to look,
     )

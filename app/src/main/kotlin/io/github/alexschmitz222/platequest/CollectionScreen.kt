@@ -167,7 +167,7 @@ private fun AtlasMap(vm: AtlasViewModel) {
             val context = LocalContext.current
             val shareTitle = stringResource(R.string.share_progress)
             androidx.compose.material3.OutlinedButton({
-                val stats = Achievements.stats(vm.atlas, vm.countries, System.currentTimeMillis())
+                val stats = Achievements.stats(vm.atlas, vm.countries, System.currentTimeMillis(), vm.defaultCode)
                 val goals = reachedTitles(context, Achievements.all(stats))
                 ShareImage.shareProgress(
                     context, ShareImage.renderProgress(country, geo, found, p, goals),

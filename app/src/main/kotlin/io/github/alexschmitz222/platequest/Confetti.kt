@@ -10,43 +10,73 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.platform.LocalContext
+import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random
 
-private val COLOURS = listOf(0xFF2190A4, 0xFFF2B33D, 0xFFE4572E, 0xFF76B947, 0xFF8E5CD9).map { Color(it) }
+private val COLOURS = listOf(0xFF2190A4, 0xFFF2B33D, 0xFFE4572E, 0xFF76B947, 0xFF8E5CD9, 0xFFEC6FA8).map { Color(it) }
 
-private class Piece(val x: Float, val speed: Float, val drift: Float, val spin: Float, val size: Float, val colour: Color, val delay: Float)
+/** One piece shot from a horn at the bottom: where it starts, how fast and in which direction it leaves, when it goes off. */
+private class Piece(
+    val originX: Float, val vx: Float, val vy: Float, val wobble: Float, val spin: Float,
+    val size: Float, val colour: Color, val delay: Float,
+)
+
+private const val DURATION_MS = 4800
+private const val SECONDS = DURATION_MS / 1000f
 
 /**
- * A short burst of confetti over the whole screen when [trigger] goes past [played]; [onPlayed] records it,
- * so that a rebuilt screen does not play it again. Skipped when animations are off.
+ * Confetti shot up from three horns at the bottom edge when [trigger] goes past [played] (and the sound, if
+ * [sound] is on); [onPlayed] records it, so that a rebuilt screen does not play it again. Skipped when animations are off.
  */
 @Composable
-fun Confetti(trigger: Int, played: Int, onPlayed: (Int) -> Unit) {
+fun Confetti(trigger: Int, played: Int, sound: Boolean = true, onPlayed: (Int) -> Unit) {
     if (trigger <= played) return
     val context = LocalContext.current
+    // The keyboard would cover the lower half where the confetti starts.
+    val focus = androidx.compose.ui.platform.LocalFocusManager.current
+    val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+    LaunchedEffect(trigger) { keyboard?.hide(); focus.clearFocus() }
     val scale = remember(trigger) { Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) }
     if (scale == 0f) { LaunchedEffect(trigger) { onPlayed(trigger) }; return }
     val pieces = remember(trigger) {
-        List(90) { Piece(Random.nextFloat(), 0.6f + Random.nextFloat() * 0.8f, Random.nextFloat() * 2f - 1f, Random.nextFloat() * 6f, 8f + Random.nextFloat() * 10f, COLOURS.random(), Random.nextFloat() * 0.3f) }
+        val horns = listOf(0.12f to 12f, 0.5f to 0f, 0.88f to -12f)
+        List(180) { i ->
+            val (x, lean) = horns[i % 3]
+            val angle = Math.toRadians((lean + (Random.nextFloat() * 2f - 1f) * 24f).toDouble())
+            val speed = 0.95f + Random.nextFloat() * 0.75f
+            // Two bursts: the horns fire, then once more a moment later.
+            val delay = (if (i < 110) 0f else 0.9f) + Random.nextFloat() * 0.25f
+            Piece(x, sin(angle).toFloat() * speed * 0.55f, cos(angle).toFloat() * speed, Random.nextFloat() * 2f - 1f, 0.5f + Random.nextFloat() * 2.5f, 9f + Random.nextFloat() * 10f, COLOURS.random(), delay)
+        }
     }
     val time = remember(trigger) { Animatable(0f) }
-    LaunchedEffect(trigger) { time.animateTo(1f, tween(2600, easing = LinearEasing)); onPlayed(trigger) }
-    if (time.value >= 1f) return
+    LaunchedEffect(trigger) {
+        if (sound) CelebrationSound.play(context)
+        time.animateTo(SECONDS, tween(DURATION_MS, easing = LinearEasing))
+        onPlayed(trigger)
+    }
+    if (time.value >= SECONDS) return
     Canvas(Modifier.fillMaxSize()) {
+        val height = size.height
+        val gravity = height * 1.35f
         pieces.forEach { p ->
-            val t = ((time.value - p.delay) / (1f - p.delay)).coerceIn(0f, 1f)
+            val t = time.value - p.delay
             if (t <= 0f) return@forEach
-            val x = p.x * size.width + sin(t * 6f + p.drift * 3f) * 40f * p.drift
-            val y = -40f + t * (size.height + 80f) * p.speed
+            // Thrown up with the start speed, pulled down by gravity, slowed sideways by the air; a flutter on top.
+            val x = p.originX * size.width + p.vx * height * (1f - kotlin.math.exp(-1.6f * t)) / 1.6f + sin(t * 5f + p.wobble * 3f) * 14.dp.toPx() * p.wobble
+            val y = height - p.vy * height * t + 0.5f * gravity * t * t
+            val fade = (1f - ((time.value - (SECONDS - 1.2f)) / 1.2f)).coerceIn(0f, 1f)
+            if (y > height + 60f || fade <= 0f) return@forEach
             rotate(p.spin * t * 360f, Offset(x, y)) {
-                drawRect(p.colour.copy(alpha = 1f - t * t), Offset(x - p.size / 2, y - p.size / 3), Size(p.size, p.size * 0.6f))
+                drawRect(p.colour.copy(alpha = fade), Offset(x - p.size / 2, y - p.size / 3), Size(p.size, p.size * 0.6f))
             }
         }
     }

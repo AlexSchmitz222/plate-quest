@@ -10,7 +10,12 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
+import io.github.alexschmitz222.platequest.core.AchievementKind
 import io.github.alexschmitz222.platequest.core.Achievements
+import io.github.alexschmitz222.platequest.core.GoalKind
+import io.github.alexschmitz222.platequest.core.Versions
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import io.github.alexschmitz222.platequest.core.CollectionGoals
 import io.github.alexschmitz222.platequest.core.Atlas
 import io.github.alexschmitz222.platequest.core.AtlasExport
@@ -24,6 +29,12 @@ import java.util.Locale
 
 /** A sighting resolved to its country and (unless the country has no regions) region. */
 data class RecentFind(val country: Country, val region: Region?, val millis: Long)
+
+/** Something that was reached with the last find: an achievement or a collection goal (what the confetti is for). */
+sealed interface Reached {
+    data class Achievement(val kind: AchievementKind, val target: Int) : Reached
+    data class Goal(val kind: GoalKind, val countryCode: String, val state: String?) : Reached
+}
 
 /** What the entry field last produced. */
 sealed interface Outcome {
@@ -51,6 +62,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     init {
         // The car's voice reply and an assistant store finds while the app may be open (split screen).
         viewModelScope.launch { AtlasStore.revision.collect { atlas = store.load() } }
+        checkForUpdate()
     }
     var outcome: Outcome? by mutableStateOf(null); private set
     /** Result of the last backup action, as a string resource. */
@@ -135,15 +147,25 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** Bumped whenever a new achievement is reached; the app plays the confetti for it. */
     var celebrations by mutableStateOf(0); private set
 
-    private fun unlockedCount() =
-        Achievements.all(Achievements.stats(atlas, countries, System.currentTimeMillis())).count { it.unlocked } +
-            CollectionGoals.all(atlas, countries).count { it.complete }
+    /** Everything that counts as reached right now, to see what a change added. */
+    private fun reachedNow(): Set<Reached> =
+        Achievements.all(Achievements.stats(atlas, countries, System.currentTimeMillis(), defaultCode)).filter { it.unlocked }
+            .map { Reached.Achievement(it.kind, it.target) }.toSet() +
+            CollectionGoals.all(atlas, countries).filter { it.complete }.map { Reached.Goal(it.kind, it.country.code, it.state) }
+
+    /** What the last confetti was for; the app shows it in a dialog until it is dismissed. */
+    var reached: List<Reached> by mutableStateOf(emptyList()); private set
+    fun dismissReached() { reached = emptyList() }
 
     /** Runs [change] and plays the confetti if it reached a new achievement or goal. */
     private fun celebrate(change: () -> Unit) {
-        val before = unlockedCount()
+        val before = reachedNow()
         change()
-        if (unlockedCount() > before) celebrations++
+        val added = reachedNow() - before
+        if (added.isNotEmpty()) {
+            reached = added.toList()
+            celebrations++
+        }
     }
 
     /** The confetti already played, so that a rebuilt screen (rotation, language) does not play it again. */
@@ -163,6 +185,69 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     fun chooseCountryNames(on: Boolean) { countryNames = on; store.countryNames = on }
 
     var onlineMaps by mutableStateOf(store.onlineMaps); private set
+
+    var celebrationSound by mutableStateOf(store.celebrationSound); private set
+    fun chooseCelebrationSound(on: Boolean) { celebrationSound = on; store.celebrationSound = on }
+
+    var updateCheck by mutableStateOf(store.updateCheck); private set
+
+    /** The newer release the last check found, unless the banner for it was dismissed. */
+    var availableUpdate: String? by mutableStateOf(pendingUpdate()); private set
+
+    private fun currentVersion() = app.packageManager.getPackageInfo(app.packageName, 0).versionName.orEmpty()
+
+    private fun pendingUpdate(): String? =
+        store.latestVersion?.takeIf { store.updateCheck && Versions.isNewer(it, currentVersion()) && it != store.dismissedVersion }
+
+    fun chooseUpdateCheck(on: Boolean) {
+        updateCheck = on; store.updateCheck = on
+        if (on) checkForUpdate() else availableUpdate = null
+    }
+
+    /** The result of the last check by hand, shown under the button in the settings. */
+    sealed interface UpdateStatus {
+        data object None : UpdateStatus
+        data object Checking : UpdateStatus
+        data object UpToDate : UpdateStatus
+        data object Failed : UpdateStatus
+        data class Newer(val version: String) : UpdateStatus
+    }
+
+    var updateStatus: UpdateStatus by mutableStateOf(UpdateStatus.None); private set
+
+    /** The button "Check for updates now": asks GitHub right away, whether or not the automatic check is on. */
+    fun checkUpdateNow() {
+        if (updateStatus == UpdateStatus.Checking) return
+        updateStatus = UpdateStatus.Checking
+        viewModelScope.launch {
+            val tag = withContext(Dispatchers.IO) { UpdateCheck.latestTag() }
+            updateStatus = when {
+                tag == null -> UpdateStatus.Failed
+                Versions.isNewer(tag, currentVersion()) -> { store.latestVersion = tag; availableUpdate = pendingUpdate(); UpdateStatus.Newer(tag) }
+                else -> UpdateStatus.UpToDate
+            }
+        }
+    }
+
+    fun dismissUpdate() { store.dismissedVersion = availableUpdate; availableUpdate = null }
+
+    /** At every start, if the user turned it on, asks GitHub for the newest release. */
+    private fun checkForUpdate() {
+        if (!store.updateCheck) return
+        viewModelScope.launch {
+            val tag = withContext(Dispatchers.IO) { UpdateCheck.latestTag() } ?: return@launch
+            store.latestVersion = tag
+            availableUpdate = pendingUpdate()
+        }
+    }
+
+    /** Deletes everything the app stores (finds, places, settings) and closes the app; the next start is a fresh install. */
+    fun resetApp() {
+        CarVoice.disable(app)
+        val manager = app.getSystemService(android.app.ActivityManager::class.java)
+        if (!manager.clearApplicationUserData()) store.resetFiles()
+    }
+
 
     var onboarded by mutableStateOf(store.onboarded); private set
 

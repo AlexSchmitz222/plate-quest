@@ -62,6 +62,13 @@ class AtlasStore(private val context: Context) {
         get() = preferences.getString("default_country", null)
         set(value) = preferences.edit().putString("default_country", value).apply()
 
+    /** Fallback for a reset the system refused: removes the find file and the settings by hand. */
+    fun resetFiles() = synchronized(lock) {
+        file.delete()
+        preferences.edit().clear().commit()
+        revision.value++
+    }
+
     private val preferences get() = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
     /** Language chosen in the app (`de`, `en`), or null for the system language. */
@@ -103,6 +110,26 @@ class AtlasStore(private val context: Context) {
     var onlineMaps: Boolean
         get() = preferences.getBoolean("online_maps", false)
         set(value) = preferences.edit().putBoolean("online_maps", value).apply()
+
+    /** Play a short sound with the confetti (also skipped when the phone is silent or on vibrate). */
+    var celebrationSound: Boolean
+        get() = preferences.getBoolean("celebration_sound", true)
+        set(value) = preferences.edit().putBoolean("celebration_sound", value).apply()
+
+    /** Ask GitHub at every start whether a newer release exists (needs the internet; off by default). */
+    var updateCheck: Boolean
+        get() = preferences.getBoolean("update_check", false)
+        set(value) = preferences.edit().putBoolean("update_check", value).apply()
+
+
+    /** The newest release found by the last check, and the one the user dismissed the banner for. */
+    var latestVersion: String?
+        get() = preferences.getString("latest_version", null)
+        set(value) = preferences.edit().putString("latest_version", value).apply()
+
+    var dismissedVersion: String?
+        get() = preferences.getString("dismissed_version", null)
+        set(value) = preferences.edit().putString("dismissed_version", value).apply()
 
     /** The first-start screen was shown. */
     var onboarded: Boolean

@@ -20,6 +20,15 @@ enum class AchievementKind {
 
     /** Sightings including repeats. */
     SIGHTINGS,
+
+    /** A plate from another country than the home country (target 1). */
+    FIRST_ABROAD,
+
+    /** A find with its place saved (target 1). */
+    FIRST_PLACE,
+
+    /** The same plate seen a second time (target 1). */
+    SEEN_AGAIN,
 }
 
 /** One goal: [current] of [target], unlocked when it is reached. */
@@ -41,21 +50,31 @@ data class Stats(
     val mostSeen: Sighting?,
     /** Distinct origins first found within the last seven days. */
     val lastWeek: Int,
+    /** Finds in countries other than the home country. */
+    val abroad: Int = 0,
+    /** Finds with a saved place. */
+    val places: Int = 0,
+    /** Finds seen more than once. */
+    val repeated: Int = 0,
 )
 
 object Achievements {
     private val targets = mapOf(
-        AchievementKind.FOUND to listOf(1, 10, 50, 100, 250, 500, 1000),
+        AchievementKind.FOUND to listOf(1, 5, 10, 50, 100, 250, 500, 1000),
         AchievementKind.COUNTRIES to listOf(2, 3, 5, 10),
         AchievementKind.COMPLETED_COUNTRIES to listOf(1, 2, 5),
         AchievementKind.COMPLETED_STATES to listOf(1, 3, 10, 25),
         AchievementKind.BONUS to listOf(1, 10, 50),
-        AchievementKind.SIGHTINGS to listOf(25, 100, 500, 1000),
+        AchievementKind.SIGHTINGS to listOf(5, 25, 100, 500, 1000),
+        AchievementKind.FIRST_ABROAD to listOf(1),
+        AchievementKind.FIRST_PLACE to listOf(1),
+        AchievementKind.SEEN_AGAIN to listOf(1),
     )
 
     private const val WEEK = 7L * 24 * 60 * 60 * 1000
 
-    fun stats(atlas: Atlas, countries: List<Country>, nowMillis: Long): Stats {
+    /** [homeCode] is the home country; finds elsewhere count as "abroad" (nothing does while it is null). */
+    fun stats(atlas: Atlas, countries: List<Country>, nowMillis: Long, homeCode: String? = null): Stats {
         val progress = countries.map { atlas.progress(it) }
         val all = atlas.all
         return Stats(
@@ -70,6 +89,9 @@ object Achievements {
             },
             mostSeen = all.filter { it.count > 1 }.maxByOrNull { it.count },
             lastWeek = all.count { nowMillis - it.firstSeenMillis in 0..WEEK },
+            abroad = if (homeCode == null) 0 else all.count { it.countryCode != homeCode },
+            places = all.count { it.hasLocation },
+            repeated = all.count { it.count > 1 },
         )
     }
 
@@ -82,6 +104,9 @@ object Achievements {
             AchievementKind.COMPLETED_STATES to stats.completedStates,
             AchievementKind.BONUS to stats.bonus,
             AchievementKind.SIGHTINGS to stats.sightings,
+            AchievementKind.FIRST_ABROAD to stats.abroad,
+            AchievementKind.FIRST_PLACE to stats.places,
+            AchievementKind.SEEN_AGAIN to stats.repeated,
         )
         return AchievementKind.entries.flatMap { kind ->
             targets.getValue(kind).map { Achievement(kind, it, current.getValue(kind)) }

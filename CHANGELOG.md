@@ -6,6 +6,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-14
+
+### Added
+
+- The confetti is shot up from three horns at the bottom edge, lasts about five seconds and hides the keyboard so it can be seen, and comes with a short party-horn sound (synthesised in the app; silent when the phone is on silent or vibrate; a switch in the settings turns it off). A dialog opens a moment later and says what the confetti is for (“Visit 10 countries”, “Tyrol (AT) completed”).
+- “Show all collection goals” on the progress page lists every goal, finished ones first; before only the started ones were shown.
+- Optional update notice (off by default): at every start the app asks GitHub for the newest release and, if it is newer than the installed one, shows a card on the capture page with a link to the release page. Nothing is downloaded or installed (installing needs the user, and the app asks for no install permission). The introduction has a step for it.
+- “Check for updates now” in the settings asks GitHub at once, also while the automatic check is off, and says whether there is a newer version. A link to the project on GitHub sits in the settings and in the introduction. This is the second use of the INTERNET permission (besides the online maps); GitHub sees the IP address.
+- Small first achievements: “Find 5 origins”, “Spot 5 plates”, and three firsts: a plate from another country than the home country, a find with its place saved, and the same plate seen twice.
+- “Reset app” at the end of the settings (with a confirmation): deletes all finds, saved places and settings on the device and starts the introduction again.
+
+### Changed
+
+- The dialog after the confetti is titled “New achievement” (or “New achievements”) and lists what was reached, without an introductory sentence.
+- The summary at the end of the introduction says “saved” instead of “remembered” for places (German: „gespeichert“ statt „gemerkt“).
+
 ## [0.5.2] - 2026-12-14
 
 ### Added
