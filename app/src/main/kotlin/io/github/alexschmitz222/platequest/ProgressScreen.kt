@@ -36,6 +36,8 @@ import androidx.compose.ui.platform.LocalContext
 import io.github.alexschmitz222.platequest.core.Achievement
 import io.github.alexschmitz222.platequest.core.AchievementKind
 import io.github.alexschmitz222.platequest.core.Achievements
+import io.github.alexschmitz222.platequest.core.CollectionGoals
+import io.github.alexschmitz222.platequest.core.GoalKind
 import io.github.alexschmitz222.platequest.core.Country
 import io.github.alexschmitz222.platequest.core.Stats
 
@@ -103,6 +105,7 @@ fun ProgressScreen(vm: AtlasViewModel, onOpen: (Country) -> Unit, modifier: Modi
             }
         }
         item { AchievementsCard(goals) }
+        item { CollectionGoalsCard(vm) }
     }
 }
 
@@ -189,3 +192,35 @@ internal fun reachedTitles(context: android.content.Context, goals: List<Achieve
     goals.filter { it.unlocked }.groupBy { it.kind }.values.map { it.last() }
         .sortedByDescending { it.target }.take(4)
         .map { context.resources.getQuantityString(it.kind.titleRes(), it.target, it.target) }
+
+/** Named goals: a state or the one-character codes of a country; the unfinished ones closest to done come first. */
+@Composable
+private fun CollectionGoalsCard(vm: AtlasViewModel) {
+    val all = remember(vm.atlas, vm.countries) { CollectionGoals.all(vm.atlas, vm.countries) }
+    if (all.isEmpty()) return
+    val done = all.count { it.complete }
+    val next = all.filter { !it.complete && it.found > 0 }.sortedByDescending { it.fraction }.take(5)
+    ElevatedCard(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                SymbolIcon(R.drawable.ic_medal_outline, null)
+                Text(stringResource(R.string.collection_goals), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.progress_format, done, all.size), style = MaterialTheme.typography.titleMedium)
+            }
+            if (next.isEmpty()) Text(stringResource(R.string.collection_goals_none), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            next.forEach { g ->
+                val title = when (g.kind) {
+                    GoalKind.STATE -> stringResource(R.string.goal_state, g.state.orEmpty(), g.country.code)
+                    GoalKind.SHORT_CODES -> stringResource(R.string.goal_short_codes, g.country.code)
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row {
+                        Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                        Text("${g.found}/${g.total}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    LinearProgressIndicator(progress = { g.fraction }, Modifier.fillMaxWidth().height(6.dp), gapSize = 0.dp, drawStopIndicator = {})
+                }
+            }
+        }
+    }
+}

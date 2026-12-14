@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Collection goals on the progress page: every state ("Vorarlberg (AT) completed") and the one-letter codes of a
+  country, shown as the unfinished goals that are closest to done. Bonus codes never count.
 - Bigger achievement goals (1000 origins and sightings, 10 countries, 2 and 5 completed countries, 25 states, 50 bonus codes).
 - Signed release APK through `tools/build.sh release` (key in a local `keystore.properties`, not in git); arm64 only, about 17 MB.
 - Live search on the capture screen: while typing, the origin that would be added is shown with its district

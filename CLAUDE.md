@@ -40,6 +40,12 @@ translated on purpose, unlike the extensions). Application ID
   that style.
 - `core/` is pure Kotlin/JVM without Android imports; Android code goes in `app/`.
 
+- Release APK: `tools/build.sh release` signs with `keystore.properties` (not in git; key in
+  `~/.android/platequest-release.jks`, back it up), R8 on, arm64 only (about 17 MB); the emulator (x86_64) runs
+  the debug build. Uninstall one build before installing the other (signatures differ).
+- Live search (`PlateParser.suggest`) ranks places, then codes; the code letters in an origin town are
+  marked wherever it is listed (`OriginLabel`). Collection goals (`CollectionGoals`) are derived, not stored.
+
 ## Environment
 
 JDK 21 in `~/.local/share/jdk`, Android SDK in `~/Android/Sdk`. Set `JAVA_HOME` before
