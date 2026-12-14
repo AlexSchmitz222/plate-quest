@@ -36,7 +36,21 @@ object WebMercatorProjection : MapProjection {
  * Where a base map has to look so that it lines up with a scene drawn in web mercator: the centre
  * of the scene and how much of the world, as a fraction of its width, the scene is wide.
  */
-class SceneCamera(val centerLon: Double, val centerLat: Double, val worldWidth: Double)
+class SceneCamera(val centerLon: Double, val centerLat: Double, val worldWidth: Double) {
+    /** Longitude and latitude of a point of a scene [aspect] high, in scene units (the scene's own centre is the camera centre). */
+    fun at(sceneX: Double, sceneY: Double, aspect: Double): Pair<Double, Double> {
+        val x = WebMercatorProjection.x(centerLon, centerLat) + (sceneX - 0.5) * worldWidth
+        val y = WebMercatorProjection.y(centerLon, centerLat) + (sceneY - aspect / 2) * worldWidth
+        return WebMercatorProjection.lon(x) to WebMercatorProjection.lat(y)
+    }
+
+    /** The scene position (scene units) of a point given in longitude and latitude; the inverse of [at]. */
+    fun sceneOf(lon: Double, lat: Double, aspect: Double): Pair<Double, Double> {
+        val x = (WebMercatorProjection.x(lon, lat) - WebMercatorProjection.x(centerLon, centerLat)) / worldWidth + 0.5
+        val y = (WebMercatorProjection.y(lon, lat) - WebMercatorProjection.y(centerLon, centerLat)) / worldWidth + aspect / 2
+        return x to y
+    }
+}
 
 enum class ShapeRole {
     /** The district(s) the plate code stands for. */

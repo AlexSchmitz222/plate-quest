@@ -91,5 +91,8 @@ Copyright (c) 2026 Alex Schmitz.
   own sources; the app shows them under Settings, Licences.
 - The launcher icon and logo are drawn in the style of the Material Design Icons by
   [Pictogrammers](https://pictogrammers.com/library/mdi/) (Apache-2.0).
+- Optional online maps show [VersaTiles](https://versatiles.org) tiles with data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+  (ODbL 1.0); the tiles are only displayed, never part of the packs. The style is generated with
+  VersaTiles Style (MIT) and Noto Sans (SIL OFL 1.1), drawn with MapLibre Native (BSD-2-Clause).
 
 The code licence is non-commercial and therefore not an open-source licence in the OSI sense; the data licence is a free content licence.

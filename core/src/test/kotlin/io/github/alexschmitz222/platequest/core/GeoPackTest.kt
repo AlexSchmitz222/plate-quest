@@ -64,6 +64,18 @@ class GeoPackTest {
         assertNull(MapScenes.forRegion(GeoPack.parse(tiny), "AA")!!.camera)
     }
 
+    @Test fun `camera finds the point under a scene position`() {
+        val camera = SceneCamera(11.0, 48.0, 0.01)
+        val (lon, lat) = camera.at(0.5, 0.375, 0.75)
+        assertEquals(11.0, lon, 1e-9)
+        assertEquals(48.0, lat, 1e-9)
+        val (x, y) = camera.at(0.8, 0.5, 0.75).let { camera.sceneOf(it.first, it.second, 0.75) }
+        assertEquals(0.8, x, 1e-9)
+        assertEquals(0.5, y, 1e-9)
+        assertTrue(camera.at(1.0, 0.375, 0.75).first > 11.0)  // east of the centre
+        assertTrue(camera.at(0.5, 0.75, 0.75).second < 48.0)  // south of the centre
+    }
+
     @Test fun `web mercator is its own inverse`() {
         val p = WebMercatorProjection
         assertEquals(48.14, p.lat(p.y(11.58, 48.14)), 1e-9)

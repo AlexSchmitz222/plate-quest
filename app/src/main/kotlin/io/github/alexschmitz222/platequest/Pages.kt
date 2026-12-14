@@ -275,6 +275,14 @@ fun LicencesPage(vm: AtlasViewModel, onBack: () -> Unit) {
             }
             item {
                 ElevatedCard(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large) {
+                    Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(stringResource(R.string.online_maps), style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.licence_maps), style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+            item {
+                ElevatedCard(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large) {
                     Text(stringResource(R.string.licence_icons), Modifier.padding(20.dp), style = MaterialTheme.typography.bodyMedium)
                 }
             }

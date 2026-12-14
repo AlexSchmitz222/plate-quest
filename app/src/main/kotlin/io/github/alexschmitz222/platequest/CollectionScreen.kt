@@ -120,8 +120,7 @@ private fun AtlasMap(vm: AtlasViewModel) {
             }
             val description = stringResource(R.string.map_of, country.name)
             val camera = scene.camera
-            if (online && camera != null) SceneOnBasemap(scene, camera, description, onTap = onTap)
-            else MapCanvas(scene, description, onTap = onTap)
+            ZoomableMap(scene, if (online) camera else null, description, onTap = onTap)
             if (vm.onlineMaps) {
                 FilterChip(basemap, { basemap = !basemap }, label = { Text(stringResource(R.string.basemap)) },
                     leadingIcon = { SymbolIcon(R.drawable.ic_map, null, size = 18.dp) })
