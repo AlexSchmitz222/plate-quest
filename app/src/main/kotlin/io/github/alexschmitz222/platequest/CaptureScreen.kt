@@ -119,6 +119,8 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                     null -> {}
                 }
             }
+            // How a plate is built sits next to the place where plates are typed.
+            PlateInfo(country)
             RecentFinds(vm) { region, code -> sheet = region to code }
         }
     }

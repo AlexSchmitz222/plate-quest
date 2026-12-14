@@ -13,7 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The home country is always the first chip; the first-start screen is shorter; the logo's left circle has no centre.
+- "How plates are built" moved from the collection to the capture page, which leaves room for the list;
+  the home country is always the first chip; the first-start screen is shorter; the logo's left circle has no centre.
 
 ### Fixed
 

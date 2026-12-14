@@ -73,14 +73,13 @@ fun CollectionScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                     ) { Text(stringResource(labelled.second)) }
                 }
         }
-        if (!mapMode) vm.selected?.let { PlateInfo(it) }
         if (mapMode) AtlasMap(vm) else RegionList(vm)
     }
 }
 
 /** How a plate of the country is built; open by default where there is nothing to browse (NL, BE). */
 @Composable
-private fun PlateInfo(country: Country) {
+fun PlateInfo(country: Country) {
     val text = country.description ?: return
     var open by rememberSaveable(country.code) { mutableStateOf(!country.hasRegions) }
     ElevatedCard(
