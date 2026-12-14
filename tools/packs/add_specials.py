@@ -31,6 +31,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import common  # noqa: E402
 import bd_wikipedia  # noqa: E402
+import state_bodies  # noqa: E402
 import diplomats_wikipedia  # noqa: E402
 
 DE_URL = "https://www.gesetze-im-internet.de/fzv_2023/anlage_2.html"
@@ -206,12 +207,20 @@ def main() -> int:
             extra = STATE_LEADERS + ([] if args.offline else diplomats())
             wikipedia_codes: set[str] = set()
             confirmed: set[str] = set()
+            state_body_codes: set[str] = set()
             if not args.offline:
                 bodies, leaders_listed, kfz_revision = bd_wikipedia.fetch()
                 have = {c for c, _ in spec["regions"]}
                 extra += [(f"BD {n}", f"Bundesorgane ({name})") for n, name in sorted(bodies.items(), key=lambda kv: int(kv[0]))
                           if f"BD {n}" not in have]
                 confirmed = set(leaders_listed) & {c for c, _ in STATE_LEADERS + [("1-1", "")]}
+                en_path = common.I18N / "en.json"
+                en_all = json.loads(en_path.read_text(encoding="utf-8"))
+                body_codes, body_english, _ = state_bodies.entries(pack["states"], en_all["countries"]["DE"]["states"])
+                extra += body_codes
+                state_body_codes = {c for c, _ in body_codes}
+                en_all["countries"]["DE"]["names"].update(body_english)
+                en_path.write_text(json.dumps(en_all, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
                 kfz_codes = {f"BD {n}" for n in bodies} - have
 
                 listed, revision = diplomats_wikipedia.fetch()
@@ -226,11 +235,12 @@ def main() -> int:
             problems += [f"de: {c} duplicated" for c in sorted(clash)]
         leaders = {c for c, _ in STATE_LEADERS} if country == "de" else set()
         kfz_new = kfz_codes if country == "de" and not args.offline else set()
-        diplomat_codes = {c for c, _ in extra} - leaders - (wikipedia_codes if country == "de" else set())
+        diplomat_codes = {c for c, _ in extra} - leaders - (wikipedia_codes if country == "de" else set()) \
+            - (state_body_codes if country == "de" else set())
         pack["regions"] = regions + [{"code": c, "name": n, "special": True, "state": state_of(c, n, country)}
                                      for c, n in spec["regions"] + extra]
         for r in pack["regions"]:
-            if r["code"] in kfz_new or (country == "de" and r["code"] in confirmed and r["code"] in leaders):
+            if r["code"] in kfz_new or (country == "de" and r["code"] in state_body_codes) or (country == "de" and r["code"] in confirmed and r["code"] in leaders):
                 common.tag(r, "wikipedia-kfz")
             elif r["code"] in leaders:
                 common.tag(r, "maintainer")
@@ -256,11 +266,13 @@ def main() -> int:
                 common.set_source(pack, **LEADERS_SOURCE)
             else:
                 pack["sources"] = [s for s in pack["sources"] if s["id"] != "maintainer"]
-            if kfz_new or confirmed:
+            if kfz_new or confirmed or state_body_codes:
                 common.set_source(
                     pack, id="wikipedia-kfz", name="Wikipedia: Kfz-Kennzeichen (Deutschland)", license="CC BY-SA 4.0",
                     covers="Numbered BD plates of the federal bodies; confirms 0-1 to 0-4 (state leadership); "
-                    "ministry names as the article gives them", url=bd_wikipedia.ARTICLE_URL, version=f"revision {kfz_revision}")
+                    "ministry names as the article gives them; the digit after a state code (NRW 5, BWL 4, ...): the "
+                    "rule for NRW, the police patterns of some states, for the others the recommended assignment, "
+                    "which is not binding", url=bd_wikipedia.ARTICLE_URL, version=f"revision {kfz_revision}")
             if wikipedia_codes:
                 common.set_source(
                     pack, id="wikipedia-diplomats", name="Wikipedia: Diplomatenkennzeichen (Deutschland)",

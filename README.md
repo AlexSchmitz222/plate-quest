@@ -43,7 +43,8 @@ Status: early development. The platform-independent core (`core/`) and a first a
   Köthen) come from the BKG administrative areas VG250-EW (© BKG, dl-de/by-2-0); an origin is only
   stored if the BMVI leaflet *Kleines Verkehrs-ABC* (2017) confirms it, so newer codes have none.
   Special plates (Bundeswehr, THW, police, BD 4/8/16, state bodies) come from the FZV, Anlage 2
-  (an official work). The diplomatic country codes (`0-11` Egypt, `0-17` USA, ...) come from the
+  (an official work); the digit after a state code (`NRW 5`, `NRW 8`, `BWL 4`) and the body it stands
+  for come from the German Wikipedia (CC BY-SA, `state_bodies.py`; a rule for NRW, a recommendation elsewhere). The diplomatic country codes (`0-11` Egypt, `0-17` USA, ...) come from the
   Berlin open data list *Liste der Diplomaten-Kennzeichen in Deutschland* (Senatsverwaltung für
   Wirtschaft, status 2012, CC BY); newer codes and renamed states are not in it.
 

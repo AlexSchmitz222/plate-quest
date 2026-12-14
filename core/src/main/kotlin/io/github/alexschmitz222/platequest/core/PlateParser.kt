@@ -97,6 +97,10 @@ class PlateParser(regions: Collection<Region>) {
         val letters = first.takeWhile { it.isLetter() }
         // Diplomats in Germany: "0 17-123" is the code "0-17".
         if (first == "0" && tokens.size > 1) byCode["0-${tokens[1]}"]?.takeIf { it.special }?.let { return ParseResult.Match(it) }
+        // A state body plate: "NRW 5-1234" is the code "NRW 5" (the digit before the hyphen), also "BD 4-123".
+        if (first.length == letters.length && tokens.size > 1 && tokens[1].all { it.isDigit() }) {
+            byCode["$letters ${tokens[1]}"]?.takeIf { it.special }?.let { return ParseResult.Match(it) }
+        }
         // Other special codes may be digits.
         if (letters.isEmpty()) return byCode[first]?.takeIf { it.special }?.let { ParseResult.Match(it) } ?: ParseResult.NotFound(input)
         // "M AB 123": the first token alone is the code. "MAB 123" / "MAB123": it may be run together.

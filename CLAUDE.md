@@ -81,7 +81,9 @@ the extension `build.sh`) does not apply here.
   (CC BY-SA); no official source could be fetched.
   German diplomatic codes `0-<code>` come from the Berlin open data list (CC BY, status 2012) and,
   for codes it lacks, from the German Wikipedia (CC BY-SA, `diplomats_wikipedia.py`); the numbered
-  BD plates and 0-1 to 0-4 also come from Wikipedia (`bd_wikipedia.py`). Texts of special plates and
+  BD plates and 0-1 to 0-4 also come from Wikipedia (`bd_wikipedia.py`), as do the state body plates
+  (`NRW 5`, `BWL 4`, ... from `state_bodies.py`: NRW's own rule, police patterns, otherwise only the
+  recommended digit assignment; no official list was found, the NRW decree gives number ranges only). Texts of special plates and
   group names are translated in `assets/i18n/<language>.json`; `add_specials.py` fails when an
   English text is missing.
 - A region has `states` (list in the pack: `"state": "Bayern"` for one, `"states": [...]` for a code

@@ -71,8 +71,9 @@ class GermanPackTest {
     @Test fun `special plates are bonus entries from the FZV`() {
         val special = german.regions.filter { it.special }
         // 24 FZV codes, 156 diplomatic codes (Berlin open data, status 2012), 62 more diplomatic codes and
-        // 22 federal body codes and codes of the state leadership (0-1 to 0-4), both from Wikipedia
-        assertEquals(264, special.size)
+        // 22 federal body codes and codes of the state leadership (0-1 to 0-4), both from Wikipedia, and
+        // 79 state body plates (the digit after a state code: NRW 5, BWL 4, ...), also from Wikipedia
+        assertEquals(343, special.size)
         assertEquals("Diplomaten: USA", special.single { it.code == "0-17" }.name)
         assertEquals("Bundesweit", special.single { it.code == "BD 16" }.stateLabel)
         for (code in listOf("Y", "THW", "BP", "X", "1-1", "NRW", "BD 4", "BD 8", "0-1", "0-4")) assertTrue(special.any { it.code == code }, code)
@@ -84,6 +85,11 @@ class GermanPackTest {
         assertEquals("0-17", ((PlateParser(german.regions).parse("0 17-123")) as ParseResult.Match).region.code)
         assertEquals("0-4", ((PlateParser(german.regions).parse("0-4")) as ParseResult.Match).region.code)
         assertEquals("1-1", ((PlateParser(german.regions).parse("1-1")) as ParseResult.Match).region.code)
+        // the digit after a state code tells the body
+        assertEquals("Nordrhein-Westfalen: Innenministerium (mit Katastrophenschutz)", special.single { it.code == "NRW 8" }.name)
+        assertEquals("NRW 5", ((PlateParser(german.regions).parse("NRW 5-1234")) as ParseResult.Match).region.code)
+        assertEquals("NRW", ((PlateParser(german.regions).parse("NRW 12-1234")) as ParseResult.Match).region.code)
+        assertEquals("Nordrhein-Westfalen", special.single { it.code == "NRW 5" }.stateLabel)
         // a place name still finds the district, not the state body of the same name
         assertEquals("BRB", ((PlateParser(german.regions).parse("Brandenburg")) as ParseResult.Match).region.code)
     }

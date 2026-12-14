@@ -69,7 +69,7 @@
    "id": "wikipedia-kfz",
    "name": "Wikipedia: Kfz-Kennzeichen (Deutschland)",
    "license": "CC BY-SA 4.0",
-   "covers": "Numbered BD plates of the federal bodies; confirms 0-1 to 0-4 (state leadership); ministry names as the article gives them",
+   "covers": "Numbered BD plates of the federal bodies; confirms 0-1 to 0-4 (state leadership); ministry names as the article gives them; the digit after a state code (NRW 5, BWL 4, ...): the rule for NRW, the police patterns of some states, for the others the recommended assignment, which is not binding",
    "url": "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
    "version": "revision 270991598"
   }
@@ -8715,6 +8715,717 @@
    "name": "Bundesorgane (Bundesministerium für wirtschaftliche Zusammenarbeit und Entwicklung)",
    "special": true,
    "state": "nationwide",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BBL 1",
+   "name": "Brandenburg: Landtag",
+   "special": true,
+   "state": "brandenburg",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BBL 3",
+   "name": "Brandenburg: Ministerpräsident, Staatskanzlei",
+   "special": true,
+   "state": "brandenburg",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BBL 4",
+   "name": "Brandenburg: Innenministerium (mit Polizei)",
+   "special": true,
+   "state": "brandenburg",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BBL 5",
+   "name": "Brandenburg: Justizministerium",
+   "special": true,
+   "state": "brandenburg",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BBL 6",
+   "name": "Brandenburg: Finanzministerium",
+   "special": true,
+   "state": "brandenburg",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BBL 7",
+   "name": "Brandenburg: Verkehrsministerium",
+   "special": true,
+   "state": "brandenburg",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BWL 1",
+   "name": "Baden-Württemberg: Landtag",
+   "special": true,
+   "state": "baden-wuerttemberg",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BWL 3",
+   "name": "Baden-Württemberg: Ministerpräsident, Staatskanzlei",
+   "special": true,
+   "state": "baden-wuerttemberg",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BWL 4",
+   "name": "Baden-Württemberg: Innenministerium (mit Polizei)",
+   "special": true,
+   "state": "baden-wuerttemberg",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BWL 5",
+   "name": "Baden-Württemberg: Justizministerium",
+   "special": true,
+   "state": "baden-wuerttemberg",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BWL 6",
+   "name": "Baden-Württemberg: Finanzministerium",
+   "special": true,
+   "state": "baden-wuerttemberg",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BWL 7",
+   "name": "Baden-Württemberg: Verkehrsministerium",
+   "special": true,
+   "state": "baden-wuerttemberg",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BYL 1",
+   "name": "Bayern: Landtag",
+   "special": true,
+   "state": "bayern",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BYL 3",
+   "name": "Bayern: Ministerpräsident, Staatskanzlei",
+   "special": true,
+   "state": "bayern",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BYL 4",
+   "name": "Bayern: Innenministerium",
+   "special": true,
+   "state": "bayern",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BYL 5",
+   "name": "Bayern: Justizministerium",
+   "special": true,
+   "state": "bayern",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BYL 6",
+   "name": "Bayern: Finanzministerium",
+   "special": true,
+   "state": "bayern",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "BYL 7",
+   "name": "Bayern: Verkehrsministerium",
+   "special": true,
+   "state": "bayern",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "HEL 1",
+   "name": "Hessen: Landtag",
+   "special": true,
+   "state": "hessen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "HEL 3",
+   "name": "Hessen: Ministerpräsident, Staatskanzlei",
+   "special": true,
+   "state": "hessen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "HEL 4",
+   "name": "Hessen: Innenministerium",
+   "special": true,
+   "state": "hessen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "HEL 5",
+   "name": "Hessen: Justizministerium",
+   "special": true,
+   "state": "hessen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "HEL 6",
+   "name": "Hessen: Finanzministerium",
+   "special": true,
+   "state": "hessen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "HEL 7",
+   "name": "Hessen: Verkehrsministerium",
+   "special": true,
+   "state": "hessen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "LSA 1",
+   "name": "Sachsen-Anhalt: Landtag",
+   "special": true,
+   "state": "sachsen-anhalt",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "LSA 3",
+   "name": "Sachsen-Anhalt: Ministerpräsident, Staatskanzlei",
+   "special": true,
+   "state": "sachsen-anhalt",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "LSA 4",
+   "name": "Sachsen-Anhalt: Innenministerium (mit Polizei)",
+   "special": true,
+   "state": "sachsen-anhalt",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "LSA 5",
+   "name": "Sachsen-Anhalt: Justizministerium",
+   "special": true,
+   "state": "sachsen-anhalt",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "LSA 6",
+   "name": "Sachsen-Anhalt: Finanzministerium",
+   "special": true,
+   "state": "sachsen-anhalt",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "LSA 7",
+   "name": "Sachsen-Anhalt: Verkehrsministerium",
+   "special": true,
+   "state": "sachsen-anhalt",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "LSN 1",
+   "name": "Sachsen: Landtag",
+   "special": true,
+   "state": "sachsen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "LSN 3",
+   "name": "Sachsen: Ministerpräsident, Staatskanzlei",
+   "special": true,
+   "state": "sachsen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "LSN 4",
+   "name": "Sachsen: Innenministerium",
+   "special": true,
+   "state": "sachsen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "LSN 5",
+   "name": "Sachsen: Justizministerium",
+   "special": true,
+   "state": "sachsen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "LSN 6",
+   "name": "Sachsen: Finanzministerium",
+   "special": true,
+   "state": "sachsen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "LSN 7",
+   "name": "Sachsen: Verkehrsministerium",
+   "special": true,
+   "state": "sachsen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "MVL 1",
+   "name": "Mecklenburg-Vorpommern: Landtag",
+   "special": true,
+   "state": "mecklenburg-vorpommern",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "MVL 3",
+   "name": "Mecklenburg-Vorpommern: Ministerpräsident, Staatskanzlei (auch Polizei)",
+   "special": true,
+   "state": "mecklenburg-vorpommern",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "MVL 4",
+   "name": "Mecklenburg-Vorpommern: Innenministerium",
+   "special": true,
+   "state": "mecklenburg-vorpommern",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "MVL 5",
+   "name": "Mecklenburg-Vorpommern: Justizministerium",
+   "special": true,
+   "state": "mecklenburg-vorpommern",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "MVL 6",
+   "name": "Mecklenburg-Vorpommern: Finanzministerium",
+   "special": true,
+   "state": "mecklenburg-vorpommern",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "MVL 7",
+   "name": "Mecklenburg-Vorpommern: Verkehrsministerium",
+   "special": true,
+   "state": "mecklenburg-vorpommern",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "NL 1",
+   "name": "Niedersachsen: Landtag",
+   "special": true,
+   "state": "niedersachsen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "NL 3",
+   "name": "Niedersachsen: Ministerpräsident, Staatskanzlei",
+   "special": true,
+   "state": "niedersachsen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "NL 4",
+   "name": "Niedersachsen: Innenministerium",
+   "special": true,
+   "state": "niedersachsen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "NL 5",
+   "name": "Niedersachsen: Justizministerium",
+   "special": true,
+   "state": "niedersachsen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "NL 6",
+   "name": "Niedersachsen: Finanzministerium",
+   "special": true,
+   "state": "niedersachsen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "NL 7",
+   "name": "Niedersachsen: Verkehrsministerium",
+   "special": true,
+   "state": "niedersachsen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "NRW 1",
+   "name": "Nordrhein-Westfalen: Landesregierung",
+   "special": true,
+   "state": "nordrhein-westfalen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "NRW 3",
+   "name": "Nordrhein-Westfalen: Staatskanzlei",
+   "special": true,
+   "state": "nordrhein-westfalen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "NRW 4",
+   "name": "Nordrhein-Westfalen: Innenministerium (mit Polizei)",
+   "special": true,
+   "state": "nordrhein-westfalen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "NRW 5",
+   "name": "Nordrhein-Westfalen: Innenministerium (mit Polizei)",
+   "special": true,
+   "state": "nordrhein-westfalen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "NRW 6",
+   "name": "Nordrhein-Westfalen: Innenministerium (mit Polizei)",
+   "special": true,
+   "state": "nordrhein-westfalen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "NRW 7",
+   "name": "Nordrhein-Westfalen: Innenministerium (mit Katastrophenschutz)",
+   "special": true,
+   "state": "nordrhein-westfalen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "NRW 8",
+   "name": "Nordrhein-Westfalen: Innenministerium (mit Katastrophenschutz)",
+   "special": true,
+   "state": "nordrhein-westfalen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "RPL 1",
+   "name": "Rheinland-Pfalz: Landtag",
+   "special": true,
+   "state": "rheinland-pfalz",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "RPL 3",
+   "name": "Rheinland-Pfalz: Ministerpräsident, Staatskanzlei",
+   "special": true,
+   "state": "rheinland-pfalz",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "RPL 4",
+   "name": "Rheinland-Pfalz: Innenministerium (mit Polizei)",
+   "special": true,
+   "state": "rheinland-pfalz",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "RPL 5",
+   "name": "Rheinland-Pfalz: Justizministerium",
+   "special": true,
+   "state": "rheinland-pfalz",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "RPL 6",
+   "name": "Rheinland-Pfalz: Finanzministerium",
+   "special": true,
+   "state": "rheinland-pfalz",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "RPL 7",
+   "name": "Rheinland-Pfalz: Verkehrsministerium",
+   "special": true,
+   "state": "rheinland-pfalz",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "SAL 1",
+   "name": "Saarland: Landtag",
+   "special": true,
+   "state": "saarland",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "SAL 3",
+   "name": "Saarland: Ministerpräsident, Staatskanzlei",
+   "special": true,
+   "state": "saarland",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "SAL 4",
+   "name": "Saarland: Innenministerium (mit Polizei)",
+   "special": true,
+   "state": "saarland",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "SAL 5",
+   "name": "Saarland: Justizministerium",
+   "special": true,
+   "state": "saarland",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "SAL 6",
+   "name": "Saarland: Finanzministerium",
+   "special": true,
+   "state": "saarland",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "SAL 7",
+   "name": "Saarland: Verkehrsministerium",
+   "special": true,
+   "state": "saarland",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "SH 1",
+   "name": "Schleswig-Holstein: Landtag",
+   "special": true,
+   "state": "schleswig-holstein",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "SH 3",
+   "name": "Schleswig-Holstein: Ministerpräsident, Staatskanzlei (auch Polizei)",
+   "special": true,
+   "state": "schleswig-holstein",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "SH 4",
+   "name": "Schleswig-Holstein: Innenministerium",
+   "special": true,
+   "state": "schleswig-holstein",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "SH 5",
+   "name": "Schleswig-Holstein: Justizministerium",
+   "special": true,
+   "state": "schleswig-holstein",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "SH 6",
+   "name": "Schleswig-Holstein: Finanzministerium",
+   "special": true,
+   "state": "schleswig-holstein",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "SH 7",
+   "name": "Schleswig-Holstein: Verkehrsministerium",
+   "special": true,
+   "state": "schleswig-holstein",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "THL 1",
+   "name": "Thüringen: Landtag",
+   "special": true,
+   "state": "thueringen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "THL 3",
+   "name": "Thüringen: Ministerpräsident, Staatskanzlei",
+   "special": true,
+   "state": "thueringen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "THL 4",
+   "name": "Thüringen: Innenministerium",
+   "special": true,
+   "state": "thueringen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "THL 5",
+   "name": "Thüringen: Justizministerium",
+   "special": true,
+   "state": "thueringen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "THL 6",
+   "name": "Thüringen: Finanzministerium",
+   "special": true,
+   "state": "thueringen",
+   "src": [
+    "wikipedia-kfz"
+   ]
+  },
+  {
+   "code": "THL 7",
+   "name": "Thüringen: Verkehrsministerium",
+   "special": true,
+   "state": "thueringen",
    "src": [
     "wikipedia-kfz"
    ]
