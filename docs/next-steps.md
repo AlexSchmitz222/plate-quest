@@ -8,12 +8,12 @@ State at the end of the session of 2026-12-14: release 0.3.1 is on GitHub (signe
 - DONE: Collection map: at higher zoom levels the found (active) districts cannot be tapped (tap hit-testing in
   `ZoomableMap` / `MapCanvas` does not follow the zoom and pan; check the transform used for taps).
 - DONE: The picture from "Share" always says "Plate Quest" (`ShareImage.kt`): use the app name of the chosen language.
-- The home country chip should always be the first one (left) in the country row.
-- Slim down the first-start screen (fewer words, fewer rows; maybe country first, switches behind "More").
-- More animation and polish: confetti for milestones, small transitions, general attention to detail.
-- Collection list: split into categories, e.g. by state (collapsible groups), instead of one long list.
+- DONE: The home country chip should always be the first one (left) in the country row.
+- DONE: Slim down the first-start screen (fewer words, fewer rows; maybe country first, switches behind "More").
+- PARTLY DONE: More animation and polish: confetti for milestones is in; small transitions and general attention to detail are still open.
+- DONE: Collection list: the state groups can be folded away (a search shows everything). Further categories are still open.
 - Break the country codes down further, e.g. NRW 5 vs NRW 8 (the "regierungsbezirk" level inside a state).
-- Logo: remove the centre circle of the left circle on the plate.
+- DONE: Logo: remove the centre circle of the left circle on the plate.
 
 ## 1. Gemini / Google Assistant on the phone
 

@@ -151,4 +151,6 @@
     <string name="welcome_start">Los geht\'s</string>
     <string name="repeat_welcome">Willkommensbildschirm erneut zeigen</string>
     <string name="open_big_map">Karte vergrößern</string>
+    <string name="fold_group">Einklappen</string>
+    <string name="unfold_group">Aufklappen</string>
 </resources>

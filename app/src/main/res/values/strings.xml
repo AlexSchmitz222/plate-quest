@@ -151,4 +151,6 @@
     <string name="welcome_start">Let\'s go</string>
     <string name="repeat_welcome">Show the welcome screen again</string>
     <string name="open_big_map">Enlarge map</string>
+    <string name="fold_group">Fold away</string>
+    <string name="unfold_group">Unfold</string>
 </resources>

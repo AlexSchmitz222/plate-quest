@@ -158,6 +158,8 @@ private fun RegionList(vm: AtlasViewModel) {
     var filter by rememberSaveable { mutableIntStateOf(0) }
     var query by rememberSaveable { mutableStateOf("") }
     var sheet: Region? by remember { mutableStateOf(null) }
+    // States whose list is folded away; a search shows everything.
+    var folded by rememberSaveable { mutableStateOf(listOf<String>()) }
     val groups = remember(vm.atlas, country) { vm.atlas.byState(country) }
     val geo = vm.geo(country)
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -185,15 +187,23 @@ private fun RegionList(vm: AtlasViewModel) {
                 }
                 if (entries.isEmpty()) return@forEach
                 stickyHeader(key = "h-${g.state}") {
-                    Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
+                    val key = g.state.orEmpty()
+                    val open = query.isNotBlank() || key !in folded
+                    Surface(
+                        Modifier.fillMaxWidth().clickable(onClickLabel = stringResource(if (open) R.string.fold_group else R.string.unfold_group)) {
+                            folded = if (key in folded) folded - key else folded + key
+                        },
+                        color = MaterialTheme.colorScheme.surface,
+                    ) {
                         val p = g.progress
                         Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(g.state ?: stringResource(R.string.other), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                             if (p.total > 0) Text(stringResource(R.string.progress_format, p.found, p.total), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            SymbolIcon(R.drawable.ic_chevron_right, null, Modifier.rotate(if (open) 90f else 0f).padding(start = 8.dp))
                         }
                     }
                 }
-                items(entries, key = { "${g.state}-${it.region.code}" }) { e ->
+                items(if (query.isNotBlank() || g.state.orEmpty() !in folded) entries else emptyList(), key = { "${g.state}-${it.region.code}" }) { e ->
                     ListItem(
                         headlineContent = { Text(e.region.name) },
                         supportingContent = e.region.origin?.let { { OriginLabel(e.region) } },
