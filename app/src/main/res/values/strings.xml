@@ -55,6 +55,11 @@
     <string name="dynamic_colors">Dynamic colours</string>
     <string name="dynamic_colors_hint">Use the colours of your wallpaper</string>
     <string name="dynamic_unsupported">Needs Android 12 or newer</string>
+    <string name="settings_look">Look and language</string>
+    <string name="settings_collecting">Collecting</string>
+    <string name="settings_online">Location, maps and updates</string>
+    <string name="settings_car">Android Auto</string>
+    <string name="settings_about">Data and about</string>
     <string name="introduction">Introduction</string>
     <string name="data">Data</string>
     <string name="import_export">Import &amp; export</string>
@@ -145,6 +150,7 @@
     <string name="sum_look_dark">The app is «dark».</string>
     <string name="sum_dynamic_on">It uses «the colours of your wallpaper».</string>
     <string name="changelog">What\'s new</string>
+    <string name="whats_new_all">All changes</string>
     <string name="changelog_note">What changed in each version. The list is written in English.</string>
     <string name="car_tile">Car voice input</string>
     <string name="car_voice">Android Auto voice input</string>
@@ -249,6 +255,9 @@
     <string name="onboarding_updates_title">Look for updates?</string>
     <string name="onboarding_updates_text">Plate Quest is not in an app store, so it cannot tell you about new versions by itself. If you like, it asks GitHub at every start whether a newer release exists and shows a card with a link. You can also look by hand in the settings.</string>
     <string name="onboarding_updates_details">GitHub then sees your IP address. Nothing is downloaded or installed: you install an update yourself from the release page.</string>
+    <string name="feedback_section">Feedback</string>
+    <string name="report_problem">Report a problem or suggest something</string>
+    <string name="report_problem_note">Opens GitHub in the browser. Only the app and Android version are filled in; nothing is sent until you submit it.</string>
     <string name="github_link">Source code and releases on GitHub</string>
     <string name="update_now">Check for updates now</string>
     <string name="update_checking">Checking …</string>

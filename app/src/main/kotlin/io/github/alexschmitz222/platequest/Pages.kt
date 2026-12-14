@@ -10,6 +10,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -50,6 +51,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import io.github.alexschmitz222.platequest.core.Changelog
+import io.github.alexschmitz222.platequest.core.ChangelogRelease
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -93,48 +95,46 @@ private fun LinkRow(@DrawableRes icon: Int, @StringRes title: Int, onClick: () -
     modifier = Modifier.clickable(onClick = onClick),
 )
 
-/** "Einstellungen": appearance, language, start country and the way to the other pages. */
+/** Opens the project's GitHub issue page with the versions filled in; the app itself sends nothing. */
+@Composable
+private fun ReportProblemRow() {
+    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+    val context = LocalContext.current
+    ListItem(
+        headlineContent = { Text(stringResource(R.string.report_problem)) },
+        supportingContent = { Text(stringResource(R.string.report_problem_note)) },
+        leadingContent = { SymbolIcon(R.drawable.ic_bug_outline, null) },
+        trailingContent = { SymbolIcon(R.drawable.ic_open_in_new, null) },
+        modifier = Modifier.clickable {
+            val version = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
+            val info = "Plate Quest $version, Android ${android.os.Build.VERSION.RELEASE}, ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}"
+            uriHandler.openUri(UpdateCheck.NEW_ISSUE + "?body=" + android.net.Uri.encode("\n\n---\n$info"))
+        },
+    )
+}
+
+private enum class SettingsGroup(@StringRes val title: Int, @DrawableRes val icon: Int) {
+    LOOK(R.string.settings_look, R.drawable.ic_palette),
+    COLLECTING(R.string.settings_collecting, R.drawable.ic_flag_outline),
+    ONLINE(R.string.settings_online, R.drawable.ic_map_marker_outline),
+    CAR(R.string.settings_car, R.drawable.ic_microphone),
+    ABOUT(R.string.settings_about, R.drawable.ic_information_outline),
+}
+
+/** "Einstellungen": a short list of groups; each group opens its own page, so none of them is long. */
 @Composable
 fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, onLicences: () -> Unit, onChangelog: () -> Unit) {
-    Page(R.string.settings, onBack) { padding ->
+    var group by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<SettingsGroup?>(null) }
+    BackHandler(group != null) { group = null }
+    val current = group
+    Page(current?.title ?: R.string.settings, { if (current == null) onBack() else group = null }) { padding ->
         LazyColumn(Modifier.padding(padding)) {
-            item { SectionTitle(R.string.appearance) }
-            item { ThemeChoice(vm, Modifier.padding(horizontal = 16.dp)) }
-            item { DynamicColorsToggle(vm) }
-            item { LocationToggle(vm) }
-            item { OnlineMapsToggle(vm) }
-            item { UpdateCheckToggle(vm) }
-            item { UpdateNow(vm) }
-            item { CarVoiceToggle(vm) }
-            if (vm.carVoice) item { ShowCarMessageButton(vm, Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) }
-            item { CelebrationSoundToggle(vm) }
-            item { SectionTitle(R.string.language_label) }
-            item { LanguageChoice(vm, Modifier.padding(horizontal = 16.dp)) }
-            item { SectionTitle(R.string.start_country) }
-            item { CountryNamesToggle(vm) }
-            item { CountryChoice(vm, Modifier.padding(horizontal = 16.dp)) }
-            item { SectionTitle(R.string.data) }
-            item { LinkRow(R.drawable.ic_backup_restore, R.string.import_export, onBackup) }
-            item { LinkRow(R.drawable.ic_scale_balance, R.string.licences, onLicences) }
-            item { LinkRow(R.drawable.ic_history, R.string.changelog, onChangelog) }
-            item {
-                val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-                ListItem(
-                    headlineContent = { Text(stringResource(R.string.github_link)) },
-                    leadingContent = { SymbolIcon(R.drawable.ic_open_in_new, null) },
-                    modifier = Modifier.clickable { uriHandler.openUri(UpdateCheck.REPO) },
-                )
-            }
-            item {
-                val context = LocalContext.current
-                val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
-                ListItem(
-                    headlineContent = { Text(stringResource(R.string.app_name)) },
-                    supportingContent = { Text(stringResource(R.string.version, version)) },
-                    leadingContent = { SymbolIcon(R.drawable.ic_information_outline, null) },
-                )
-            }
-            item { SectionTitle(R.string.introduction) }
+            when (current) {
+                null -> {
+                    SettingsGroup.entries.forEach { g -> item { LinkRow(g.icon, g.title) { group = g } } }
+                    item { SectionTitle(R.string.feedback_section) }
+                    item { ReportProblemRow() }
+                    item { SectionTitle(R.string.introduction) }
             item {
                 androidx.compose.material3.OutlinedButton({ vm.repeatOnboarding() }, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).heightIn(min = 56.dp)) {
                     SymbolIcon(R.drawable.ic_information_outline, null, size = 20.dp)
@@ -166,6 +166,52 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
                     },
                     dismissButton = { androidx.compose.material3.TextButton({ confirm = false }) { Text(stringResource(R.string.reset_cancel)) } },
                 )
+            }
+                }
+                SettingsGroup.LOOK -> {
+                    item { ThemeChoice(vm, Modifier.padding(horizontal = 16.dp)) }
+                    item { DynamicColorsToggle(vm) }
+                    item { SectionTitle(R.string.language_label) }
+                    item { LanguageChoice(vm, Modifier.padding(horizontal = 16.dp)) }
+                }
+                SettingsGroup.COLLECTING -> {
+                    item { SectionTitle(R.string.start_country) }
+                    item { CountryNamesToggle(vm) }
+                    item { CountryChoice(vm, Modifier.padding(horizontal = 16.dp)) }
+                    item { CelebrationSoundToggle(vm) }
+                }
+                SettingsGroup.ONLINE -> {
+                    item { LocationToggle(vm) }
+                    item { OnlineMapsToggle(vm) }
+                    item { UpdateCheckToggle(vm) }
+                    item { UpdateNow(vm) }
+                }
+                SettingsGroup.CAR -> {
+                    item { CarVoiceToggle(vm) }
+                    if (vm.carVoice) item { ShowCarMessageButton(vm, Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) }
+                }
+                SettingsGroup.ABOUT -> {
+            item { LinkRow(R.drawable.ic_backup_restore, R.string.import_export, onBackup) }
+            item { LinkRow(R.drawable.ic_scale_balance, R.string.licences, onLicences) }
+            item { LinkRow(R.drawable.ic_history, R.string.changelog, onChangelog) }
+            item {
+                val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.github_link)) },
+                    leadingContent = { SymbolIcon(R.drawable.ic_open_in_new, null) },
+                    modifier = Modifier.clickable { uriHandler.openUri(UpdateCheck.REPO) },
+                )
+            }
+            item {
+                val context = LocalContext.current
+                val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.app_name)) },
+                    supportingContent = { Text(stringResource(R.string.version, version)) },
+                    leadingContent = { SymbolIcon(R.drawable.ic_information_outline, null) },
+                )
+            }
+                }
             }
         }
     }
@@ -210,14 +256,14 @@ fun BackupPage(vm: AtlasViewModel, onBack: () -> Unit) {
 }
 
 /** "Neuigkeiten": the changelog of the app, as written in CHANGELOG.md (English). */
+/** German has a short summary of its own; every other language gets the full English list. */
+fun loadChangelog(context: android.content.Context, language: String): List<ChangelogRelease> =
+    runCatching { Changelog.parse(context.assets.open(if (language == "de") "CHANGELOG.de.md" else "CHANGELOG.md").use { it.readBytes().decodeToString() }) }.getOrDefault(emptyList())
+
 @Composable
 fun ChangelogPage(onBack: () -> Unit) {
     val context = LocalContext.current
-    // German has a short summary of its own; every other language gets the full English list.
-    val german = context.resources.configuration.locales[0].language == "de"
-    val releases = remember(german) {
-        runCatching { Changelog.parse(context.assets.open(if (german) "CHANGELOG.de.md" else "CHANGELOG.md").use { it.readBytes().decodeToString() }) }.getOrDefault(emptyList())
-    }
+    val releases = remember { loadChangelog(context, context.resources.configuration.locales[0].language) }
     Page(R.string.changelog, onBack) { padding ->
         LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item { Text(stringResource(R.string.changelog_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }

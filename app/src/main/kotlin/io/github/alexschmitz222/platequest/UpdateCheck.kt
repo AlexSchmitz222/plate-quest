@@ -12,6 +12,8 @@ import java.net.URL
  */
 object UpdateCheck {
     const val REPO = "https://github.com/AlexSchmitz222/plate-quest"
+    /** The new-issue page; the app only opens it in the browser, nothing is sent from here. */
+    const val NEW_ISSUE = "https://github.com/AlexSchmitz222/plate-quest/issues/new/choose"
     const val RELEASES_PAGE = "https://github.com/AlexSchmitz222/plate-quest/releases/latest"
     private const val API = "https://api.github.com/repos/AlexSchmitz222/plate-quest/releases/latest"
 

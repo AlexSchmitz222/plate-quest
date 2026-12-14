@@ -86,7 +86,7 @@ platform-independent core is in `core/`, the Android app in `app/`.
 Everything stays on the device; there is no account and no analytics. The app declares the
 internet permission for two optional features only. *Online maps* (Settings, off by default) shows
 a VersaTiles base map (OpenStreetMap data) under the district shapes. While it is on, the tile server sees which
-area is shown and the device's IP address. *Check for new versions* (Settings, off by default) asks GitHub's public release API at every start whether a newer release exists (or on the button *Check for updates now*, which works with the switch off) and shows a card with a link; GitHub sees the IP address, and nothing is downloaded or installed. With both off, the app makes no network request.
+area is shown and the device's IP address. *Check for new versions* (Settings, off by default) asks GitHub's public release API at every start whether a newer release exists (or on the button *Check for updates now*, which works with the switch off) and shows a card with a link; GitHub sees the IP address, and nothing is downloaded or installed. With both off, the app makes no network request. *Report a problem or suggest something* (Settings) only opens the project's GitHub issue page in the browser with the app and Android version filled in; the app sends nothing itself.
 The only optional sensitive feature is *Remember where I spot plates* (Settings, off by default):
 once turned on, the app asks for the approximate location permission and stores, with a new find,
 the last position the system already knows, rounded to about 1 km. It never starts location

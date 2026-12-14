@@ -5,6 +5,17 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-14
+
+### Geändert
+
+- Die Einstellungen sind übersichtlicher: eine kurze Liste mit Gruppen (Darstellung und Sprache, Sammeln, Standort/Karten/Updates, Android Auto, Daten und Info), jede mit eigener Seite.
+
+### Neu
+
+- „Problem melden oder etwas vorschlagen“ auf der Einstellungs-Startseite öffnet die GitHub-Seite im Browser, mit App- und Android-Version vorausgefüllt. Die App sendet nichts selbst.
+- Beim ersten Start nach einem Update zeigt ein Fenster, was sich seit der vorigen Version geändert hat (mit Knopf zur vollständigen Liste).
+
 ## [0.6.0] - 2026-12-14
 
 ### Neu

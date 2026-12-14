@@ -14,6 +14,7 @@ import io.github.alexschmitz222.platequest.core.AchievementKind
 import io.github.alexschmitz222.platequest.core.Achievements
 import io.github.alexschmitz222.platequest.core.GoalKind
 import io.github.alexschmitz222.platequest.core.Versions
+import io.github.alexschmitz222.platequest.core.ChangelogRelease
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import io.github.alexschmitz222.platequest.core.CollectionGoals
@@ -63,6 +64,22 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         // The car's voice reply and an assistant store finds while the app may be open (split screen).
         viewModelScope.launch { AtlasStore.revision.collect { atlas = store.load() } }
         checkForUpdate()
+    }
+    /** The releases to show once on the first start after an update; empty otherwise. */
+    var whatsNew: List<ChangelogRelease> by mutableStateOf(emptyList()); private set
+    fun dismissWhatsNew() { whatsNew = emptyList() }
+    init { announceUpdate() }
+
+    private fun announceUpdate() {
+        val current = currentVersion()
+        val last = store.lastSeenVersion
+        if (last == current) return
+        store.lastSeenVersion = current
+        // A fresh install has nothing to announce; an update from before this feature has no stored version.
+        if (last == null && !store.onboarded) return
+        whatsNew = loadChangelog(app, languageCode())
+            .filter { !Versions.isNewer(it.version, current) && (last == null || Versions.isNewer(it.version, last)) }
+            .let { if (last == null) it.take(1) else it }
     }
     var outcome: Outcome? by mutableStateOf(null); private set
     /** Result of the last backup action, as a string resource. */

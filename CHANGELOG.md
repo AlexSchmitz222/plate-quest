@@ -6,6 +6,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-14
+
+### Changed
+
+- The settings are a short list of groups (Look and language, Collecting, Location/maps/updates, Android Auto, Data and about); each opens its own page, and Back returns to the list. The introduction and reset buttons stay at the bottom of the list.
+
+### Added
+
+- “Report a problem or suggest something” on the settings start page opens the project's GitHub issue page in the browser, with the app, Android and device version in the text field. The app sends nothing itself; issue templates for bugs, wrong data and ideas are in `.github/ISSUE_TEMPLATE/`.
+- On the first start after an update a dialog shows what changed since the version that was running before (“What's new”, with a button to the full list). A fresh install shows nothing; an update from a version without this feature shows the current version's entry.
+
 ## [0.6.0] - 2026-12-14
 
 ### Added

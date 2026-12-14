@@ -131,6 +131,11 @@ class AtlasStore(private val context: Context) {
         get() = preferences.getString("dismissed_version", null)
         set(value) = preferences.edit().putString("dismissed_version", value).apply()
 
+    /** The version that was running when the app was last started; null before the first start with this feature. */
+    var lastSeenVersion: String?
+        get() = preferences.getString("last_seen_version", null)
+        set(value) = preferences.edit().putString("last_seen_version", value).apply()
+
     /** The first-start screen was shown. */
     var onboarded: Boolean
         get() = preferences.getBoolean("onboarded", false)

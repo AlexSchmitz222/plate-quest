@@ -82,5 +82,6 @@ fun PlateQuestApp(vm: AtlasViewModel) {
     }
     Confetti(vm.celebrations, vm.celebrated, vm.celebrationSound) { vm.celebrated = it }
     ReachedDialog(vm)
+    WhatsNewDialog(vm) { page = Page.CHANGELOG }
     }
 }

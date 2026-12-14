@@ -55,6 +55,11 @@
     <string name="dynamic_colors">Dynamische Farben</string>
     <string name="dynamic_colors_hint">Farben des Hintergrundbilds verwenden</string>
     <string name="dynamic_unsupported">Ab Android 12</string>
+    <string name="settings_look">Darstellung und Sprache</string>
+    <string name="settings_collecting">Sammeln</string>
+    <string name="settings_online">Standort, Karten und Updates</string>
+    <string name="settings_car">Android Auto</string>
+    <string name="settings_about">Daten und Info</string>
     <string name="introduction">Einführung</string>
     <string name="data">Daten</string>
     <string name="import_export">Import &amp; Export</string>
@@ -145,6 +150,7 @@
     <string name="sum_look_dark">Die App ist «dunkel».</string>
     <string name="sum_dynamic_on">Sie nutzt «die Farben deines Hintergrundbilds».</string>
     <string name="changelog">Neuigkeiten</string>
+    <string name="whats_new_all">Alle Neuigkeiten</string>
     <string name="changelog_note">Was sich in jeder Version geändert hat. Eine Kurzfassung auf Deutsch; die vollständige Liste gibt es auf Englisch.</string>
     <string name="car_tile">Sprache im Auto</string>
     <string name="car_voice">Android-Auto-Spracheingabe</string>
@@ -249,6 +255,9 @@
     <string name="onboarding_updates_title">Nach Updates suchen?</string>
     <string name="onboarding_updates_text">Der Kennzeichenatlas liegt in keinem App-Store und kann dir deshalb nicht von selbst sagen, dass es eine neue Version gibt. Auf Wunsch fragt er bei jedem Start bei GitHub nach einer neueren Version und zeigt dann eine Karte mit Link. In den Einstellungen kannst du auch von Hand nachsehen.</string>
     <string name="onboarding_updates_details">GitHub sieht dann deine IP-Adresse. Es wird nichts heruntergeladen oder installiert: Ein Update installierst du selbst von der Release-Seite.</string>
+    <string name="feedback_section">Rückmeldung</string>
+    <string name="report_problem">Problem melden oder etwas vorschlagen</string>
+    <string name="report_problem_note">Öffnet GitHub im Browser. Nur App- und Android-Version werden vorausgefüllt; gesendet wird erst, wenn du es abschickst.</string>
     <string name="github_link">Quellcode und Releases auf GitHub</string>
     <string name="update_now">Jetzt nach Updates suchen</string>
     <string name="update_checking">Suche …</string>

@@ -46,6 +46,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
@@ -376,4 +379,28 @@ fun UpdateBanner(vm: AtlasViewModel, modifier: androidx.compose.ui.Modifier = an
             }
         }
     }
+}
+
+/** The changes since the last start, shown once after an update. */
+@Composable
+fun WhatsNewDialog(vm: AtlasViewModel, onAll: () -> Unit) {
+    val releases = vm.whatsNew
+    if (releases.isEmpty()) return
+    AlertDialog(
+        onDismissRequest = vm::dismissWhatsNew,
+        title = { Text(stringResource(R.string.changelog)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                releases.forEach { r ->
+                    Text(listOfNotNull(r.version, r.date).joinToString("  ·  "), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                    r.sections.forEach { section ->
+                        Text(section.title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                        section.items.forEach { Text("•  $it", style = MaterialTheme.typography.bodyMedium) }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(vm::dismissWhatsNew) { Text(stringResource(R.string.close)) } },
+        dismissButton = { TextButton({ vm.dismissWhatsNew(); onAll() }) { Text(stringResource(R.string.whats_new_all)) } },
+    )
 }
