@@ -78,7 +78,8 @@ fun flag(code: String): String =
 @Composable
 fun CountryRow(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     LazyRow(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(horizontal = 16.dp)) {
-        items(vm.countries, key = { it.code }) { c ->
+        // The home country comes first.
+        items(vm.countries.sortedBy { if (it.code == vm.defaultCode) 0 else 1 }, key = { it.code }) { c ->
             FilterChip(
                 selected = c.code == vm.selected?.code,
                 onClick = { vm.select(c) },

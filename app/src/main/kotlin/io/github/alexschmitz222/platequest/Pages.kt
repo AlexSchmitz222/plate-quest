@@ -246,12 +246,12 @@ fun LicencesPage(vm: AtlasViewModel, onBack: () -> Unit) {
 }
 
 /** The switches shared by the settings page and the first-start screen. */
-internal fun androidx.compose.foundation.lazy.LazyListScope.toggleItems(vm: AtlasViewModel) {
+internal fun androidx.compose.foundation.lazy.LazyListScope.toggleItems(vm: AtlasViewModel, compact: Boolean = false) {
     item {
         val supported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
         ListItem(
             headlineContent = { Text(stringResource(R.string.dynamic_colors)) },
-            supportingContent = { Text(stringResource(if (supported) R.string.dynamic_colors_hint else R.string.dynamic_unsupported)) },
+            supportingContent = if (compact) null else { { Text(stringResource(if (supported) R.string.dynamic_colors_hint else R.string.dynamic_unsupported)) } },
             leadingContent = { SymbolIcon(R.drawable.ic_palette_swatch, null) },
             trailingContent = { Switch(vm.dynamicColors && supported, null, enabled = supported) },
             modifier = Modifier.toggleable(vm.dynamicColors && supported, enabled = supported, role = Role.Switch, onValueChange = vm::chooseDynamicColors),
@@ -270,7 +270,7 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.toggleItems(vm: Atla
         ListItem(
             modifier = Modifier.toggleable(vm.rememberLocation, role = Role.Switch, onValueChange = onLocation),
             headlineContent = { Text(stringResource(R.string.remember_location)) },
-            supportingContent = { Text(stringResource(R.string.remember_location_hint)) },
+            supportingContent = if (compact) null else { { Text(stringResource(R.string.remember_location_hint)) } },
             leadingContent = { SymbolIcon(R.drawable.ic_map_marker_outline, null) },
             trailingContent = { Switch(vm.rememberLocation, null) },
         )
@@ -278,7 +278,7 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.toggleItems(vm: Atla
     item {
         ListItem(
             headlineContent = { Text(stringResource(R.string.online_maps)) },
-            supportingContent = { Text(stringResource(R.string.online_maps_hint)) },
+            supportingContent = if (compact) null else { { Text(stringResource(R.string.online_maps_hint)) } },
             leadingContent = { SymbolIcon(R.drawable.ic_map, null) },
             trailingContent = { Switch(vm.onlineMaps, null) },
             modifier = Modifier.toggleable(vm.onlineMaps, role = Role.Switch, onValueChange = { vm.chooseOnlineMaps(it) }),
@@ -297,7 +297,7 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.toggleItems(vm: Atla
         ListItem(
             modifier = Modifier.toggleable(vm.carVoice, role = Role.Switch, onValueChange = onCarVoice),
             headlineContent = { Text(stringResource(R.string.car_voice)) },
-            supportingContent = { Text(stringResource(R.string.car_voice_hint)) },
+            supportingContent = if (compact) null else { { Text(stringResource(R.string.car_voice_hint)) } },
             leadingContent = { SymbolIcon(R.drawable.ic_microphone, null) },
             trailingContent = { Switch(vm.carVoice, null) },
         )

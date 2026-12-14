@@ -8,6 +8,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
+import io.github.alexschmitz222.platequest.core.Achievements
+import io.github.alexschmitz222.platequest.core.CollectionGoals
 import io.github.alexschmitz222.platequest.core.Atlas
 import io.github.alexschmitz222.platequest.core.AtlasExport
 import io.github.alexschmitz222.platequest.core.AtlasImport
@@ -125,7 +127,15 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         } else mark(country, region)
     }
 
+    /** Bumped whenever a new achievement is reached; the app plays the confetti for it. */
+    var celebrations by mutableStateOf(0); private set
+
+    private fun unlockedCount() =
+        Achievements.all(Achievements.stats(atlas, countries, System.currentTimeMillis())).count { it.unlocked } +
+            CollectionGoals.all(atlas, countries).count { it.complete }
+
     private fun mark(country: Country, region: Region) {
+        val before = unlockedCount()
         val first = !atlas.isFound(country.code, region.code)
         atlas = atlas.mark(country, region, System.currentTimeMillis())
         // The place is only looked up for a first sighting and only if the user allowed it.
@@ -133,6 +143,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
             atlas = atlas.setLocation(country.code, region.code, lat, lon)
         }
         store.save(atlas)
+        if (unlockedCount() > before) celebrations++
     }
 
     var onlineMaps by mutableStateOf(store.onlineMaps); private set

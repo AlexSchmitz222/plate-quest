@@ -147,7 +147,7 @@
     <string name="goal_state">%1$s (%2$s) abgeschlossen</string>
     <string name="goal_short_codes">Alle Kennzeichen mit einem Buchstaben (%1$s)</string>
     <string name="welcome_title">Willkommen beim Kennzeichenatlas</string>
-    <string name="welcome_text">Sammle, woher die Kennzeichen um dich herum kommen. Alles bleibt auf diesem Gerät: kein Konto, keine Cloud. Wähle dein Heimatland und welche optionalen Funktionen du möchtest; das lässt sich später in den Einstellungen ändern.</string>
+    <string name="welcome_text">Deine Kennzeichen, nur auf diesem Gerät. Wähle dein Heimatland; die Extras sind optional und später änderbar.</string>
     <string name="welcome_start">Los geht\'s</string>
     <string name="repeat_welcome">Willkommensbildschirm erneut zeigen</string>
     <string name="open_big_map">Karte vergrößern</string>

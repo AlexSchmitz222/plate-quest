@@ -34,7 +34,6 @@ fun Onboarding(vm: AtlasViewModel) {
                     stringResource(R.string.welcome_text), Modifier.padding(16.dp),
                     style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Text(stringResource(R.string.start_country), Modifier.padding(horizontal = 16.dp).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
                 FlowRow(
                     Modifier.fillMaxWidth().padding(16.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -44,7 +43,7 @@ fun Onboarding(vm: AtlasViewModel) {
                     }
                 }
             }
-            toggleItems(vm)
+            toggleItems(vm, compact = true)
             item {
                 Button({ vm.finishOnboarding() }, Modifier.fillMaxWidth().padding(16.dp)) { Text(stringResource(R.string.welcome_start)) }
                 Spacer(Modifier.padding(4.dp))

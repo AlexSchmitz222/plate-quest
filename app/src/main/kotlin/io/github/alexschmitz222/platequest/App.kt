@@ -38,6 +38,7 @@ fun PlateQuestApp(vm: AtlasViewModel) {
 
     // Existing installs (with finds) skip the first-start screen.
     if (vm.onboardingOpen || (!vm.onboarded && vm.atlas.all.isEmpty())) { Onboarding(vm); return }
+    androidx.compose.foundation.layout.Box {
     BackHandler(page != null) { page = if (page == Page.SETTINGS) null else Page.SETTINGS }
     when (page) {
         Page.SETTINGS -> SettingsPage(vm, { page = null }, { page = Page.BACKUP }, { page = Page.LICENCES })
@@ -72,5 +73,7 @@ fun PlateQuestApp(vm: AtlasViewModel) {
                 Tab.PROGRESS -> ProgressScreen(vm, { vm.select(it); tab = Tab.COLLECTION }, modifier)
             }
         }
+    }
+    Confetti(vm.celebrations)
     }
 }
