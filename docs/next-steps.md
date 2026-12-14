@@ -15,6 +15,13 @@ car this works through the voice reply notification, see `CarVoice.kt`).
   by voice or notification, like the car reply does.
 - Decide where the switch lives (settings and the first-start screen, off by default like the car voice).
 
+Idea to check first (also for Android Auto): offer the app as a messaging target, so that "Hey Google, send
+a message to Kennzeichenatlas: MB AB" (the way "send a WhatsApp to Y" works) hands the text to the app
+directly. The app is already a messaging style app in the car. Needs a sharing shortcut / conversation
+contact and a handler for the send-message intent; verify that the assistant (and Gemini) offers it on the
+phone and in Android Auto. Spotify-style "play X" works because media apps are a supported category; plate
+collecting is not one, so there is no ready-made voice command for it.
+
 ## 2. Checks that need a real device
 
 - TalkBack walk-through (order and announcements); the emulator has no TalkBack. The checks so far
