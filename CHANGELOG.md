@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Bigger achievement goals (1000 origins and sightings, 10 countries, 2 and 5 completed countries, 25 states, 50 bonus codes).
-- Signed release APK through `tools/build.sh release` (key in a local `keystore.properties`, not in git).
+- Signed release APK through `tools/build.sh release` (key in a local `keystore.properties`, not in git); arm64 only, about 17 MB.
 - Live search on the capture screen: while typing, the origin that would be added is shown with its district
   map (tap to add it); the latest finds also show their district map with the country's flag in the corner.
 - Special plate series for Switzerland (military, diplomatic, consular, administrative, garage) and France

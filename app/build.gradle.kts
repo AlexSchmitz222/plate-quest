@@ -34,6 +34,8 @@ android {
 
     buildTypes {
         release {
+            // Phones are arm64; the emulator (x86_64) runs the debug build.
+            ndk { abiFilters += listOf("arm64-v8a") }
             if (signing != null) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
