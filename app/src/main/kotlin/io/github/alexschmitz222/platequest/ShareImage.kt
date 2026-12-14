@@ -28,6 +28,9 @@ object ShareImage {
     private const val HEIGHT = 1420
     private const val MARGIN = 60f
 
+    /** The name in the picture's header, in the app's language; set by the activity. */
+    var appName = "Plate Quest"
+
     private const val TEAL = 0xFF2190A4.toInt()
     private const val INK = 0xFF10252B.toInt()
     private const val MUTED = 0xFF5B6F76.toInt()
@@ -45,7 +48,7 @@ object ShareImage {
             this.color = color; textSize = size; typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
         }
 
-        canvas.drawText("Plate Quest", MARGIN, 105f, paint(TEAL, 44f, bold = true))
+        canvas.drawText(appName, MARGIN, 105f, paint(TEAL, 44f, bold = true))
 
         var y = 150f
         val scene = geo?.let { MapScenes.forRegion(it, region.code, 3.0 / 4.0) }
@@ -119,7 +122,7 @@ object ShareImage {
         val bitmap = Bitmap.createBitmap(WIDTH, 1700, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         canvas.drawColor(BACKGROUND)
-        canvas.drawText("Plate Quest", MARGIN, 105f, paint(TEAL, 44f, bold = true))
+        canvas.drawText(appName, MARGIN, 105f, paint(TEAL, 44f, bold = true))
         val title = paint(INK, 62f, bold = true)
         canvas.drawText(fit("${flag(country.code)} ${country.name}", title, WIDTH - 2 * MARGIN), MARGIN, 200f, title)
 
@@ -149,7 +152,7 @@ object ShareImage {
         val bitmap = Bitmap.createBitmap(WIDTH, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         canvas.drawColor(BACKGROUND)
-        canvas.drawText("Plate Quest", MARGIN, 105f, paint(TEAL, 44f, bold = true))
+        canvas.drawText(appName, MARGIN, 105f, paint(TEAL, 44f, bold = true))
         val found = lines.sumOf { it.found }
         val total = lines.sumOf { it.total }
         canvas.drawText("$found / $total", MARGIN, 250f, paint(TEAL, 130f, bold = true))

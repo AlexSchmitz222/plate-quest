@@ -31,6 +31,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        ShareImage.appName = getString(R.string.app_name)
         setContent {
             PlateQuestTheme(vm.themeMode, vm.dynamicColors) { PlateQuestApp(vm) }
         }

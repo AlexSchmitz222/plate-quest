@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Districts on the collection map can be tapped at every zoom level (a tap is no longer taken for a drag).
+- The shared pictures show the app's name in the chosen language (Kennzeichenatlas in German).
+
 ## [0.3.1] - 2026-12-14
 
 ### Added

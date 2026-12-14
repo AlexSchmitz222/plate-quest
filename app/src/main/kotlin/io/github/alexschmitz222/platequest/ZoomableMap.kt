@@ -106,13 +106,19 @@ fun ZoomableMap(
             Modifier.fillMaxSize().pointerInput(Unit) {
                 awaitEachGesture {
                     awaitFirstDown(requireUnconsumed = false)
+                    // A tap must stay unconsumed: only a drag beyond the touch slop (or two fingers) moves the map.
+                    var moved = false
+                    var travelled = Offset.Zero
                     do {
                         val event = awaitPointerEvent()
+                        val multi = event.changes.count { it.pressed } > 1
                         // One finger on the unzoomed map is left to the page, which scrolls with it.
-                        if (event.changes.count { it.pressed } > 1 || zoom > 1f) {
+                        if (multi || zoom > 1f) {
                             val factor = event.calculateZoom()
                             val shift = event.calculatePan()
-                            if (factor != 1f || shift != Offset.Zero) {
+                            travelled += shift
+                            if (!moved && (multi || travelled.getDistance() > viewConfiguration.touchSlop)) moved = true
+                            if (moved && (factor != 1f || shift != Offset.Zero)) {
                                 transform(factor, event.calculateCentroid(), shift)
                                 event.changes.forEach { if (it.positionChanged()) it.consume() }
                             }
