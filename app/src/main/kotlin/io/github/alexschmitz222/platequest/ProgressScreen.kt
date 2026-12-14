@@ -21,6 +21,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -164,9 +165,7 @@ private fun AchievementsCard(goals: List<Achievement>) {
                     )
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(title, style = MaterialTheme.typography.bodyLarge)
-                        if (!g.unlocked) LinearProgressIndicator(
-                            progress = { g.fraction }, Modifier.fillMaxWidth().height(6.dp), gapSize = 0.dp, drawStopIndicator = {},
-                        )
+                        if (!g.unlocked) AnimatedBar(g.fraction, Modifier.fillMaxWidth().height(6.dp))
                     }
                     if (!g.unlocked) Text("${g.current}/${g.target}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -218,9 +217,16 @@ private fun CollectionGoalsCard(vm: AtlasViewModel) {
                         Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                         Text("${g.found}/${g.total}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    LinearProgressIndicator(progress = { g.fraction }, Modifier.fillMaxWidth().height(6.dp), gapSize = 0.dp, drawStopIndicator = {})
+                    AnimatedBar(g.fraction, Modifier.fillMaxWidth().height(6.dp))
                 }
             }
         }
     }
+}
+
+/** A progress bar that glides to its value instead of jumping. */
+@Composable
+private fun AnimatedBar(fraction: Float, modifier: Modifier) {
+    val shown by animateFloatAsState(fraction, label = "bar")
+    LinearProgressIndicator(progress = { shown }, modifier, gapSize = 0.dp, drawStopIndicator = {})
 }

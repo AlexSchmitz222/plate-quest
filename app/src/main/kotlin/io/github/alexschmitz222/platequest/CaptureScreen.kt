@@ -94,8 +94,12 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                 }
                 if (text.isNotBlank() && vm.outcome == null) LivePreview(vm, text) { vm.choose(it); text = "" }
                 // The result card is a confirmation, not a page: it goes away by itself.
+                val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
                 LaunchedEffect(vm.outcome) {
-                    if (vm.outcome is Outcome.Added) { delay(8000); vm.dismissOutcome() }
+                    if (vm.outcome is Outcome.Added) {
+                        haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.Confirm)
+                        delay(8000); vm.dismissOutcome()
+                    }
                 }
                 when (val o = vm.outcome) {
                     is Outcome.Added -> ResultCard(vm, o.region)
@@ -120,7 +124,7 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                 }
             }
             // How a plate is built sits next to the place where plates are typed.
-            PlateInfo(country)
+            PlateInfo(country, Modifier)
             RecentFinds(vm) { region, code -> sheet = region to code }
         }
     }

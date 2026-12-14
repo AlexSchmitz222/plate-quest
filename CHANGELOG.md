@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Live search: places that merely contain the text inside a word ("Altmarkkreis" for "kre") only appear when nothing starts with it.
+- Small touches: the info card on the capture page lines up with the other cards and folds smoothly, progress bars glide to their value, a short vibration confirms a new find.
+
 ### Added
 
 - Confetti when a new achievement or collection goal is reached (skipped when animations are off).

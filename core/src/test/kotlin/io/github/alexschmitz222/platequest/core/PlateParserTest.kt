@@ -102,6 +102,9 @@ class PlateParserNumericTest {
         assertEquals(listOf("KR"), p.suggest("KRE").map { it.code })
         assertEquals(listOf("M", "MA", "MB"), p.suggest("M").map { it.code }.take(3))
         assertEquals(listOf("MB"), p.suggest("Mies").map { it.code })
+        val alt = PlateParser(listOf(Region("KR", "Krefeld"), Region("SAW", "Altmarkkreis Salzwedel")))
+        assertEquals(listOf("KR"), alt.suggest("kre").map { it.code })
+        assertEquals(listOf("SAW"), alt.suggest("markkre").map { it.code })
     }
 
     @Test

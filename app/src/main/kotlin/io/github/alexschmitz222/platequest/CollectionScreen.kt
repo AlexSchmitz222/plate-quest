@@ -7,6 +7,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -79,11 +80,11 @@ fun CollectionScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
 
 /** How a plate of the country is built; open by default where there is nothing to browse (NL, BE). */
 @Composable
-fun PlateInfo(country: Country) {
+fun PlateInfo(country: Country, modifier: Modifier = Modifier.padding(horizontal = 16.dp)) {
     val text = country.description ?: return
     var open by rememberSaveable(country.code) { mutableStateOf(!country.hasRegions) }
     ElevatedCard(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp).clickable { open = !open },
+        modifier.fillMaxWidth().animateContentSize().clickable { open = !open },
         shape = MaterialTheme.shapes.large,
     ) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

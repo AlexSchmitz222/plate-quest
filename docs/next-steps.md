@@ -50,9 +50,8 @@ collecting is not one, so there is no ready-made voice command for it.
 
 - Part B: data survey per country in `docs/europe-roadmap.md`, then 5 to 10 countries; the
   delivery question (built in or downloaded) comes after.
-- Part C: `COLLECTION` goals use the pack's state names; use the translated names from
-  `assets/i18n` for them. Bigger goals for 25 and 50 countries once more countries exist.
-- Find suggestions: the "contains" rank also matches inside words ("Altmarkkreis" for "kre"); decide
+- DONE (the goals use the same translated state names as the list): Part C: `COLLECTION` goals use the pack's state names. Bigger goals for 25 and 50 countries once more countries exist.
+- DONE: Find suggestions: the "contains" rank also matches inside words ("Altmarkkreis" for "kre"); decide
   whether to drop it.
 - `hosts_allowlist_sample` before a Play Store release; README screenshots are outdated.
 

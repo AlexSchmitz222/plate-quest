@@ -69,18 +69,20 @@ class PlateParser(regions: Collection<Region>) {
         val query = foldName(input)
         val code = tokens.joinToString("").uppercase(Locale.ROOT)
         if (query.isEmpty()) return fromParse(input)
-        val ranked = foldedNames.mapNotNull { (region, name) ->
+        fun rank(containsToo: Boolean) = foldedNames.mapNotNull { (region, name) ->
             val origin = region.origin?.let { foldName(it) }.orEmpty()
             val rank = when {
                 region.code.uppercase(Locale.ROOT) == code -> 0
                 name.startsWith(query) || origin.startsWith(query) -> 1
                 region.code.uppercase(Locale.ROOT).startsWith(code) -> 2
                 (name + " " + origin).split(' ').any { it.startsWith(query) } -> 3
-                query.length >= 3 && (name.contains(query) || origin.contains(query)) -> 4
+                containsToo && query.length >= 3 && (name.contains(query) || origin.contains(query)) -> 4
                 else -> return@mapNotNull null
             }
             Triple(rank, region.bonus, region) to name
         }.sortedWith(compareBy({ it.first.first }, { it.first.second }, { it.second })).map { it.first.third }
+        // Matches inside a word ("Altmarkkreis" for "kre") only when nothing starts with the text.
+        val ranked = rank(false).ifEmpty { rank(true) }
         return ranked.distinctBy { it.code }.take(limit).ifEmpty { fromParse(input) }
     }
 
