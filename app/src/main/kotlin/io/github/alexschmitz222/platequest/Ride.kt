@@ -224,9 +224,21 @@ private object VehicleSound {
     private const val RATE = 16000
     private val cache = HashMap<Int, ShortArray>()
 
+    // When several vehicles sound at once each gets quieter, so that together they do not clip.
+    private val endings = ArrayList<Long>()
+
     fun play(context: Context, kind: Int) {
         val data = synchronized(cache) { cache.getOrPut(kind) { synth(Vehicle.entries[kind]) } }
-        CelebrationSound.playSamples(context, data, RATE)
+        val now = android.os.SystemClock.elapsedRealtime()
+        val overlapping = synchronized(endings) { endings.removeAll { it < now }; endings.add(now + (RIDE_SECONDS * 1000).toLong()); endings.size }
+        CelebrationSound.playSamples(context, data, RATE, volume = 1f / kotlin.math.sqrt(overlapping.toFloat()))
+    }
+
+    /** A buzzing, horn-like wave: [harmonics] overtones, each [rolloff] steeper than 1/h (small = brassy and buzzy). */
+    private fun buzz(phase: Double, harmonics: Int, rolloff: Float): Float {
+        var s = 0f
+        for (h in 1..harmonics) s += sin(phase * h).toFloat() / Math.pow(h.toDouble(), rolloff.toDouble()).toFloat()
+        return s
     }
 
     private fun synth(v: Vehicle): ShortArray {
@@ -234,8 +246,13 @@ private object VehicleSound {
         val out = FloatArray(n)
         val noise = Random(v.ordinal + 1)
         var phase = 0.0
+        var phase2 = 0.0
+        var phase3 = 0.0
         var lowpass = 0f
         var sirenFreq = 0f
+        // The bicycle bell: two quick trills ("ring-ring"), each a row of strikes.
+        val strikes = ArrayList<Float>()
+        if (v == Vehicle.BICYCLE) for (burst in listOf(1.05f, 1.75f)) { var k = 0; while (k < 6) { strikes.add(burst + k / 16f); k++ } }
         for (i in 0 until n) {
             val t = i.toFloat() / RATE
             val u = t / RIDE_SECONDS
@@ -252,22 +269,33 @@ private object VehicleSound {
                     s * 0.55f + (noise.nextFloat() - 0.5f) * 0.15f
                 }
                 Vehicle.TRUCK -> {
+                    // A low diesel rumble and an air horn: two trumpets (about 310 and 420 Hz, as in twin-tone air horns)
+                    // blowing together for a second, with the air building up and fading again.
                     phase += 2 * PI * 45f * doppler / RATE
-                    var s = 0f
-                    for (h in 1..5) s += sin(phase * h).toFloat() / h
-                    // Two horn blasts in the middle.
-                    val horn = if (u in 0.4f..0.55f) 1f else 0f
-                    s * 0.6f + horn * 0.35f * (square(2 * PI * 220f * t) + square(2 * PI * 277f * t)) * 0.5f
+                    var rumble = 0f
+                    for (h in 1..5) rumble += sin(phase * h).toFloat() / h
+                    val into = t - 1.0f
+                    val blast = if (into in 0f..1.15f) minOf(1f, into / 0.05f) * minOf(1f, (1.15f - into) / 0.12f) else 0f
+                    phase2 += 2 * PI * 310f * doppler / RATE
+                    phase3 += 2 * PI * 420f * doppler / RATE
+                    val horn = (buzz(phase2, 9, 0.75f) + buzz(phase3, 9, 0.75f)) * 0.5f
+                    lowpass += 0.45f * (horn - lowpass)
+                    rumble * 0.35f + lowpass * blast * 1.1f
                 }
                 Vehicle.POLICE, Vehicle.AMBULANCE -> {
-                    // The ambulance alternates two notes (about 435 and 580 Hz, the "Martinshorn"), the police car
-                    // wails up and down; the pitch always glides, so there are no clicks.
-                    val target = if (v == Vehicle.AMBULANCE) { if ((t % 1.6f) < 0.8f) 435f else 580f }
-                    else 620f + 280f * (0.5f - 0.5f * kotlin.math.cos(2 * PI * t / 1.2).toFloat())
-                    sirenFreq += (if (sirenFreq == 0f) 1f else 0.0015f) * (target - sirenFreq)
-                    phase += 2 * PI * sirenFreq * doppler / RATE
-                    // A little overtone makes it a horn, not a pure beep.
-                    (sin(phase).toFloat() + 0.28f * sin(phase * 2).toFloat() + 0.12f * sin(phase * 3).toFloat()) * 0.7f
+                    // The German "Martinshorn": two notes a pure fourth apart (a' and d'', 435 and 580 Hz; the DIN 14610 range is
+                    // 360 to 630 Hz), the police car a little higher and quicker. The notes switch at once, like air trumpets
+                    // do; each is a pair of trumpets tuned a few Hz apart, which beats.
+                    val police = v == Vehicle.POLICE
+                    val period = if (police) 0.75f else 0.95f
+                    val target = (if ((t % (2 * period)) < period) (if (police) 465f else 435f) else (if (police) 620f else 580f))
+                    sirenFreq += (if (sirenFreq == 0f) 1f else 0.006f) * (target - sirenFreq)
+                    val f = sirenFreq * doppler
+                    phase += 2 * PI * f / RATE
+                    phase2 += 2 * PI * (f + 3.5f) / RATE
+                    val horn = (buzz(phase, 8, 0.9f) + 0.8f * buzz(phase2, 8, 0.9f)) * 0.5f
+                    lowpass += 0.5f * (horn - lowpass)
+                    lowpass * 0.9f
                 }
                 Vehicle.PEDESTRIAN -> {
                     // Footsteps: soft thuds, three per second.
@@ -277,19 +305,38 @@ private object VehicleSound {
                     lowpass * 2.2f
                 }
                 Vehicle.BICYCLE -> {
-                    // A ticking freewheel, and a bell that rings twice.
+                    // A ticking freewheel and a bell: each strike rings with a few inharmonic partials that die away quickly.
                     val tick = if ((t * 14f) % 1f < 0.05f) (noise.nextFloat() - 0.5f) else 0f
-                    val ring = if (u in 0.35f..0.42f || u in 0.46f..0.53f) 1f else 0f
-                    tick * 0.8f + ring * 0.45f * (sin(2 * PI * 2300f * t).toFloat() + 0.5f * sin(2 * PI * 3100f * t).toFloat())
+                    var ring = 0f
+                    for ((k, st) in strikes.withIndex()) {
+                        val age = t - st
+                        if (age < 0f || age > 0.4f) continue
+                        val pitch = if (k % 2 == 0) 1f else 1.06f
+                        val decay = kotlin.math.exp(-age * 11f)
+                        ring += decay * (sin(2 * PI * 1900f * pitch * age).toFloat() + 0.5f * sin(2 * PI * 4700f * pitch * age).toFloat() + 0.25f * sin(2 * PI * 6900f * pitch * age).toFloat())
+                    }
+                    tick * 0.5f + ring * 0.5f
                 }
                 Vehicle.OLDTIMER -> {
-                    // A rattling old engine and a two-note "ah-oo-ga" horn.
+                    // A rattling old engine and a klaxon: "ah-oo-ga", three glides in a buzzing, reedy tone.
                     phase += 2 * PI * (48f + 14f * u) * doppler / RATE
                     var s = 0f
                     for (h in 1..4) s += sin(phase * h).toFloat() / h
-                    val horn = if (u in 0.38f..0.5f) 1f else 0f
-                    val note = if (u < 0.44f) 311f else 233f
-                    s * 0.6f + (noise.nextFloat() - 0.5f) * 0.2f + horn * 0.3f * square(2 * PI * note * t)
+                    val into = (t - 1.05f) / 0.85f
+                    var horn = 0f
+                    if (into in 0f..1f) {
+                        val freq = when {
+                            into < 0.3f -> 250f + 90f * (into / 0.3f)
+                            into < 0.65f -> 340f - 130f * ((into - 0.3f) / 0.35f)
+                            else -> 210f + 100f * ((into - 0.65f) / 0.35f)
+                        }
+                        phase2 += 2 * PI * freq * doppler / RATE
+                        val envelope = minOf(1f, into / 0.04f) * minOf(1f, (1f - into) / 0.08f)
+                        horn = buzz(phase2, 10, 0.6f) * 0.5f * envelope
+                        // The reed rattles.
+                        horn *= 0.8f + 0.2f * square(2 * PI * 70f * t)
+                    }
+                    s * 0.4f + (noise.nextFloat() - 0.5f) * 0.15f + horn
                 }
                 Vehicle.TRACTOR -> {
                     // A slow chugging: pulses at about 11 per second through the low-pass.
@@ -300,8 +347,9 @@ private object VehicleSound {
             }
             out[i] = sample * loud
         }
-        // Moderate (several vehicles can sound at once; the phone's volume keys do the rest) and softly limited, so that nothing clips.
-        return ShortArray(n) { (kotlin.math.tanh(out[it] * 1.2f) * Short.MAX_VALUE * 0.35f).toInt().toShort() }
+        // The same loudness for every vehicle, then softly limited so that nothing clips.
+        val peak = out.maxOf { kotlin.math.abs(it) }.coerceAtLeast(0.001f)
+        return ShortArray(n) { (kotlin.math.tanh(out[it] / peak * 1.1f) * Short.MAX_VALUE * 0.4f).toInt().toShort() }
     }
 
     private fun square(x: Double): Float = if (sin(x) >= 0) 1f else -1f

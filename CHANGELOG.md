@@ -6,6 +6,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-15
+
+### Changed
+
+- The vehicle sounds were reworked: the sirens are the German “Martinshorn” (two notes a fourth apart, about 435 and 580 Hz; the police car a little higher and quicker, with a beating pair of trumpets); the lorry has a proper two-trumpet air horn; the classic car has a reedy “ah-oo-ga” klaxon; the bicycle bell rings twice in quick strikes instead of beeping.
+- The tap on the vehicle on the Ranks page no longer shows a touch ripple.
+
+### Fixed
+
+- In the parade every vehicle makes its sound (before only the first one did). The more vehicles sound at once, the quieter each one gets, so that together they do not clip.
+
 ## [0.7.1] - 2026-12-15
 
 ### Added

@@ -42,7 +42,7 @@ object CelebrationSound {
     fun play(context: Context) = playSamples(context, samples, RATE)
 
     /** Plays [data] (16-bit mono at [rate]) once, with the same rules. */
-    fun playSamples(context: Context, data: ShortArray, rate: Int) {
+    fun playSamples(context: Context, data: ShortArray, rate: Int, volume: Float = 1f) {
         val audio = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
         if (audio.ringerMode != AudioManager.RINGER_MODE_NORMAL) return
         runCatching {
@@ -63,6 +63,7 @@ object CelebrationSound {
                 override fun onMarkerReached(t: AudioTrack) { t.release() }
                 override fun onPeriodicNotification(t: AudioTrack) = Unit
             })
+            track.setVolume(volume)
             track.play()
             // Release when done; the marker alone is not reliable, so a timer does the same.
             val release = Runnable { runCatching { track.release() } }

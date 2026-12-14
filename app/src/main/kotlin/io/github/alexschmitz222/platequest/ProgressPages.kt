@@ -373,7 +373,11 @@ fun RanksPage(vm: AtlasViewModel, onBack: () -> Unit) {
                             VehicleIcon(
                                 rankVehicle(i, surprise), if (motion && !arrived) blink.value else 0f,
                                 Modifier.align(Alignment.TopCenter).offset(y = 28.dp).size(44.dp, 78.dp)
-                                    .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = stringResource(R.string.vehicle_sound)) {
+                                    // No ripple: it is a little extra, not a button to look at.
+                                    .clickable(
+                                        interactionSource = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null,
+                                        role = androidx.compose.ui.semantics.Role.Button, onClickLabel = stringResource(R.string.vehicle_sound),
+                                    ) {
                                         if (vm.vehicleSound) playVehicleSound(context, rankVehicle(i, surprise))
                                     },
                             )

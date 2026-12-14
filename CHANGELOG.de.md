@@ -5,6 +5,17 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-15
+
+### Geändert
+
+- Die Fahrzeugtöne wurden überarbeitet: Die Sirenen sind das deutsche Martinshorn (zwei Töne im Abstand einer Quarte, etwa 435 und 580 Hz; das Polizeiauto etwas höher und schneller, mit schwebenden Trompetenpaaren); der LKW hat ein richtiges Presslufthorn aus zwei Trompeten; der Oldtimer eine schnarrende „Aa-uu-ga“-Klaxon; die Fahrradklingel klingelt zweimal in schnellen Schlägen statt zu piepen.
+- Der Tipp aufs Fahrzeug auf der Rangseite zeigt keine Berührungswelle mehr.
+
+### Behoben
+
+- In der Parade machen alle Fahrzeuge ihren Ton (vorher nur das erste). Je mehr Fahrzeuge gleichzeitig Ton machen, desto leiser wird jedes einzelne, damit sie zusammen nicht übersteuern.
+
 ## [0.7.1] - 2026-12-15
 
 ### Hinzugefügt

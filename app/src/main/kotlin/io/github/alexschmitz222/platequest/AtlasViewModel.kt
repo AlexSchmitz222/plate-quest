@@ -275,7 +275,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** All the vehicles one after the other (the Konami code on the progress page). */
     fun parade() {
         viewModelScope.launch {
-            for (i in Vehicle.entries.indices) { startRide(i, sound = i == 0); kotlinx.coroutines.delay(500) }
+            for (i in Vehicle.entries.indices) { startRide(i, sound = true); kotlinx.coroutines.delay(500) }
         }
     }
 
