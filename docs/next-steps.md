@@ -116,5 +116,10 @@ Research result 2026-12-14 (official pages, read on that day):
 
 ## 4. Housekeeping
 
+- Check in a real car (or with a working head unit session) that the Android Auto voice message appears on
+  connecting and goes away on leaving (`CarConnectionReceiver`, 0.5.0). The emulator's head unit connected over
+  adb but Android Auto never started a session, so `CarConnectionState` stayed 0 and the broadcast never came.
+  The quick settings tile and the button in the settings are the manual routes meanwhile.
+
 - Back up `~/.android/platequest-release.jks` and `keystore.properties` (password manager attachment or
   an encrypted archive on a second medium). Without the key the installed app cannot be updated.

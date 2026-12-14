@@ -94,6 +94,7 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
             item { LocationToggle(vm) }
             item { OnlineMapsToggle(vm) }
             item { CarVoiceToggle(vm) }
+            if (vm.carVoice) item { ShowCarMessageButton(vm, Modifier.padding(horizontal = 8.dp)) }
             item { SectionTitle(R.string.language_label) }
             item { LanguageChoice(vm, Modifier.padding(horizontal = 16.dp)) }
             item { SectionTitle(R.string.start_country) }
@@ -306,6 +307,15 @@ internal fun OnlineMapsToggle(vm: AtlasViewModel, compact: Boolean = false) {
         trailingContent = { Switch(vm.onlineMaps, null) },
         modifier = Modifier.toggleable(vm.onlineMaps, role = Role.Switch, onValueChange = { vm.chooseOnlineMaps(it) }),
     )
+}
+
+/** Puts the voice message on screen right now, e.g. after it was swiped away or the phone restarted. */
+@Composable
+internal fun ShowCarMessageButton(vm: AtlasViewModel, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    androidx.compose.material3.TextButton({ vm.showCarMessage() }, modifier, enabled = CarVoice.canNotify(context)) {
+        Text(stringResource(R.string.car_show_now))
+    }
 }
 
 /** Turning it on asks for the notification permission first (Android 13 and newer). */

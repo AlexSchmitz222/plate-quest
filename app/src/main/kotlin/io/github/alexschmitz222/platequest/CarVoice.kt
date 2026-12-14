@@ -25,7 +25,9 @@ import java.util.Locale
  */
 object CarVoice {
     private const val CHANNEL = "car_voice"
-    private const val NOTIFICATION_ID = 42
+    internal const val NOTIFICATION_ID = 42
+    private val CONNECTION_URI = android.net.Uri.parse("content://androidx.car.app.connection")
+    private const val CONNECTION_PROJECTION = 2
     const val KEY_REPLY = "reply"
     const val ACTION_REPLY = "io.github.alexschmitz222.platequest.CAR_REPLY"
     const val ACTION_READ = "io.github.alexschmitz222.platequest.CAR_READ"
@@ -41,9 +43,20 @@ object CarVoice {
         return context.createConfigurationContext(config)
     }
 
-    fun enable(context: Context) = post(context, null)
+    /** True while Android Auto projects to a car, as Android Auto itself reports it (the query the car app library uses). */
+    fun projectionActive(context: Context): Boolean = runCatching {
+        context.contentResolver.query(CONNECTION_URI, arrayOf("CarConnectionState"), null, null, null)?.use { c ->
+            c.moveToFirst() && c.getInt(c.getColumnIndexOrThrow("CarConnectionState")) == CONNECTION_PROJECTION
+        }
+    }.getOrNull() ?: false
 
-    fun disable(context: Context) = NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
+    /** Shows the message by hand (switch, button, tile): it stays until the user turns it off. */
+    fun enable(context: Context) { AtlasStore(context).carAutoShown = false; post(context, null) }
+
+    fun disable(context: Context) {
+        AtlasStore(context).carAutoShown = false
+        NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
+    }
 
     /** Shows the conversation; [message] is the answer to the last reply, or null for the prompt. */
     fun post(context: Context, message: String?) {
@@ -91,6 +104,23 @@ object CarVoice {
 
     /** Parses a spoken or typed plate for the start country, stores a find and says what happened. */
     fun answer(context: Context, text: String): String = PlateEntry.message(localized(context), PlateEntry.enter(context, text))
+}
+
+/** Android Auto connected or left: show the voice message while it is connected, remove it afterwards. */
+class CarConnectionReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val store = AtlasStore(context)
+        if (!store.carVoice) return
+        if (CarVoice.projectionActive(context)) {
+            // Only mark it as automatic if it was not already there by hand.
+            val shownByHand = NotificationManagerCompat.from(context).activeNotifications.any { it.id == CarVoice.NOTIFICATION_ID }
+            CarVoice.post(context, null)
+            if (!shownByHand) store.carAutoShown = true
+        } else if (store.carAutoShown) {
+            // Android Auto left: take away what the connection put there, keep what the user turned on.
+            CarVoice.disable(context)
+        }
+    }
 }
 
 /** Receives the voice reply from the car (or the notification shade). */

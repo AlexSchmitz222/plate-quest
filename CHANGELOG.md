@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-14
+
+### Added
+
+- Android Auto voice message: the app listens for Android Auto connecting and shows the message when it does; when Android Auto leaves, it removes only a message it showed itself (one turned on by hand stays). This could not be tried in the emulator (the head unit does not start a session there), so it is untested in a real car: if it does not appear, use the new button.
+- Button “Show the message now” in the settings (next to the Android Auto switch) puts the voice message on screen at once, for example after it was swiped away or the phone restarted.
+
 ## [0.4.0] - 2026-12-14
 
 ### Added

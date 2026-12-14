@@ -89,6 +89,11 @@ class AtlasStore(private val context: Context) {
         get() = preferences.getBoolean("car_voice", false)
         set(value) = preferences.edit().putBoolean("car_voice", value).apply()
 
+    /** True while the voice message on screen was put there by the Android Auto connection (not by hand). */
+    var carAutoShown: Boolean
+        get() = preferences.getBoolean("car_auto_shown", false)
+        set(value) = preferences.edit().putBoolean("car_auto_shown", value).apply()
+
     /** Show a map of saved places from the OpenStreetMap tile server (needs the internet). */
     var onlineMaps: Boolean
         get() = preferences.getBoolean("online_maps", false)

@@ -196,6 +196,9 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
 
     var carVoice by mutableStateOf(store.carVoice); private set
 
+    /** Shows the voice message now, by hand. */
+    fun showCarMessage() = CarVoice.enable(app)
+
     fun chooseCarVoice(on: Boolean) {
         carVoice = on; store.carVoice = on
         if (on) CarVoice.enable(app) else CarVoice.disable(app)
