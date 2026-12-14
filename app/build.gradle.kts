@@ -41,4 +41,7 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1")
+    implementation("org.maplibre.compose:maplibre-compose:0.21.0")
+    // The native renderer is a separate artifact; OpenGL ES runs everywhere, including the emulator.
+    implementation("org.maplibre.nativeffi:maplibre-native-ffi-runtime-opengl-android:0.202611.0")
 }

@@ -52,6 +52,40 @@ class GeoPackTest {
         assertEquals(2, scene.shapes.count { it.role == ShapeRole.HIGHLIGHT })
     }
 
+    @Test fun `mercator scene carries the camera of its base map`() {
+        val scene = assertNotNull(MapScenes.forRegion(GeoPack.parse(tiny), "AA", mercator = true, place = 0.5 to 0.5))
+        val camera = assertNotNull(scene.camera)
+        // The square 0..1 degrees is centred in the view, so is the marker; the world is 360 degrees wide.
+        assertEquals(0.5, camera.centerLon, 0.01)
+        assertEquals(0.5, camera.centerLat, 0.01)
+        assertTrue(camera.worldWidth > 1.0 / 360 && camera.worldWidth < 4.0 / 360)
+        val marker = assertNotNull(scene.marker)
+        assertEquals(0.5f, marker[0], 0.01f)
+        assertNull(MapScenes.forRegion(GeoPack.parse(tiny), "AA")!!.camera)
+    }
+
+    @Test fun `web mercator is its own inverse`() {
+        val p = WebMercatorProjection
+        assertEquals(48.14, p.lat(p.y(11.58, 48.14)), 1e-9)
+        assertEquals(11.58, p.lon(p.x(11.58, 48.14)), 1e-9)
+        assertEquals(0.5, p.x(0.0, 0.0), 1e-12)
+    }
+
+    @Test fun `outline shows neighbours only when asked and keeps the frame`() {
+        val geo = GeoPack.parse(tiny)
+        val plain = assertNotNull(MapScenes.outline(geo, "AA"))
+        val with = assertNotNull(MapScenes.outline(geo, "AA", neighbours = true))
+        assertEquals(listOf("A"), plain.shapes.map { it.id })
+        assertEquals(listOf("B", "A"), with.shapes.map { it.id })
+        assertEquals(ShapeRole.CONTEXT, with.shapes.first().role)
+        assertEquals(plain.aspect, with.aspect)
+    }
+
+    @Test fun `mercator atlas carries a camera`() {
+        assertNotNull(MapScenes.atlas(GeoPack.parse(tiny), emptySet(), mercator = true).camera)
+        assertNull(MapScenes.atlas(GeoPack.parse(tiny), emptySet()).camera)
+    }
+
     @Test fun `unknown code has no scene`() = assertNull(MapScenes.forRegion(GeoPack.parse(tiny), "ZZ"))
 
     @Test fun `atlas marks the districts of found codes`() {

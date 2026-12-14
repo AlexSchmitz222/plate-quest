@@ -13,7 +13,7 @@ feature is an optional map of saved places that is off until you turn it on.
 - **Collection**: all codes by state, as a list or as a tappable map; a date, a counter and a note
   per find; share a find as a picture.
 - **Progress**: per country, statistics and achievements.
-- Optional online map of saved places (OpenStreetMap tiles, off by default).
+- Optional online maps (VersaTiles, based on OpenStreetMap, off by default): the district on a base map; a saved place is only drawn when asked for.
 - Optional places: remember roughly where a plate was spotted (off by default, see Data and privacy).
 - Android Auto: optional voice input through a notification that the car reads out, plus read-only
   screens for progress, missing codes and the latest finds.
@@ -58,7 +58,7 @@ Status: early development. The platform-independent core (`core/`) and a first a
 
 Everything stays on the device; there is no account and no analytics. The app declares the
 internet permission for one optional feature only: *Online maps* (Settings, off by default) shows
-a small OpenStreetMap map of a find's saved place. While it is on, the tile server sees which
+a VersaTiles base map (OpenStreetMap data) under the district shapes. While it is on, the tile server sees which
 area is shown and the device's IP address; with it off, the app makes no network request.
 The only optional sensitive feature is *Remember where I spot plates* (Settings, off by default):
 once turned on, the app asks for the approximate location permission and stores, with a new find,

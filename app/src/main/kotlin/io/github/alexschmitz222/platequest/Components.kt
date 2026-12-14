@@ -127,18 +127,25 @@ fun OriginText(region: Region, modifier: Modifier = Modifier) {
     }
 }
 
-/** Map of a region (district polygon and origin marker) in a rounded frame, if the country has maps. */
+/**
+ * Map of a region (district polygon and origin marker) in a rounded frame, if the country has maps.
+ * With [online] the district is drawn on a base map, and [place] (longitude, latitude) is marked.
+ */
 @Composable
-fun RegionMap(region: Region, geo: GeoPack?, modifier: Modifier = Modifier) {
-    val scene = remember(geo, region.code) { geo?.let { MapScenes.forRegion(it, region.code) } } ?: return
+fun RegionMap(region: Region, geo: GeoPack?, modifier: Modifier = Modifier, online: Boolean = false, place: Pair<Double, Double>? = null) {
+    val scene = remember(geo, region.code, online, place) { geo?.let { MapScenes.forRegion(it, region.code, mercator = online, place = place) } } ?: return
+    val description = stringResource(R.string.map_of, region.name)
     Column(modifier) {
-        MapCanvas(scene, stringResource(R.string.map_of, region.name), Modifier.clip(MaterialTheme.shapes.large))
+        val camera = scene.camera
+        if (online && camera != null) SceneOnBasemap(scene, camera, description, Modifier.clip(MaterialTheme.shapes.large))
+        else MapCanvas(scene, description, Modifier.clip(MaterialTheme.shapes.large))
         Text(
             geo!!.attribution,
             Modifier.padding(start = 8.dp, top = 4.dp),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        if (online) MapAttribution(Modifier.padding(start = 4.dp))
     }
 }
 
@@ -167,7 +174,10 @@ fun RegionSheet(vm: AtlasViewModel, country: Country, region: Region, onClose: (
             Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            RegionMap(region, vm.geo(country))
+            // The place of a find is only drawn on the map when the user asks for it.
+            var showPlace by remember(country.code, region.code) { mutableStateOf(false) }
+            val place = vm.atlas.sighting(country.code, region.code)?.takeIf { showPlace && it.hasLocation }?.let { it.longitude!! to it.latitude!! }
+            RegionMap(region, vm.geo(country), online = vm.onlineMaps, place = place)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 CodeBadge(region.code, found, large = true)
                 Text(region.name, style = MaterialTheme.typography.headlineSmall)
@@ -184,7 +194,7 @@ fun RegionSheet(vm: AtlasViewModel, country: Country, region: Region, onClose: (
                 )
             }
             if (found) {
-                vm.atlas.sighting(country.code, region.code)?.let { SightingDetails(it, vm.rememberLocation, vm.onlineMaps, region.code,
+                vm.atlas.sighting(country.code, region.code)?.let { SightingDetails(it, vm.rememberLocation, region.code, showPlace, vm.onlineMaps, { showPlace = it },
                     onNote = { note -> vm.setNote(country, region, note) },
                     onSaveHere = { vm.saveLocationHere(country, region) },
                     onClearPlace = { vm.clearLocation(country, region) }) }
@@ -211,7 +221,8 @@ fun RegionSheet(vm: AtlasViewModel, country: Country, region: Region, onClose: (
 /** Count, first and last date and the user's note of one find. */
 @Composable
 private fun SightingDetails(
-    sighting: Sighting, canLocate: Boolean, onlineMaps: Boolean, label: String,
+    sighting: Sighting, canLocate: Boolean, label: String,
+    showPlace: Boolean, canShowPlace: Boolean, onShowPlace: (Boolean) -> Unit,
     onNote: (String) -> Unit, onSaveHere: () -> Boolean, onClearPlace: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -229,17 +240,27 @@ private fun SightingDetails(
         }
         if (sighting.hasLocation) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                AssistChip(
-                    onClick = {
-                        val uri = android.net.Uri.parse("geo:${sighting.latitude},${sighting.longitude}?q=${sighting.latitude},${sighting.longitude}(${android.net.Uri.encode(label)})")
-                        runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, uri)) }
-                    },
-                    label = { Text("%.2f, %.2f".format(sighting.latitude, sighting.longitude)) },
-                    leadingIcon = { SymbolIcon(R.drawable.ic_map_marker_outline, null, size = 18.dp) },
-                )
+                // With online maps the chip shows or hides the place on the map; without, it opens a map app.
+                val open = {
+                    val uri = android.net.Uri.parse("geo:${sighting.latitude},${sighting.longitude}?q=${sighting.latitude},${sighting.longitude}(${android.net.Uri.encode(label)})")
+                    runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, uri)) }
+                    Unit
+                }
+                val coordinates = "%.2f, %.2f".format(sighting.latitude, sighting.longitude)
+                if (canShowPlace) {
+                    FilterChip(
+                        showPlace, { onShowPlace(!showPlace) }, label = { Text(coordinates) },
+                        leadingIcon = { SymbolIcon(R.drawable.ic_map_marker_outline, null, size = 18.dp) },
+                    )
+                    IconButton(open) { SymbolIcon(R.drawable.ic_open_in_new, stringResource(R.string.open_in_map_app)) }
+                } else {
+                    AssistChip(
+                        onClick = open, label = { Text(coordinates) },
+                        leadingIcon = { SymbolIcon(R.drawable.ic_map_marker_outline, null, size = 18.dp) },
+                    )
+                }
                 IconButton(onClearPlace) { SymbolIcon(R.drawable.ic_close, stringResource(R.string.remove_place)) }
             }
-            if (onlineMaps) OnlineMap(sighting.latitude!!, sighting.longitude!!)
         } else if (canLocate) {
             val none = stringResource(R.string.place_unknown)
             androidx.compose.material3.TextButton({

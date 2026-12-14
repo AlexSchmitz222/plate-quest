@@ -37,7 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - The collection list shows the district shape of every plate code next to its row (countries with maps).
-- Optional online maps (off by default): a small OpenStreetMap map under a find's saved place.
+- Optional online maps (off by default), now with VersaTiles through MapLibre: the district shape of a plate code sits on a base map in the detail sheet (one map, light and dark style, German or English labels). A find's saved place is drawn only after tapping its coordinates; a separate button opens it in a map app.
+- The "Karte" tab can show the same base map under the districts (own chip, only while online maps are on); roads are drawn faint. The district thumbnails in the list show a hint of the neighbouring districts.
   This adds the INTERNET permission; nothing is requested while the switch is off.
 - New launcher icon and logo: the plate with a place marker.
 - Seven more origin towns for German codes (seats of dissolved districts, from Wikidata, CC0).

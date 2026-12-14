@@ -1,9 +1,14 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package io.github.alexschmitz222.platequest.core
 
+import kotlin.math.PI
+import kotlin.math.asinh
+import kotlin.math.atan
 import kotlin.math.cos
+import kotlin.math.sinh
+import kotlin.math.tan
 
-/** Maps degrees to a flat plane. A web mercator variant for tile based maps can be added next to it. */
+/** Maps degrees to a flat plane. */
 interface MapProjection {
     fun x(lon: Double, lat: Double): Double
     fun y(lon: Double, lat: Double): Double
@@ -15,6 +20,23 @@ class EquirectangularProjection(centerLat: Double) : MapProjection {
     override fun x(lon: Double, lat: Double) = lon * k
     override fun y(lon: Double, lat: Double) = -lat
 }
+
+/**
+ * Web mercator with the whole world 1 wide and 1 high, x to the east and y to the south, so a
+ * scene in this projection lines up with a tile based base map.
+ */
+object WebMercatorProjection : MapProjection {
+    override fun x(lon: Double, lat: Double) = (lon + 180.0) / 360.0
+    override fun y(lon: Double, lat: Double) = (1.0 - asinh(tan(Math.toRadians(lat.coerceIn(-85.0, 85.0)))) / PI) / 2.0
+    fun lon(x: Double) = x * 360.0 - 180.0
+    fun lat(y: Double) = Math.toDegrees(atan(sinh(PI * (1.0 - 2.0 * y))))
+}
+
+/**
+ * Where a base map has to look so that it lines up with a scene drawn in web mercator: the centre
+ * of the scene and how much of the world, as a fraction of its width, the scene is wide.
+ */
+class SceneCamera(val centerLon: Double, val centerLat: Double, val worldWidth: Double)
 
 enum class ShapeRole {
     /** The district(s) the plate code stands for. */
@@ -34,7 +56,7 @@ class SceneShape(val id: String, val role: ShapeRole, val rings: List<FloatArray
  * What to draw, independent of any graphics library: coordinates are scene units, the scene is
  * 1 wide and [aspect] (height / width) high; shapes may reach beyond it, so clip when drawing.
  */
-class MapScene(val aspect: Float, val shapes: List<SceneShape>, val marker: FloatArray?) {
+class MapScene(val aspect: Float, val shapes: List<SceneShape>, val marker: FloatArray?, val camera: SceneCamera? = null) {
     /** The shape at a point in scene units (what a tap hits), the topmost one if several overlap. */
     fun hit(x: Float, y: Float): SceneShape? = shapes.lastOrNull { shape ->
         var inside = false
@@ -59,48 +81,65 @@ class MapScene(val aspect: Float, val shapes: List<SceneShape>, val marker: Floa
 object MapScenes {
     private const val MIN_SPAN_DEGREES = 0.6
 
-    /** The map of one plate code: its districts highlighted, the neighbours around in grey. */
-    fun forRegion(geo: GeoPack, code: String, aspect: Double = 3.0 / 4.0): MapScene? {
+    /**
+     * The map of one plate code: its districts highlighted, the neighbours around in grey. With
+     * [mercator] the scene is in web mercator and carries the [MapScene.camera] for a tile base
+     * map below it. [place] (longitude, latitude) is drawn as the marker instead of the code's own point.
+     */
+    fun forRegion(
+        geo: GeoPack, code: String, aspect: Double = 3.0 / 4.0,
+        mercator: Boolean = false, place: Pair<Double, Double>? = null,
+    ): MapScene? {
         val own = geo.districtsOf(code)
         if (own.isEmpty()) return null
         val bounds = own.map { it.bounds }.reduce(Bounds::union)
-        val projection = EquirectangularProjection((bounds.minLat + bounds.maxLat) / 2)
-        val view = view(bounds, projection, aspect)
+        val projection: MapProjection = if (mercator) WebMercatorProjection else EquirectangularProjection((bounds.minLat + bounds.maxLat) / 2)
+        val view = view(bounds, projection, aspect, minSpan = if (mercator) MIN_SPAN_DEGREES / 360.0 else MIN_SPAN_DEGREES)
         val highlighted = own.map { it.id }.toSet()
         val shapes = geo.districts.values
             .filter { it.id in highlighted || view.touches(it.bounds, projection) }
             .map { SceneShape(it.id, if (it.id in highlighted) ShapeRole.HIGHLIGHT else ShapeRole.CONTEXT, view.rings(it, projection)) }
             .sortedBy { it.role == ShapeRole.HIGHLIGHT }
-        val marker = geo.points[code]?.let { (lon, lat) -> view.point(lon, lat, projection) }
-        return MapScene(view.aspect.toFloat(), shapes, marker)
+        val marker = (place ?: geo.points[code])?.let { (lon, lat) -> view.point(lon, lat, projection) }
+        return MapScene(view.aspect.toFloat(), shapes, marker, if (mercator) camera(view) else null)
     }
 
     /**
      * Only the shape of a plate code, filling the frame, without neighbours or marker (for small
-     * thumbnails). The whole country if [code] is null; null if the code has no shape.
+     * thumbnails). The whole country if [code] is null; null if the code has no shape. With
+     * [neighbours] the districts around that reach into the frame are drawn too, cut off by it; the
+     * frame is not widened for them.
      */
-    fun outline(geo: GeoPack, code: String?, aspect: Double = 1.0): MapScene? {
+    fun outline(geo: GeoPack, code: String?, aspect: Double = 1.0, neighbours: Boolean = false): MapScene? {
         val own = if (code == null) geo.districts.values.toList() else geo.districtsOf(code)
         if (own.isEmpty()) return null
         val bounds = own.map { it.bounds }.reduce(Bounds::union)
         val projection = EquirectangularProjection((bounds.minLat + bounds.maxLat) / 2)
         val view = view(bounds, projection, aspect, margin = 0.06, minSpan = 0.0)
         val shapes = own.map { SceneShape(it.id, ShapeRole.HIGHLIGHT, view.rings(it, projection)) }
-        return MapScene(view.aspect.toFloat(), shapes, null)
+        if (!neighbours || code == null) return MapScene(view.aspect.toFloat(), shapes, null)
+        val ownIds = own.map { it.id }.toSet()
+        val around = geo.districts.values.filter { it.id !in ownIds && view.touches(it.bounds, projection) }
+            .map { SceneShape(it.id, ShapeRole.CONTEXT, view.rings(it, projection)) }
+        return MapScene(view.aspect.toFloat(), around + shapes, null)
     }
 
     /** The whole country; districts of the collected plate codes are marked as found. */
-    fun atlas(geo: GeoPack, foundCodes: Set<String>, aspect: Double? = null): MapScene {
+    fun atlas(geo: GeoPack, foundCodes: Set<String>, aspect: Double? = null, mercator: Boolean = false): MapScene {
         val all = geo.districts.values
         val bounds = all.map { it.bounds }.reduce(Bounds::union)
-        val projection = EquirectangularProjection((bounds.minLat + bounds.maxLat) / 2)
+        val projection: MapProjection = if (mercator) WebMercatorProjection else EquirectangularProjection((bounds.minLat + bounds.maxLat) / 2)
         val view = view(bounds, projection, aspect, margin = 0.02)
         val found = foundCodes.flatMap { geo.codes[it].orEmpty() }.toSet()
         val shapes = all.map {
             SceneShape(it.id, if (it.id in found) ShapeRole.FOUND else ShapeRole.CONTEXT, view.rings(it, projection))
         }
-        return MapScene(view.aspect.toFloat(), shapes, null)
+        return MapScene(view.aspect.toFloat(), shapes, null, if (mercator) camera(view) else null)
     }
+
+    private fun camera(view: View) = SceneCamera(
+        WebMercatorProjection.lon(view.x0 + view.width / 2), WebMercatorProjection.lat(view.y0 + view.height / 2), view.width,
+    )
 
     private class View(val x0: Double, val y0: Double, val width: Double, val height: Double) {
         val aspect: Double get() = height / width

@@ -108,6 +108,7 @@
     <string name="remember_location_hint">Standardmäßig aus. Speichert zu neuen Funden einen groben Ort (ca. 1 km), nur auf diesem Gerät.</string>
     <string name="save_place">Aktuellen Ort speichern</string>
     <string name="place_unknown">Kein aktueller Ort bekannt. Schalte die Standortermittlung ein und versuche es erneut.</string>
+    <string name="open_in_map_app">In einer Karten-App öffnen</string>
     <string name="remove_place">Ort entfernen</string>
     <string name="car_voice">Android-Auto-Spracheingabe</string>
     <string name="car_voice_hint">Zeigt eine Nachricht, die du per Sprache beantworten kannst, im Auto oder am Handy: Kennzeichen sagen, um es zu sammeln.</string>
@@ -131,7 +132,9 @@
     <string name="car_retired">Ausgelaufen</string>
     <string name="car_all_found">Alles gefunden</string>
     <string name="online_maps">Online-Karten</string>
-    <string name="online_maps_hint">Standardmäßig aus. Zeigt eine Karte gespeicherter Orte von OpenStreetMap. Der Kartenserver sieht dann, welche Gegend du ansiehst, und deine IP-Adresse.</string>
+    <string name="online_maps_hint">Standardmäßig aus. Zeigt Karten (VersaTiles, auf Basis von OpenStreetMap) für gespeicherte Orte. Der Kartenserver sieht dann, welche Gegend du ansiehst, und deine IP-Adresse.</string>
+    <string name="basemap">Basiskarte</string>
+    <string name="map_attribution">© VersaTiles, © OpenStreetMap-Mitwirkende</string>
     <string name="online_map_failed">Die Karte konnte nicht geladen werden.</string>
     <string name="car_more">Weitere: %1$d</string>
     <string name="plate_info_title">So sind Kennzeichen aufgebaut</string>

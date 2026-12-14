@@ -108,6 +108,7 @@
     <string name="remember_location_hint">Off by default. Saves a rough place (about 1 km) with new finds, on this device only.</string>
     <string name="save_place">Save current place</string>
     <string name="place_unknown">No recent place known. Turn on location in the system and try again.</string>
+    <string name="open_in_map_app">Open in a map app</string>
     <string name="remove_place">Remove place</string>
     <string name="car_voice">Android Auto voice input</string>
     <string name="car_voice_hint">Shows a message you can answer by voice, in the car or on the phone: say a plate to collect it.</string>
@@ -131,7 +132,9 @@
     <string name="car_retired">Retired</string>
     <string name="car_all_found">All found</string>
     <string name="online_maps">Online maps</string>
-    <string name="online_maps_hint">Off by default. Shows a map of saved places from OpenStreetMap. The map server then sees which area you look at and your IP address.</string>
+    <string name="online_maps_hint">Off by default. Shows maps (VersaTiles, based on OpenStreetMap) for saved places. The map server then sees which area you look at and your IP address.</string>
+    <string name="basemap">Base map</string>
+    <string name="map_attribution">© VersaTiles, © OpenStreetMap contributors</string>
     <string name="online_map_failed">The map could not be loaded.</string>
     <string name="car_more">More: %1$d</string>
     <string name="plate_info_title">How plates are built</string>

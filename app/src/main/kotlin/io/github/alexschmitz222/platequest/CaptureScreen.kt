@@ -139,7 +139,7 @@ private fun ResultCard(vm: AtlasViewModel, region: Region) {
     val country = vm.selected ?: return
     ElevatedCard(shape = MaterialTheme.shapes.large) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            RegionMap(region, vm.geo(country))
+            RegionMap(region, vm.geo(country), online = vm.onlineMaps)
             Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 CodeBadge(region.code, true, large = true)
                 RegionFacts(region, Modifier.weight(1f))

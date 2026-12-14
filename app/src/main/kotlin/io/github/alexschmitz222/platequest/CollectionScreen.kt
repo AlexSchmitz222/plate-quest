@@ -104,16 +104,28 @@ private fun AtlasMap(vm: AtlasViewModel) {
         return
     }
     val found = vm.atlas.all.filter { it.countryCode == country.code }.mapNotNull { it.regionCode }.toSet()
-    val scene = remember(geo, found) { io.github.alexschmitz222.platequest.core.MapScenes.atlas(geo, found) }
+    // The base map is optional on top of the online maps switch, and only drawn while that is on.
+    var basemap by rememberSaveable { mutableStateOf(true) }
+    val online = vm.onlineMaps && basemap
+    val scene = remember(geo, found, online) { io.github.alexschmitz222.platequest.core.MapScenes.atlas(geo, found, mercator = online) }
     val p = vm.atlas.progress(country)
     var sheet: Region? by remember { mutableStateOf(null) }
     ElevatedCard(Modifier.padding(horizontal = 16.dp).verticalScroll(rememberScrollState()), shape = MaterialTheme.shapes.large) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.progress_format, p.found, p.total), style = MaterialTheme.typography.titleLarge)
-            MapCanvas(scene, stringResource(R.string.map_of, country.name)) { shape ->
+            val onTap = { shape: io.github.alexschmitz222.platequest.core.SceneShape ->
                 // Prefer a regular code over a special one that shares the district.
                 sheet = geo.codesOf(shape.id).mapNotNull { c -> country.regions.firstOrNull { it.code == c } }
                     .sortedBy { it.bonus }.firstOrNull()
+            }
+            val description = stringResource(R.string.map_of, country.name)
+            val camera = scene.camera
+            if (online && camera != null) SceneOnBasemap(scene, camera, description, onTap = onTap)
+            else MapCanvas(scene, description, onTap = onTap)
+            if (vm.onlineMaps) {
+                FilterChip(basemap, { basemap = !basemap }, label = { Text(stringResource(R.string.basemap)) },
+                    leadingIcon = { SymbolIcon(R.drawable.ic_map, null, size = 18.dp) })
+                if (online) MapAttribution()
             }
             val context = LocalContext.current
             val shareTitle = stringResource(R.string.share_progress)
@@ -205,7 +217,7 @@ private fun RegionThumb(geo: GeoPack, region: Region) {
     // Nationwide codes (army, police, diplomats, ...) have no district: show the whole country.
     val scene = remember(geo, region.code) {
         val scenes = io.github.alexschmitz222.platequest.core.MapScenes
-        scenes.outline(geo, region.code) ?: if (region.special && !region.retired) scenes.outline(geo, null) else null
+        scenes.outline(geo, region.code, neighbours = true) ?: if (region.special && !region.retired) scenes.outline(geo, null) else null
     } ?: return
     Box(Modifier.size(56.dp).clip(MaterialTheme.shapes.extraSmall).border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.extraSmall)) {
         MapCanvas(scene, stringResource(R.string.map_of, region.name), borders = false)

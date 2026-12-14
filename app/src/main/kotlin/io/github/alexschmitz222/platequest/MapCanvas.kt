@@ -29,9 +29,14 @@ import io.github.alexschmitz222.platequest.core.ShapeRole
  * example one with a tile base map below) can draw the same scene.
  */
 @Composable
-fun MapCanvas(scene: MapScene, description: String, modifier: Modifier = Modifier, borders: Boolean = true, onTap: ((SceneShape) -> Unit)? = null) {
+fun MapCanvas(scene: MapScene, description: String, modifier: Modifier = Modifier, borders: Boolean = true, overBasemap: Boolean = false, onTap: ((SceneShape) -> Unit)? = null) {
     val colors = MaterialTheme.colorScheme
-    val fill = mapOf(
+    // Over a base map the district only tints it and the neighbours are just outlined, so streets and rivers stay readable.
+    val fill = if (overBasemap) mapOf(
+        ShapeRole.HIGHLIGHT to colors.primary.copy(alpha = 0.35f),
+        ShapeRole.FOUND to colors.primary.copy(alpha = 0.35f),
+        ShapeRole.CONTEXT to Color.Transparent,
+    ) else mapOf(
         ShapeRole.HIGHLIGHT to colors.primary,
         ShapeRole.FOUND to colors.primary,
         ShapeRole.CONTEXT to colors.surfaceContainerHighest,
@@ -66,7 +71,16 @@ fun MapCanvas(scene: MapScene, description: String, modifier: Modifier = Modifie
             for ((role, path) in paths) {
                 drawPath(path, fill.getValue(role))
                 // Without borders the strokes take the fill colour, so only the outer contour is left.
-                drawPath(path, if (borders) colors.outline.copy(alpha = 0.6f) else fill.getValue(role), style = Stroke(width = 0.8.dp.toPx() / w))
+                val line = when {
+                    overBasemap && role != ShapeRole.CONTEXT -> colors.primary
+                    overBasemap -> colors.outline.copy(alpha = 0.8f)
+                    borders -> colors.outline.copy(alpha = 0.6f)
+                    // Without borders only the outline of the district stays; neighbours get a faint line to tell them apart.
+                    role == ShapeRole.CONTEXT -> colors.outline.copy(alpha = 0.35f)
+                    else -> fill.getValue(role)
+                }
+                val width = if (overBasemap && role != ShapeRole.CONTEXT) 2.dp else 0.8.dp
+                drawPath(path, line, style = Stroke(width = width.toPx() / w))
             }
         }
         if (marker != null) {
