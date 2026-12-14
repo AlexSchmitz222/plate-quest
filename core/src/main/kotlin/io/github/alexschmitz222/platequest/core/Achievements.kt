@@ -45,12 +45,12 @@ data class Stats(
 
 object Achievements {
     private val targets = mapOf(
-        AchievementKind.FOUND to listOf(1, 10, 50, 100, 250, 500),
-        AchievementKind.COUNTRIES to listOf(2, 3, 5),
-        AchievementKind.COMPLETED_COUNTRIES to listOf(1),
-        AchievementKind.COMPLETED_STATES to listOf(1, 3, 10),
-        AchievementKind.BONUS to listOf(1, 10),
-        AchievementKind.SIGHTINGS to listOf(25, 100, 500),
+        AchievementKind.FOUND to listOf(1, 10, 50, 100, 250, 500, 1000),
+        AchievementKind.COUNTRIES to listOf(2, 3, 5, 10),
+        AchievementKind.COMPLETED_COUNTRIES to listOf(1, 2, 5),
+        AchievementKind.COMPLETED_STATES to listOf(1, 3, 10, 25),
+        AchievementKind.BONUS to listOf(1, 10, 50),
+        AchievementKind.SIGHTINGS to listOf(25, 100, 500, 1000),
     )
 
     private const val WEEK = 7L * 24 * 60 * 60 * 1000
