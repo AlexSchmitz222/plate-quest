@@ -119,6 +119,8 @@ class PlateParserNumericTest {
         val p = PlateParser(listOf(Region("A", "Hlavní město Praha"), Region("B", "Jihomoravský kraj")), PlateLayout.SECOND_CHARACTER)
         assertEquals("A", (p.parse("1A2 3456") as ParseResult.Match).region.code)
         assertEquals("B", (p.parse("5B7-1234") as ParseResult.Match).region.code)
+        assertEquals("A", (p.parse("1A23456") as ParseResult.Match).region.code) // run together
+        assertEquals("B", (p.parse("5 b 7 1234") as ParseResult.Match).region.code) // as speech splits it
         assertEquals("B", (p.parse("B") as ParseResult.Match).region.code)
         // the same input in a country with the code at the start finds nothing
         assertTrue(PlateParser(listOf(Region("A", "Augsburg"))).parse("1A2 3456") is ParseResult.NotFound)
@@ -128,6 +130,8 @@ class PlateParserNumericTest {
         val p = PlateParser(listOf(Region("D", "Dublin"), Region("KY", "Kerry")), PlateLayout.AFTER_NUMBER)
         assertEquals("D", (p.parse("241-D-12345") as ParseResult.Match).region.code)
         assertEquals("KY", (p.parse("08 KY 1234") as ParseResult.Match).region.code)
+        assertEquals("D", (p.parse("241D12345") as ParseResult.Match).region.code)
+        assertEquals("KY", (p.parse("08ky1234") as ParseResult.Match).region.code)
         assertEquals("KY", (p.parse("Kerry") as ParseResult.Match).region.code)
     }
 

@@ -7,18 +7,37 @@ import io.github.alexschmitz222.platequest.core.AtlasExport
 import io.github.alexschmitz222.platequest.core.CountryPack
 import io.github.alexschmitz222.platequest.core.LanguageTexts
 import io.github.alexschmitz222.platequest.core.GeoPack
+import kotlinx.coroutines.flow.MutableStateFlow
 import java.io.File
 
 /** Android side of persistence: the atlas lives as its own JSON export in app-private storage. */
 class AtlasStore(private val context: Context) {
+    companion object {
+        private val lock = Any()
+
+        /** Counts the writes in this process; the app reloads when another writer (car, assistant) stored a find. */
+        val revision = MutableStateFlow(0)
+    }
+
     private val file get() = File(context.filesDir, "atlas.json")
 
-    fun load(): Atlas = if (file.exists()) AtlasExport.import(file.readText()) else Atlas()
+    fun load(): Atlas = synchronized(lock) { if (file.exists()) AtlasExport.import(file.readText()) else Atlas() }
 
-    fun save(atlas: Atlas) {
-        val tmp = File(context.filesDir, "atlas.json.tmp")
-        tmp.writeText(AtlasExport.export(atlas))
-        check(tmp.renameTo(file)) { "could not replace atlas.json" }
+    /**
+     * Reads the stored atlas, changes it and writes it back as one step. The app, the car's voice reply and
+     * an assistant all write through here, so none of them overwrites a find another one just stored.
+     */
+    fun update(change: (Atlas) -> Atlas): Atlas = synchronized(lock) {
+        val atlas = change(load())
+        val tmp = File.createTempFile("atlas", ".tmp", context.filesDir)
+        try {
+            tmp.writeText(AtlasExport.export(atlas))
+            check(tmp.renameTo(file)) { "could not replace atlas.json" }
+        } finally {
+            tmp.delete()
+        }
+        revision.value++
+        atlas
     }
 
     /** All country packs shipped as `assets/countries/<code>/pack.json`. */

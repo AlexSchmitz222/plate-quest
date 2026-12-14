@@ -71,7 +71,7 @@ fun Onboarding(vm: AtlasViewModel) {
     val page = pager.currentPage
     val last = page == steps.lastIndex
     val go = { to: Int -> scope.launch { pager.animateScrollToPage(to) }; Unit }
-    BackHandler(page > 0 || vm.onboarded) { if (page > 0) go(page - 1) else vm.finishOnboarding() }
+    BackHandler(page > 0 || vm.onboarded || vm.onboardingOpen) { if (page > 0) go(page - 1) else vm.finishOnboarding() }
     Surface(Modifier.fillMaxSize()) {
         Column(Modifier.safeDrawingPadding()) {
             Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {

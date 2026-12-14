@@ -8,6 +8,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
 import io.github.alexschmitz222.platequest.core.Achievements
 import io.github.alexschmitz222.platequest.core.CollectionGoals
 import io.github.alexschmitz222.platequest.core.Atlas
@@ -45,6 +47,11 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     fun geo(country: Country): GeoPack? = geoCache.getOrPut(country.code) { store.loadGeo(country.code) }
 
     var atlas: Atlas by mutableStateOf(store.load()); private set
+
+    init {
+        // The car's voice reply and an assistant store finds while the app may be open (split screen).
+        viewModelScope.launch { AtlasStore.revision.collect { atlas = store.load() } }
+    }
     var outcome: Outcome? by mutableStateOf(null); private set
     /** Result of the last backup action, as a string resource. */
     var notice: Notice? by mutableStateOf(null); private set
@@ -113,16 +120,14 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** A country without regions (NL, BE) is collected as a whole. */
     fun markCountry() {
         val country = selected ?: return
-        atlas = atlas.markCountry(country, System.currentTimeMillis())
-        store.save(atlas)
+        celebrate { atlas = store.update { it.markCountry(country, System.currentTimeMillis()) } }
     }
 
     /** Marks a region as seen or, if it was found already, removes it again (mistaken entry). */
     fun toggle(region: Region, country: Country? = selected) {
         country ?: return
         if (atlas.isFound(country.code, region.code)) {
-            atlas = atlas.unmark(country.code, region.code)
-            store.save(atlas)
+            atlas = store.update { it.unmark(country.code, region.code) }
             if ((outcome as? Outcome.Added)?.region == region) outcome = null
         } else mark(country, region)
     }
@@ -134,16 +139,24 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         Achievements.all(Achievements.stats(atlas, countries, System.currentTimeMillis())).count { it.unlocked } +
             CollectionGoals.all(atlas, countries).count { it.complete }
 
-    private fun mark(country: Country, region: Region) {
+    /** Runs [change] and plays the confetti if it reached a new achievement or goal. */
+    private fun celebrate(change: () -> Unit) {
         val before = unlockedCount()
-        val first = !atlas.isFound(country.code, region.code)
-        atlas = atlas.mark(country, region, System.currentTimeMillis())
-        // The place is only looked up for a first sighting and only if the user allowed it.
-        if (first && rememberLocation) LocationHelper.lastKnown(app)?.let { (lat, lon) ->
-            atlas = atlas.setLocation(country.code, region.code, lat, lon)
-        }
-        store.save(atlas)
+        change()
         if (unlockedCount() > before) celebrations++
+    }
+
+    /** The confetti already played, so that a rebuilt screen (rotation, language) does not play it again. */
+    var celebrated = 0
+
+    private fun mark(country: Country, region: Region) = celebrate {
+        // The place is only looked up for a first sighting and only if the user allowed it.
+        val place = if (rememberLocation && !atlas.isFound(country.code, region.code)) LocationHelper.lastKnown(app) else null
+        atlas = store.update { stored ->
+            val marked = stored.mark(country, region, System.currentTimeMillis())
+            if (place != null && stored.sighting(country.code, region.code) == null) marked.setLocation(country.code, region.code, place.first, place.second)
+            else marked
+        }
     }
 
     var onlineMaps by mutableStateOf(store.onlineMaps); private set
@@ -157,12 +170,22 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     var voiceRequested by mutableStateOf(false); private set
     /** Set by sharing text to the app: put into the capture field, nothing is added without a tap. */
     var sharedText by mutableStateOf<String?>(null); private set
-    fun requestVoice() { voiceRequested = true }
+    fun requestVoice() { selectCountryWithRegions(); voiceRequested = true }
     fun voiceHandled() { voiceRequested = false }
-    fun shareText(text: String) { sharedText = text.trim().take(80).ifEmpty { null } }
+    fun shareText(text: String) { selectCountryWithRegions(); sharedText = text.trim().take(80).ifEmpty { null } }
+
+    /** A plate needs a country with regions (the capture field is only there): the home country, else the first. */
+    private fun selectCountryWithRegions() {
+        if (selected?.hasRegions == true) return
+        val country = countries.firstOrNull { it.code == defaultCode && it.hasRegions } ?: countries.firstOrNull { it.hasRegions } ?: return
+        select(country)
+    }
     fun sharedTextHandled() { sharedText = null }
 
-    fun finishOnboarding() { onboarded = true; store.onboarded = true; onboardingOpen = false }
+    fun finishOnboarding() {
+        onboarded = true; store.onboarded = true; onboardingOpen = false
+        defaultCode?.let { selectedCode = it }
+    }
 
     fun repeatOnboarding() { onboardingOpen = true }
 
@@ -179,7 +202,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     }
 
     /** Picks up finds that were added while the app was not in front (voice replies from the car). */
-    fun reload() { atlas = store.load() }
+    fun reload() { atlas = store.load(); carVoice = store.carVoice }
 
     var rememberLocation by mutableStateOf(store.rememberLocation); private set
 
@@ -188,19 +211,16 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** Saves the current position for a find that has none yet; false if no position is known. */
     fun saveLocationHere(country: Country, region: Region): Boolean {
         val (lat, lon) = LocationHelper.lastKnown(app) ?: return false
-        atlas = atlas.setLocation(country.code, region.code, lat, lon)
-        store.save(atlas)
+        atlas = store.update { it.setLocation(country.code, region.code, lat, lon) }
         return true
     }
 
     fun clearLocation(country: Country, region: Region) {
-        atlas = atlas.setLocation(country.code, region.code, null, null)
-        store.save(atlas)
+        atlas = store.update { it.setLocation(country.code, region.code, null, null) }
     }
 
     fun setNote(country: Country, region: Region, note: String) {
-        atlas = atlas.setNote(country.code, region.code, note)
-        store.save(atlas)
+        atlas = store.update { it.setNote(country.code, region.code, note) }
     }
 
     fun exportTo(uri: Uri) {
@@ -214,8 +234,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         notice = runCatching {
             val text = app.contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() }
             val result = AtlasImport.read(text, countries.ifEmpty { packs.map { it.toCountry(languageCode(), texts) } })
-            atlas = atlas.merge(result.atlas)
-            store.save(atlas)
+            atlas = store.update { it.merge(result.atlas) }
             result
         }.fold({ r ->
             if (r.skipped.isEmpty()) Notice(R.string.import_count, r.imported)

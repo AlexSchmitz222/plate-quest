@@ -74,7 +74,12 @@ fun CollectionScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                     ) { Text(stringResource(labelled.second)) }
                 }
         }
-        if (mapMode) AtlasMap(vm) else RegionList(vm)
+        val country = vm.selected
+        when {
+            country != null && !country.hasRegions -> PlateInfo(country)
+            mapMode -> AtlasMap(vm)
+            else -> RegionList(vm)
+        }
     }
 }
 
@@ -161,7 +166,15 @@ private fun RegionList(vm: AtlasViewModel) {
     var sheet: Region? by remember { mutableStateOf(null) }
     // Everything starts folded and only one state is open at a time; a search shows every match.
     var openState by rememberSaveable { mutableStateOf<String?>(null) }
-    val groups = remember(vm.atlas, country) { vm.atlas.byState(country) }
+    // A country without states (CZ, CH, IE) has its regular codes in one group without a state, next to
+    // groups of bonus codes only (CH: special plates). That group is listed first, open and without a header.
+    val (groups, loose) = remember(vm.atlas, country) {
+        val all = vm.atlas.byState(country)
+        val loose = all.singleOrNull { g -> g.state == null }?.takeIf { g ->
+            all.none { o -> o !== g && o.entries.any { !it.region.bonus } }
+        }
+        Pair(listOfNotNull(loose) + all.filter { it !== loose }, loose)
+    }
     val geo = vm.geo(country)
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedTextField(
@@ -178,8 +191,6 @@ private fun RegionList(vm: AtlasViewModel) {
                 FilterChip(filter == i, { filter = i }, label = { Text(stringResource(label)) })
             }
         }
-        // A country without states (CZ, CH, IE) has one group only: its list needs no header to unfold.
-        val single = groups.size == 1
         LazyColumn(Modifier.fillMaxSize()) {
             groups.forEach { g ->
                 val entries = g.entries.filter { e ->
@@ -189,7 +200,7 @@ private fun RegionList(vm: AtlasViewModel) {
                             e.region.origin?.contains(query, true) == true)
                 }
                 if (entries.isEmpty()) return@forEach
-                if (!single) stickyHeader(key = "h-${g.state}") {
+                if (g !== loose) stickyHeader(key = "h-${g.state}") {
                     val key = g.state.orEmpty()
                     val open = query.isNotBlank() || key == openState
                     Surface(color = MaterialTheme.colorScheme.surface) {
@@ -210,7 +221,7 @@ private fun RegionList(vm: AtlasViewModel) {
                         }
                     }
                 }
-                items(if (single || query.isNotBlank() || g.state.orEmpty() == openState) entries else emptyList(), key = { "${g.state}-${it.region.code}" }) { e ->
+                items(if (g === loose || query.isNotBlank() || g.state.orEmpty() == openState) entries else emptyList(), key = { "${g.state}-${it.region.code}" }) { e ->
                     ListItem(
                         headlineContent = { Text(e.region.name) },
                         supportingContent = e.region.origin?.let { { OriginLabel(e.region) } },

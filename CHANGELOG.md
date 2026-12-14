@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   places, online maps, Android Auto voice input, appearance and a page of tips. One decision per page, each
   with what it means (what is stored, which permission is asked for, what the map server sees); swipe or use
   the buttons, “Skip” keeps the defaults. Screen readers hear “Step 3 of 7: Remember places?” on each page.
+- Quick settings tile “Car voice input”: shows or hides the Android Auto voice message without opening the app (if the notification permission is missing, the tile opens the app).
 - The result card after a new find shows how far its state or country is (“26 of 151 in Bavaria”, a bar,
   “Bavaria complete!” for the last one).
 - Four countries with regions and maps: Czechia (the region letter is the second character, “1A2 3456”), Romania (county codes), Bulgaria (province codes; the Cyrillic letters are typed as their Latin look-alikes) and Ireland (county letters after the year, “241-D-12345”; LK, TN, TS and WD from before 2014 as a bonus). Codes from the English Wikipedia (checked against Wikidata), names from Wikidata, maps from Natural Earth.
@@ -37,6 +38,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Finds stored while the app is open (the car's voice reply, an assistant) are no longer overwritten by the app's next save: all writes go through one locked read-change-write step, and the open app reloads when another writer stored something.
+- The “Say a plate” shortcut and shared text no longer fire again after a rotation or a language change, and also work when a country without regions is selected (the home country, else the first country with regions, is selected first).
+- The confetti no longer replays for an old achievement when the screen is rebuilt.
+- Switzerland's cantons are listed directly instead of behind a folded “Other” header; a country collected as a whole shows its plate description in the collection tab instead of an empty list.
+- Czech and Irish plates can be typed run together (“1A23456”, “241D12345”) or as speech splits them (“1 A 2 3456”).
+- The progress line in the result card finds the right state when the plate was matched through a name in another language.
+- A zoomed collection map can be moved up and down with a finger again.
+- Back on the first page of the introduction (shown again from the settings) returns to the app, and the home country chosen in the introduction is selected afterwards.
+- `add_specials.py --offline` no longer rewrites the German pack without its online-only special plates; `build_ne.py` keeps a hand-edited sample plate.
 - Districts on the collection map can be tapped at every zoom level (a tap is no longer taken for a drag).
 - The shared pictures show the app's name in the chosen language (Kennzeichenatlas in German).
 

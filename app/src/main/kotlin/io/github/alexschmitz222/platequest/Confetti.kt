@@ -23,18 +23,21 @@ private val COLOURS = listOf(0xFF2190A4, 0xFFF2B33D, 0xFFE4572E, 0xFF76B947, 0xF
 
 private class Piece(val x: Float, val speed: Float, val drift: Float, val spin: Float, val size: Float, val colour: Color, val delay: Float)
 
-/** A short burst of confetti over the whole screen; [trigger] changes to play it again. Skipped when animations are off. */
+/**
+ * A short burst of confetti over the whole screen when [trigger] goes past [played]; [onPlayed] records it,
+ * so that a rebuilt screen does not play it again. Skipped when animations are off.
+ */
 @Composable
-fun Confetti(trigger: Int) {
-    if (trigger == 0) return
+fun Confetti(trigger: Int, played: Int, onPlayed: (Int) -> Unit) {
+    if (trigger <= played) return
     val context = LocalContext.current
     val scale = remember(trigger) { Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) }
-    if (scale == 0f) return
+    if (scale == 0f) { LaunchedEffect(trigger) { onPlayed(trigger) }; return }
     val pieces = remember(trigger) {
         List(90) { Piece(Random.nextFloat(), 0.6f + Random.nextFloat() * 0.8f, Random.nextFloat() * 2f - 1f, Random.nextFloat() * 6f, 8f + Random.nextFloat() * 10f, COLOURS.random(), Random.nextFloat() * 0.3f) }
     }
     val time = remember(trigger) { Animatable(0f) }
-    LaunchedEffect(trigger) { time.animateTo(1f, tween(2600, easing = LinearEasing)) }
+    LaunchedEffect(trigger) { time.animateTo(1f, tween(2600, easing = LinearEasing)); onPlayed(trigger) }
     if (time.value >= 1f) return
     Canvas(Modifier.fillMaxSize()) {
         pieces.forEach { p ->

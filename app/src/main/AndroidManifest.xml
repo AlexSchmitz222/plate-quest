@@ -40,6 +40,18 @@
             android:name="com.google.android.gms.car.application"
             android:resource="@xml/automotive_app_desc" />
 
+        <!-- Shows or hides the voice message for Android Auto; only the system can bind it. -->
+        <service
+            android:name=".CarVoiceTile"
+            android:exported="true"
+            android:icon="@drawable/ic_microphone"
+            android:label="@string/car_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
         <service android:name=".PlateQuestCarService" android:exported="true">
             <intent-filter>
                 <action android:name="androidx.car.app.CarAppService" />

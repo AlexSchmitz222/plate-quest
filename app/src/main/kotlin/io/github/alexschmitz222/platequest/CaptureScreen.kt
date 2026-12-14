@@ -208,7 +208,8 @@ private fun ResultCard(vm: AtlasViewModel, region: Region) {
 private fun GroupProgress(vm: AtlasViewModel, country: Country, region: Region) {
     if (region.bonus) return
     val groups = remember(vm.atlas, country) { vm.atlas.byState(country) }
-    val group = groups.firstOrNull { g -> g.state != null && g.state == region.states.firstOrNull() }
+    // Find the group by code: the parser may return the region with its state in another language.
+    val group = groups.firstOrNull { g -> g.state != null && g.entries.any { it.region.code == region.code } }
     val p = group?.progress ?: vm.atlas.progress(country)
     if (p.total <= 1) return
     val where = group?.state ?: country.name

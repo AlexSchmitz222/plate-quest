@@ -79,6 +79,6 @@ fun PlateQuestApp(vm: AtlasViewModel) {
             }
         }
     }
-    Confetti(vm.celebrations)
+    Confetti(vm.celebrations, vm.celebrated) { vm.celebrated = it }
     }
 }

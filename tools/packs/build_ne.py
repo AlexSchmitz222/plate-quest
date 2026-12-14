@@ -167,7 +167,9 @@ def build(country: str, spec: dict, features: list[dict], epsilon: float) -> lis
     common.compare(spec["name"], {r["code"] for r in regions}, theirs)
 
     pack = {"code": country.upper(), "language": own, "name": spec["name"], "license": "CC-BY-SA-4.0",
-            "layout": spec["layout"], "plate": spec["plate"], "regions": regions}
+            "layout": spec["layout"], "regions": regions}
+    if not common.pack_path(country).exists():  # later the hand-kept plate in the pack stays (write_pack)
+        pack["plate"] = spec["plate"]
     if spec["layout"] == "start":
         del pack["layout"]
     common.set_source(

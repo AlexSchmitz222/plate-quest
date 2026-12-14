@@ -33,15 +33,14 @@ object PlateEntry {
         val country = pack.toCountry(language, texts)
         val now = System.currentTimeMillis()
         if (!country.hasRegions) {
-            store.save(store.load().markCountry(country, now))
+            store.update { it.markCountry(country, now) }
             return Result.CountryAdded(country)
         }
         return when (val r = pack.parser(language, texts).parse(text)) {
             is ParseResult.Match -> {
                 val region = country.regions.first { it.code == r.region.code }
-                val atlas = store.load()
-                val repeat = atlas.isFound(country.code, region.code)
-                store.save(atlas.mark(country, region, now))
+                var repeat = false
+                store.update { atlas -> repeat = atlas.isFound(country.code, region.code); atlas.mark(country, region, now) }
                 Result.Added(country, region, repeat)
             }
             is ParseResult.Ambiguous -> Result.Choose(country, r.candidates.mapNotNull { c -> country.regions.firstOrNull { it.code == c.code } })

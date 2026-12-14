@@ -119,8 +119,9 @@
     <string name="remove_place">Ort entfernen</string>
     <string name="shortcut_say_short">Kennzeichen sagen</string>
     <string name="shortcut_say_long">Ein Kennzeichen sagen und einsammeln</string>
+    <string name="car_tile">Sprache im Auto</string>
     <string name="car_voice">Android-Auto-Spracheingabe</string>
-    <string name="car_voice_hint">Zeigt eine Nachricht, die du per Sprache beantworten kannst, im Auto oder am Handy: Kennzeichen sagen, um es zu sammeln.</string>
+    <string name="car_voice_hint">Zeigt eine Nachricht, die du per Sprache beantworten kannst, im Auto oder am Handy: Kennzeichen sagen, um es zu sammeln. Auch als Kachel in den Schnellen Einstellungen.</string>
     <string name="car_channel">Spracheingabe</string>
     <string name="car_you">Du</string>
     <string name="car_prompt">Sag ein Kennzeichen, zum Beispiel „Martha Anton Berta“.</string>

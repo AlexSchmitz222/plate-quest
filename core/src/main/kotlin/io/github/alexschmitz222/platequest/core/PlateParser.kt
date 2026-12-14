@@ -123,11 +123,20 @@ class PlateParser(regions: Collection<Region>, private val layout: PlateLayout =
             byCode["$letters ${tokens[1]}"]?.takeIf { it.special }?.let { return ParseResult.Match(it) }
         }
         // Countries whose code is not at the start of the plate.
-        if (letters.isEmpty() && layout == PlateLayout.SECOND_CHARACTER && Regex("\\d\\p{L}[\\p{L}\\d]?").matches(first)) {
-            byCode[first[1].toString()]?.let { return ParseResult.Match(it) }
+        if (letters.isEmpty() && layout == PlateLayout.SECOND_CHARACTER) {
+            // "1A2 3456", run together "1A23456", or as a speech recogniser splits it: "1 A 2 3456".
+            val code = when {
+                first.length >= 2 && first[0].isDigit() && first[1].isLetter() -> first[1]
+                first.length == 1 && first[0].isDigit() && tokens.size > 1 && tokens[1].first().isLetter() -> tokens[1].first()
+                else -> null
+            }
+            code?.let { byCode[it.uppercaseChar().toString()] }?.let { return ParseResult.Match(it) }
         }
-        if (letters.isEmpty() && layout == PlateLayout.AFTER_NUMBER && first.all { it.isDigit() } && tokens.size > 1) {
-            byCode[tokens[1].uppercase(Locale.ROOT)]?.let { return ParseResult.Match(it) }
+        if (letters.isEmpty() && layout == PlateLayout.AFTER_NUMBER) {
+            // "241-D-12345", "241 D 12345" or run together "241D12345".
+            val code = if (first.all { it.isDigit() } && tokens.size > 1) tokens[1].takeWhile { it.isLetter() }
+            else Regex("\\d{2,3}(\\p{L}{1,2})\\d*").matchEntire(first)?.groupValues?.get(1)
+            code?.takeIf { it.isNotEmpty() }?.let { byCode[it.uppercase(Locale.ROOT)] }?.let { return ParseResult.Match(it) }
         }
         // Other special codes may be digits.
         if (letters.isEmpty()) return byCode[first]?.takeIf { it.special }?.let { ParseResult.Match(it) } ?: ParseResult.NotFound(input)

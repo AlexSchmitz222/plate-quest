@@ -46,7 +46,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         ShareImage.appName = getString(R.string.app_name)
-        handle(intent)
+        // Only a new start: a recreated activity (rotation, language) still holds the intent it was started with.
+        if (savedInstanceState == null) handle(intent)
         setContent {
             PlateQuestTheme(vm.themeMode, vm.dynamicColors) { PlateQuestApp(vm) }
         }

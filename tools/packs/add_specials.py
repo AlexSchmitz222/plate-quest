@@ -186,7 +186,7 @@ def state_of(code: str, name: str, country: str = "de") -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--offline", action="store_true", help="skip the check against the source pages")
+    ap.add_argument("--offline", action="store_true", help="skip the check against the source pages; the German pack is then left as it is")
     args = ap.parse_args()
     problems = []
     for country, spec in SPECIALS.items():
@@ -279,6 +279,11 @@ def main() -> int:
                     license="CC BY-SA 4.0", covers="Diplomatic codes the Berlin list lacks (Kosovo, Montenegro, newer states, "
                     "international organisations 170 to 199 and 300 and up); the article cites the Federal Ministry of Transport",
                     url=ARTICLE_URL, version=f"revision {revision}")
+        if args.offline and country == "de":
+            # Diplomats, BD numbers and state body plates only come from the online sources: writing now
+            # would drop them from the pack.
+            print("de: not written (--offline cannot rebuild the online-only special plates)", file=sys.stderr)
+            continue
         common.dump_pack(path, pack)
         print(f"{country}: {len(spec['regions'])} special plates", file=sys.stderr)
     for p in problems:

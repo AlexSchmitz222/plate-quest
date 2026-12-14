@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -58,9 +59,12 @@ fun ZoomableMap(
     var zoom by remember { mutableFloatStateOf(1f) }
     var pan by remember { mutableStateOf(Offset.Zero) }
     var width by remember { mutableFloatStateOf(1f) }
+    val aspect by rememberUpdatedState(scene.aspect)
     val height = width * scene.aspect
     // Zooms by [factor] around [focus] and moves by [shift] (pixels); the map never leaves the frame.
+    // The gesture handler keeps the first composition's copy of this function, so it reads only state.
     fun transform(factor: Float, focus: Offset, shift: Offset) {
+        val height = width * aspect
         val next = (zoom * factor).coerceIn(1f, MAX_ZOOM)
         val moved = focus - (focus - pan) * (next / zoom) + shift
         pan = Offset(moved.x.coerceIn(width - width * next, 0f), moved.y.coerceIn(height - height * next, 0f))
