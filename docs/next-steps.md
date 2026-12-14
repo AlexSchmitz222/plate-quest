@@ -120,6 +120,14 @@ Research result 2026-12-14 (official pages, read on that day):
   connecting and goes away on leaving (`CarConnectionReceiver`, 0.5.0). The emulator's head unit connected over
   adb but Android Auto never started a session, so `CarConnectionState` stayed 0 and the broadcast never came.
   The quick settings tile and the button in the settings are the manual routes meanwhile.
+- First real car test (2026-12-14, 0.5.2, sideloaded APK): Android Auto lists "Kennzeichenatlas" and offers
+  "verfügbar, Zum Öffnen tippen" in the notification centre; opening the app shows the messaging screen with
+  "Keine neuen Nachrichten während dieser Fahrt" and nothing to tap, so no voice message arrived. The car app
+  screens did not work either. Open questions: (1) does "Show the message now" pressed while connected post a
+  message with a reply button (then only the automatic route is broken; the docs say Android Auto only shows
+  messages received during the session, so a delayed post after connecting may be needed), (2) is the car app
+  refused because the APK is not from Play (community reports say "Unknown sources" does not cover Car App
+  Library apps). If (1) fails, take a logcat from the phone while connected.
 
 - Back up `~/.android/platequest-release.jks` and `keystore.properties` (password manager attachment or
   an encrypted archive on a second medium). Without the key the installed app cannot be updated.
