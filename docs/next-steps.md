@@ -15,7 +15,11 @@ car this works through the voice reply notification, see `CarVoice.kt`).
   by voice or notification, like the car reply does.
 - Decide where the switch lives (settings and the first-start screen, off by default like the car voice).
 
-Idea to check first (also for Android Auto): offer the app as a messaging target, so that "Hey Google, send
+Order of preference: (1) a custom voice command "Hey Google, enter plate X Y" through App Actions, if the
+assistant/Gemini still allows it for third-party apps, on the phone and in Android Auto; (2) the messaging
+target below as the fallback; (3) the reply notification that exists today.
+
+Messaging idea (also for Android Auto): offer the app as a messaging target, so that "Hey Google, send
 a message to Kennzeichenatlas: MB AB" (the way "send a WhatsApp to Y" works) hands the text to the app
 directly. The app is already a messaging style app in the car. Needs a sharing shortcut / conversation
 contact and a handler for the send-message intent; verify that the assistant (and Gemini) offers it on the
