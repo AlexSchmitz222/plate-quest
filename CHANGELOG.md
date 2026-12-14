@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-14
+
 ### Added
 
 - Introduction in steps instead of the single first-start screen: welcome (with the language), home country,
