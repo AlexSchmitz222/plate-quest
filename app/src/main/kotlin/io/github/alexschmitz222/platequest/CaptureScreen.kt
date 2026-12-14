@@ -103,7 +103,7 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                             o.options.forEach { r ->
                                 ListItem(
                                     headlineContent = { Text(r.name) },
-                                    supportingContent = r.stateLabel?.let { { Text(it) } },
+                                    supportingContent = if (r.origin != null) { { OriginLabel(r) } } else r.stateLabel?.let { { Text(it) } },
                                     leadingContent = { CodeBadge(r.code, false) },
                                     modifier = Modifier.clickable { vm.choose(r) },
                                 )
@@ -133,7 +133,7 @@ private fun LivePreview(vm: AtlasViewModel, text: String, onPick: (Region) -> Un
             regions.forEach { r ->
                 ListItem(
                     headlineContent = { Text(r.name) },
-                    supportingContent = (r.origin ?: r.stateLabel)?.let { { Text(it) } },
+                    supportingContent = if (r.origin != null) { { OriginLabel(r) } } else r.stateLabel?.let { { Text(it) } },
                     leadingContent = { CodeBadge(r.code, true) },
                     trailingContent = if (geo != null) { { RegionThumb(geo, r, size = 72.dp) } } else null,
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),

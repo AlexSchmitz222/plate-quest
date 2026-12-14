@@ -47,6 +47,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -113,18 +114,25 @@ fun CodeBadge(code: String, found: Boolean, modifier: Modifier = Modifier, large
  */
 @Composable
 fun OriginText(region: Region, modifier: Modifier = Modifier) {
-    val town = region.origin ?: return
-    val marked = region.originHighlight().toSet()
-    val accent = SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
-    val spoken = stringResource(R.string.origin_letters, town, marked.sorted().joinToString(" ") { town[it].uppercase() })
+    if (region.origin == null) return
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         SymbolIcon(R.drawable.ic_city, stringResource(R.string.origin_label), size = 20.dp)
-        Text(buildAnnotatedString {
-            town.forEachIndexed { i, ch ->
-                if (i in marked) withStyle(accent) { append(ch) } else append(ch)
-            }
-        }, Modifier.semantics { contentDescription = spoken }, style = MaterialTheme.typography.titleMedium)
+        OriginLabel(region, style = MaterialTheme.typography.titleMedium)
     }
+}
+
+/** Just the origin town with its code letters marked (see [OriginText]), for lists; nothing without an origin. */
+@Composable
+fun OriginLabel(region: Region, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.bodyMedium) {
+    val town = region.origin ?: return
+    val marked = region.originHighlight().toSet()
+    val accent = SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+    val spoken = stringResource(R.string.origin_letters, town, marked.sorted().joinToString(" ") { town[it].uppercase() })
+    Text(buildAnnotatedString {
+        town.forEachIndexed { i, ch ->
+            if (i in marked) withStyle(accent) { append(ch) } else append(ch)
+        }
+    }, modifier.semantics { contentDescription = spoken }, style = style)
 }
 
 /**

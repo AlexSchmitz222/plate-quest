@@ -196,7 +196,7 @@ private fun RegionList(vm: AtlasViewModel) {
                 items(entries, key = { "${g.state}-${it.region.code}" }) { e ->
                     ListItem(
                         headlineContent = { Text(e.region.name) },
-                        supportingContent = e.region.origin?.let { { Text(it) } },
+                        supportingContent = e.region.origin?.let { { OriginLabel(e.region) } },
                         leadingContent = { CodeBadge(e.region.code, e.found) },
                         trailingContent = if (e.found || geo != null) {
                             {
