@@ -55,6 +55,41 @@ class PlateParser(regions: Collection<Region>) {
         return parsePlate(words, input)
     }
 
+    /**
+     * Live suggestions for text typed so far, best first: the code itself, places that start with
+     * the text, codes that start with it, then places with a word that starts with it or that contain it.
+     * Plates with digits or spelled out letters give what [parse] recognises. Nothing is guessed from
+     * "K" + "RE" while a place name could still be typed; that reading is only a last resort.
+     */
+    fun suggest(input: String, limit: Int = 6): List<Region> {
+        val tokens = TOKEN_SPLIT.split(input.trim()).filter { it.isNotEmpty() }
+        if (tokens.isEmpty()) return emptyList()
+        val spelled = spelledOut(tokens)
+        if (spelled != null || tokens.any { t -> t.any { it.isDigit() } }) return fromParse(input)
+        val query = foldName(input)
+        val code = tokens.joinToString("").uppercase(Locale.ROOT)
+        if (query.isEmpty()) return fromParse(input)
+        val ranked = foldedNames.mapNotNull { (region, name) ->
+            val origin = region.origin?.let { foldName(it) }.orEmpty()
+            val rank = when {
+                region.code.uppercase(Locale.ROOT) == code -> 0
+                name.startsWith(query) || origin.startsWith(query) -> 1
+                region.code.uppercase(Locale.ROOT).startsWith(code) -> 2
+                (name + " " + origin).split(' ').any { it.startsWith(query) } -> 3
+                query.length >= 3 && (name.contains(query) || origin.contains(query)) -> 4
+                else -> return@mapNotNull null
+            }
+            Triple(rank, region.bonus, region) to name
+        }.sortedWith(compareBy({ it.first.first }, { it.first.second }, { it.second })).map { it.first.third }
+        return ranked.distinctBy { it.code }.take(limit).ifEmpty { fromParse(input) }
+    }
+
+    private fun fromParse(input: String): List<Region> = when (val r = parse(input)) {
+        is ParseResult.Match -> listOf(r.region)
+        is ParseResult.Ambiguous -> r.candidates
+        is ParseResult.NotFound -> emptyList()
+    }
+
     private fun parsePlate(tokens: List<String>, input: String): ParseResult {
         val first = tokens.first().uppercase(Locale.ROOT)
         val letters = first.takeWhile { it.isLetter() }

@@ -25,7 +25,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.graphics.Color
-import io.github.alexschmitz222.platequest.core.ParseResult
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -126,11 +125,8 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
 @Composable
 private fun LivePreview(vm: AtlasViewModel, text: String, onPick: (Region) -> Unit) {
     val country = vm.selected ?: return
-    val regions = when (val r = vm.preview(text)) {
-        is ParseResult.Match -> listOf(r.region)
-        is ParseResult.Ambiguous -> r.candidates.take(5)
-        else -> return
-    }
+    val regions = vm.suggest(text)
+    if (regions.isEmpty()) return
     val geo = vm.geo(country)
     ElevatedCard(shape = MaterialTheme.shapes.large) {
         Column(Modifier.padding(vertical = 4.dp)) {
@@ -138,7 +134,7 @@ private fun LivePreview(vm: AtlasViewModel, text: String, onPick: (Region) -> Un
                 ListItem(
                     headlineContent = { Text(r.name) },
                     supportingContent = (r.origin ?: r.stateLabel)?.let { { Text(it) } },
-                    leadingContent = { CodeBadge(r.code, vm.atlas.isFound(country.code, r.code)) },
+                    leadingContent = { CodeBadge(r.code, true) },
                     trailingContent = if (geo != null) { { RegionThumb(geo, r, size = 72.dp) } } else null,
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                     modifier = Modifier.clickable { onPick(r) },

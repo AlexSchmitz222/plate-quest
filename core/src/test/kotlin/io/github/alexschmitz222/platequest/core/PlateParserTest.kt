@@ -90,4 +90,24 @@ class PlateParserNumericTest {
     @Test fun `old plate ends in the code`() = assertEquals(paris, match("123 ABC 75"))
     @Test fun `place name`() = assertEquals(paris, match("Paris"))
     @Test fun `unknown number`() { assertIs<ParseResult.NotFound>(parser.parse("42")) }
+
+    @Test
+    fun `suggestions list places that start with the text before codes read as code plus series`() {
+        val k = Region("K", "Köln")
+        val kr = Region("KR", "Krefeld")
+        val m = Region("M", "München")
+        val ma = Region("MA", "Mannheim")
+        val mb = Region("MB", "Miesbach")
+        val p = PlateParser(listOf(k, kr, m, ma, mb))
+        assertEquals(listOf("KR"), p.suggest("KRE").map { it.code })
+        assertEquals(listOf("M", "MA", "MB"), p.suggest("M").map { it.code }.take(3))
+        assertEquals(listOf("MB"), p.suggest("Mies").map { it.code })
+    }
+
+    @Test
+    fun `suggestions for a plate with digits follow the parser`() {
+        val p = PlateParser(listOf(Region("M", "München"), Region("MB", "Miesbach")))
+        assertEquals(listOf("MB"), p.suggest("MB AB 12").map { it.code })
+        assertEquals(emptyList<Region>(), p.suggest(""))
+    }
 }

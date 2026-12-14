@@ -74,8 +74,8 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
 
     fun select(country: Country) { selectedCode = country.code; outcome = null }
 
-    /** What [enter] would recognise, without storing anything (live search while typing). */
-    fun preview(text: String): ParseResult? = selected?.let { parsers.getValue(it.code).parse(text) }
+    /** Origins that fit the text typed so far, best first (live search; stores nothing). */
+    fun suggest(text: String): List<Region> = selected?.let { parsers.getValue(it.code).suggest(text) }.orEmpty()
 
     fun enter(text: String) {
         val country = selected ?: return
