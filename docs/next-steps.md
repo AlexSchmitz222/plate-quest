@@ -62,6 +62,23 @@ contact and a handler for the send-message intent; verify that the assistant (an
 phone and in Android Auto. Spotify-style "play X" works because media apps are a supported category; plate
 collecting is not one, so there is no ready-made voice command for it.
 
+Research result 2026-12-14 (official pages, read on that day):
+- App Actions (https://developer.android.com/develop/devices/assistant/overview): not marked deprecated, but
+  custom intents (https://developer.android.com/develop/devices/assistant/custom-intents) support only the
+  en-US locale (device and Assistant language must match), at most two text parameters, exact query patterns,
+  Android phones only, the app must be published on Google Play and approved by Google. "Gemini" is named
+  only on the cars page (and there only two built-in intents: parking, charging). No German voice command.
+- AppFunctions (https://developer.android.com/ai/appfunctions): Android 16+, "experimental preview",
+  library `androidx.appfunctions:appfunctions:1.0.0-rc01`, compileSdk 37+, AGP 9.1+. Functions behave "like
+  on-device MCP servers"; only authorised system assistants hold `EXECUTE_APP_FUNCTIONS`. Gemini reaches them only
+  through the Connected Apps Platform developer preview (apply at https://connected.google.com/console/help/?apply):
+  needs a Play app in the same developer account, a Play production release, a console entry (icon, 3
+  capabilities, 3 example prompts, privacy policy, terms); testers must use @gmail.com accounts; users call the
+  app by typing `@Name` in Gemini. The pages mention no voice input and no sideloaded apps. Local testing without
+  Gemini works with `adb shell cmd app_function` (https://developer.android.com/ai/appfunctions/add-appfunctions).
+- Consequence: an assistant voice command for this app needs a Play release first. Until then the shortcut,
+  the share target and the car reply notification are what works.
+
 ## 2. Checks that need a real device
 
 - TalkBack walk-through (order and announcements); the emulator has no TalkBack. The checks so far
