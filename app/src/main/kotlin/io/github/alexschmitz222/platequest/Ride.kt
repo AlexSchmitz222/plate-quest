@@ -10,7 +10,9 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -21,14 +23,26 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import io.github.alexschmitz222.platequest.core.VehicleSynth
+import io.github.alexschmitz222.platequest.core.FOOT_AHEAD
+import io.github.alexschmitz222.platequest.core.FOOT_ASIDE
+import io.github.alexschmitz222.platequest.core.footstepSide
+import io.github.alexschmitz222.platequest.core.footstepTime
+import io.github.alexschmitz222.platequest.core.legPhase
+import io.github.alexschmitz222.platequest.core.rideHalfLength
+import io.github.alexschmitz222.platequest.core.trailSeconds
+import io.github.alexschmitz222.platequest.core.tyreSides
+import io.github.alexschmitz222.platequest.core.rideProgress
+import io.github.alexschmitz222.platequest.core.rideReached
+import io.github.alexschmitz222.platequest.core.rideSeconds
 import kotlin.math.PI
+import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.random.Random
 
-/** The vehicles of the "pit stop" surprise, seen from above; each has its own sound. */
-enum class Vehicle { CAR, SPORTS, MOTORBIKE, TRUCK, POLICE, AMBULANCE, TRACTOR, PEDESTRIAN, BICYCLE, OLDTIMER }
+/** The vehicles of the "pit stop" surprise, seen from above; each has its own sound (see [VehicleSynth]). */
+typealias Vehicle = io.github.alexschmitz222.platequest.core.Vehicle
 
-private const val RIDE_SECONDS = 3.2f
 private const val TRAIL_SECONDS = 1.3f
 
 /** The vehicles are drawn in units of 1.35 dp. */
@@ -61,35 +75,67 @@ private fun Ride(trigger: Int, chosen: Int?, sound: Boolean, onDone: () -> Unit)
     // A random direction through a point near the middle; the ends lie outside the screen (as fractions of the half diagonal).
     val angle = remember(trigger) { Random.nextDouble(0.0, 2 * PI) }
     val through = remember(trigger) { Offset(0.35f + Random.nextFloat() * 0.3f, 0.35f + Random.nextFloat() * 0.3f) }
-    val time = remember(trigger) { Animatable(0f) }
+    var time by remember(trigger) { androidx.compose.runtime.mutableFloatStateOf(0f) }
+    val ride = rideSeconds(vehicle)
     LaunchedEffect(trigger) {
-        if (sound) VehicleSound.play(context, vehicle.ordinal)
-        time.animateTo(RIDE_SECONDS + TRAIL_SECONDS, tween(((RIDE_SECONDS + TRAIL_SECONDS) * 1000).toInt(), easing = LinearEasing))
+        // The picture follows the sound: the clock starts when the phone really starts to play (the output has a delay of its
+        // own), so that steps, shifts and horns fall where they are drawn.
+        val track = if (sound) VehicleSound.start(context, vehicle) else null
+        val requested = System.nanoTime()
+        var start = if (track == null) requested else -1L
+        val stamp = android.media.AudioTimestamp()
+        while (true) {
+            val now = androidx.compose.runtime.withFrameNanos { it }
+            if (start < 0) {
+                if (runCatching { track!!.getTimestamp(stamp) }.getOrDefault(false)) start = stamp.nanoTime - stamp.framePosition * 1_000_000_000L / VehicleSynth.RATE
+                else if (now - requested > 600_000_000L) start = requested
+            }
+            time = if (start < 0) 0f else (now - start) / 1e9f
+            if (time >= ride + trailSeconds(vehicle)) break
+        }
         onDone()
     }
     val trail = androidx.compose.material3.MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f)
     Canvas(Modifier.fillMaxSize()) {
         val centre = Offset(through.x * size.width, through.y * size.height)
-        val half = kotlin.math.sqrt(size.width * size.width + size.height * size.height) / 2f * 1.2f + 40.dp.toPx()
         val dir = Offset(kotlin.math.cos(angle).toFloat(), sin(angle).toFloat())
+        // The ends of the line lie just outside the screen, so that the whole ride is seen (and heard) on it.
+        val half = rideHalfLength(size.width, size.height, centre.x, centre.y, dir.x, dir.y, 50.dp.toPx())
         fun at(u: Float): Offset = centre + dir * ((2f * u - 1f) * half)
-        val head = (time.value / RIDE_SECONDS).coerceAtMost(1f)
+        val head = rideProgress(vehicle, (time / ride).coerceAtMost(1f))
         val steps = 80
         val nx = -dir.y * 14.dp.toPx(); val ny = dir.x * 14.dp.toPx()
+        if (vehicle == Vehicle.PEDESTRIAN) {
+            // Footprints instead of stripes, where each foot came down (in step with the sound), the older the fainter.
+            val unit = SCALE * density
+            var k = 0
+            while (footstepTime(k) <= minOf(time, ride)) {
+                val alpha = (1f - (time - footstepTime(k)) / trailSeconds(vehicle)).coerceIn(0f, 1f)
+                if (alpha > 0f) {
+                    val side = footstepSide(k)
+                    val step = at(rideProgress(vehicle, footstepTime(k) / ride))
+                    val foot = Offset(step.x + dir.x * FOOT_AHEAD * unit - dir.y * side * FOOT_ASIDE * unit, step.y + dir.y * FOOT_AHEAD * unit + dir.x * side * FOOT_ASIDE * unit)
+                    withTransform({ translate(foot.x, foot.y); rotate(Math.toDegrees(angle).toFloat(), Offset.Zero) }) {
+                        drawRoundRect(trail.copy(alpha = trail.alpha * alpha * 1.3f), Offset(-4f * unit, -2f * unit), Size(8f * unit, 4f * unit), CornerRadius(2f * unit))
+                    }
+                }
+                k++
+            }
+        }
         // The stripes: short pieces of the line, the older the fainter.
-        for (i in 1..steps) {
+        if (vehicle != Vehicle.PEDESTRIAN) for (i in 1..steps) {
             val u = head * i / steps
-            val alpha = (1f - (time.value - u * RIDE_SECONDS) / TRAIL_SECONDS).coerceIn(0f, 1f)
+            val alpha = (1f - (time - rideReached(vehicle, u) * ride) / TRAIL_SECONDS).coerceIn(0f, 1f)
             if (alpha <= 0f) continue
             val a = at(head * (i - 1) / steps)
             val b = at(u)
-            for (side in listOf(-1f, 1f)) {
+            for (side in tyreSides(vehicle)) {
                 drawLine(trail.copy(alpha = trail.alpha * alpha), Offset(a.x + nx * side, a.y + ny * side), Offset(b.x + nx * side, b.y + ny * side), 4.dp.toPx(), StrokeCap.Round)
             }
         }
-        if (time.value <= RIDE_SECONDS) {
+        if (time <= ride) {
             val p = at(head)
-            withTransform({ translate(p.x, p.y); rotate(Math.toDegrees(angle).toFloat(), Offset.Zero) }) { drawVehicle(vehicle, time.value) }
+            withTransform({ translate(p.x, p.y); rotate(Math.toDegrees(angle).toFloat(), Offset.Zero) }) { drawVehicle(vehicle, time, coast = true) }
         }
     }
 }
@@ -129,7 +175,7 @@ private fun DrawScope.wheels(axles: List<Float>, track: Float, w: Float = 9f, h:
     axles.forEach { x -> part(x, -track / 2, w, h, BLACK, 1.5f); part(x, track / 2, w, h, BLACK, 1.5f) }
 
 /** A vehicle from above, about 3 cm long, drawn from simple shapes (no image files). */
-private fun DrawScope.drawVehicle(v: Vehicle, t: Float) {
+private fun DrawScope.drawVehicle(v: Vehicle, t: Float, coast: Boolean = false) {
     val blink = (t * 6f).toInt() % 2 == 0
     // A soft shadow under everything.
     when (v) {
@@ -178,7 +224,7 @@ private fun DrawScope.drawVehicle(v: Vehicle, t: Float) {
             part(4f, 8f, 5f, 5f, if (blink) Color(0xFF1B3A8A) else Color(0xFF3D8BFF), 1f)
         }
         Vehicle.PEDESTRIAN -> {
-            val swing = sin(t * 9f) * 3.5f
+            val swing = sin(legPhase(v, t)) * 3.5f
             part(5f + swing, -4f, 8f, 4f, Color(0xFF263544), 2f); part(5f - swing, 4f, 8f, 4f, Color(0xFF263544), 2f) // shoes
             part(-1f, 0f, 9f, 18f, Color(0xFF2E7DD1), 4f)                                                              // jacket
             part(-5f, 0f, 5f, 11f, Color(0xFFC2410C), 2f)                                                              // backpack
@@ -190,7 +236,7 @@ private fun DrawScope.drawVehicle(v: Vehicle, t: Float) {
             part(-11f, 0f, 12f, 3f, BLACK, 1.5f); part(11f, 0f, 12f, 3f, BLACK, 1.5f)                                   // wheels
             part(0f, 0f, 24f, 2f, Color(0xFFC2410C), 1f)                                                                // frame
             part(10f, 0f, 2.5f, 17f, Color(0xFF444444), 1.2f)                                                           // handlebar
-            val pedal = sin(t * 9f) * 3f
+            val pedal = sin(legPhase(v, t, coast)) * 3f
             part(-2f + pedal, -4f, 7f, 3f, Color(0xFF263544), 1.5f); part(-2f - pedal, 4f, 7f, 3f, Color(0xFF263544), 1.5f) // legs
             part(-1f, 0f, 8f, 14f, Color(0xFF3A9D3A), 4f)                                                               // rider
             part(5f, -6f, 6f, 2.5f, Color(0xFF3A9D3A), 1.2f); part(5f, 6f, 6f, 2.5f, Color(0xFF3A9D3A), 1.2f)           // arms
@@ -216,141 +262,23 @@ private fun DrawScope.drawVehicle(v: Vehicle, t: Float) {
     }
 }
 
-/** Plays the sound of [vehicle] (also used by the Ranks page). */
-fun playVehicleSound(context: Context, vehicle: Vehicle) = VehicleSound.play(context, vehicle.ordinal)
+/** Plays the sound of [vehicle] (also used by the Ranks page); now and then the bicycle honks instead of ringing. */
+fun playVehicleSound(context: Context, vehicle: Vehicle) { VehicleSound.start(context, vehicle) }
 
-/** Engine and siren sounds, synthesised (no sound files): a pass-by whose pitch drops as the vehicle goes past. */
+/** Plays the synthesised sounds of [VehicleSynth]. */
 private object VehicleSound {
-    private const val RATE = 16000
-    private val cache = HashMap<Int, ShortArray>()
+    private val cache = HashMap<Pair<Vehicle, Boolean>, ShortArray>()
 
     // When several vehicles sound at once each gets quieter, so that together they do not clip.
     private val endings = ArrayList<Long>()
 
-    fun play(context: Context, kind: Int) {
-        val data = synchronized(cache) { cache.getOrPut(kind) { synth(Vehicle.entries[kind]) } }
+    /** Starts the sound of [vehicle] (the bicycle now and then honks instead of ringing); returns the track to read its clock from. */
+    fun start(context: Context, vehicle: Vehicle): android.media.AudioTrack? = play(context, vehicle, vehicle == Vehicle.BICYCLE && Random.nextInt(5) == 0)
+
+    fun play(context: Context, vehicle: Vehicle, rare: Boolean): android.media.AudioTrack? {
+        val data = synchronized(cache) { cache.getOrPut(vehicle to rare) { VehicleSynth.synth(vehicle, rare) } }
         val now = android.os.SystemClock.elapsedRealtime()
-        val overlapping = synchronized(endings) { endings.removeAll { it < now }; endings.add(now + (RIDE_SECONDS * 1000).toLong()); endings.size }
-        CelebrationSound.playSamples(context, data, RATE, volume = 1f / kotlin.math.sqrt(overlapping.toFloat()))
+        val overlapping = synchronized(endings) { endings.removeAll { it < now }; endings.add(now + (rideSeconds(vehicle) * 1000).toLong()); endings.size }
+        return CelebrationSound.playSamples(context, data, VehicleSynth.RATE, volume = 1f / kotlin.math.sqrt(overlapping.toFloat()))
     }
-
-    /** A buzzing, horn-like wave: [harmonics] overtones, each [rolloff] steeper than 1/h (small = brassy and buzzy). */
-    private fun buzz(phase: Double, harmonics: Int, rolloff: Float): Float {
-        var s = 0f
-        for (h in 1..harmonics) s += sin(phase * h).toFloat() / Math.pow(h.toDouble(), rolloff.toDouble()).toFloat()
-        return s
-    }
-
-    private fun synth(v: Vehicle): ShortArray {
-        val n = (RATE * RIDE_SECONDS).toInt()
-        val out = FloatArray(n)
-        val noise = Random(v.ordinal + 1)
-        var phase = 0.0
-        var phase2 = 0.0
-        var phase3 = 0.0
-        var lowpass = 0f
-        var sirenFreq = 0f
-        // The bicycle bell: two quick trills ("ring-ring"), each a row of strikes.
-        val strikes = ArrayList<Float>()
-        if (v == Vehicle.BICYCLE) for (burst in listOf(1.05f, 1.75f)) { var k = 0; while (k < 6) { strikes.add(burst + k / 16f); k++ } }
-        for (i in 0 until n) {
-            val t = i.toFloat() / RATE
-            val u = t / RIDE_SECONDS
-            // Loud in the middle, quiet at the edges; the Doppler effect lowers the pitch as it passes.
-            val loud = sin(PI * u).toFloat().let { it * it * 0.8f + 0.05f }
-            val doppler = 1.12f - 0.24f * u
-            val sample: Float = when (v) {
-                Vehicle.CAR, Vehicle.SPORTS, Vehicle.MOTORBIKE -> {
-                    // Engine: a base note that revs up and a rich stack of overtones.
-                    val base = when (v) { Vehicle.CAR -> 70f + 40f * u; Vehicle.SPORTS -> 110f + 220f * (1f - kotlin.math.abs(2f * u - 1f)); else -> 150f + 110f * u }
-                    phase += 2 * PI * base * doppler / RATE
-                    var s = 0f
-                    for (h in 1..6) s += sin(phase * h).toFloat() / h
-                    s * 0.55f + (noise.nextFloat() - 0.5f) * 0.15f
-                }
-                Vehicle.TRUCK -> {
-                    // A low diesel rumble and an air horn: two trumpets (about 310 and 420 Hz, as in twin-tone air horns)
-                    // blowing together for a second, with the air building up and fading again.
-                    phase += 2 * PI * 45f * doppler / RATE
-                    var rumble = 0f
-                    for (h in 1..5) rumble += sin(phase * h).toFloat() / h
-                    val into = t - 1.0f
-                    val blast = if (into in 0f..1.15f) minOf(1f, into / 0.05f) * minOf(1f, (1.15f - into) / 0.12f) else 0f
-                    phase2 += 2 * PI * 310f * doppler / RATE
-                    phase3 += 2 * PI * 420f * doppler / RATE
-                    val horn = (buzz(phase2, 9, 0.75f) + buzz(phase3, 9, 0.75f)) * 0.5f
-                    lowpass += 0.45f * (horn - lowpass)
-                    rumble * 0.35f + lowpass * blast * 1.1f
-                }
-                Vehicle.POLICE, Vehicle.AMBULANCE -> {
-                    // The German "Martinshorn": two notes a pure fourth apart (a' and d'', 435 and 580 Hz; the DIN 14610 range is
-                    // 360 to 630 Hz), the police car a little higher and quicker. The notes switch at once, like air trumpets
-                    // do; each is a pair of trumpets tuned a few Hz apart, which beats.
-                    val police = v == Vehicle.POLICE
-                    val period = if (police) 0.75f else 0.95f
-                    val target = (if ((t % (2 * period)) < period) (if (police) 465f else 435f) else (if (police) 620f else 580f))
-                    sirenFreq += (if (sirenFreq == 0f) 1f else 0.006f) * (target - sirenFreq)
-                    val f = sirenFreq * doppler
-                    phase += 2 * PI * f / RATE
-                    phase2 += 2 * PI * (f + 3.5f) / RATE
-                    val horn = (buzz(phase, 8, 0.9f) + 0.8f * buzz(phase2, 8, 0.9f)) * 0.5f
-                    lowpass += 0.5f * (horn - lowpass)
-                    lowpass * 0.9f
-                }
-                Vehicle.PEDESTRIAN -> {
-                    // Footsteps: soft thuds, three per second.
-                    val step = (t * 3f) % 1f
-                    val thud = if (step < 0.08f) 1f - step / 0.08f else 0f
-                    lowpass += 0.15f * ((noise.nextFloat() - 0.5f) * 2f * thud - lowpass)
-                    lowpass * 2.2f
-                }
-                Vehicle.BICYCLE -> {
-                    // A ticking freewheel and a bell: each strike rings with a few inharmonic partials that die away quickly.
-                    val tick = if ((t * 14f) % 1f < 0.05f) (noise.nextFloat() - 0.5f) else 0f
-                    var ring = 0f
-                    for ((k, st) in strikes.withIndex()) {
-                        val age = t - st
-                        if (age < 0f || age > 0.4f) continue
-                        val pitch = if (k % 2 == 0) 1f else 1.06f
-                        val decay = kotlin.math.exp(-age * 11f)
-                        ring += decay * (sin(2 * PI * 1900f * pitch * age).toFloat() + 0.5f * sin(2 * PI * 4700f * pitch * age).toFloat() + 0.25f * sin(2 * PI * 6900f * pitch * age).toFloat())
-                    }
-                    tick * 0.5f + ring * 0.5f
-                }
-                Vehicle.OLDTIMER -> {
-                    // A rattling old engine and a klaxon: "ah-oo-ga", three glides in a buzzing, reedy tone.
-                    phase += 2 * PI * (48f + 14f * u) * doppler / RATE
-                    var s = 0f
-                    for (h in 1..4) s += sin(phase * h).toFloat() / h
-                    val into = (t - 1.05f) / 0.85f
-                    var horn = 0f
-                    if (into in 0f..1f) {
-                        val freq = when {
-                            into < 0.3f -> 250f + 90f * (into / 0.3f)
-                            into < 0.65f -> 340f - 130f * ((into - 0.3f) / 0.35f)
-                            else -> 210f + 100f * ((into - 0.65f) / 0.35f)
-                        }
-                        phase2 += 2 * PI * freq * doppler / RATE
-                        val envelope = minOf(1f, into / 0.04f) * minOf(1f, (1f - into) / 0.08f)
-                        horn = buzz(phase2, 10, 0.6f) * 0.5f * envelope
-                        // The reed rattles.
-                        horn *= 0.8f + 0.2f * square(2 * PI * 70f * t)
-                    }
-                    s * 0.4f + (noise.nextFloat() - 0.5f) * 0.15f + horn
-                }
-                Vehicle.TRACTOR -> {
-                    // A slow chugging: pulses at about 11 per second through the low-pass.
-                    val pulse = if ((t * 11f) % 1f < 0.3f) 1f else 0f
-                    lowpass += 0.25f * ((pulse * 2f - 1f + (noise.nextFloat() - 0.5f) * 0.6f) - lowpass)
-                    lowpass * 1.4f
-                }
-            }
-            out[i] = sample * loud
-        }
-        // The same loudness for every vehicle, then softly limited so that nothing clips.
-        val peak = out.maxOf { kotlin.math.abs(it) }.coerceAtLeast(0.001f)
-        return ShortArray(n) { (kotlin.math.tanh(out[it] / peak * 1.1f) * Short.MAX_VALUE * 0.4f).toInt().toShort() }
-    }
-
-    private fun square(x: Double): Float = if (sin(x) >= 0) 1f else -1f
 }

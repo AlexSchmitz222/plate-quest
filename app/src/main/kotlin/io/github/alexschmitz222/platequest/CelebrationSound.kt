@@ -42,10 +42,10 @@ object CelebrationSound {
     fun play(context: Context) = playSamples(context, samples, RATE)
 
     /** Plays [data] (16-bit mono at [rate]) once, with the same rules. */
-    fun playSamples(context: Context, data: ShortArray, rate: Int, volume: Float = 1f) {
+    fun playSamples(context: Context, data: ShortArray, rate: Int, volume: Float = 1f): AudioTrack? {
         val audio = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-        if (audio.ringerMode != AudioManager.RINGER_MODE_NORMAL) return
-        runCatching {
+        if (audio.ringerMode != AudioManager.RINGER_MODE_NORMAL) return null
+        return runCatching {
             val track = AudioTrack.Builder()
                 .setAudioAttributes(
                     AudioAttributes.Builder()
@@ -68,6 +68,7 @@ object CelebrationSound {
             // Release when done; the marker alone is not reliable, so a timer does the same.
             val release = Runnable { runCatching { track.release() } }
             android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(release, data.size * 1000L / rate + 500)
-        }
+            track
+        }.getOrNull()
     }
 }

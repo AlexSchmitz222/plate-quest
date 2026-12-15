@@ -5,11 +5,17 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 
 ## [Unreleased]
 
+## [0.7.3] - 2026-12-15
+
+### Geändert
+
+- Fahrzeugsounds nochmal überarbeitet.
+
 ## [0.7.2] - 2026-12-15
 
 ### Geändert
 
-- Die Fahrzeugtöne wurden überarbeitet: Die Sirenen sind das deutsche Martinshorn (zwei Töne im Abstand einer Quarte, etwa 435 und 580 Hz; das Polizeiauto etwas höher und schneller, mit schwebenden Trompetenpaaren); der LKW hat ein richtiges Presslufthorn aus zwei Trompeten; der Oldtimer eine schnarrende „Aa-uu-ga“-Klaxon; die Fahrradklingel klingelt zweimal in schnellen Schlägen statt zu piepen.
+- Fahrzeugsounds überarbeitet.
 - Der Tipp aufs Fahrzeug auf der Rangseite zeigt keine Berührungswelle mehr.
 
 ### Behoben
