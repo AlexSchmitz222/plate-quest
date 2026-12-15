@@ -195,6 +195,14 @@ class AtlasStore(private val context: Context) {
         set(value) = preferences.edit().apply { if (value == null) remove("trip_start") else putLong("trip_start", value) }.apply()
 
     /** Keys of everything that was reached (badges), oldest first; null before this was recorded. */
+    /** When and by which find each thing in [reachedLog] was reached: lines `millis TAB country TAB region TAB key`. */
+    var reachedDetail: Map<String, ReachedInfo>?
+        get() = preferences.getString("reached_detail", null)?.split('\n')?.filter { it.isNotEmpty() }?.mapNotNull { line ->
+            val p = line.split('\t', limit = 4)
+            if (p.size < 4) null else p[3] to ReachedInfo(p[0].toLongOrNull(), p[1].ifEmpty { null }, p[2].ifEmpty { null })
+        }?.toMap()
+        set(value) = preferences.edit().putString("reached_detail", value?.entries?.joinToString("\n") { (k, v) -> "${v.millis ?: ""}\t${v.countryCode.orEmpty()}\t${v.regionCode.orEmpty()}\t$k" }).apply()
+
     var reachedLog: List<String>?
         get() = preferences.getString("reached_log", null)?.split('\n')?.filter { it.isNotEmpty() }
         set(value) = preferences.edit().putString("reached_log", value?.joinToString("\n")).apply()

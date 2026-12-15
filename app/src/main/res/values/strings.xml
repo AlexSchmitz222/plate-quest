@@ -233,6 +233,11 @@
     <string name="reset_settings_text">All settings go back to their defaults. Your finds, stickers and statistics stay.</string>
     <string name="reset_settings_confirm">Reset settings</string>
     <string name="plate_types_title">Kinds of plates</string>
+    <string name="reached_with">Reached with %1$s on %2$s</string>
+    <string name="reached_on">Reached on %1$s</string>
+    <string name="reached_undated">Date unknown</string>
+    <string name="progress_in_state">%1$d of %2$d in %3$s</string>
+    <string name="map_hatched_state">Hatched: something is still missing here.</string>
     <string name="reset_section">Reset</string>
     <string name="reset_app">Reset app</string>
     <string name="reset_title">Reset the app?</string>

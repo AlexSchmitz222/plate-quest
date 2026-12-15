@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ElevatedCard
@@ -69,6 +70,8 @@ private enum class Filter { ALL, FOUND, MISSING }
 @Composable
 fun CollectionScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     var mapMode by rememberSaveable { mutableStateOf(false) }
+    // The state chosen in the chips (null: all); it applies to the list and to the map, and is forgotten with the country.
+    var stateFilter by rememberSaveable(vm.selected?.code) { mutableStateOf<String?>(null) }
     // Country chips and the list/map switch; in the list they scroll away with it, which gives the list more room.
     val header: @Composable () -> Unit = {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -84,14 +87,15 @@ fun CollectionScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                         ) { Text(stringResource(labelled.second)) }
                     }
             }
+            StateChips(vm, stateFilter) { stateFilter = it }
         }
     }
     val country = vm.selected
     if (country != null && country.hasRegions && !mapMode) {
-        RegionList(vm, header, modifier)
+        RegionList(vm, header, modifier, stateFilter)
     } else Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         header()
-        if (country != null && !country.hasRegions) PlateInfo(country) else AtlasMap(vm)
+        if (country != null && !country.hasRegions) PlateInfo(country) else AtlasMap(vm, stateFilter)
     }
 }
 
@@ -130,8 +134,25 @@ fun PlateInfo(country: Country, modifier: Modifier = Modifier.padding(horizontal
     }
 }
 
+/** "All" and one chip per state of the selected country (only where there are several); a completed state has a check mark. */
 @Composable
-private fun AtlasMap(vm: AtlasViewModel) {
+private fun StateChips(vm: AtlasViewModel, selected: String?, onSelect: (String?) -> Unit) {
+    val country = vm.selected ?: return
+    val states = remember(vm.atlas, country) { vm.atlas.byState(country).filter { g -> g.state != null && g.entries.any { !it.region.bonus } } }
+    if (states.size < 2) return
+    androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(horizontal = 16.dp)) {
+        item { FilterChip(selected == null, { onSelect(null) }, label = { Text(stringResource(R.string.filter_all)) }) }
+        items(states, key = { it.state!! }) { g ->
+            FilterChip(
+                selected == g.state, { onSelect(if (selected == g.state) null else g.state) }, label = { Text(g.state!!) },
+                leadingIcon = if (g.progress.complete) { { SymbolIcon(R.drawable.ic_check_circle, null, size = 18.dp) } } else null,
+            )
+        }
+    }
+}
+
+@Composable
+private fun AtlasMap(vm: AtlasViewModel, stateFilter: String? = null) {
     val country = vm.selected ?: return
     val geo = vm.geo(country)
     if (geo == null) {
@@ -143,7 +164,11 @@ private fun AtlasMap(vm: AtlasViewModel) {
     var basemap by rememberSaveable { mutableStateOf(true) }
     val online = vm.onlineMaps && basemap
     val counted = remember(country) { country.regions.filter { !it.bonus }.map { it.code }.toSet() }
-    val scene = remember(geo, found, online) { io.github.alexschmitz222.platequest.core.MapScenes.atlas(geo, found, mercator = online, countedCodes = counted) }
+    // A chosen state: the map fits it and hatches what is still missing there.
+    val focus = remember(vm.atlas, country, stateFilter) {
+        stateFilter?.let { st -> vm.atlas.byState(country).firstOrNull { it.state == st }?.entries?.filter { !it.region.bonus }?.map { it.region.code }?.toSet() }
+    }
+    val scene = remember(geo, found, online, focus) { io.github.alexschmitz222.platequest.core.MapScenes.atlas(geo, found, mercator = online, countedCodes = counted, focusCodes = focus) }
     val p = vm.atlas.progress(country)
     var sheet: Region? by remember { mutableStateOf(null) }
     // A district with several plate codes: pick which one to open.
@@ -168,7 +193,11 @@ private fun AtlasMap(vm: AtlasViewModel) {
     )
     ElevatedCard(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp).verticalScroll(rememberScrollState()), shape = MaterialTheme.shapes.large) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.progress_format, p.found, p.total), style = MaterialTheme.typography.titleLarge)
+            val stateProgress = stateFilter?.let { st -> vm.atlas.byState(country).firstOrNull { it.state == st }?.progress }
+            Text(
+                if (stateProgress != null) stringResource(R.string.progress_in_state, stateProgress.found, stateProgress.total, stateFilter) else stringResource(R.string.progress_format, p.found, p.total),
+                style = MaterialTheme.typography.titleLarge,
+            )
             val onTap = { shape: io.github.alexschmitz222.platequest.core.SceneShape ->
                 // Prefer regular codes over special ones that share the district; several regular ones are offered.
                 val all = geo.codesOf(shape.id).mapNotNull { c -> country.regions.firstOrNull { it.code == c } }.sortedBy { it.bonus }
@@ -187,7 +216,7 @@ private fun AtlasMap(vm: AtlasViewModel) {
             }
             Reveal(online) { MapAttribution() }
             if (scene.shapes.any { it.role == io.github.alexschmitz222.platequest.core.ShapeRole.PARTIAL }) {
-                Text(stringResource(R.string.map_partial), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(if (focus != null) R.string.map_hatched_state else R.string.map_partial), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             val context = LocalContext.current
             val shareTitle = stringResource(R.string.share_progress)
@@ -210,7 +239,7 @@ private fun AtlasMap(vm: AtlasViewModel) {
 }
 
 @Composable
-private fun RegionList(vm: AtlasViewModel, header: @Composable () -> Unit, modifier: Modifier = Modifier) {
+private fun RegionList(vm: AtlasViewModel, header: @Composable () -> Unit, modifier: Modifier = Modifier, stateFilter: String? = null) {
     val country = vm.selected ?: return
     var filter by rememberSaveable { mutableIntStateOf(0) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -275,7 +304,7 @@ private fun RegionList(vm: AtlasViewModel, header: @Composable () -> Unit, modif
         }
     LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = listState) {
         run {
-            groups.forEach { g ->
+            groups.filter { stateFilter == null || it.state == stateFilter }.forEach { g ->
                 val entries = g.entries.filter { e ->
                     (filter == Filter.ALL.ordinal || (filter == Filter.FOUND.ordinal) == e.found) &&
                         (filter != Filter.MISSING.ordinal || !e.region.bonus) &&
@@ -285,7 +314,7 @@ private fun RegionList(vm: AtlasViewModel, header: @Composable () -> Unit, modif
                 if (entries.isEmpty()) return@forEach
                 if (g !== loose) stickyHeader(key = "h-${g.state}") {
                     val key = g.state.orEmpty()
-                    val open = query.isNotBlank() || key == openState
+                    val open = query.isNotBlank() || stateFilter != null || key == openState
                     Surface(color = MaterialTheme.colorScheme.surface) {
                         Surface(
                             Modifier.animateItem().fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).clickable(
@@ -304,7 +333,7 @@ private fun RegionList(vm: AtlasViewModel, header: @Composable () -> Unit, modif
                         }
                     }
                 }
-                items(if (g === loose || query.isNotBlank() || g.state.orEmpty() == openState) entries else emptyList(), key = { "${g.state}-${it.region.code}" }) { e ->
+                items(if (g === loose || query.isNotBlank() || stateFilter != null || g.state.orEmpty() == openState) entries else emptyList(), key = { "${g.state}-${it.region.code}" }) { e ->
                     ListItem(
                         headlineContent = { Text(e.region.name) },
                         supportingContent = e.region.origin?.let { { OriginLabel(e.region) } },

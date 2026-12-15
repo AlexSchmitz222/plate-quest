@@ -59,6 +59,12 @@ fun parseReached(key: String): Reached? = runCatching {
     }
 }.getOrNull()
 
+/** When (null if unknown) and by which find (country and region code) something was reached. */
+data class ReachedInfo(val millis: Long?, val countryCode: String?, val regionCode: String?)
+
+/** One result of the live search over all countries. */
+data class Hit(val country: Country, val region: Region)
+
 /** What the entry field last produced. */
 sealed interface Outcome {
     data class Added(val region: Region) : Outcome
@@ -148,12 +154,36 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** Origins that fit the text typed so far, best first (live search; stores nothing). */
     fun suggest(text: String): List<Region> = selected?.let { parsers.getValue(it.code).suggest(text) }.orEmpty()
 
+    /**
+     * The live search over all countries: the selected country first, then strong hits (the code itself, a place that
+     * starts with the text) of the others, the home country first. Collisions show up with their flags.
+     */
+    fun suggestAll(text: String): List<Hit> {
+        val own = selected?.let { sel -> parsers.getValue(sel.code).suggest(text).map { Hit(sel, it) } }.orEmpty()
+        if (text.isBlank()) return own
+        val others = countries.filter { it.hasRegions && it.code != selected?.code }.flatMap { c ->
+            parsers.getValue(c.code).suggestRanked(text, 3).filter { it.second <= 1 }.map { (r, rank) -> Triple(c, r, rank) }
+        }.sortedWith(compareBy({ it.third }, { if (it.first.code == defaultCode) 0 else 1 }, { it.first.name }))
+        return (own.take(if (others.isEmpty()) 6 else 5) + others.map { Hit(it.first, it.second) }).take(8)
+    }
+
+    /** Takes a hit of [suggestAll]: switches to its country, then adds it. */
+    fun chooseHit(hit: Hit) { select(hit.country); choose(hit.region) }
+
     fun enter(text: String) {
         val country = selected ?: return
         outcome = when (val r = parsers.getValue(country.code).parse(text)) {
             is ParseResult.Match -> { mark(country, r.region); Outcome.Added(r.region) }
             is ParseResult.Ambiguous -> Outcome.Choose(r.candidates)
-            is ParseResult.NotFound -> Outcome.Missing(r.input)
+            is ParseResult.NotFound -> {
+                // Not a plate of the selected country: when exactly one other country knows it, it is that one.
+                val others = countries.filter { it.hasRegions && it.code != country.code }
+                    .mapNotNull { c -> (parsers.getValue(c.code).parse(text) as? ParseResult.Match)?.let { c to it.region } }
+                if (others.size == 1) {
+                    val (c, region) = others.single()
+                    select(c); mark(c, region); Outcome.Added(region)
+                } else Outcome.Missing(r.input)
+            }
         }
     }
 
@@ -182,7 +212,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** A country without regions (NL, BE) is collected as a whole. */
     fun markCountry() {
         val country = selected ?: return
-        celebrate { atlas = store.update { it.markCountry(country, System.currentTimeMillis()) } }
+        celebrate(country.code to null) { atlas = store.update { it.markCountry(country, System.currentTimeMillis()) } }
     }
 
     /** The find that was just removed (with its code for the message), until the Undo snackbar is gone. */
@@ -236,12 +266,46 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** Everything reached so far, oldest first (the badges page shows the latest). Filled with what is reached on the first start of this feature. */
     var reachedLog: List<String> by mutableStateOf(store.reachedLog ?: reachedNow().map { it.key() }.also { store.reachedLog = it }); private set
 
+    /** When and by which find each entry of [reachedLog] was reached; old entries are filled in by [backfillReached]. */
+    var reachedDetail: Map<String, ReachedInfo> by mutableStateOf(store.reachedDetail ?: emptyMap()); private set
+
+    private fun reachedKeys(a: Atlas, now: Long): Set<String> =
+        (goals(Achievements.stats(a, countries, now, defaultCode, bestStreak = 0)).filter { it.unlocked }.map { Reached.Achievement(it.kind, it.target).key() } +
+            CollectionGoals.all(a, countries).filter { it.complete }.map { Reached.Goal(it.kind, it.country.code, it.state).key() } +
+            (1..io.github.alexschmitz222.platequest.core.Ranks.of(countries.sumOf { a.progress(it).found })).map { Reached.Rank(it).key() }).toSet()
+
+    /**
+     * Plaques earned before the date was kept: replays the finds in the order they were made; the find that first
+     * brings a plaque back is the one that earned it. Hidden stickers cannot be replayed and stay without a date.
+     */
+    private suspend fun backfillReached() {
+        val missing = reachedLog.filter { it !in reachedDetail }
+        if (missing.isEmpty()) return
+        val found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            val finds = atlas.all
+            val result = mutableMapOf<String, ReachedInfo>()
+            var seen = emptySet<String>()
+            val prefix = ArrayList<io.github.alexschmitz222.platequest.core.Sighting>()
+            for (f in finds) {
+                prefix += f
+                val now = reachedKeys(Atlas.of(prefix), f.firstSeenMillis)
+                for (k in now - seen) if (k in missing) result[k] = ReachedInfo(f.firstSeenMillis, f.countryCode, f.regionCode)
+                seen = seen + now
+                if (result.size == missing.size) break
+            }
+            result
+        }
+        // What could not be replayed is kept as "date unknown" so that this runs once.
+        reachedDetail = reachedDetail + missing.associateWith { found[it] ?: ReachedInfo(null, null, null) }
+        store.reachedDetail = reachedDetail
+    }
+
     /** What the last confetti was for; the app shows it in a dialog until it is dismissed. */
     var reached: List<Reached> by mutableStateOf(emptyList()); private set
     fun dismissReached() { reached = emptyList() }
 
     /** Runs [change] and plays the confetti if it reached a new achievement or goal. */
-    private fun celebrate(change: () -> Unit) {
+    private fun celebrate(cause: Pair<String, String?>? = null, change: () -> Unit) {
         val before = reachedNow()
         change()
         if (gameComplete() && io.github.alexschmitz222.platequest.core.Badge.COMPLETE.id !in badges) { badges = badges + io.github.alexschmitz222.platequest.core.Badge.COMPLETE.id; store.badges = badges }
@@ -250,6 +314,9 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         if (added.isNotEmpty()) {
             reachedLog = reachedLog + added.map { it.key() }
             store.reachedLog = reachedLog
+            val info = ReachedInfo(System.currentTimeMillis(), cause?.first, cause?.second)
+            reachedDetail = reachedDetail + added.associate { it.key() to info }
+            store.reachedDetail = reachedDetail
             reached = added.toList()
             celebrations++
             // A new rank gets its own vehicle.
@@ -293,7 +360,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         if (isNew && celebrations == before && !region.bonus) smallCelebrations++
     }
 
-    private fun markNow(country: Country, region: Region) = celebrate {
+    private fun markNow(country: Country, region: Region) = celebrate(country.code to region.code) {
         // The place is only looked up for a first sighting and only if the user allowed it.
         val place = if (rememberLocation && !atlas.isFound(country.code, region.code)) LocationHelper.lastKnown(app) else null
         atlas = store.update { stored ->
@@ -524,6 +591,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { AtlasStore.revision.collect { atlas = store.load() } }
         checkForUpdate()
         announceUpdate()
+        viewModelScope.launch { backfillReached() }
     }
 }
 

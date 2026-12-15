@@ -106,7 +106,7 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                         SymbolIcon(R.drawable.ic_check, stringResource(R.string.add))
                     }
                 }
-                Reveal(text.isNotBlank() && vm.outcome == null) { LivePreview(vm, text) { vm.choose(it); text = "" } }
+                Reveal(text.isNotBlank() && vm.outcome == null) { LivePreview(vm, text) { vm.chooseHit(it); text = "" } }
             QuipCard(vm, text)
                 // The result card is a confirmation, not a page: it goes away by itself.
                 val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
@@ -162,21 +162,23 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
 
 /** What the text typed so far would add, with the district map; nothing is stored until it is confirmed. */
 @Composable
-private fun LivePreview(vm: AtlasViewModel, text: String, onPick: (Region) -> Unit) {
-    val country = vm.selected ?: return
-    val regions = vm.suggest(text)
-    if (regions.isEmpty()) return
-    val geo = vm.geo(country)
+private fun LivePreview(vm: AtlasViewModel, text: String, onPick: (Hit) -> Unit) {
+    val hits = vm.suggestAll(text)
+    if (hits.isEmpty()) return
+    // The flag only where more than one country is in the list.
+    val several = hits.any { it.country.code != vm.selected?.code }
     ElevatedCard(shape = MaterialTheme.shapes.large) {
         Column(Modifier.padding(vertical = 4.dp)) {
-            regions.forEach { r ->
+            hits.forEach { (country, r) ->
+                val geo = vm.geo(country)
                 ListItem(
+                    overlineContent = if (several) { { Text(flag(country.code) + "  " + country.name) } } else null,
                     headlineContent = { Text(r.name) },
                     supportingContent = if (r.origin != null) { { OriginLabel(r) } } else r.stateLabel?.let { { Text(it) } },
                     leadingContent = { CodeBadge(r.code, true) },
                     trailingContent = if (geo != null) { { RegionThumb(geo, r, size = 72.dp) } } else null,
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable { onPick(r) },
+                    modifier = Modifier.clickable { onPick(Hit(country, r)) },
                 )
             }
         }

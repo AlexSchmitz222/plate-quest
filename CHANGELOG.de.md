@@ -5,6 +5,18 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-15
+
+### Hinzugefügt
+
+- Plaketten merken sich, wie sie verdient wurden: „Erreicht mit M am 3. Nov. 2026“ im Sticker-Dialog und unter „Zuletzt“. Ältere Plaketten werden aus den Funden in ihrer Reihenfolge nachgerechnet; versteckte Sticker zeigen „Datum unbekannt“.
+- Die Live-Suche auf der Erfassen-Seite findet auch Orte und Kürzel anderer Länder (mit Flagge), und ein Kennzeichen, das nur ein anderes Land kennt, wird dort eingetragen.
+- Bundesland-Chips in der Sammlung: Die Liste zeigt ein Land, die Karte zoomt darauf und schraffiert, was noch fehlt; abgeschlossene Länder haben einen Haken.
+
+### Geändert
+
+- Die Länder-Chips sind sortiert (Heimatland zuerst, dann nach Name oder Kürzel); das gewählte wird ins Bild gescrollt.
+
 ## [0.8.0] - 2026-12-15
 
 ### Hinzugefügt

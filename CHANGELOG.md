@@ -6,6 +6,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-15
+
+### Added
+
+- Plaques remember how they were earned: “Reached with M on 3 Nov 2026” in the sticker dialog and under “Latest”. Plaques from before are worked out again from the finds in the order they were made; hidden stickers show “Date unknown”.
+- The live search on the capture page also finds places and codes of other countries (with the flag), and a plate that only another country knows is added there.
+- State chips in the collection: the list shows one state, the map fits it and hatches what is still missing; completed states have a check mark.
+
+### Changed
+
+- The country chips are sorted (home country first, then by name or code) and the selected one is scrolled into view.
+
 ## [0.8.0] - 2026-12-15
 
 ### Added

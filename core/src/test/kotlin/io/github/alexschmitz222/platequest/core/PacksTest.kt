@@ -101,6 +101,15 @@ class PacksTest {
         }
     }
 
+    @Test fun `ranked suggestions put the code itself first and a place after it`() {
+        val de = ShippedAssets.packs.getValue("de").parser("en", ShippedAssets.texts)
+        assertEquals("MB" to 0, de.suggestRanked("MB").first().let { it.first.code to it.second })
+        assertTrue(de.suggestRanked("Miesbach").first().second <= 1)
+        // Codes that exist in several countries are why the search over all countries shows flags.
+        val codes = ShippedAssets.packs.values.filter { it.regions.isNotEmpty() }.flatMap { p -> p.regions.map { it.code.uppercase() }.distinct() }
+        assertTrue(codes.groupingBy { it }.eachCount().any { it.value > 1 })
+    }
+
     @Test fun `codes overlap between countries, so parsers are per country`() {
         val shared = packs.getValue("de").regions.map { it.code }.toSet() intersect
             packs.getValue("ch").regions.map { it.code }.toSet()

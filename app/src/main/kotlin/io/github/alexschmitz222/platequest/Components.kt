@@ -32,6 +32,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -107,9 +108,18 @@ fun CountryChipLabel(c: Country, names: Boolean, peek: Boolean) {
 /** The countries as a row of chips; the selection is shared by all three main screens. */
 @Composable
 fun CountryRow(vm: AtlasViewModel, modifier: Modifier = Modifier) {
-    LazyRow(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(horizontal = 16.dp)) {
-        // The home country comes first.
-        items(vm.countries.sortedBy { if (it.code == vm.defaultCode) 0 else 1 }, key = { it.code }) { c ->
+    // The home country first, then by the shown text (the name or the code, as chosen); the selected chip is always scrolled into view.
+    val collator = remember { java.text.Collator.getInstance() }
+    val sorted = remember(vm.countries, vm.defaultCode, vm.countryNames) {
+        vm.countries.sortedWith(compareBy<Country>({ if (it.code == vm.defaultCode) 0 else 1 }).thenComparator { a, b ->
+            collator.compare(if (vm.countryNames) a.name else a.code, if (vm.countryNames) b.name else b.code)
+        })
+    }
+    val state = androidx.compose.foundation.lazy.rememberLazyListState()
+    val selectedIndex = sorted.indexOfFirst { it.code == vm.selected?.code }
+    LaunchedEffect(selectedIndex, sorted) { if (selectedIndex >= 0) state.animateScrollToItem(selectedIndex) }
+    LazyRow(modifier, state = state, horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(horizontal = 16.dp)) {
+        items(sorted, key = { it.code }) { c ->
             var peek by remember { mutableStateOf(false) }
             FilterChip(
                 selected = c.code == vm.selected?.code,

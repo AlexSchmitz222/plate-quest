@@ -204,6 +204,27 @@ fun rememberStickers(vm: AtlasViewModel): Stickers {
     }
 }
 
+/** "Reached with M on 3 Nov 2026" for something in the log; null when nothing is known of it (a sticker not yet earned). */
+@Composable
+internal fun reachedWhen(vm: AtlasViewModel, key: String): String? {
+    val info = vm.reachedDetail[key] ?: return null
+    val millis = info.millis ?: return stringResource(R.string.reached_undated)
+    val date = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date(millis))
+    val code = info.regionCode ?: vm.countries.firstOrNull { it.code == info.countryCode }?.name
+    return if (code != null) stringResource(R.string.reached_with, code, date) else stringResource(R.string.reached_on, date)
+}
+
+/** The key of what a sticker stands for in the log, or null (a country seal is no log entry). */
+private fun stickerKey(id: String): String? {
+    val p = id.split('-', limit = 4)
+    return when (p[0]) {
+        "a" -> "A\t${p[1]}\t${p[2]}"
+        "g" -> "G\t${p[2]}\t${p[1]}\t${p.getOrNull(3).orEmpty().let { if (it == "null") "" else it }}"
+        "h" -> "B\t${id.removePrefix("h-")}"
+        else -> null
+    }
+}
+
 /** The last three things reached, newest first; the whole card opens the sticker book. */
 @Composable
 internal fun LatestStickers(vm: AtlasViewModel, onAll: () -> Unit) {
@@ -219,7 +240,10 @@ internal fun LatestStickers(vm: AtlasViewModel, onAll: () -> Unit) {
                 val (emoji, name) = reachedLabel(r)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(emoji, style = MaterialTheme.typography.headlineSmall)
-                    Text(name, style = MaterialTheme.typography.bodyLarge)
+                    Column {
+                        Text(name, style = MaterialTheme.typography.bodyLarge)
+                        reachedWhen(vm, r.key())?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    }
                 }
             }
         }
@@ -278,6 +302,7 @@ fun BadgesPage(vm: AtlasViewModel, onBack: () -> Unit) {
             text = {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                     s.text?.let { Text(it, textAlign = TextAlign.Center) }
+                    if (s.earned) stickerKey(s.key)?.let { key -> reachedWhen(vm, key)?.let { Text(it, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall) } }
                     Text(
                         if (s.earned) stringResource(R.string.sticker_earned) else stringResource(R.string.sticker_open, s.progress ?: ""),
                         textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant,

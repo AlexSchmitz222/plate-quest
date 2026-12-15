@@ -148,17 +148,21 @@ object MapScenes {
      */
     fun atlas(
         geo: GeoPack, foundCodes: Set<String>, aspect: Double? = null, mercator: Boolean = false,
-        countedCodes: Set<String>? = null,
+        countedCodes: Set<String>? = null, focusCodes: Set<String>? = null,
     ): MapScene {
         val all = geo.districts.values
-        val bounds = all.map { it.bounds }.reduce(Bounds::union)
+        // With [focusCodes] (the codes of one state) the view fits that state and its districts that still miss
+        // something are drawn hatched; everything else stays as it is.
+        val focus = focusCodes?.flatMap { c -> geo.districtsOf(c).map { it.id } }?.toSet()?.takeIf { it.isNotEmpty() }
+        val bounds = all.filter { focus == null || it.id in focus }.map { it.bounds }.reduce(Bounds::union)
         val projection: MapProjection = if (mercator) WebMercatorProjection else EquirectangularProjection((bounds.minLat + bounds.maxLat) / 2)
-        val view = view(bounds, projection, aspect, margin = 0.02)
+        val view = view(bounds, projection, aspect, margin = if (focus == null) 0.02 else 0.08)
         val shapes = all.map {
             val all = geo.codesOf(it.id)
             val counted = all.filter { c -> countedCodes == null || c in countedCodes }.ifEmpty { all }
             val have = counted.count { c -> c in foundCodes }
             val role = when {
+                focus != null && it.id in focus && have < counted.size -> ShapeRole.PARTIAL
                 have == 0 -> ShapeRole.CONTEXT
                 have == counted.size -> ShapeRole.FOUND
                 else -> ShapeRole.PARTIAL

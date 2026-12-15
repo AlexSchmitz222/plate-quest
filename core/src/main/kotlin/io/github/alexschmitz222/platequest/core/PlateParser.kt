@@ -82,14 +82,20 @@ class PlateParser(regions: Collection<Region>, private val layout: PlateLayout =
      * Plates with digits or spelled out letters give what [parse] recognises. Nothing is guessed from
      * "K" + "RE" while a place name could still be typed; that reading is only a last resort.
      */
-    fun suggest(input: String, limit: Int = 6): List<Region> {
+    fun suggest(input: String, limit: Int = 6): List<Region> = suggestRanked(input, limit).map { it.first }
+
+    /**
+     * Like [suggest], with the rank of each hit: 0 is the code itself (or what a full plate parses to), 1 a place that
+     * starts with the text, 2 a code that starts with it, 3 and 4 weaker. A search over several countries keeps the low ranks.
+     */
+    fun suggestRanked(input: String, limit: Int = 6): List<Pair<Region, Int>> {
         val tokens = TOKEN_SPLIT.split(input.trim()).filter { it.isNotEmpty() }
         if (tokens.isEmpty()) return emptyList()
         val spelled = spelledOut(tokens)
-        if (spelled != null || tokens.any { t -> t.any { it.isDigit() } }) return fromParse(input)
+        if (spelled != null || tokens.any { t -> t.any { it.isDigit() } }) return fromParse(input).map { it to 0 }
         val query = foldName(input)
         val code = tokens.joinToString("").uppercase(Locale.ROOT)
-        if (query.isEmpty()) return fromParse(input)
+        if (query.isEmpty()) return fromParse(input).map { it to 0 }
         fun rank(containsToo: Boolean) = foldedNames.mapNotNull { (region, name) ->
             val origin = region.origin?.let { foldName(it) }.orEmpty()
             val rank = when {
@@ -101,10 +107,10 @@ class PlateParser(regions: Collection<Region>, private val layout: PlateLayout =
                 else -> return@mapNotNull null
             }
             Triple(rank, region.bonus, region) to name
-        }.sortedWith(compareBy({ it.first.first }, { it.first.second }, { it.second })).map { it.first.third }
+        }.sortedWith(compareBy({ it.first.first }, { it.first.second }, { it.second })).map { it.first.third to it.first.first }
         // Matches inside a word ("Altmarkkreis" for "kre") only when nothing starts with the text.
         val ranked = rank(false).ifEmpty { rank(true) }
-        return ranked.distinctBy { it.code }.take(limit).ifEmpty { fromParse(input) }
+        return ranked.distinctBy { it.first.code }.take(limit).ifEmpty { fromParse(input).map { it to 0 } }
     }
 
     private fun fromParse(input: String): List<Region> = when (val r = parse(input)) {

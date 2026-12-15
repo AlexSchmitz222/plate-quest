@@ -233,6 +233,11 @@
     <string name="reset_settings_text">Alle Einstellungen gehen auf ihre Standardwerte zurück. Funde, Sticker und Statistiken bleiben erhalten.</string>
     <string name="reset_settings_confirm">Zurücksetzen</string>
     <string name="plate_types_title">Kennzeichenarten</string>
+    <string name="reached_with">Erreicht mit %1$s am %2$s</string>
+    <string name="reached_on">Erreicht am %1$s</string>
+    <string name="reached_undated">Datum unbekannt</string>
+    <string name="progress_in_state">%1$d von %2$d in %3$s</string>
+    <string name="map_hatched_state">Schraffiert: Hier fehlt noch etwas.</string>
     <string name="reset_section">Zurücksetzen</string>
     <string name="reset_app">App zurücksetzen</string>
     <string name="reset_title">App zurücksetzen?</string>
