@@ -95,7 +95,25 @@ fun CollectionScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
         RegionList(vm, header, modifier, stateFilter)
     } else Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         header()
-        if (country != null && !country.hasRegions) PlateInfo(country) else AtlasMap(vm, stateFilter)
+        if (country != null && !country.hasRegions) CountryStatus(vm, country) else AtlasMap(vm, stateFilter)
+    }
+}
+
+/** A country without regions has one entry only: the card tells whether it was seen and when. */
+@Composable
+private fun CountryStatus(vm: AtlasViewModel, country: Country) {
+    val first = vm.atlas.sighting(country.code, null)?.firstSeenMillis
+    val text = if (first == null) stringResource(R.string.country_not_seen)
+    else stringResource(R.string.country_seen_on, java.text.DateFormat.getDateInstance(java.text.DateFormat.LONG).format(first))
+    ElevatedCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp), shape = MaterialTheme.shapes.large) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(flag(country.code), style = MaterialTheme.typography.headlineMedium)
+            Column(Modifier.weight(1f)) {
+                Text(country.name, style = MaterialTheme.typography.titleMedium)
+                Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (first != null) SymbolIcon(R.drawable.ic_check_circle, null)
+        }
     }
 }
 

@@ -60,9 +60,9 @@ fun PlateGuide(country: Country, onBack: () -> Unit) {
                         Text(stringResource(R.string.plate_types_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                         country.plateTypes.forEach { type ->
                             ElevatedCard(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large) {
-                                Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    PlatePreview(country, Modifier.weight(0.5f), compact = true, background = type.background, ink = type.ink, stripe = type.stripe)
-                                    Column(Modifier.weight(0.5f)) {
+                                Column(Modifier.padding(16.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                                    PlatePreview(country, Modifier, compact = true, background = type.background, ink = type.ink, stripe = type.stripe, suffix = type.suffix)
+                                    Column(Modifier.fillMaxWidth()) {
                                         Text(type.title, style = MaterialTheme.typography.titleSmall)
                                         Text(type.text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     }

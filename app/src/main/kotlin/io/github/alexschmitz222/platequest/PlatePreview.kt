@@ -10,7 +10,16 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -53,7 +62,7 @@ private val Marker = Color(0xFFFFB300)
 @Composable
 fun PlatePreview(
     country: Country, modifier: Modifier = Modifier, numbered: Boolean = false, compact: Boolean = false,
-    background: String? = null, ink: String? = null, stripe: String? = null,
+    background: String? = null, ink: String? = null, stripe: String? = null, suffix: String? = null,
 ) {
     val plate = country.plate ?: return
     val backgroundColour = Color(android.graphics.Color.parseColor(background ?: plate.background))
@@ -61,26 +70,43 @@ fun PlatePreview(
     val collected = plate.collected?.takeIf { !compact }
     // In the numbered form every part carries a number that the legend of the guide explains.
     val numbers = plateElements(plate)
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    val centres = remember { mutableStateMapOf<Int, Float>() }
+    var originX by remember { mutableStateOf(0f) }
+    val report: (Int, Float) -> Unit = { n, x -> centres[n] = x }
+    Column(modifier.onGloballyPositioned { originX = it.positionInRoot().x }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(
             Modifier
-                .height(if (numbered) 96.dp else if (compact) 44.dp else 64.dp)
+                .height(if (compact) 52.dp else 64.dp)
                 .clip(RoundedCornerShape(8.dp))
                 .background(backgroundColour)
                 .border(2.dp, Ink, RoundedCornerShape(8.dp))
                 .clearAndSetSemantics { contentDescription = plate.text },
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            plate.euLetters?.let { letters -> Numbered(if (numbered) numbers.indexOf(PlateElement.EU) + 1 else 0, Modifier.fillMaxHeight()) { EuStrip(letters) } }
-            Row(Modifier.padding(horizontal = if (compact) 4.dp else 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            plate.euLetters?.let { letters -> Numbered(if (numbered) numbers.indexOf(PlateElement.EU) + 1 else 0, report, Modifier.fillMaxHeight()) { EuStrip(letters, compact) } }
+            Row(Modifier.padding(horizontal = if (compact) 8.dp else 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 plate.parts.forEachIndexed { i, part ->
-                    if (i > 0 && !part.joined) Spacer(Modifier.width(if (compact) 4.dp else 8.dp))
-                    Numbered(if (numbered) numbers.indexOf(elementOf(part)) + 1 else 0) { PartView(part, inkColour, compact) }
+                    if (i > 0 && !part.joined) Spacer(Modifier.width(if (compact) 6.dp else 8.dp))
+                    Numbered(if (numbered) numbers.indexOf(elementOf(part)) + 1 else 0, report) { PartView(part, inkColour, compact) }
+                }
+                suffix?.let {
+                    if (it.startsWith(" ")) Spacer(Modifier.width(if (compact) 6.dp else 8.dp))
+                    val lines = it.trim().split('\n')
+                    if (lines.size == 2) {
+                        // Stacked like a fraction (the months of a seasonal plate: 04 over 10).
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            val small = if (compact) 16.sp else 20.sp
+                            Text(lines[0], color = inkColour, fontSize = small, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif, lineHeight = small)
+                            Box(Modifier.width(if (compact) 22.dp else 28.dp).height(2.dp).background(inkColour))
+                            Text(lines[1], color = inkColour, fontSize = small, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif, lineHeight = small)
+                        }
+                    } else PartView(PlatePart(PlatePart.Kind.TEXT, lines[0], joined = true), inkColour, compact)
                 }
             }
-            plate.territorial?.let { Numbered(if (numbered) numbers.indexOf(PlateElement.REGIONAL) + 1 else 0, Modifier.fillMaxHeight()) { TerritorialBand(it) } }
+            plate.territorial?.let { Numbered(if (numbered) numbers.indexOf(PlateElement.REGIONAL) + 1 else 0, report, Modifier.fillMaxHeight()) { TerritorialBand(it) } }
             stripe?.let { Spacer(Modifier.width(2.dp)); Box(Modifier.width(10.dp).fillMaxHeight().background(Color(android.graphics.Color.parseColor(it)))) }
         }
+        if (numbered) NumberRow(centres, originX)
         if (collected != null) {
             Text(
                 stringResource(R.string.plate_preview_marked, collected),
@@ -97,12 +123,12 @@ private fun PartView(part: PlatePart, ink: Color, compact: Boolean = false) {
         PlatePart.Kind.TEXT -> Text(
             part.text,
             Modifier.then(if (part.collected) Modifier.drawBehind { underline() } else Modifier),
-            color = ink, fontSize = if (compact) 15.sp else 28.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif,
+            color = ink, fontSize = if (compact) 22.sp else 28.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif,
             textAlign = TextAlign.Center, maxLines = 1,
         )
-        PlatePart.Kind.SEALS -> Column(Modifier.height(48.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Disc(Color(0xFFB0B0B0), 22.dp)
-            Disc(Color(0xFFC8102E), 22.dp)
+        PlatePart.Kind.SEALS -> Column(Modifier.height(if (compact) 40.dp else 48.dp), verticalArrangement = Arrangement.spacedBy(if (compact) 1.dp else 3.dp)) {
+            Disc(Color(0xFFB0B0B0), if (compact) 18.dp else 22.dp)
+            Disc(Color(0xFFC8102E), if (compact) 18.dp else 22.dp)
         }
         PlatePart.Kind.CREST -> Crest(Modifier.size(width = 28.dp, height = 34.dp))
     }
@@ -122,14 +148,26 @@ fun plateElements(plate: io.github.alexschmitz222.platequest.core.PlateSample): 
     (listOfNotNull(if (plate.euLetters != null) PlateElement.EU else null) + plate.parts.map { elementOf(it) } +
         listOfNotNull(if (plate.territorial != null) PlateElement.REGIONAL else null)).distinct()
 
-/** A part with its number as a small disc under it (none if [number] is 0). */
+/** A part; in the numbered form it reports where its centre is (in the window), so that its number can be drawn under the plate. */
 @Composable
-private fun Numbered(number: Int, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    if (number == 0) { Box(modifier, contentAlignment = Alignment.Center) { content() }; return }
-    Column(modifier.padding(vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.SpaceBetween) {
-        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { content() }
-        Box(Modifier.size(20.dp).background(Marker, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
-            Text(number.toString(), color = Ink, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+private fun Numbered(number: Int, onCentre: (Int, Float) -> Unit, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Box(
+        if (number == 0) modifier else modifier.onGloballyPositioned { c -> onCentre(number, c.positionInRoot().x + c.size.width / 2f) },
+        contentAlignment = Alignment.Center,
+    ) { content() }
+}
+
+/** The number discs of the numbered plate, each under its part. */
+@Composable
+private fun NumberRow(centres: Map<Int, Float>, originX: Float) {
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    Box(Modifier.fillMaxWidth().height(24.dp)) {
+        centres.forEach { (number, x) ->
+            Box(
+                Modifier.offset { androidx.compose.ui.unit.IntOffset((x - originX - 10.dp.toPx()).toInt(), 2.dp.roundToPx()) }
+                    .size(20.dp).background(Marker, androidx.compose.foundation.shape.CircleShape),
+                contentAlignment = Alignment.Center,
+            ) { Text(number.toString(), color = Ink, fontSize = 12.sp, fontWeight = FontWeight.Bold) }
         }
     }
 }
@@ -165,17 +203,30 @@ private fun Crest(modifier: Modifier) {
 
 /** The blue European strip with the circle of stars and the country letters. */
 @Composable
-private fun EuStrip(letters: String) {
-    Box(Modifier.width(32.dp).fillMaxHeight().background(EuBlue), contentAlignment = Alignment.Center) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Canvas(Modifier.size(20.dp)) {
-                val r = size.minDimension / 2 - 1.5.dp.toPx()
+private fun EuStrip(letters: String, compact: Boolean = false) {
+    Box(Modifier.width(if (compact) 32.dp else 36.dp).fillMaxHeight().background(EuBlue), contentAlignment = Alignment.Center) {
+        Column(Modifier.fillMaxHeight().padding(vertical = 5.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.SpaceEvenly) {
+            // Twelve five-pointed stars on a circle, as on the flag (the circle takes two thirds of its height).
+            Canvas(Modifier.size(if (compact) 20.dp else 22.dp)) {
+                val outer = (if (compact) 2.0.dp else 2.3.dp).toPx()
+                val r = size.minDimension / 2 - outer - 0.6.dp.toPx()
                 for (i in 0 until 12) {
                     val a = 2 * PI * i / 12
-                    drawCircle(Yellow, 1.3.dp.toPx(), Offset(size.width / 2 + (r * cos(a)).toFloat(), size.height / 2 + (r * sin(a)).toFloat()))
+                    val cx = size.width / 2 + (r * sin(a)).toFloat()
+                    val cy = size.height / 2 - (r * cos(a)).toFloat()
+                    val star = androidx.compose.ui.graphics.Path()
+                    for (k in 0 until 10) {
+                        val rad = if (k % 2 == 0) outer else outer * 0.4f
+                        val t = PI * k / 5
+                        val x = cx + (rad * sin(t)).toFloat()
+                        val y = cy - (rad * cos(t)).toFloat()
+                        if (k == 0) star.moveTo(x, y) else star.lineTo(x, y)
+                    }
+                    star.close()
+                    drawPath(star, Yellow)
                 }
             }
-            Text(letters, color = White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            Text(letters, color = White, fontSize = if (compact) 11.sp else 12.sp, fontWeight = FontWeight.Bold)
         }
     }
 }

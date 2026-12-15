@@ -25,7 +25,7 @@ data class LanguageTexts(val language: String, val countries: Map<String, Countr
                         val m = t as? Map<*, *> ?: throw JsonException("invalid plate type")
                         PlateType(
                             m["title"] as? String ?: throw JsonException("plate type without title"), m["text"] as? String ?: throw JsonException("plate type without text"),
-                            m["bg"] as? String, m["ink"] as? String, m["stripe"] as? String,
+                            m["bg"] as? String, m["ink"] as? String, m["stripe"] as? String, m["sfx"] as? String,
                         )
                     },
                 )
@@ -49,4 +49,6 @@ data class PlateType(
     val title: String, val text: String,
     /** Colours (`#RRGGBB`) of a plate of this kind, null where it looks like the standard plate; [stripe] is a bar at the right edge. */
     val background: String? = null, val ink: String? = null, val stripe: String? = null,
+    /** Characters after the serial of the sample plate (E, H, the months of a seasonal plate); a leading space leaves a gap. */
+    val suffix: String? = null,
 )

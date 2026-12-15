@@ -69,6 +69,10 @@ Why: the folded card holds a long text plus the list of plate kinds; it is too m
 - The description text shrinks to two or three sentences; details move into the callouts and cards.
 - Needs: a data step per country (roles and colours for the plates already listed under `types`), strings en/de, a check that every kind has a colour. Countries without kinds show only the annotated plate.
 
+### Still to check after 0.9.1
+
+- Go through every kind of plate of every country and check that its drawing is correct (colours, the characters after the serial such as E, H or the stacked months of a German seasonal plate, stripes, the EU strip). Only the German kinds E, H and seasonal got a `sfx` (suffix) so far; other countries may need it too, and kinds without a drawing of their own look like the standard plate.
+
 ## Risks
 
 - Data model change in part 1 touches the export format: keep a version field and test old files.

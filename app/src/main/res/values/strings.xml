@@ -234,6 +234,8 @@
     <string name="reset_settings_confirm">Reset settings</string>
     <string name="plate_types_title">Kinds of plates</string>
     <string name="reached_with">Reached with %1$s on %2$s</string>
+    <string name="country_not_seen">Not seen yet</string>
+    <string name="country_seen_on">Seen on %1$s</string>
     <string name="reached_on">Reached on %1$s</string>
     <string name="reached_undated">Date unknown</string>
     <string name="progress_in_state">%1$d of %2$d in %3$s</string>

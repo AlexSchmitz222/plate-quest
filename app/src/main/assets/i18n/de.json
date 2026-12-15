@@ -139,15 +139,18 @@
    "types": [
     {
      "title": "Elektro (E)",
-     "text": "Ein E hinter den Ziffern kennzeichnet ein Elektroauto, das örtlich Vorteile haben kann."
+     "text": "Ein E hinter den Ziffern kennzeichnet ein Elektroauto, das örtlich Vorteile haben kann.",
+     "sfx": "E"
     },
     {
      "title": "Historisch (H)",
-     "text": "Ein H hinter den Ziffern kennzeichnet ein historisches Fahrzeug (Oldtimer)."
+     "text": "Ein H hinter den Ziffern kennzeichnet ein historisches Fahrzeug (Oldtimer).",
+     "sfx": "H"
     },
     {
      "title": "Saison",
-     "text": "Die Monate, in denen das Fahrzeug benutzt werden darf, stehen auf dem Kennzeichen."
+     "text": "Die Monate, in denen das Fahrzeug benutzt werden darf, stehen auf dem Kennzeichen.",
+     "sfx": " 04\n10"
     },
     {
      "title": "Grün",

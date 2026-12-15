@@ -556,15 +556,18 @@
    "types": [
     {
      "title": "Electric (E)",
-     "text": "An E after the digits marks an electric car, which may get some local benefits."
+     "text": "An E after the digits marks an electric car, which may get some local benefits.",
+     "sfx": "E"
     },
     {
      "title": "Historic (H)",
-     "text": "An H after the digits marks a historic vehicle (an old-timer)."
+     "text": "An H after the digits marks a historic vehicle (an old-timer).",
+     "sfx": "H"
     },
     {
      "title": "Seasonal",
-     "text": "The months in which the vehicle may be used are printed on the plate."
+     "text": "The months in which the vehicle may be used are printed on the plate.",
+     "sfx": " 04\n10"
     },
     {
      "title": "Green",
