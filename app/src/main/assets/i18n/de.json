@@ -7,7 +7,9 @@
    "types": [
     {
      "title": "Elektro",
-     "text": "Grüne Schrift auf weißem Grund, nur für Elektrofahrzeuge (seit 2017)."
+     "text": "Grüne Schrift auf weißem Grund, nur für Elektrofahrzeuge (seit 2017).",
+     "bg": "#FFFFFF",
+     "ink": "#2E7D32"
     },
     {
      "title": "Wunschkennzeichen",
@@ -29,7 +31,9 @@
     },
     {
      "title": "Händler",
-     "text": "Grüne Zeichen auf Weiß, für Hersteller und Händler; jedes Jahr erneuert."
+     "text": "Grüne Zeichen auf Weiß, für Hersteller und Händler; jedes Jahr erneuert.",
+     "bg": "#FFFFFF",
+     "ink": "#2E7D32"
     },
     {
      "title": "W-Kennzeichen",
@@ -79,11 +83,15 @@
    "types": [
     {
      "title": "Elektro",
-     "text": "Grüne Schrift und die Buchstaben EA (Autos) oder EM (Motorräder) statt des Provinzcodes, seit 2022."
+     "text": "Grüne Schrift und die Buchstaben EA (Autos) oder EM (Motorräder) statt des Provinzcodes, seit 2022.",
+     "bg": "#FFFFFF",
+     "ink": "#2E7D32"
     },
     {
      "title": "Diplomatisch",
-     "text": "Weiße Zeichen auf Rot; C für Diplomaten, CC für Konsuln, CT für sonstiges Personal. Die ersten Ziffern nennen das Land der Mission."
+     "text": "Weiße Zeichen auf Rot; C für Diplomaten, CC für Konsuln, CT für sonstiges Personal. Die ersten Ziffern nennen das Land der Mission.",
+     "bg": "#C62828",
+     "ink": "#FFFFFF"
     }
    ]
   },
@@ -97,11 +105,15 @@
     },
     {
      "title": "Mofas und leichte Fahrzeuge",
-     "text": "Gelber Grund (Kleinmotorräder und Mofas)."
+     "text": "Gelber Grund (Kleinmotorräder und Mofas).",
+     "bg": "#F7C600",
+     "ink": "#1B1B1B"
     },
     {
      "title": "Landwirtschaft",
-     "text": "Grüner Grund (landwirtschaftliche Fahrzeuge)."
+     "text": "Grüner Grund (landwirtschaftliche Fahrzeuge).",
+     "bg": "#66BB6A",
+     "ink": "#1B1B1B"
     }
    ]
   },
@@ -115,7 +127,9 @@
    "types": [
     {
      "title": "Diplomatisch",
-     "text": "Blaue Schrift auf Weiß, für diplomatische und konsularische Vertretungen und internationale Organisationen."
+     "text": "Blaue Schrift auf Weiß, für diplomatische und konsularische Vertretungen und internationale Organisationen.",
+     "bg": "#FFFFFF",
+     "ink": "#1565C0"
     }
    ]
   },
@@ -137,15 +151,22 @@
     },
     {
      "title": "Grün",
-     "text": "Grüne Schrift auf Weiß: Das Fahrzeug ist steuerbefreit (z. B. land- und forstwirtschaftliche Fahrzeuge)."
+     "text": "Grüne Schrift auf Weiß: Das Fahrzeug ist steuerbefreit (z. B. land- und forstwirtschaftliche Fahrzeuge).",
+     "bg": "#FFFFFF",
+     "ink": "#2E7D32"
     },
     {
      "title": "Rot",
-     "text": "Rote Schrift: Händler und Oldtimer-Probefahrten."
+     "text": "Rote Schrift: Händler und Oldtimer-Probefahrten.",
+     "bg": "#FFFFFF",
+     "ink": "#C62828"
     },
     {
      "title": "Gelber Streifen",
-     "text": "Ein gelber Streifen am Rand kennzeichnet eine Kurzzeitzulassung."
+     "text": "Ein gelber Streifen am Rand kennzeichnet eine Kurzzeitzulassung.",
+     "bg": "#FFFFFF",
+     "ink": "#1B1B1B",
+     "stripe": "#F7C600"
     }
    ]
   },
@@ -155,11 +176,15 @@
    "types": [
     {
      "title": "Gewerblich",
-     "text": "Gelbe Kennzeichen für als Nutzfahrzeug zugelassene Fahrzeuge."
+     "text": "Gelbe Kennzeichen für als Nutzfahrzeug zugelassene Fahrzeuge.",
+     "bg": "#F7C600",
+     "ink": "#1B1B1B"
     },
     {
      "title": "Diplomatisch",
-     "text": "Diplomatische Fahrzeuge können besondere blaue Kennzeichen bekommen; Motorräder nur weiße."
+     "text": "Diplomatische Fahrzeuge können besondere blaue Kennzeichen bekommen; Motorräder nur weiße.",
+     "bg": "#64B5F6",
+     "ink": "#1B1B1B"
     }
    ]
   },
@@ -169,7 +194,9 @@
    "types": [
     {
      "title": "Diplomatisch",
-     "text": "Weiße Zeichen auf Blau; die ersten beiden Ziffern nennen das Land."
+     "text": "Weiße Zeichen auf Blau; die ersten beiden Ziffern nennen das Land.",
+     "bg": "#64B5F6",
+     "ink": "#1B1B1B"
     }
    ]
   },
@@ -179,11 +206,15 @@
    "types": [
     {
      "title": "Diplomatisch",
-     "text": "CD in Weiß auf Rot; CC für Konsuln und OI für internationale Organisationen."
+     "text": "CD in Weiß auf Rot; CC für Konsuln und OI für internationale Organisationen.",
+     "bg": "#C62828",
+     "ink": "#FFFFFF"
     },
     {
      "title": "Vorläufig",
-     "text": "Weiße Zeichen auf Grün, für neu eingeführte oder noch nicht zugelassene Autos."
+     "text": "Weiße Zeichen auf Grün, für neu eingeführte oder noch nicht zugelassene Autos.",
+     "bg": "#2E7D32",
+     "ink": "#FFFFFF"
     },
     {
      "title": "Historisch (H)",
@@ -197,7 +228,9 @@
    "types": [
     {
      "title": "Historisch",
-     "text": "Schwarze Kennzeichen mit weißen Zeichen für historische Fahrzeuge (erstmals 1972 oder früher in Betrieb); sie beginnen mit M."
+     "text": "Schwarze Kennzeichen mit weißen Zeichen für historische Fahrzeuge (erstmals 1972 oder früher in Betrieb); sie beginnen mit M.",
+     "bg": "#1B1B1B",
+     "ink": "#FFFFFF"
     },
     {
      "title": "Diplomatisch",
@@ -226,15 +259,21 @@
    "types": [
     {
      "title": "Vorläufig und Garage",
-     "text": "Seit 2026 haben Kennzeichen mit W oder WW einen rosa Grund; sie sind für Gewerbetreibende und für Fahrzeuge, deren Zulassung noch aussteht."
+     "text": "Seit 2026 haben Kennzeichen mit W oder WW einen rosa Grund; sie sind für Gewerbetreibende und für Fahrzeuge, deren Zulassung noch aussteht.",
+     "bg": "#F8BBD0",
+     "ink": "#1B1B1B"
     },
     {
      "title": "Sammlerfahrzeuge",
-     "text": "Schwarze Kennzeichen für Fahrzeuge über 30 Jahre."
+     "text": "Schwarze Kennzeichen für Fahrzeuge über 30 Jahre.",
+     "bg": "#1B1B1B",
+     "ink": "#FFFFFF"
     },
     {
      "title": "Diplomatisch",
-     "text": "Grüne Kennzeichen für Botschaften, Konsulate und einige internationale Organisationen."
+     "text": "Grüne Kennzeichen für Botschaften, Konsulate und einige internationale Organisationen.",
+     "bg": "#2E7D32",
+     "ink": "#FFFFFF"
     }
    ]
   },
@@ -244,7 +283,9 @@
    "types": [
     {
      "title": "Elektro",
-     "text": "Hellgrüner Grund mit schwarzen Zeichen, für Elektrofahrzeuge."
+     "text": "Hellgrüner Grund mit schwarzen Zeichen, für Elektrofahrzeuge.",
+     "bg": "#A5D6A7",
+     "ink": "#1B1B1B"
     },
     {
      "title": "Historisch (OT)",
@@ -262,7 +303,9 @@
    "types": [
     {
      "title": "Händler",
-     "text": "Werden für ein Jahr an Kfz-Händler und Werkstätten ausgegeben, um nicht zugelassene oder unversteuerte Fahrzeuge zu bewegen."
+     "text": "Werden für ein Jahr an Kfz-Händler und Werkstätten ausgegeben, um nicht zugelassene oder unversteuerte Fahrzeuge zu bewegen.",
+     "bg": "#1B5E20",
+     "ink": "#FFFFFF"
     },
     {
      "title": "Oldtimer (ZV)",
@@ -302,7 +345,9 @@
     },
     {
      "title": "Diplomatisch",
-     "text": "Grün mit weißen Zeichen; die ersten zwei von sechs Ziffern nennen die Mission."
+     "text": "Grün mit weißen Zeichen; die ersten zwei von sechs Ziffern nennen die Mission.",
+     "bg": "#2E7D32",
+     "ink": "#FFFFFF"
     }
    ]
   },
@@ -316,11 +361,15 @@
     },
     {
      "title": "Rote Kennzeichen",
-     "text": "Für den Kfz-Handel und für vorläufige Zulassungen."
+     "text": "Für den Kfz-Handel und für vorläufige Zulassungen.",
+     "bg": "#C62828",
+     "ink": "#FFFFFF"
     },
     {
      "title": "Historisch",
-     "text": "Oldtimer dürfen Kennzeichen im alten Stil tragen: Weiß auf Schwarz, ohne Flagge."
+     "text": "Oldtimer dürfen Kennzeichen im alten Stil tragen: Weiß auf Schwarz, ohne Flagge.",
+     "bg": "#1B1B1B",
+     "ink": "#FFFFFF"
     }
    ]
   },
@@ -334,11 +383,15 @@
     },
     {
      "title": "Blau",
-     "text": "Taxis (und einige alte Fahrzeuge) haben blaue Kennzeichen."
+     "text": "Taxis (und einige alte Fahrzeuge) haben blaue Kennzeichen.",
+     "bg": "#64B5F6",
+     "ink": "#1B1B1B"
     },
     {
      "title": "Händler",
-     "text": "Weiße Zeichen auf Grün, für den Kfz-Handel."
+     "text": "Weiße Zeichen auf Grün, für den Kfz-Handel.",
+     "bg": "#2E7D32",
+     "ink": "#FFFFFF"
     },
     {
      "title": "Diplomatisch (CD)",
@@ -365,7 +418,9 @@
    "types": [
     {
      "title": "Vorläufig (kurz)",
-     "text": "Rote Schrift; die Nummer beginnt mit einer Null. Vor allem für Ausländer mit vorübergehendem Wohnsitz und für Leasingfahrzeuge."
+     "text": "Rote Schrift; die Nummer beginnt mit einer Null. Vor allem für Ausländer mit vorübergehendem Wohnsitz und für Leasingfahrzeuge.",
+     "bg": "#FFFFFF",
+     "ink": "#C62828"
     },
     {
      "title": "Vorläufig (lang)",
@@ -373,7 +428,9 @@
     },
     {
      "title": "Emissionsfrei",
-     "text": "Grüne Kennzeichen seit 2022, nur für Elektro- und Wasserstofffahrzeuge."
+     "text": "Grüne Kennzeichen seit 2022, nur für Elektro- und Wasserstofffahrzeuge.",
+     "bg": "#FFFFFF",
+     "ink": "#2E7D32"
     },
     {
      "title": "Diplomatisch",
@@ -387,11 +444,15 @@
    "types": [
     {
      "title": "Diplomatisch",
-     "text": "Schwarze Zeichen auf Blau: zwei Buchstaben für das Land, drei Ziffern und ein Buchstabe für die Kategorie."
+     "text": "Schwarze Zeichen auf Blau: zwei Buchstaben für das Land, drei Ziffern und ein Buchstabe für die Kategorie.",
+     "bg": "#64B5F6",
+     "ink": "#1B1B1B"
     },
     {
      "title": "Vorläufig und Export",
-     "text": "Rote Kennzeichen mit weißen Zeichen, ausgegeben mit einer vorübergehenden Zulassung."
+     "text": "Rote Kennzeichen mit weißen Zeichen, ausgegeben mit einer vorübergehenden Zulassung.",
+     "bg": "#C62828",
+     "ink": "#FFFFFF"
     },
     {
      "title": "Wunschkennzeichen",

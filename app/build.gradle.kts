@@ -16,8 +16,8 @@ android {
         applicationId = "io.github.alexschmitz222.platequest"
         minSdk = 29
         targetSdk = 36
-        versionCode = 17
-        versionName = "0.9.0"
+        versionCode = 18
+        versionName = "0.9.1"
     }
 
     // The changelog is shown in the app: it is copied into the assets at build time, so there is one source.

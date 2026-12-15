@@ -99,39 +99,25 @@ fun CollectionScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     }
 }
 
-/** How a plate of the country is built; always folded until opened on purpose. */
+/** The sample plate; a tap opens the guide "How plates are built" on a page of its own (it holds the text and the kinds of plates). */
 @Composable
 fun PlateInfo(country: Country, modifier: Modifier = Modifier.padding(horizontal = 16.dp)) {
-    val text = country.description ?: return
+    if (country.description == null) return
     var open by rememberSaveable(country.code) { mutableStateOf(false) }
     ElevatedCard(
-        modifier.fillMaxWidth().animateContentSize().clickable(onClickLabel = stringResource(if (open) R.string.fold_group else R.string.unfold_group)) { open = !open },
+        modifier.fillMaxWidth().clickable(onClickLabel = stringResource(R.string.plate_guide_open)) { open = true },
         shape = MaterialTheme.shapes.large,
     ) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 SymbolIcon(R.drawable.ic_information_outline, null)
                 Text(stringResource(R.string.plate_info_title), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-                SymbolIcon(R.drawable.ic_chevron_right, null, Modifier.rotate(animatedRotation(open)))
+                SymbolIcon(R.drawable.ic_chevron_right, null)
             }
-            Reveal(open) { PlatePreview(country, Modifier.fillMaxWidth()) }
-            Reveal(open) { Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            if (country.plateTypes.isNotEmpty()) Reveal(open) {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(stringResource(R.string.plate_types_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall)
-                    country.plateTypes.forEach { type ->
-                        Text(
-                            androidx.compose.ui.text.buildAnnotatedString {
-                                withStyle(androidx.compose.ui.text.SpanStyle(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)) { append(type.title) }
-                                append(": " + type.text)
-                            },
-                            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
+            PlatePreview(country, Modifier.fillMaxWidth())
         }
     }
+    if (open) PlateGuide(country) { open = false }
 }
 
 /** "All" and one chip per state of the selected country (only where there are several); a completed state has a check mark. */

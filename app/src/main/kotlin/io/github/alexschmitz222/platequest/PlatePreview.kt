@@ -51,29 +51,35 @@ private val Marker = Color(0xFFFFB300)
 
 /** A drawn sample plate of the country (its `plate` in the pack), with the collected part marked. */
 @Composable
-fun PlatePreview(country: Country, modifier: Modifier = Modifier) {
+fun PlatePreview(
+    country: Country, modifier: Modifier = Modifier, numbered: Boolean = false, compact: Boolean = false,
+    background: String? = null, ink: String? = null, stripe: String? = null,
+) {
     val plate = country.plate ?: return
-    val background = Color(android.graphics.Color.parseColor(plate.background))
-    val ink = Color(android.graphics.Color.parseColor(plate.ink))
-    val collected = plate.collected
+    val backgroundColour = Color(android.graphics.Color.parseColor(background ?: plate.background))
+    val inkColour = Color(android.graphics.Color.parseColor(ink ?: plate.ink))
+    val collected = plate.collected?.takeIf { !compact }
+    // In the numbered form every part carries a number that the legend of the guide explains.
+    val numbers = plateElements(plate)
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(
             Modifier
-                .height(64.dp)
+                .height(if (numbered) 96.dp else if (compact) 44.dp else 64.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(background)
+                .background(backgroundColour)
                 .border(2.dp, Ink, RoundedCornerShape(8.dp))
                 .clearAndSetSemantics { contentDescription = plate.text },
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            plate.euLetters?.let { EuStrip(it) }
-            Row(Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            plate.euLetters?.let { letters -> Numbered(if (numbered) numbers.indexOf(PlateElement.EU) + 1 else 0, Modifier.fillMaxHeight()) { EuStrip(letters) } }
+            Row(Modifier.padding(horizontal = if (compact) 4.dp else 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 plate.parts.forEachIndexed { i, part ->
-                    if (i > 0 && !part.joined) Spacer(Modifier.width(8.dp))
-                    PartView(part, ink)
+                    if (i > 0 && !part.joined) Spacer(Modifier.width(if (compact) 4.dp else 8.dp))
+                    Numbered(if (numbered) numbers.indexOf(elementOf(part)) + 1 else 0) { PartView(part, inkColour, compact) }
                 }
             }
-            plate.territorial?.let { TerritorialBand(it) }
+            plate.territorial?.let { Numbered(if (numbered) numbers.indexOf(PlateElement.REGIONAL) + 1 else 0, Modifier.fillMaxHeight()) { TerritorialBand(it) } }
+            stripe?.let { Spacer(Modifier.width(2.dp)); Box(Modifier.width(10.dp).fillMaxHeight().background(Color(android.graphics.Color.parseColor(it)))) }
         }
         if (collected != null) {
             Text(
@@ -86,12 +92,12 @@ fun PlatePreview(country: Country, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun PartView(part: PlatePart, ink: Color) {
+private fun PartView(part: PlatePart, ink: Color, compact: Boolean = false) {
     when (part.kind) {
         PlatePart.Kind.TEXT -> Text(
             part.text,
             Modifier.then(if (part.collected) Modifier.drawBehind { underline() } else Modifier),
-            color = ink, fontSize = 28.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif,
+            color = ink, fontSize = if (compact) 15.sp else 28.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif,
             textAlign = TextAlign.Center, maxLines = 1,
         )
         PlatePart.Kind.SEALS -> Column(Modifier.height(48.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -99,6 +105,32 @@ private fun PartView(part: PlatePart, ink: Color) {
             Disc(Color(0xFFC8102E), 22.dp)
         }
         PlatePart.Kind.CREST -> Crest(Modifier.size(width = 28.dp, height = 34.dp))
+    }
+}
+
+/** What a part of a sample plate is; the guide explains each kind once, numbered in the order they appear. */
+enum class PlateElement { EU, CODE, SEALS, CREST, SERIAL, REGIONAL }
+
+private fun elementOf(part: PlatePart) = when (part.kind) {
+    PlatePart.Kind.SEALS -> PlateElement.SEALS
+    PlatePart.Kind.CREST -> PlateElement.CREST
+    PlatePart.Kind.TEXT -> if (part.collected) PlateElement.CODE else PlateElement.SERIAL
+}
+
+/** The kinds of parts a plate has, left to right, each once. */
+fun plateElements(plate: io.github.alexschmitz222.platequest.core.PlateSample): List<PlateElement> =
+    (listOfNotNull(if (plate.euLetters != null) PlateElement.EU else null) + plate.parts.map { elementOf(it) } +
+        listOfNotNull(if (plate.territorial != null) PlateElement.REGIONAL else null)).distinct()
+
+/** A part with its number as a small disc under it (none if [number] is 0). */
+@Composable
+private fun Numbered(number: Int, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    if (number == 0) { Box(modifier, contentAlignment = Alignment.Center) { content() }; return }
+    Column(modifier.padding(vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.SpaceBetween) {
+        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { content() }
+        Box(Modifier.size(20.dp).background(Marker, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
+            Text(number.toString(), color = Ink, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+        }
     }
 }
 

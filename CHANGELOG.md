@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-15
+
+### Changed
+
+- “How plates are built” opens a page of its own: the sample plate with numbered parts and one line for each, a small plate in its own colours for every kind of plate, and the description last.
+- The rank colours follow the usual rarity order: grey, green, blue, purple, orange, red, gold (before: grey, green, orange, blue, purple, red, gold).
+
 ## [0.9.0] - 2026-12-15
 
 ### Added

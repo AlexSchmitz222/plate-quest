@@ -5,6 +5,13 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-15
+
+### Geändert
+
+- „So sind Kennzeichen aufgebaut“ öffnet eine eigene Seite: das Beispielkennzeichen mit nummerierten Teilen und je einer Zeile, zu jeder Kennzeichenart ein kleines Kennzeichen in seinen Farben, die Beschreibung zuletzt.
+- Die Rangfarben folgen der üblichen Seltenheitsreihenfolge: Grau, Grün, Blau, Lila, Orange, Rot, Gold (vorher: Grau, Grün, Orange, Blau, Lila, Rot, Gold).
+
 ## [0.9.0] - 2026-12-15
 
 ### Hinzugefügt

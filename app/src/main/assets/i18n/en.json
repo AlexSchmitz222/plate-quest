@@ -37,7 +37,9 @@
    "types": [
     {
      "title": "Electric",
-     "text": "Green characters on a white background, only for electric vehicles (since 2017)."
+     "text": "Green characters on a white background, only for electric vehicles (since 2017).",
+     "bg": "#FFFFFF",
+     "ink": "#2E7D32"
     },
     {
      "title": "Personalised",
@@ -59,7 +61,9 @@
     },
     {
      "title": "Trade",
-     "text": "Green characters on white, for manufacturers and dealers; renewed every year."
+     "text": "Green characters on white, for manufacturers and dealers; renewed every year.",
+     "bg": "#FFFFFF",
+     "ink": "#2E7D32"
     },
     {
      "title": "W plate",
@@ -109,11 +113,15 @@
    "types": [
     {
      "title": "Electric",
-     "text": "Green lettering and the letters EA (cars) or EM (motorcycles) in place of the province code, since 2022."
+     "text": "Green lettering and the letters EA (cars) or EM (motorcycles) in place of the province code, since 2022.",
+     "bg": "#FFFFFF",
+     "ink": "#2E7D32"
     },
     {
      "title": "Diplomatic",
-     "text": "White characters on red; C for diplomats, CC for consuls, CT for other staff. The first digits name the mission's country."
+     "text": "White characters on red; C for diplomats, CC for consuls, CT for other staff. The first digits name the mission's country.",
+     "bg": "#C62828",
+     "ink": "#FFFFFF"
     }
    ]
   },
@@ -137,11 +145,15 @@
     },
     {
      "title": "Mopeds and light vehicles",
-     "text": "Yellow background (small motorcycles and mopeds)."
+     "text": "Yellow background (small motorcycles and mopeds).",
+     "bg": "#F7C600",
+     "ink": "#1B1B1B"
     },
     {
      "title": "Farm vehicles",
-     "text": "Green background (agricultural machinery)."
+     "text": "Green background (agricultural machinery).",
+     "bg": "#66BB6A",
+     "ink": "#1B1B1B"
     }
    ]
   },
@@ -167,7 +179,9 @@
    "types": [
     {
      "title": "Diplomatic",
-     "text": "Blue characters on white, for diplomatic and consular missions and international organisations."
+     "text": "Blue characters on white, for diplomatic and consular missions and international organisations.",
+     "bg": "#FFFFFF",
+     "ink": "#1565C0"
     }
    ]
   },
@@ -554,15 +568,22 @@
     },
     {
      "title": "Green",
-     "text": "Green characters on white: the vehicle is tax-exempt (for example farm vehicles)."
+     "text": "Green characters on white: the vehicle is tax-exempt (for example farm vehicles).",
+     "bg": "#FFFFFF",
+     "ink": "#2E7D32"
     },
     {
      "title": "Red",
-     "text": "Red characters: dealers and old-timer test drives."
+     "text": "Red characters: dealers and old-timer test drives.",
+     "bg": "#FFFFFF",
+     "ink": "#C62828"
     },
     {
      "title": "Yellow stripe",
-     "text": "A yellow stripe at the side marks short-term registration."
+     "text": "A yellow stripe at the side marks short-term registration.",
+     "bg": "#FFFFFF",
+     "ink": "#1B1B1B",
+     "stripe": "#F7C600"
     }
    ]
   },
@@ -572,11 +593,15 @@
    "types": [
     {
      "title": "Commercial",
-     "text": "Yellow plates for vehicles registered as commercial vehicles."
+     "text": "Yellow plates for vehicles registered as commercial vehicles.",
+     "bg": "#F7C600",
+     "ink": "#1B1B1B"
     },
     {
      "title": "Diplomatic",
-     "text": "Diplomatic vehicles may get special blue plates; motorcycles only get white ones."
+     "text": "Diplomatic vehicles may get special blue plates; motorcycles only get white ones.",
+     "bg": "#64B5F6",
+     "ink": "#1B1B1B"
     }
    ]
   },
@@ -586,7 +611,9 @@
    "types": [
     {
      "title": "Diplomatic",
-     "text": "White characters on blue; the first two digits name the country."
+     "text": "White characters on blue; the first two digits name the country.",
+     "bg": "#64B5F6",
+     "ink": "#1B1B1B"
     }
    ]
   },
@@ -596,11 +623,15 @@
    "types": [
     {
      "title": "Diplomatic",
-     "text": "CD in white on red; CC for consuls and OI for international organisations."
+     "text": "CD in white on red; CC for consuls and OI for international organisations.",
+     "bg": "#C62828",
+     "ink": "#FFFFFF"
     },
     {
      "title": "Temporary",
-     "text": "White characters on green, for newly imported or not yet registered cars."
+     "text": "White characters on green, for newly imported or not yet registered cars.",
+     "bg": "#2E7D32",
+     "ink": "#FFFFFF"
     },
     {
      "title": "Historic (H)",
@@ -614,7 +645,9 @@
    "types": [
     {
      "title": "Historic",
-     "text": "Black plates with white characters for historic vehicles (first used in 1972 or earlier); they start with M."
+     "text": "Black plates with white characters for historic vehicles (first used in 1972 or earlier); they start with M.",
+     "bg": "#1B1B1B",
+     "ink": "#FFFFFF"
     },
     {
      "title": "Diplomatic",
@@ -643,15 +676,21 @@
    "types": [
     {
      "title": "Temporary and garage",
-     "text": "Since 2026 plates with a W or WW have a pink background; they are for professionals and for vehicles awaiting their registration."
+     "text": "Since 2026 plates with a W or WW have a pink background; they are for professionals and for vehicles awaiting their registration.",
+     "bg": "#F8BBD0",
+     "ink": "#1B1B1B"
     },
     {
      "title": "Collection",
-     "text": "Black plates for vehicles over 30 years old."
+     "text": "Black plates for vehicles over 30 years old.",
+     "bg": "#1B1B1B",
+     "ink": "#FFFFFF"
     },
     {
      "title": "Diplomatic",
-     "text": "Green plates for embassies, consulates and some international organisations."
+     "text": "Green plates for embassies, consulates and some international organisations.",
+     "bg": "#2E7D32",
+     "ink": "#FFFFFF"
     }
    ]
   },
@@ -661,7 +700,9 @@
    "types": [
     {
      "title": "Electric",
-     "text": "A light green base with black characters, for electric vehicles."
+     "text": "A light green base with black characters, for electric vehicles.",
+     "bg": "#A5D6A7",
+     "ink": "#1B1B1B"
     },
     {
      "title": "Historic (OT)",
@@ -679,7 +720,9 @@
    "types": [
     {
      "title": "Trade",
-     "text": "Issued for a year to motor traders and repairers to move vehicles that are not registered or taxed yet."
+     "text": "Issued for a year to motor traders and repairers to move vehicles that are not registered or taxed yet.",
+     "bg": "#1B5E20",
+     "ink": "#FFFFFF"
     },
     {
      "title": "Vintage (ZV)",
@@ -719,7 +762,9 @@
     },
     {
      "title": "Diplomatic",
-     "text": "Green with white characters; the first two of six digits name the mission."
+     "text": "Green with white characters; the first two of six digits name the mission.",
+     "bg": "#2E7D32",
+     "ink": "#FFFFFF"
     }
    ]
   },
@@ -733,11 +778,15 @@
     },
     {
      "title": "Red plates",
-     "text": "Used by the motor trade and for temporary registration."
+     "text": "Used by the motor trade and for temporary registration.",
+     "bg": "#C62828",
+     "ink": "#FFFFFF"
     },
     {
      "title": "Historic",
-     "text": "Classic cars may carry plates in the old style: white on black, without the flag."
+     "text": "Classic cars may carry plates in the old style: white on black, without the flag.",
+     "bg": "#1B1B1B",
+     "ink": "#FFFFFF"
     }
    ]
   },
@@ -751,11 +800,15 @@
     },
     {
      "title": "Blue",
-     "text": "Taxis (and some old vehicles) have blue plates."
+     "text": "Taxis (and some old vehicles) have blue plates.",
+     "bg": "#64B5F6",
+     "ink": "#1B1B1B"
     },
     {
      "title": "Trade",
-     "text": "White characters on green, for motor traders."
+     "text": "White characters on green, for motor traders.",
+     "bg": "#2E7D32",
+     "ink": "#FFFFFF"
     },
     {
      "title": "Diplomatic (CD)",
@@ -782,7 +835,9 @@
    "types": [
     {
      "title": "Temporary (short-term)",
-     "text": "Red characters; the number starts with a zero. Mostly for foreigners staying for a while and for leased cars."
+     "text": "Red characters; the number starts with a zero. Mostly for foreigners staying for a while and for leased cars.",
+     "bg": "#FFFFFF",
+     "ink": "#C62828"
     },
     {
      "title": "Temporary (long-term)",
@@ -790,7 +845,9 @@
     },
     {
      "title": "Zero emission",
-     "text": "Green plates since 2022, for electric and hydrogen vehicles only."
+     "text": "Green plates since 2022, for electric and hydrogen vehicles only.",
+     "bg": "#FFFFFF",
+     "ink": "#2E7D32"
     },
     {
      "title": "Diplomatic",
@@ -804,11 +861,15 @@
    "types": [
     {
      "title": "Diplomatic",
-     "text": "Black characters on blue: two letters for the country, three digits and a letter for the category."
+     "text": "Black characters on blue: two letters for the country, three digits and a letter for the category.",
+     "bg": "#64B5F6",
+     "ink": "#1B1B1B"
     },
     {
      "title": "Temporary and export",
-     "text": "Red plates with white characters, issued with a temporary registration."
+     "text": "Red plates with white characters, issued with a temporary registration.",
+     "bg": "#C62828",
+     "ink": "#FFFFFF"
     },
     {
      "title": "Personalised",

@@ -238,6 +238,14 @@
     <string name="reached_undated">Date unknown</string>
     <string name="progress_in_state">%1$d of %2$d in %3$s</string>
     <string name="map_hatched_state">Hatched: something is still missing here.</string>
+    <string name="plate_guide_open">Open the guide</string>
+    <string name="plate_guide_words">In words</string>
+    <string name="guide_eu">The European strip with the country letters</string>
+    <string name="guide_code">The code you collect (underlined on the plate)</string>
+    <string name="guide_seals">Stamps: the state’s coat of arms and the registration office’s seal</string>
+    <string name="guide_crest">Coat of arms of the state</string>
+    <string name="guide_serial">The serial number: it identifies the single car</string>
+    <string name="guide_regional">Regional band: the number in it is what you collect</string>
     <string name="reset_section">Reset</string>
     <string name="reset_app">Reset app</string>
     <string name="reset_title">Reset the app?</string>

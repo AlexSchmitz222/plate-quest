@@ -238,6 +238,14 @@
     <string name="reached_undated">Datum unbekannt</string>
     <string name="progress_in_state">%1$d von %2$d in %3$s</string>
     <string name="map_hatched_state">Schraffiert: Hier fehlt noch etwas.</string>
+    <string name="plate_guide_open">Anleitung öffnen</string>
+    <string name="plate_guide_words">In Worten</string>
+    <string name="guide_eu">Der Europastreifen mit dem Länderkürzel</string>
+    <string name="guide_code">Das Kürzel, das du sammelst (auf dem Kennzeichen unterstrichen)</string>
+    <string name="guide_seals">Plaketten: Wappen des Bundeslandes und Siegel der Zulassungsstelle</string>
+    <string name="guide_crest">Wappen des Landes</string>
+    <string name="guide_serial">Die laufende Nummer: Sie kennzeichnet das einzelne Auto</string>
+    <string name="guide_regional">Regionalband: Die Nummer darin wird gesammelt</string>
     <string name="reset_section">Zurücksetzen</string>
     <string name="reset_app">App zurücksetzen</string>
     <string name="reset_title">App zurücksetzen?</string>

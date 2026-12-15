@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-# Plan: plaque history, imports, multi-country search, states, all of Europe
+# Plan: plaque history, imports, multi-country search, states, all of Europe, plate page
 
 Ideas from the phone test of 0.7.3 that are bigger than a fix. Order = suggested order; each part ships on its own.
 Sizes: S = a few hours, M = a day, L = several days.
@@ -58,6 +58,16 @@ Goal: every European country. The survey with sources and licences is `docs/euro
 - Each country: a build script, a source statement, a sample plate, English and German texts, and the plate kinds list (`types` in `assets/i18n`, sources in `common.PLATE_TYPE_SOURCES`).
 - Decision needed at about 30 countries: delivery (all in the APK vs. downloadable packs, which touches the offline rule), grouping in the country chips, the car screens and the multi-country search (part 3).
 - Whole-country packs (no region on the plate) take about an hour each; countries with regions need codes plus geometry and take a day or more.
+
+## 7. "How plates are built" on its own page, more graphic (M) — done (0.9.1: parts are numbered from the sample plate, kinds carry colours in `assets/i18n`)
+
+Why: the folded card holds a long text plus the list of plate kinds; it is too much text for a card.
+
+- A page of its own, opened from the card (which then only shows the sample plate and a button "How plates are built").
+- Top: the sample plate large, with numbered callouts on its parts (code that is collected, state coat of arms, seal, serial number, EU strip), each with one short line. `PlatePreview` already draws the plate from `plate.parts`; the callouts need the part roles in the pack (`role`: code, badge, serial, strip) and the texts per language.
+- Below: one small card per plate kind, each with a mini plate in the kind's colours (yellow, green, red, blue, black) and one line of text instead of a paragraph; colours come from the `types` data (add `background` and `ink` per type).
+- The description text shrinks to two or three sentences; details move into the callouts and cards.
+- Needs: a data step per country (roles and colours for the plates already listed under `types`), strings en/de, a check that every kind has a colour. Countries without kinds show only the annotated plate.
 
 ## Risks
 
