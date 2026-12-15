@@ -113,7 +113,7 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                 val motion = rememberMotion()
                 LaunchedEffect(vm.outcome) {
                     if (vm.outcome is Outcome.Added) {
-                        haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.Confirm)
+                        if (vm.haptics) haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.Confirm)
                         delay(8000); vm.dismissOutcome()
                     }
                 }

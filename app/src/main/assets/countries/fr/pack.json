@@ -18,6 +18,13 @@
    "covers": "Special plate series (dealer, provisional, diplomatic and consular)",
    "url": "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Frankreich)",
    "version": "revision 273007176"
+  },
+  {
+   "id": "plate-types",
+   "name": "service-public.gouv.fr and Wikipedia: Vehicle registration plates of France",
+   "license": "Licence Ouverte 2.0 (Etalab), CC BY-SA 4.0",
+   "covers": "Temporary and garage plates (pink since 2026), collection and diplomatic plates",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F20319?lang=en"
   }
  ],
  "plate": {

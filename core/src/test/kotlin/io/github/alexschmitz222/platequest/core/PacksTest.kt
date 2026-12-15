@@ -77,7 +77,7 @@ class PacksTest {
     }
 
     @Test fun `netherlands and belgium are collected as a whole`() {
-        for (name in listOf("nl", "be", "it", "es", "pt", "hu", "dk", "se", "fi", "lu", "lt", "ee")) {
+        for (name in listOf("nl", "be", "it", "es", "pt", "hu", "dk", "se", "fi", "ax", "lu", "lt", "ee")) {
             val country = load(name).toCountry("de")
             assertEquals(false, country.hasRegions, name)
             val atlas = Atlas().markCountry(country, 1)
@@ -88,6 +88,19 @@ class PacksTest {
         assertEquals("België", load("be").toCountry("nl", ShippedAssets.texts).name)
     }
 
+    @Test fun `plate varieties exist in english and german for the four big countries`() {
+        for (name in listOf("de", "at", "ch", "fr")) for (language in listOf("en", "de")) {
+            assertTrue(load(name).toCountry(language, ShippedAssets.texts).plateTypes.size >= 3, "$name $language")
+        }
+    }
+
+    @Test fun `every country but Aaland lists plate kinds in english and german`() {
+        for ((name, pack) in ShippedAssets.packs) {
+            if (name == "ax") continue
+            for (language in listOf("en", "de")) assertTrue(pack.toCountry(language, ShippedAssets.texts).plateTypes.isNotEmpty(), "$name $language")
+        }
+    }
+
     @Test fun `codes overlap between countries, so parsers are per country`() {
         val shared = packs.getValue("de").regions.map { it.code }.toSet() intersect
             packs.getValue("ch").regions.map { it.code }.toSet()
@@ -96,7 +109,7 @@ class PacksTest {
 
     @Test fun `every country has a sample plate and a description and name in every shipped language`() {
         assertEquals(
-            listOf("at", "be", "bg", "ch", "cz", "de", "dk", "ee", "es", "fi", "fr", "hu", "ie", "it", "lt", "lu", "nl", "pt", "ro", "se"),
+            listOf("at", "ax", "be", "bg", "ch", "cz", "de", "dk", "ee", "es", "fi", "fr", "hu", "ie", "it", "lt", "lu", "nl", "pt", "ro", "se"),
             ShippedAssets.countryCodes,
         )
         for ((name, pack) in ShippedAssets.packs) {

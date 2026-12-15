@@ -1,0 +1,66 @@
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+# Plan: plaque history, imports, multi-country search, states, all of Europe
+
+Ideas from the phone test of 0.7.3 that are bigger than a fix. Order = suggested order; each part ships on its own.
+Sizes: S = a few hours, M = a day, L = several days.
+
+## 1. Plaques remember how they were earned (M)
+
+What: a plaque shows with which plate and when it was reached ("Reached with M on 3 Nov 2026"). Today `reachedLog` only holds keys.
+
+- Store: `reachedLog` becomes a list of entries `{key, atMillis, countryCode?, regionCode?}`; the old string list is read as entries without a date (migration in `AtlasStore`, JSON export gets the new fields, old exports still import).
+- New finds: `celebrate()` already knows what was added; it also knows the find that caused it, so it records code and time there.
+- Plaques earned before the update: rebuild by replaying the finds in order of `firstSeenMillis`. Milestones (N-th find), country and state completion and collection goals are all derived from the set of finds, so the replay gives the real find and date. Hidden badges (night owl, early bird, poet, ...) cannot be replayed; they show no date.
+- Imports: a find without a date has no `firstSeenMillis`. They are shown as "Date unknown (imported)" and never count as the cause of a plaque; the plaque is attributed to the first dated find that completes it, or stays undated.
+- UI: the plaque dialog gets one more line; "Latest plaques" on the progress page shows the date.
+- Tests: replay reproduces the live log for a seeded atlas; export/import round trip; migration of a 0.7.x file.
+
+## 2. Imports: other apps, unknown plates (L, parked: no app with a known export format; the generic CSV and unknown-plate handling remain)
+
+What: take data from more apps, offer it in the introduction, and cope with plates the app does not know.
+
+- Open question first: which apps and formats? Without a sample file nothing can be built. Candidates: a generic CSV (`country,code,date`), the JSON of this app, and the export of whatever app you used before.
+- Design: an importer is a small function `(bytes) -> List<ImportedFind>`; a registry picks it by file name and content. Generic CSV first (also useful for spreadsheets).
+- Unknown plates: an import never throws a plate away. Unknown codes go to an "Unrecognised" list in the import result (code, source text); the user can map one to a known region (suggestions by edit distance and by the places search) or leave it. Kept in the store as `unmatched` so that a later app update with more data can match them (every start tries once).
+- Onboarding: an optional step "Bring your finds along" with the same file chooser; skipped by default, listed in the summary.
+- Tests: golden files per importer; unknown codes survive an export/import round trip.
+
+## 3. Search across countries on the capture page (M)
+
+What: type a plate once, whatever the country; no switching of the country chip first.
+
+- `PlateParser.suggest` takes a list of countries: results are ranked (home country and selected country first, then by match quality), each result carries its country.
+- Ambiguous codes (AB is a German district and a Czech... ): show both with flags; one tap decides. The selected-country chip stays as a preference and as the way to browse; if search works everywhere, the chip row on the capture page can shrink to the home country and "more".
+- Performance: about 3,000 regions in total; a linear scan per key stroke is fine; measure on the old test phone.
+- Practicality check before the UI: run all codes of all countries through the new ranking in a unit test and list the collisions (how many codes exist in two or more countries).
+- Open: do you want to keep the chips on the capture page at all?
+
+## 4. States in the list and the map (L)
+
+What: see per state what is still missing.
+
+- List: a state selector (chips for the states of the selected country, "All" first) above the list; the selection filters the list and shows "x of y in Bavaria". The separate page that opens when a state header is tapped goes away; completed states get a check mark.
+- Map: choosing a state zooms the map to it (`MapScenes.forState`, new) and hatches what is missing; tapping a hatched district opens the detail with the origin name (also asked for separately).
+- Data: states are already stable keys per region; the geometry is per district, so the camera only needs the union of the districts of a state.
+- Sorting: "Nationwide" group last or first? One rule for all countries, tested.
+
+## 5. Small items that ride along (S)
+
+- Capture and collection: the chip of the selected country is always visible (scroll it into view); chips alphabetical by the shown name.
+- Collection list: sort inside a state by code; completed groups marked.
+- Detail: "when seen" as a column in the list (last seen), if wanted.
+
+## 6. All of Europe (L, ongoing)
+
+Goal: every European country. The survey with sources and licences is `docs/europe-roadmap.md`; the open list there is the work list.
+
+- Order: countries with a plate region and usable open data first (Poland, Slovenia, Croatia, Norway, Greece, Slovakia, Serbia, Latvia, UK), then the small states and the rest as whole countries (Austria-style sources first, otherwise `build_whole.py`).
+- Each country: a build script, a source statement, a sample plate, English and German texts, and the plate kinds list (`types` in `assets/i18n`, sources in `common.PLATE_TYPE_SOURCES`).
+- Decision needed at about 30 countries: delivery (all in the APK vs. downloadable packs, which touches the offline rule), grouping in the country chips, the car screens and the multi-country search (part 3).
+- Whole-country packs (no region on the plate) take about an hour each; countries with regions need codes plus geometry and take a day or more.
+
+## Risks
+
+- Data model change in part 1 touches the export format: keep a version field and test old files.
+- Part 3 changes the most used screen; ship behind the existing chips first (additive), remove chips only if it works in practice.
+- Part 2 depends on sample files from you.

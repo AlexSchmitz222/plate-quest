@@ -72,6 +72,13 @@
    "covers": "Numbered BD plates of the federal bodies; confirms 0-1 to 0-4 (state leadership); ministry names as the article gives them; the digit after a state code (NRW 5, BWL 4, ...): the rule for NRW, the police patterns of some states, for the others the recommended assignment, which is not binding",
    "url": "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
    "version": "revision 270991598"
+  },
+  {
+   "id": "plate-types",
+   "name": "Wikipedia: Vehicle registration plates of Germany (plate varieties)",
+   "license": "CC BY-SA 4.0",
+   "covers": "Electric, historic, seasonal, green, red and short-term plates",
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Germany"
   }
  ],
  "defaultSources": [

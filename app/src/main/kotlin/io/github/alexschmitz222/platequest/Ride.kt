@@ -263,7 +263,7 @@ private fun DrawScope.drawVehicle(v: Vehicle, t: Float, coast: Boolean = false) 
 }
 
 /** Plays the sound of [vehicle] (also used by the Ranks page); now and then the bicycle honks instead of ringing. */
-fun playVehicleSound(context: Context, vehicle: Vehicle) { VehicleSound.start(context, vehicle) }
+fun playVehicleSound(context: Context, vehicle: Vehicle): android.media.AudioTrack? = VehicleSound.start(context, vehicle)
 
 /** Plays the synthesised sounds of [VehicleSynth]. */
 private object VehicleSound {

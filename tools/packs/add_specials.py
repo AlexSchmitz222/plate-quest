@@ -49,6 +49,18 @@ FR_URL = "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Frankreich)"
 # What a country calls "all over the country" in its pack language
 NATIONWIDE = {"de": "Bundesweit", "at": "Bundesweit", "ch": "Schweizweit", "fr": "National"}
 
+# Where the descriptions of plate varieties (assets/i18n, "types") come from; they are texts, not regions.
+PLATE_TYPE_SOURCES = {
+    "de": dict(id="plate-types", name="Wikipedia: Vehicle registration plates of Germany (plate varieties)", license="CC BY-SA 4.0",
+               covers="Electric, historic, seasonal, green, red and short-term plates", url="https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Germany"),
+    "at": dict(id="plate-types", name="oesterreich.gv.at: Kennzeichen", license="Official work, free of copyright (§ 7 UrhG)",
+               covers="Electric, personalised and interchangeable plates", url="https://www.oesterreich.gv.at/themen/mobilitaet/kfz/5/Seite.060600.html"),
+    "ch": dict(id="plate-types", name="Wikipedia: Vehicle registration plates of Switzerland (plate colours)", license="CC BY-SA 4.0",
+               covers="Colours of the standard, moped and farm plates", url="https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland"),
+    "fr": dict(id="plate-types", name="service-public.gouv.fr and Wikipedia: Vehicle registration plates of France", license="Licence Ouverte 2.0 (Etalab), CC BY-SA 4.0",
+               covers="Temporary and garage plates (pink since 2026), collection and diplomatic plates", url="https://www.service-public.gouv.fr/particuliers/vosdroits/F20319?lang=en"),
+}
+
 SPECIALS = {
     "de": {
         "url": DE_URL,
@@ -260,6 +272,8 @@ def main() -> int:
             if state not in en.get("states", {}):
                 problems.append(f"{country}: no English name for the state key {state} in assets/i18n/en.json")
         common.set_source(pack, **spec["source"])
+        if country in PLATE_TYPE_SOURCES:
+            common.set_source(pack, **PLATE_TYPE_SOURCES[country])
         if country == "de":
             common.set_source(pack, **DIPLOMATS_SOURCE)
             if any(r.get("src") == ["maintainer"] for r in pack["regions"]):

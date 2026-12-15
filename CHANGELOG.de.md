@@ -5,6 +5,19 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-15
+
+### Hinzugefügt
+
+- Einstellungen: Schalter für Konfetti und Vibrationsrückmeldung; ein kleines Konfetti für jedes neue Kennzeichen (das große bleibt für Erfolge); „Einstellungen zurücksetzen“ behält alle Funde.
+- Åland als eigenes Land (Kennzeichen beginnen mit ÅL). Die Infokarte zeigt Kennzeichenarten (Elektro, Saison, Historisch, …) für alle Länder außer Åland (aus Wikipedia; was sich widerspricht, ist weggelassen).
+- Einführung: Die Zeilen der Zusammenfassung führen zurück zu ihrem Schritt. Länder-Chip lang drücken zeigt die andere Schreibweise (Name oder Kürzel).
+
+### Geändert
+
+- Die Rangseite spielt ein Fahrzeuggeräusch nur beim Antippen eines Rangs. „Nachricht jetzt anzeigen“ erscheint auf der Erfassen-Seite nur bei verbundenem Auto. „So sind Kennzeichen aufgebaut“ ist zunächst immer zugeklappt. Hinweistexte sagen nicht mehr „Standardmäßig aus“.
+- Gebietsblatt, Rangfarben, Sticker-Filter und einige Texte überarbeitet; Hanau, Rodgau und Bremerhaven sind auf der Karte.
+
 ## [0.7.3] - 2026-12-15
 
 ### Geändert

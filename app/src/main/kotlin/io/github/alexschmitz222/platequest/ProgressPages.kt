@@ -241,23 +241,29 @@ fun AllCountriesPage(vm: AtlasViewModel, onOpen: (Country) -> Unit, onBack: () -
 fun BadgesPage(vm: AtlasViewModel, onBack: () -> Unit) {
     val stickers = rememberStickers(vm)
     var open: Sticker? by remember { mutableStateOf(null) }
+    // Only what has been reached, unless the open ones are asked for.
+    var showOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     Page(ProgressPage.BADGES.title, onBack) { padding ->
         LazyVerticalGrid(
             GridCells.Adaptive(104.dp), Modifier.padding(padding), contentPadding = PaddingValues(16.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                Text(stringResource(R.string.progress_format, stickers.earned, stickers.total), style = MaterialTheme.typography.titleMedium)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.progress_format, stickers.earned, stickers.total), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                    androidx.compose.material3.FilterChip(showOpen, { showOpen = !showOpen }, { Text(stringResource(R.string.stickers_show_open)) })
+                }
             }
             listOf(
                 R.string.stickers_milestones to stickers.milestones, R.string.stickers_collections to stickers.collections,
                 R.string.stickers_countries to stickers.countries, R.string.stickers_hidden to stickers.hidden,
-            ).forEach { (title, list) ->
+            ).forEach { (title, all) ->
+                val list = if (showOpen) all else all.filter { it.earned }
                 if (list.isEmpty()) return@forEach
                 item(key = "t-$title", span = { GridItemSpan(maxLineSpan) }) {
                     Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(stringResource(title), Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-                        Text(stringResource(R.string.progress_format, list.count { it.earned }, list.size), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(stringResource(R.string.progress_format, all.count { it.earned }, all.size), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 items(list, key = { it.key }) { StickerTile(it) { open = it } }
@@ -340,7 +346,11 @@ fun RanksPage(vm: AtlasViewModel, onBack: () -> Unit) {
     val surprise = remember { kotlin.random.Random.nextInt(4) == 0 }
     // The sound of the current rank's vehicle once when the page opens, and again whenever it is tapped.
     val context = androidx.compose.ui.platform.LocalContext.current
-    androidx.compose.runtime.LaunchedEffect(Unit) { if (vm.vehicleSound) playVehicleSound(context, rankVehicle(current, surprise)) }
+    // The sounds stop when the page is left (or when the vehicle is tapped again).
+    val playing = remember { mutableListOf<android.media.AudioTrack>() }
+    fun stopSounds() { playing.forEach { runCatching { it.stop(); it.release() } }; playing.clear() }
+    fun sound(v: Vehicle) { stopSounds(); playVehicleSound(context, v)?.let { playing.add(it) } }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { stopSounds() } }
     val infinite = androidx.compose.animation.core.rememberInfiniteTransition(label = "road")
     val drive = infinite.animateFloat(0f, 1f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(900, easing = androidx.compose.animation.core.LinearEasing)), label = "road")
     val blink = infinite.animateFloat(0f, 10f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(10000, easing = androidx.compose.animation.core.LinearEasing)), label = "blink")
@@ -348,7 +358,12 @@ fun RanksPage(vm: AtlasViewModel, onBack: () -> Unit) {
     val roadColour = MaterialTheme.colorScheme.onSurface.copy(alpha = if (MaterialTheme.colorScheme.background.luminance() < 0.5f) 0.26f else 0.16f)
     Page(ProgressPage.RANKS.title, onBack) { padding ->
         LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(16.dp)) {
-            item { Text(stringResource(R.string.ranks_hint), Modifier.padding(bottom = 16.dp), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            item {
+                Column(Modifier.padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.ranks_hint), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (vm.rankIcon) Text(stringResource(R.string.ranks_icon_hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
             items(Ranks.thresholds.indices.toList(), key = { it }) { i ->
                 val reached = i <= current
                 val here = i == current
@@ -378,7 +393,7 @@ fun RanksPage(vm: AtlasViewModel, onBack: () -> Unit) {
                                         interactionSource = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null,
                                         role = androidx.compose.ui.semantics.Role.Button, onClickLabel = stringResource(R.string.vehicle_sound),
                                     ) {
-                                        if (vm.vehicleSound) playVehicleSound(context, rankVehicle(i, surprise))
+                                        if (vm.vehicleSound) sound(rankVehicle(i, surprise))
                                     },
                             )
                         } else {
@@ -389,11 +404,15 @@ fun RanksPage(vm: AtlasViewModel, onBack: () -> Unit) {
                         }
                     }
                     Column(Modifier.weight(1f).padding(start = 8.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            stringResource(rankRes(i)),
-                            style = if (here) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium,
-                            color = if (reached) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            // The colour the app icon has at this rank (when the rank icon is on).
+                            if (vm.rankIcon) Box(Modifier.size(12.dp).background(androidx.compose.ui.res.colorResource(rankIconColour(i)), CircleShape))
+                            Text(
+                                stringResource(rankRes(i)),
+                                style = if (here) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium,
+                                color = if (reached) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                         Text(
                             stringResource(R.string.rank_from, Ranks.thresholds[i]) + if (here) " · " + stringResource(R.string.rank_here) else "",
                             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -473,6 +492,7 @@ fun PassportPage(vm: AtlasViewModel, onBack: () -> Unit) {
                 Column {
                     Text(country.name, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                     Text(stringResource(R.string.progress_format, found, regions.size), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.passport_hint), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             items(regions, key = { it.code }) { r -> Stamp(r.code, vm.atlas.isFound(country.code, r.code)) }
@@ -501,3 +521,9 @@ private fun Stamp(code: String, found: Boolean) {
         Text(code, style = MaterialTheme.typography.titleMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = ink)
     }
 }
+
+/** The colour of the app icon at [rank] (see [LauncherIcon]). */
+private fun rankIconColour(rank: Int): Int = intArrayOf(
+    R.color.ic_launcher_rank0, R.color.ic_launcher_rank1, R.color.ic_launcher_rank2, R.color.ic_launcher_rank3,
+    R.color.ic_launcher_rank4, R.color.ic_launcher_rank5, R.color.ic_launcher_rank6,
+)[rank.coerceIn(0, 6)]

@@ -56,6 +56,7 @@ import io.github.alexschmitz222.platequest.core.ChangelogRelease
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -149,6 +150,21 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
             item { SectionTitle(R.string.reset_section) }
             item {
                 var confirm by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+                androidx.compose.material3.OutlinedButton({ confirm = true }, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).heightIn(min = 56.dp)) {
+                    SymbolIcon(R.drawable.ic_backup_restore, null, size = 20.dp)
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.reset_settings))
+                }
+                if (confirm) androidx.compose.material3.AlertDialog(
+                    onDismissRequest = { confirm = false },
+                    title = { Text(stringResource(R.string.reset_settings_title)) },
+                    text = { Text(stringResource(R.string.reset_settings_text)) },
+                    confirmButton = { androidx.compose.material3.TextButton({ confirm = false; vm.resetSettings() }) { Text(stringResource(R.string.reset_settings_confirm)) } },
+                    dismissButton = { androidx.compose.material3.TextButton({ confirm = false }) { Text(stringResource(R.string.reset_cancel)) } },
+                )
+            }
+            item {
+                var confirm by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
                 androidx.compose.material3.OutlinedButton(
                     { confirm = true }, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).heightIn(min = 56.dp),
                     colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
@@ -193,12 +209,14 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
                     item { UpdateNow(vm) }
                 }
                 SettingsGroup.EFFECTS -> {
+                    item { ConfettiToggle(vm) }
                     item { CelebrationSoundToggle(vm) }
+                    item { HapticsToggle(vm) }
                     item { VehicleSoundToggle(vm) }
                 }
                 SettingsGroup.CAR -> {
                     item { CarVoiceToggle(vm) }
-                    item { ShowCarMessageButton(vm, Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) }
+                    item { ShowCarMessageButton(vm, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), always = true) }
                 }
                 SettingsGroup.ABOUT -> {
             item { LinkRow(R.drawable.ic_backup_restore, R.string.import_export, onBackup) }
@@ -227,7 +245,7 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
                             taps++
                             if (taps >= 5) {
                                 taps = 0; vm.startRide()
-                                haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                                if (vm.haptics) haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
                                 vm.earn(io.github.alexschmitz222.platequest.core.Badge.RALLY)
                             }
                         },
@@ -412,7 +430,8 @@ internal fun CountryChoice(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     val countries = if (names) remember(vm.countries) { vm.countries.sortedWith(compareBy(java.text.Collator.getInstance()) { it.name }) } else vm.countries
     FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         countries.forEach { c ->
-            FilterChip(vm.defaultCode == c.code, { vm.toggleDefault(c) }, label = { Text(flag(c.code) + "  " + if (names) c.name else c.code) })
+            var peek by remember { mutableStateOf(false) }
+            FilterChip(vm.defaultCode == c.code, { vm.toggleDefault(c) }, label = { CountryChipLabel(c, names, peek) }, modifier = Modifier.peekOnLongPress { peek = it })
         }
     }
 }
@@ -470,6 +489,28 @@ internal fun OnlineMapsToggle(vm: AtlasViewModel, compact: Boolean = false) {
         leadingContent = { SymbolIcon(R.drawable.ic_map, null) },
         trailingContent = { Switch(vm.onlineMaps, null) },
         modifier = Modifier.toggleable(vm.onlineMaps, role = Role.Switch, onValueChange = { vm.chooseOnlineMaps(it) }),
+    )
+}
+
+@Composable
+internal fun ConfettiToggle(vm: AtlasViewModel) {
+    ListItem(
+        headlineContent = { Text(stringResource(R.string.confetti)) },
+        supportingContent = { Text(stringResource(R.string.confetti_hint)) },
+        leadingContent = { SymbolIcon(R.drawable.ic_trophy, null) },
+        trailingContent = { Switch(vm.confetti, null) },
+        modifier = Modifier.toggleable(vm.confetti, role = Role.Switch, onValueChange = { vm.chooseConfetti(it) }),
+    )
+}
+
+@Composable
+internal fun HapticsToggle(vm: AtlasViewModel) {
+    ListItem(
+        headlineContent = { Text(stringResource(R.string.haptics)) },
+        supportingContent = { Text(stringResource(R.string.haptics_hint)) },
+        leadingContent = { SymbolIcon(R.drawable.ic_bell_outline, null) },
+        trailingContent = { Switch(vm.haptics, null) },
+        modifier = Modifier.toggleable(vm.haptics, role = Role.Switch, onValueChange = { vm.chooseHaptics(it) }),
     )
 }
 
@@ -566,14 +607,35 @@ internal fun UpdateCheckToggle(vm: AtlasViewModel, compact: Boolean = false) {
     )
 }
 
-/** A big button that puts the Android Auto voice message on screen right now; only there while the feature is on. */
+/** True while Android Auto projects to a car; asked again every few seconds while the page is shown. */
 @Composable
-internal fun ShowCarMessageButton(vm: AtlasViewModel, modifier: Modifier = Modifier) {
-    Reveal(vm.carVoice, modifier) {
-        androidx.compose.material3.FilledTonalButton({ vm.showCarMessage() }, Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-            SymbolIcon(R.drawable.ic_microphone, null, size = 20.dp)
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.car_show_now))
+private fun rememberCarConnected(): Boolean {
+    val context = LocalContext.current
+    val connected = androidx.compose.runtime.produceState(CarVoice.projectionActive(context)) {
+        while (true) { value = CarVoice.projectionActive(context); kotlinx.coroutines.delay(3000) }
+    }
+    return connected.value
+}
+
+/**
+ * A big button that puts the Android Auto voice message on screen right now; only there while the feature is on.
+ * On the capture page ([always] false) it only shows while a car is connected; in the settings it is always there,
+ * with a note when no car is connected.
+ */
+@Composable
+internal fun ShowCarMessageButton(vm: AtlasViewModel, modifier: Modifier = Modifier, always: Boolean = false) {
+    val connected = rememberCarConnected()
+    Reveal(vm.carVoice && (always || connected), modifier) {
+        Column {
+            androidx.compose.material3.FilledTonalButton({ vm.showCarMessage() }, Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                SymbolIcon(R.drawable.ic_microphone, null, size = 20.dp)
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.car_show_now))
+            }
+            if (!connected) Text(
+                stringResource(R.string.car_show_now_hint), Modifier.padding(top = 4.dp),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

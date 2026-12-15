@@ -32,7 +32,12 @@ X_SCALE = math.cos(math.radians(51))  # a degree of longitude is shorter than on
 # Codes whose district the name matching cannot find: BKG keys (ARS) of the districts.
 DISTRICTS = {"BRB": ["12051"], "BÜS": ["08335"], "DON": ["09779"], "FB": ["06440"], "FS": ["09178"],
              "HAL": ["15002"], "LDK": ["06532"], "OL": ["03403", "03458"], "SB": ["10041"],
-             "TR": ["07211", "07235"], "VOF": ["09262", "09271"]}
+             "TR": ["07211", "07235"], "VOF": ["09262", "09271"],
+             # BKG draws Hanau, the district of Offenbach and Bremerhaven as districts of their own, but their plates
+             # are those of the Main-Kinzig district (HU, GN, MKK, SLÜ), of Offenbach (OF, for the city and the district)
+             # and of Bremen (HB, for both cities); without them the map had holes where Hanau, Rodgau and Bremerhaven are.
+             "GN": ["06435", "06415"], "HU": ["06435", "06415"], "MKK": ["06435", "06415"], "SLÜ": ["06435", "06415"],
+             "OF": ["06413", "06438"], "HB": ["04011", "04012"]}
 
 
 def features(layer: str, extra: str = "") -> list[dict]:

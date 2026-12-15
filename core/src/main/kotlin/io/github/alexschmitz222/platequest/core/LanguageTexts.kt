@@ -21,6 +21,10 @@ data class LanguageTexts(val language: String, val countries: Map<String, Countr
                     (map["name"] as? String)?.takeIf { it.isNotBlank() },
                     (map["description"] as? String)?.takeIf { it.isNotBlank() },
                     strings(map["names"]), strings(map["states"]),
+                    (map["types"] as? List<*>).orEmpty().map { t ->
+                        val m = t as? Map<*, *> ?: throw JsonException("invalid plate type")
+                        PlateType(m["title"] as? String ?: throw JsonException("plate type without title"), m["text"] as? String ?: throw JsonException("plate type without text"))
+                    },
                 )
             }
             return LanguageTexts(language, countries)
@@ -34,4 +38,8 @@ data class CountryTexts(
     val description: String? = null,
     val names: Map<String, String> = emptyMap(),
     val states: Map<String, String> = emptyMap(),
+    val types: List<PlateType> = emptyList(),
 )
+
+/** A kind of plate of a country (electric, seasonal, historic, ...) with a short explanation. */
+data class PlateType(val title: String, val text: String)

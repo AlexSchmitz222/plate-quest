@@ -19,6 +19,13 @@
    "covers": "Special plate types (military, diplomatic, consular, garage); the article cites the VFBF ordinance",
    "url": "https://de.wikipedia.org/wiki/Kontrollschild_(Schweiz)",
    "version": "revision 272764271"
+  },
+  {
+   "id": "plate-types",
+   "name": "Wikipedia: Vehicle registration plates of Switzerland (plate colours)",
+   "license": "CC BY-SA 4.0",
+   "covers": "Colours of the standard, moped and farm plates",
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland"
   }
  ],
  "plate": {

@@ -64,7 +64,7 @@ fun PlateQuestApp(vm: AtlasViewModel) {
     // Existing installs (with finds) skip the first-start screen.
     if (vm.onboardingOpen || vm.tourSince != null || (!vm.onboarded && vm.atlas.all.isEmpty())) { Onboarding(vm); return }
     val paradeHaptic = androidx.compose.ui.platform.LocalHapticFeedback.current
-    androidx.compose.foundation.layout.Box(Modifier.swipeCode { paradeHaptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress); vm.parade() }) {
+    androidx.compose.foundation.layout.Box(Modifier.swipeCode { if (vm.haptics) paradeHaptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress); vm.parade() }) {
     BackHandler(page != null) { page = if (page == Page.SETTINGS || page?.progress() != null) null else Page.SETTINGS }
     // Settings and its pages slide in from the right, back out to the left; the main screens are depth 0.
     val motion = rememberMotion()
@@ -152,7 +152,8 @@ fun PlateQuestApp(vm: AtlasViewModel) {
         }
     }
     }
-    Confetti(vm.celebrations, vm.celebrated, vm.celebrationSound) { vm.celebrated = it }
+    Confetti(vm.celebrations, vm.celebrated, vm.celebrationSound, vm.confetti) { vm.celebrated = it }
+    Confetti(vm.smallCelebrations, vm.smallCelebrated, sound = false, enabled = vm.confetti, small = true) { vm.smallCelebrated = it }
     Rides(vm.rides, vm.ridePlayed, { id -> vm.rideRequests[id]?.let { it.vehicle to (it.sound && vm.vehicleSound) } ?: (null to vm.vehicleSound) }) { vm.ridePlayed = it }
     ReachedDialog(vm)
     WhatsNewDialog(vm) { page = Page.CHANGELOG }

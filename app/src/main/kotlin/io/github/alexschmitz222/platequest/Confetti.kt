@@ -37,9 +37,13 @@ private const val SECONDS = DURATION_MS / 1000f
  * [sound] is on); [onPlayed] records it, so that a rebuilt screen does not play it again. Skipped when animations are off.
  */
 @Composable
-fun Confetti(trigger: Int, played: Int, sound: Boolean = true, onPlayed: (Int) -> Unit) {
+fun Confetti(trigger: Int, played: Int, sound: Boolean = true, enabled: Boolean = true, small: Boolean = false, onPlayed: (Int) -> Unit) {
     if (trigger <= played) return
     val context = LocalContext.current
+    if (!enabled) {
+        LaunchedEffect(trigger) { if (sound) CelebrationSound.play(context); onPlayed(trigger) }
+        return
+    }
     // The keyboard would cover the lower half where the confetti starts.
     val focus = androidx.compose.ui.platform.LocalFocusManager.current
     val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
@@ -48,12 +52,12 @@ fun Confetti(trigger: Int, played: Int, sound: Boolean = true, onPlayed: (Int) -
     if (scale == 0f) { LaunchedEffect(trigger) { onPlayed(trigger) }; return }
     val pieces = remember(trigger) {
         val horns = listOf(0.12f to 12f, 0.5f to 0f, 0.88f to -12f)
-        List(180) { i ->
+        List(if (small) 50 else 180) { i ->
             val (x, lean) = horns[i % 3]
             val angle = Math.toRadians((lean + (Random.nextFloat() * 2f - 1f) * 24f).toDouble())
-            val speed = 0.95f + Random.nextFloat() * 0.75f
+            val speed = (if (small) 0.7f else 0.95f) + Random.nextFloat() * 0.75f
             // Two bursts: the horns fire, then once more a moment later.
-            val delay = (if (i < 110) 0f else 0.9f) + Random.nextFloat() * 0.25f
+            val delay = (if (small || i < 110) 0f else 0.9f) + Random.nextFloat() * 0.25f
             Piece(x, sin(angle).toFloat() * speed * 0.55f, cos(angle).toFloat() * speed, Random.nextFloat() * 2f - 1f, 0.5f + Random.nextFloat() * 2.5f, 9f + Random.nextFloat() * 10f, COLOURS.random(), delay)
         }
     }

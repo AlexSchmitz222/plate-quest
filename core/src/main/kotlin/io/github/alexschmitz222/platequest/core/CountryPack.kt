@@ -53,7 +53,7 @@ data class CountryPack(
                 states = r.states.map { key -> states.firstNotNullOfOrNull { it[key] } ?: stateNames[key] ?: key },
             )
         }
-        return Country(code, first { it.name } ?: name, translated, first { it.description }, plate, sources)
+        return Country(code, first { it.name } ?: name, translated, first { it.description }, plate, sources, first { t -> t.types.takeIf { it.isNotEmpty() } }.orEmpty())
     }
 
     companion object {

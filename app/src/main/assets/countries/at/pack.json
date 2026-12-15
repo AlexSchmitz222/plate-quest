@@ -17,6 +17,13 @@
    "license": "CC BY 4.0",
    "covers": "Special plates (federal bodies, army, police, diplomats)",
    "url": "https://www.oesterreich.gv.at/de/themen/mobilitaet/kfz/5/1/Seite.061411"
+  },
+  {
+   "id": "plate-types",
+   "name": "oesterreich.gv.at: Kennzeichen",
+   "license": "Official work, free of copyright (§ 7 UrhG)",
+   "covers": "Electric, personalised and interchangeable plates",
+   "url": "https://www.oesterreich.gv.at/themen/mobilitaet/kfz/5/Seite.060600.html"
   }
  ],
  "plate": {

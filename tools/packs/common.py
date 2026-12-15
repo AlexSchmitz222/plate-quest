@@ -141,6 +141,32 @@ def tag(region: dict, *ids: str) -> None:
     region["src"] = list(ids)
 
 
+def wiki_types(country: str, article: str) -> dict:
+    return dict(id="plate-types", name=f"Wikipedia: Vehicle registration plates of {country} (plate varieties)", license="CC BY-SA 4.0",
+                covers="Descriptions of special plate kinds (colours, prefixes)", url=f"https://en.wikipedia.org/wiki/{article}")
+
+
+# Where the descriptions of plate varieties (assets/i18n, "types") come from; they are texts, not regions.
+PLATE_TYPE_SOURCES = {
+    "cz": wiki_types("the Czech Republic", "Vehicle_registration_plates_of_the_Czech_Republic"),
+    "ro": wiki_types("Romania", "Vehicle_registration_plates_of_Romania"),
+    "bg": wiki_types("Bulgaria", "Vehicle_registration_plates_of_Bulgaria"),
+    "ie": wiki_types("Ireland", "Vehicle_registration_plates_of_Ireland"),
+    "nl": wiki_types("the Netherlands", "Vehicle_registration_plates_of_the_Netherlands"),
+    "be": wiki_types("Belgium", "Vehicle_registration_plates_of_Belgium"),
+    "it": wiki_types("Italy", "Vehicle_registration_plates_of_Italy"),
+    "es": wiki_types("Spain", "Vehicle_registration_plates_of_Spain"),
+    "pt": wiki_types("Portugal", "Vehicle_registration_plates_of_Portugal"),
+    "hu": wiki_types("Hungary", "Vehicle_registration_plates_of_Hungary"),
+    "dk": wiki_types("Denmark", "Vehicle_registration_plates_of_Denmark"),
+    "se": wiki_types("Sweden", "Vehicle_registration_plates_of_Sweden"),
+    "fi": wiki_types("Finland", "Vehicle_registration_plates_of_Finland"),
+    "lu": wiki_types("Luxembourg", "Vehicle_registration_plates_of_Luxembourg"),
+    "lt": wiki_types("Lithuania", "Vehicle_registration_plates_of_Lithuania"),
+    "ee": wiki_types("Estonia", "Vehicle_registration_plates_of_Estonia"),
+}
+
+
 PACK_KEYS = ("code", "language", "name", "license", "sources", "defaultSources", "layout", "plate", "states", "regions")
 
 
@@ -164,6 +190,8 @@ def normalise_sources(pack: dict) -> None:
 
 
 def dump_pack(path: Path, pack: dict) -> None:
+    if pack.get("code", "").lower() in PLATE_TYPE_SOURCES and pack["code"].lower() not in ("de", "at", "ch", "fr"):
+        set_source(pack, **PLATE_TYPE_SOURCES[pack["code"].lower()])
     keyify_states(pack)
     normalise_sources(pack)
     path.write_text(json.dumps(pack, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

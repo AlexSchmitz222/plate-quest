@@ -3,7 +3,7 @@
  "countries": {
   "AT": {
    "name": "Austria",
-   "description": "An Austrian plate starts with the code of the district (Bezirk) or statutory city where the vehicle is registered (e.g. W for Vienna, KG for Klosterneuburg). Then follow the coat of arms of the state and a serial combination of digits and letters. The district code is what you collect. Plates of federal bodies, the army, police and diplomats count as a bonus.",
+   "description": "An Austrian plate starts with the district code: one to three letters for the district (Bezirk) or statutory city where the vehicle is registered (W is Vienna, KG is Klosterneuburg). Then come the coat of arms of the state and a serial combination of digits and letters that identifies the single car. The underlined code is what you collect. Plates of federal bodies, the army, police and diplomats count as a bonus.",
    "names": {
     "A": "Federal bodies (Federal President, National Council, federal government and others)",
     "N": "Lower Austria: state bodies",
@@ -33,11 +33,43 @@
     "tirol": "Tyrol",
     "vorarlberg": "Vorarlberg",
     "wien": "Vienna"
-   }
+   },
+   "types": [
+    {
+     "title": "Electric",
+     "text": "Green characters on a white background, only for electric vehicles (since 2017)."
+    },
+    {
+     "title": "Personalised",
+     "text": "The owner may choose letters and digits (Wunschkennzeichen); a reserved one is valid for 15 years."
+    },
+    {
+     "title": "Interchangeable",
+     "text": "One plate can be used on up to three vehicles of the same kind, one after the other (Wechselkennzeichen)."
+    }
+   ]
   },
   "BE": {
    "name": "Belgium",
-   "description": "Belgian plates (e.g. 1-ABC-123) are issued for the whole country by the DIV and carry no region or place. The plate belongs to the owner, not to the car, and moves with them to a new vehicle. So there is nothing to collect per region: the country counts as one entry."
+   "description": "Belgian plates (e.g. 1-ABC-123) are issued for the whole country by the DIV and carry no region or place. The plate belongs to the owner, not to the car, and moves with them to a new vehicle. So there is nothing to collect per region: the country counts as one entry.",
+   "types": [
+    {
+     "title": "Standard",
+     "text": "Red characters, which no other country uses."
+    },
+    {
+     "title": "Trade",
+     "text": "Green characters on white, for manufacturers and dealers; renewed every year."
+    },
+    {
+     "title": "W plate",
+     "text": "For people who stay in Belgium only for a while (temporary registration)."
+    },
+    {
+     "title": "Diplomatic",
+     "text": "Start with CD (Corps Diplomatique)."
+    }
+   ]
   },
   "BG": {
    "name": "Bulgaria",
@@ -73,11 +105,21 @@
     "TX": "Dobrich",
     "X": "Haskovo",
     "Y": "Yambol"
-   }
+   },
+   "types": [
+    {
+     "title": "Electric",
+     "text": "Green lettering and the letters EA (cars) or EM (motorcycles) in place of the province code, since 2022."
+    },
+    {
+     "title": "Diplomatic",
+     "text": "White characters on red; C for diplomats, CC for consuls, CT for other staff. The first digits name the mission's country."
+    }
+   ]
   },
   "CH": {
    "name": "Switzerland",
-   "description": "A Swiss plate shows the two-letter abbreviation of the canton that issued it, followed by a number of up to six digits (ZH 123456). The canton abbreviations are the codes you collect here.",
+   "description": "A Swiss plate starts with the abbreviation of the canton that issued it (ZH is Zurich), with the canton's coat of arms next to it, followed by a number of up to six digits (ZH 123456) that identifies the single car. The canton abbreviation is what you collect. Special series (army, diplomats, garage and temporary plates) count as a bonus.",
    "names": {
     "M": "Military vehicles (army, border guard and others)",
     "CD": "Diplomatic corps and international organisations",
@@ -87,7 +129,21 @@
    },
    "states": {
     "nationwide": "Nationwide"
-   }
+   },
+   "types": [
+    {
+     "title": "Standard",
+     "text": "Black characters on white."
+    },
+    {
+     "title": "Mopeds and light vehicles",
+     "text": "Yellow background (small motorcycles and mopeds)."
+    },
+    {
+     "title": "Farm vehicles",
+     "text": "Green background (agricultural machinery)."
+    }
+   ]
   },
   "CZ": {
    "name": "Czechia",
@@ -107,11 +163,17 @@
     "T": "Moravian-Silesian Region",
     "U": "Ústí nad Labem Region",
     "Z": "Zlín Region"
-   }
+   },
+   "types": [
+    {
+     "title": "Diplomatic",
+     "text": "Blue characters on white, for diplomatic and consular missions and international organisations."
+    }
+   ]
   },
   "DE": {
    "name": "Germany",
-   "description": "A German plate starts with the code of the district or city where the vehicle is registered (one to three letters, e.g. M for Munich, MB for Miesbach). Next come the plaque with the state's coat of arms and the seal of the registration office, then one or two letters and up to four digits (M AB 1234). The code is what you collect: it stands for the district, not for the single car. Plates of federal and state bodies, the army and diplomats count as a bonus.",
+   "description": "A German plate has three parts. In front is the district code: one to three letters for the district or city where the vehicle is registered (M is Munich, MB is Miesbach). Then come the stamp with the state's coat of arms and the seal of the registration office. At the back are one or two letters and up to four digits (M AB 1234), which identify the single car. The underlined code is what you collect: it stands for the district, not for the car. Plates of federal and state bodies, the army and diplomats count as a bonus.",
    "names": {
     "BD": "Federal bodies (Bundestag, Bundesrat, federal government, ministries, customs and others)",
     "BD 4": "Federal bodies (registration authority Karlsruhe)",
@@ -476,27 +538,97 @@
     "sachsen-anhalt": "Saxony-Anhalt",
     "schleswig-holstein": "Schleswig-Holstein",
     "thueringen": "Thuringia"
-   }
+   },
+   "types": [
+    {
+     "title": "Electric (E)",
+     "text": "An E after the digits marks an electric car, which may get some local benefits."
+    },
+    {
+     "title": "Historic (H)",
+     "text": "An H after the digits marks a historic vehicle (an old-timer)."
+    },
+    {
+     "title": "Seasonal",
+     "text": "The months in which the vehicle may be used are printed on the plate."
+    },
+    {
+     "title": "Green",
+     "text": "Green characters on white: the vehicle is tax-exempt (for example farm vehicles)."
+    },
+    {
+     "title": "Red",
+     "text": "Red characters: dealers and old-timer test drives."
+    },
+    {
+     "title": "Yellow stripe",
+     "text": "A yellow stripe at the side marks short-term registration."
+    }
+   ]
   },
   "DK": {
    "name": "Denmark",
-   "description": "Danish plates (AB 12 345) are a serial with no connection to a place. So the country counts as one entry."
+   "description": "Danish plates (AB 12 345) are a serial with no connection to a place. So the country counts as one entry.",
+   "types": [
+    {
+     "title": "Commercial",
+     "text": "Yellow plates for vehicles registered as commercial vehicles."
+    },
+    {
+     "title": "Diplomatic",
+     "text": "Diplomatic vehicles may get special blue plates; motorcycles only get white ones."
+    }
+   ]
   },
   "EE": {
    "name": "Estonia",
-   "description": "Since 2013 Estonian plates (123 ABC) no longer show the region. So the country counts as one entry."
+   "description": "Since 2013 Estonian plates (123 ABC) no longer show the region. So the country counts as one entry.",
+   "types": [
+    {
+     "title": "Diplomatic",
+     "text": "White characters on blue; the first two digits name the country."
+    }
+   ]
   },
   "ES": {
    "name": "Spain",
-   "description": "Since 2000 Spanish plates (1234 BCD) are issued in one series for the whole country and tell nothing about the province. So the country counts as one entry."
+   "description": "Since 2000 Spanish plates (1234 BCD) are issued in one series for the whole country and tell nothing about the province. So the country counts as one entry.",
+   "types": [
+    {
+     "title": "Diplomatic",
+     "text": "CD in white on red; CC for consuls and OI for international organisations."
+    },
+    {
+     "title": "Temporary",
+     "text": "White characters on green, for newly imported or not yet registered cars."
+    },
+    {
+     "title": "Historic (H)",
+     "text": "An H in front of the number marks a historic vehicle (at least 30 years old)."
+    }
+   ]
   },
   "FI": {
    "name": "Finland",
-   "description": "Since 1989 Finnish plates (ABC-123) have no connection with a place, except that Åland has its own plates. So the country counts as one entry."
+   "description": "Since 1989 Finnish plates (ABC-123) have no connection with a place, except that Åland has its own plates. So the country counts as one entry.",
+   "types": [
+    {
+     "title": "Historic",
+     "text": "Black plates with white characters for historic vehicles (first used in 1972 or earlier); they start with M."
+    },
+    {
+     "title": "Diplomatic",
+     "text": "The letters CD are reserved for diplomatic vehicles."
+    },
+    {
+     "title": "Chosen number",
+     "text": "An owner may ask for a special plate with a chosen number, if it is free."
+    }
+   ]
   },
   "FR": {
    "name": "France",
-   "description": "Since 2009 French plates look like AB-123-CD. The letters and digits are issued in a fixed sequence and say nothing about where the car is registered. Next to them sits the territorial identifier: the logo of a region and the number of one of its départements, which the owner may choose freely. You collect these département numbers (e.g. 75 for Paris). Older plates (123 ABC 75) end in the département number.",
+   "description": "Since 2009 a French plate looks like AB-123-CD. The letters and digits are issued in a fixed sequence and say nothing about where the car is registered; they identify the single car. At the side sits the territorial identifier: the logo of a region and the number of one of its départements, which the owner may choose freely (75 is Paris). The département number is what you collect. Older plates (123 ABC 75) end with the département number. Special series (army, diplomats, garage and temporary plates) count as a bonus.",
    "names": {
     "W": "Garage plates (test and demonstration drives)",
     "WW": "Provisional plates",
@@ -507,46 +639,186 @@
    },
    "states": {
     "nationwide": "Nationwide"
-   }
+   },
+   "types": [
+    {
+     "title": "Temporary and garage",
+     "text": "Since 2026 plates with a W or WW have a pink background; they are for professionals and for vehicles awaiting their registration."
+    },
+    {
+     "title": "Collection",
+     "text": "Black plates for vehicles over 30 years old."
+    },
+    {
+     "title": "Diplomatic",
+     "text": "Green plates for embassies, consulates and some international organisations."
+    }
+   ]
   },
   "HU": {
    "name": "Hungary",
-   "description": "Hungarian combinations have no connection with a place. So the country counts as one entry."
+   "description": "Hungarian combinations have no connection with a place. So the country counts as one entry.",
+   "types": [
+    {
+     "title": "Electric",
+     "text": "A light green base with black characters, for electric vehicles."
+    },
+    {
+     "title": "Historic (OT)",
+     "text": "OT (old timer) plates for vehicles of historic value."
+    },
+    {
+     "title": "Diplomatic",
+     "text": "CD and six digits, separated by a hyphen (since 2017)."
+    }
+   ]
   },
   "IE": {
    "name": "Ireland",
-   "description": "An Irish plate shows the year, the county and a number (241-D-12345 is Dublin, 2024). The county letters in the middle are what you collect; LK, TN, TS and WD were used until 2014 and count as a bonus."
+   "description": "An Irish plate shows the year, the county and a number (241-D-12345 is Dublin, 2024). The county letters in the middle are what you collect; LK, TN, TS and WD were used until 2014 and count as a bonus.",
+   "types": [
+    {
+     "title": "Trade",
+     "text": "Issued for a year to motor traders and repairers to move vehicles that are not registered or taxed yet."
+    },
+    {
+     "title": "Vintage (ZV)",
+     "text": "The ZV series is available for vehicles over 30 years old."
+    },
+    {
+     "title": "Temporary (ZZ)",
+     "text": "For vehicles that are in Ireland only for a while or are being exported."
+    }
+   ]
   },
   "IT": {
    "name": "Italy",
-   "description": "Italian plates have shown no place of origin since 1994 (AB 123 CD); the province code on the right band is optional. So the country counts as one entry."
+   "description": "Italian plates have shown no place of origin since 1994 (AB 123 CD); the province code on the right band is optional. So the country counts as one entry.",
+   "types": [
+    {
+     "title": "Diplomatic (CD)",
+     "text": "CD for the diplomatic corps; the last two letters are the embassy's code. CC is for consuls."
+    },
+    {
+     "title": "Foreign visitors (EE)",
+     "text": "EE (Escursionisti Esteri) was issued for cars bought in Italy to be exported or used temporarily."
+    }
+   ]
   },
   "LT": {
    "name": "Lithuania",
-   "description": "Lithuanian plates (ABC 123) have used no regional code since 2004. So the country counts as one entry."
+   "description": "Lithuanian plates (ABC 123) have used no regional code since 2004. So the country counts as one entry.",
+   "types": [
+    {
+     "title": "Electric",
+     "text": "An E, another letter and four digits; issued since 2016."
+    },
+    {
+     "title": "Historic",
+     "text": "An H and five digits, for cars and motorcycles; since 2014."
+    },
+    {
+     "title": "Diplomatic",
+     "text": "Green with white characters; the first two of six digits name the mission."
+    }
+   ]
   },
   "LU": {
    "name": "Luxembourg",
-   "description": "Luxembourg's yellow plates are issued nationally and give no indication of a region. So the country counts as one entry."
+   "description": "Luxembourg's yellow plates are issued nationally and give no indication of a region. So the country counts as one entry.",
+   "types": [
+    {
+     "title": "Diplomatic",
+     "text": "CD plates look like the standard black on yellow; two pairs of digits, the first for the embassy."
+    },
+    {
+     "title": "Red plates",
+     "text": "Used by the motor trade and for temporary registration."
+    },
+    {
+     "title": "Historic",
+     "text": "Classic cars may carry plates in the old style: white on black, without the flag."
+    }
+   ]
   },
   "NL": {
    "name": "Netherlands",
-   "description": "Dutch plates carry no region. The RDW issues the combinations of letters and digits (like 12-AB-34) in one sequence for the whole country, and the pattern only tells when a plate was issued. So there is nothing to collect per region: the country counts as one entry."
+   "description": "Dutch plates carry no region. The RDW issues the combinations of letters and digits (like 12-AB-34) in one sequence for the whole country, and the pattern only tells when a plate was issued. So there is nothing to collect per region: the country counts as one entry.",
+   "types": [
+    {
+     "title": "Standard",
+     "text": "Black characters on reflective yellow."
+    },
+    {
+     "title": "Blue",
+     "text": "Taxis (and some old vehicles) have blue plates."
+    },
+    {
+     "title": "Trade",
+     "text": "White characters on green, for motor traders."
+    },
+    {
+     "title": "Diplomatic (CD)",
+     "text": "CD-12-34 for embassies and consulates, 12-CD-34 for international organisations."
+    }
+   ]
   },
   "PT": {
    "name": "Portugal",
-   "description": "Portuguese plates (AA-00-AA) have no link to a place. So the country counts as one entry."
+   "description": "Portuguese plates (AA-00-AA) have no link to a place. So the country counts as one entry.",
+   "types": [
+    {
+     "title": "Diplomatic",
+     "text": "CD for diplomats, CC for consuls and FM for embassy staff who are not diplomats."
+    }
+   ]
   },
   "RO": {
    "name": "Romania",
    "description": "A Romanian plate starts with the county code (CJ 12 ABC for Cluj; B for Bucharest), the same letters as the official county abbreviation.",
    "names": {
     "B": "Bucharest"
-   }
+   },
+   "types": [
+    {
+     "title": "Temporary (short-term)",
+     "text": "Red characters; the number starts with a zero. Mostly for foreigners staying for a while and for leased cars."
+    },
+    {
+     "title": "Temporary (long-term)",
+     "text": "Like the short-term plate, but in black, and the number never starts with zero."
+    },
+    {
+     "title": "Zero emission",
+     "text": "Green plates since 2022, for electric and hydrogen vehicles only."
+    },
+    {
+     "title": "Diplomatic",
+     "text": "CD for diplomats; TC for foreign NATO officers, consulates and some organisations."
+    }
+   ]
   },
   "SE": {
    "name": "Sweden",
-   "description": "Swedish plates (ABC 12A) have no connection with a place; county letters only existed before 1974. So the country counts as one entry."
+   "description": "Swedish plates (ABC 12A) have no connection with a place; county letters only existed before 1974. So the country counts as one entry.",
+   "types": [
+    {
+     "title": "Diplomatic",
+     "text": "Black characters on blue: two letters for the country, three digits and a letter for the category."
+    },
+    {
+     "title": "Temporary and export",
+     "text": "Red plates with white characters, issued with a temporary registration."
+    },
+    {
+     "title": "Personalised",
+     "text": "Chosen letters and digits have been allowed since 1988; the Transport Agency approves them."
+    }
+   ]
+  },
+  "AX": {
+   "name": "Åland",
+   "description": "Åland is a self-governing Finnish region with its own plates. They start with ÅL, followed by digits (for example ÅL 12345), and replaced the usual Finnish three letters and digits in 2011. Since 2025 the international code on the plate is AX instead of FIN. The plates carry no further place, so Åland counts as one entry."
   }
  }
 }

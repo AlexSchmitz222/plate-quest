@@ -1,0 +1,26 @@
+{
+ "code": "AX",
+ "language": "sv",
+ "name": "Åland",
+ "license": "CC-BY-SA-4.0",
+ "sources": [
+  {
+   "id": "wikipedia",
+   "name": "Wikipedia: Vehicle registration plates of Finland (section Åland)",
+   "license": "CC BY-SA 4.0",
+   "covers": "The ÅL prefix, the international code AX (since 2025); the number of digits differs between sources, so the example is only an example",
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Finland"
+  }
+ ],
+ "plate": {
+  "background": "#FFFFFF",
+  "ink": "#1B1B1B",
+  "eu": "AX",
+  "parts": [
+   {
+    "text": "ÅL 12345"
+   }
+  ]
+ },
+ "regions": []
+}

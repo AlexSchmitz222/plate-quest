@@ -6,6 +6,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-15
+
+### Added
+
+- Settings: switches for confetti and vibration feedback; a small confetti for every new plate (the big one stays for achievements); “Reset settings” keeps all finds.
+- Åland as its own country (plates start with ÅL). The plate info card lists kinds of plates (electric, seasonal, historic, …) for all countries but Åland (from Wikipedia; what the sources disagree on is left out).
+- Introduction: the summary rows lead back to their step. Long-press a country chip to see the other spelling (name or code).
+
+### Changed
+
+- The rank page plays a vehicle sound only when a rank is tapped. “Show the message now” appears on the capture page only while a car is connected. “How plates are built” is always folded at first. Hint texts no longer say “Off by default”.
+- Region sheet, rank colours, sticker filter and several texts polished; Hanau, Rodgau and Bremerhaven are on the map.
+
 ## [0.7.3] - 2026-12-15
 
 ### Changed

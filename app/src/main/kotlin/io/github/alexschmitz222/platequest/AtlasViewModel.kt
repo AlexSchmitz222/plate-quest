@@ -208,6 +208,10 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** Bumped whenever a new achievement is reached; the app plays the confetti for it. */
     var celebrations by mutableStateOf(0); private set
 
+    /** Bumped for every new plate that is no achievement; the app plays a small confetti for it. */
+    var smallCelebrations by mutableStateOf(0); private set
+    var smallCelebrated = 0
+
     /** The hidden badges earned so far (ids). */
     var badges by mutableStateOf(store.badges); private set
 
@@ -282,7 +286,14 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** The confetti already played, so that a rebuilt screen (rotation, language) does not play it again. */
     var celebrated = 0
 
-    private fun mark(country: Country, region: Region) = celebrate {
+    private fun mark(country: Country, region: Region) {
+        val isNew = !atlas.isFound(country.code, region.code)
+        val before = celebrations
+        markNow(country, region)
+        if (isNew && celebrations == before && !region.bonus) smallCelebrations++
+    }
+
+    private fun markNow(country: Country, region: Region) = celebrate {
         // The place is only looked up for a first sighting and only if the user allowed it.
         val place = if (rememberLocation && !atlas.isFound(country.code, region.code)) LocationHelper.lastKnown(app) else null
         atlas = store.update { stored ->
@@ -329,6 +340,23 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     fun dismissTripResult() { tripResult = null }
 
     fun chooseCelebrationSound(on: Boolean) { celebrationSound = on; store.celebrationSound = on }
+
+    var confetti by mutableStateOf(store.confetti); private set
+    fun chooseConfetti(on: Boolean) { confetti = on; store.confetti = on }
+
+    var haptics by mutableStateOf(store.haptics); private set
+    fun chooseHaptics(on: Boolean) { haptics = on; store.haptics = on }
+
+    /** Everything under Settings back to the defaults; the finds, stickers and statistics stay. */
+    fun resetSettings() {
+        chooseLanguage(null)
+        defaultCode = null
+        chooseTheme(ThemeMode.SYSTEM); chooseDynamicColors(false)
+        chooseRememberLocation(false); chooseCarVoice(false); chooseCountryNames(true)
+        chooseOnlineMaps(false); chooseCelebrationSound(true); chooseConfetti(true); chooseHaptics(true)
+        chooseUpdateCheck(false); chooseRankIcon(false); chooseChillMode(false); chooseVehicleSound(true); chooseTripMode(false)
+        store.resetSettings()
+    }
 
     var updateCheck by mutableStateOf(store.updateCheck); private set
 
@@ -411,9 +439,11 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     }
     fun sharedTextHandled() { sharedText = null }
 
-    fun finishOnboarding() {
+    /** Ends the introduction; with [celebrate] ("Let's go!") the confetti plays on the first screen. */
+    fun finishOnboarding(celebrate: Boolean = false) {
         onboarded = true; store.onboarded = true; onboardingOpen = false; tourSince = null
         defaultCode?.let { selectedCode = it }
+        if (celebrate) celebrations++
     }
 
     fun repeatOnboarding() { onboardingOpen = true }

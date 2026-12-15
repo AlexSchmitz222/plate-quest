@@ -116,6 +116,24 @@ class AtlasStore(private val context: Context) {
         get() = preferences.getBoolean("celebration_sound", true)
         set(value) = preferences.edit().putBoolean("celebration_sound", value).apply()
 
+    /** Confetti for new finds and achievements. */
+    var confetti: Boolean
+        get() = preferences.getBoolean("confetti", true)
+        set(value) = preferences.edit().putBoolean("confetti", value).apply()
+
+    /** Short vibrations as feedback (a saved find, the parade). */
+    var haptics: Boolean
+        get() = preferences.getBoolean("haptics", true)
+        set(value) = preferences.edit().putBoolean("haptics", value).apply()
+
+    /** Back to the defaults for everything under Settings; finds, stickers and statistics stay. */
+    fun resetSettings() = synchronized(lock) {
+        val keys = listOf("language", "default_country", "theme", "dynamic", "remember_location", "car_voice", "country_names",
+            "online_maps", "celebration_sound", "confetti", "haptics", "update_check", "rank_icon", "chill_mode", "vehicle_sound",
+            "trip_mode", "trip_start")
+        preferences.edit().also { e -> keys.forEach { e.remove(it) } }.commit()
+    }
+
     /** Ask GitHub at every start whether a newer release exists (needs the internet; off by default). */
     var updateCheck: Boolean
         get() = preferences.getBoolean("update_check", false)

@@ -1,6 +1,9 @@
 {
  "language": "fr",
  "countries": {
+  "AX": {
+   "name": "Åland"
+  },
   "BE": {
    "name": "Belgique"
   },

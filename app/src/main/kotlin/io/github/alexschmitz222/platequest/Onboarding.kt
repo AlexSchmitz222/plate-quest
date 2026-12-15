@@ -4,10 +4,10 @@ package io.github.alexschmitz222.platequest
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -102,17 +102,17 @@ fun Onboarding(vm: AtlasViewModel) {
                 if (!last) TextButton({ vm.finishOnboarding() }) { Text(stringResource(R.string.onboarding_skip)) }
             }
             HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth(), verticalAlignment = Alignment.Top) { i ->
-                StepPage(vm, steps[i], tour != null)
+                StepPage(vm, steps[i], tour != null) { target -> steps.indexOf(target).takeIf { it >= 0 }?.let { go(it) } }
             }
             StepDots(
-                page, steps.size,
+                page + pager.currentPageOffsetFraction, steps.size, page,
                 stringResource(R.string.onboarding_step, page + 1, steps.size, stringResource(steps[page].title)),
                 Modifier.align(Alignment.CenterHorizontally).padding(top = 12.dp),
             )
             Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (page > 0) TextButton({ go(page - 1) }) { Text(stringResource(R.string.back)) }
                 Spacer(Modifier.weight(1f))
-                Button({ if (last) vm.finishOnboarding() else go(page + 1) }) {
+                Button({ if (last) vm.finishOnboarding(celebrate = true) else go(page + 1) }) {
                     Text(stringResource(if (last) R.string.welcome_start else R.string.onboarding_next))
                 }
             }
@@ -121,7 +121,7 @@ fun Onboarding(vm: AtlasViewModel) {
 }
 
 @Composable
-private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean) {
+private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, onJump: (Step) -> Unit) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -174,9 +174,9 @@ private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean) {
             }
             Step.PLAY -> {
                 Body(R.string.onboarding_play_text)
-                OutlinedCard(Modifier.fillMaxWidth()) { ChillModeToggle(vm, compact = true) }
-                OutlinedCard(Modifier.fillMaxWidth()) { TripModeToggle(vm, compact = true) }
-                OutlinedCard(Modifier.fillMaxWidth()) { RankIconToggle(vm, compact = true) }
+                OutlinedCard(Modifier.fillMaxWidth()) { ChillModeToggle(vm) }
+                OutlinedCard(Modifier.fillMaxWidth()) { TripModeToggle(vm) }
+                OutlinedCard(Modifier.fillMaxWidth()) { RankIconToggle(vm) }
                 Details(R.string.onboarding_play_details)
             }
             Step.TIPS -> {
@@ -187,7 +187,7 @@ private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean) {
             }
             Step.DONE -> {
                 Body(R.string.onboarding_done_text)
-                Summary(vm)
+                Summary(vm, onJump)
             }
         }
     }
@@ -195,25 +195,33 @@ private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean) {
 
 /** What was chosen in the steps, told in plain sentences, so it can be checked once more before starting. */
 @Composable
-private fun Summary(vm: AtlasViewModel) {
+private fun Summary(vm: AtlasViewModel, jump: (Step) -> Unit) {
     val home = vm.countries.firstOrNull { it.code == vm.defaultCode }
     val look = stringResource(when (vm.themeMode) { ThemeMode.LIGHT -> R.string.sum_look_light; ThemeMode.DARK -> R.string.sum_look_dark; else -> R.string.sum_look_system }) +
         if (vm.dynamicColors) " " + stringResource(R.string.sum_dynamic_on) else ""
     val rows = listOf(
-        R.drawable.ic_translate to stringResource(when (vm.language) { "de" -> R.string.sum_lang_de; "en" -> R.string.sum_lang_en; else -> R.string.sum_lang_system }),
-        R.drawable.ic_home_outline to if (home != null) stringResource(R.string.sum_home_set, flag(home.code) + " " + home.name) else stringResource(R.string.sum_home_none),
-        R.drawable.ic_flag_outline to stringResource(if (vm.countryNames) R.string.sum_names_on else R.string.sum_names_off),
-        R.drawable.ic_map_marker_outline to stringResource(if (vm.rememberLocation) R.string.sum_places_on else R.string.sum_places_off),
-        R.drawable.ic_map to stringResource(if (vm.onlineMaps) R.string.sum_maps_on else R.string.sum_maps_off),
-        R.drawable.ic_update to stringResource(if (vm.updateCheck) R.string.sum_updates_on else R.string.sum_updates_off),
-        R.drawable.ic_microphone to stringResource(if (vm.carVoice) R.string.sum_car_on else R.string.sum_car_off),
-        R.drawable.ic_palette to look,
+        Triple(R.drawable.ic_translate, Step.WELCOME, stringResource(when (vm.language) { "de" -> R.string.sum_lang_de; "en" -> R.string.sum_lang_en; else -> R.string.sum_lang_system })),
+        Triple(R.drawable.ic_home_outline, Step.COUNTRY, if (home != null) stringResource(R.string.sum_home_set, flag(home.code) + " " + home.name) else stringResource(R.string.sum_home_none)),
+        Triple(R.drawable.ic_flag_outline, Step.COUNTRY, stringResource(if (vm.countryNames) R.string.sum_names_on else R.string.sum_names_off)),
+        Triple(R.drawable.ic_map_marker_outline, Step.PLACES, stringResource(if (vm.rememberLocation) R.string.sum_places_on else R.string.sum_places_off)),
+        Triple(R.drawable.ic_map, Step.MAPS, stringResource(if (vm.onlineMaps) R.string.sum_maps_on else R.string.sum_maps_off)),
+        Triple(R.drawable.ic_update, Step.UPDATES, stringResource(if (vm.updateCheck) R.string.sum_updates_on else R.string.sum_updates_off)),
+        Triple(R.drawable.ic_microphone, Step.CAR, stringResource(if (vm.carVoice) R.string.sum_car_on else R.string.sum_car_off)),
+        Triple(R.drawable.ic_palette, Step.LOOK, look),
+        Triple(R.drawable.ic_history, Step.PLAY, stringResource(if (vm.chillMode) R.string.sum_chill_on else R.string.sum_chill_off)),
+        Triple(R.drawable.ic_flag_outline, Step.PLAY, stringResource(if (vm.tripMode) R.string.sum_trip_on else R.string.sum_trip_off)),
+        Triple(R.drawable.ic_medal_outline, Step.PLAY, stringResource(if (vm.rankIcon) R.string.sum_rankicon_on else R.string.sum_rankicon_off)),
     )
     Text(stringResource(R.string.summary_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
-    rows.forEach { (icon, text) ->
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+    // Each row leads back to its step, to change the choice.
+    rows.forEach { (icon, step, text) ->
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClickLabel = stringResource(R.string.sum_change)) { jump(step) },
+            horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically,
+        ) {
             SymbolIcon(icon, null, tint = MaterialTheme.colorScheme.primary)
-            Marked(text)
+            Box(Modifier.weight(1f)) { Marked(text) }
+            SymbolIcon(R.drawable.ic_chevron_right, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -259,16 +267,17 @@ private fun Tip(@DrawableRes icon: Int, text: String) = Row(horizontalArrangemen
 
 /** Where in the steps we are: dots for the eye, "Step 2 of 7: ..." for screen readers, read out on each change. */
 @Composable
-private fun StepDots(page: Int, count: Int, label: String, modifier: Modifier) {
+private fun StepDots(position: Float, count: Int, page: Int, label: String, modifier: Modifier) {
     Row(
         modifier.clearAndSetSemantics { contentDescription = label; liveRegion = LiveRegionMode.Polite },
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         repeat(count) { i ->
-            val width by animateDpAsState(if (i == page) 24.dp else 8.dp, label = "dot")
+            // The dot grows and shrinks with the swipe itself (position is the page plus how far it is dragged), not on its own timer.
+            val near = (1f - kotlin.math.abs(i - position)).coerceIn(0f, 1f)
             Box(
-                Modifier.height(8.dp).width(width)
-                    .background(if (i == page) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant, CircleShape),
+                Modifier.height(8.dp).width((8f + 16f * near).dp)
+                    .background(androidx.compose.ui.graphics.lerp(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.primary, near), CircleShape),
             )
         }
     }

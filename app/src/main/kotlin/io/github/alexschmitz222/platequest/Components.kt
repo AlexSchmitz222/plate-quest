@@ -32,6 +32,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitLongPressOrCancellation
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -79,16 +83,39 @@ fun SymbolIcon(
 fun flag(code: String): String =
     code.uppercase().filter { it in 'A'..'Z' }.map { String(Character.toChars(0x1F1E6 + (it - 'A'))) }.joinToString("")
 
+/** Calls [onPeek] with true while a long press is held and false on release; the release then does not count as a tap. */
+fun Modifier.peekOnLongPress(onPeek: (Boolean) -> Unit): Modifier = pointerInput(Unit) {
+    awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false, pass = androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+        if (awaitLongPressOrCancellation(down.id) != null) {
+            onPeek(true)
+            do {
+                val event = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                event.changes.forEach { it.consume() }
+            } while (event.changes.any { it.pressed })
+            onPeek(false)
+        }
+    }
+}
+
+/** The label of a country chip: the name or the code as chosen, the other one while the chip is held. */
+@Composable
+fun CountryChipLabel(c: Country, names: Boolean, peek: Boolean) {
+    Text(flag(c.code) + "  " + if (names != peek) c.name else c.code)
+}
+
 /** The countries as a row of chips; the selection is shared by all three main screens. */
 @Composable
 fun CountryRow(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     LazyRow(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(horizontal = 16.dp)) {
         // The home country comes first.
         items(vm.countries.sortedBy { if (it.code == vm.defaultCode) 0 else 1 }, key = { it.code }) { c ->
+            var peek by remember { mutableStateOf(false) }
             FilterChip(
                 selected = c.code == vm.selected?.code,
                 onClick = { vm.select(c) },
-                label = { Text(flag(c.code) + "  " + if (vm.countryNames) c.name else c.code) },
+                label = { CountryChipLabel(c, vm.countryNames, peek) },
+                modifier = Modifier.peekOnLongPress { peek = it },
             )
         }
     }
@@ -199,7 +226,8 @@ fun RegionFacts(region: Region, modifier: Modifier = Modifier) {
 /** Details of one region with the action to mark or remove it. */
 @Composable
 fun RegionSheet(vm: AtlasViewModel, country: Country, region: Region, onClose: () -> Unit) =
-    ModalBottomSheet(onDismissRequest = onClose) { RegionDetail(vm, country, region, onClose) }
+    // Opens fully, so that the name of the region is always in view and not only the map.
+    ModalBottomSheet(onDismissRequest = onClose, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)) { RegionDetail(vm, country, region, onClose) }
 
 /** The content of [RegionSheet]; wide windows show it as a pane next to the list instead of in a sheet. */
 @Composable
@@ -213,13 +241,17 @@ fun RegionDetail(vm: AtlasViewModel, country: Country, region: Region, onClose: 
             // The place of a find is only drawn on the map when the user asks for it.
             var showPlace by remember(country.code, region.code) { mutableStateOf(false) }
             val place = vm.atlas.sighting(country.code, region.code)?.takeIf { showPlace && it.hasLocation }?.let { it.longitude!! to it.latitude!! }
-            RegionMap(region, vm.geo(country), online = vm.onlineMaps, place = place)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 CodeBadge(region.code, found, large = true)
                 Text(region.name, style = MaterialTheme.typography.headlineSmall)
             }
+            RegionMap(region, vm.geo(country), online = vm.onlineMaps, place = place)
+            // Plain text, not a chip: nothing happens when it is tapped.
             region.stateLabel?.let {
-                AssistChip(onClick = {}, label = { Text(it) }, leadingIcon = { SymbolIcon(R.drawable.ic_map_marker_outline, null, size = 18.dp) })
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SymbolIcon(R.drawable.ic_map_marker_outline, null, size = 18.dp)
+                    Text(it, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
             OriginText(region)
             val sources = country.sourcesOf(region)
@@ -264,12 +296,15 @@ private fun SightingDetails(
     val context = LocalContext.current
     val format = remember { java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM) }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        // The chips explain themselves when tapped.
+        var hint by remember(sighting.countryCode, sighting.regionCode) { mutableStateOf<Int?>(null) }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            AssistChip({}, label = { Text(pluralStringResource(R.plurals.seen_times, sighting.count, sighting.count)) },
+            AssistChip({ hint = R.string.hint_seen_times }, label = { Text(pluralStringResource(R.plurals.seen_times, sighting.count, sighting.count)) },
                 leadingIcon = { SymbolIcon(R.drawable.ic_check_circle, null, size = 18.dp) })
-            AssistChip({}, label = { Text(format.format(sighting.firstSeenMillis)) },
+            AssistChip({ hint = R.string.hint_first_seen }, label = { Text(format.format(sighting.firstSeenMillis)) },
                 leadingIcon = { SymbolIcon(R.drawable.ic_history, null, size = 18.dp) })
         }
+        hint?.let { Text(stringResource(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         if (sighting.count > 1 && format.format(sighting.lastSeenMillis) != format.format(sighting.firstSeenMillis)) {
             Text(stringResource(R.string.last_seen, format.format(sighting.lastSeenMillis)),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

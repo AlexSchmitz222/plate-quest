@@ -49,6 +49,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.layout
@@ -92,11 +95,11 @@ fun CollectionScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     }
 }
 
-/** How a plate of the country is built; open by default where there is nothing to browse (NL, BE). */
+/** How a plate of the country is built; always folded until opened on purpose. */
 @Composable
 fun PlateInfo(country: Country, modifier: Modifier = Modifier.padding(horizontal = 16.dp)) {
     val text = country.description ?: return
-    var open by rememberSaveable(country.code) { mutableStateOf(!country.hasRegions) }
+    var open by rememberSaveable(country.code) { mutableStateOf(false) }
     ElevatedCard(
         modifier.fillMaxWidth().animateContentSize().clickable(onClickLabel = stringResource(if (open) R.string.fold_group else R.string.unfold_group)) { open = !open },
         shape = MaterialTheme.shapes.large,
@@ -109,6 +112,20 @@ fun PlateInfo(country: Country, modifier: Modifier = Modifier.padding(horizontal
             }
             Reveal(open) { PlatePreview(country, Modifier.fillMaxWidth()) }
             Reveal(open) { Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            if (country.plateTypes.isNotEmpty()) Reveal(open) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(stringResource(R.string.plate_types_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall)
+                    country.plateTypes.forEach { type ->
+                        Text(
+                            androidx.compose.ui.text.buildAnnotatedString {
+                                withStyle(androidx.compose.ui.text.SpanStyle(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)) { append(type.title) }
+                                append(": " + type.text)
+                            },
+                            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
         }
     }
 }
@@ -149,7 +166,7 @@ private fun AtlasMap(vm: AtlasViewModel) {
         },
         confirmButton = { androidx.compose.material3.TextButton({ choices = emptyList() }) { Text(stringResource(R.string.close)) } },
     )
-    ElevatedCard(Modifier.padding(horizontal = 16.dp).verticalScroll(rememberScrollState()), shape = MaterialTheme.shapes.large) {
+    ElevatedCard(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp).verticalScroll(rememberScrollState()), shape = MaterialTheme.shapes.large) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.progress_format, p.found, p.total), style = MaterialTheme.typography.titleLarge)
             val onTap = { shape: io.github.alexschmitz222.platequest.core.SceneShape ->

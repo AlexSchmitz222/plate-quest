@@ -13,6 +13,7 @@ data class Country(
     val description: String? = null,
     val plate: PlateSample? = null,
     val sources: List<Source> = emptyList(),
+    val plateTypes: List<PlateType> = emptyList(),
 ) {
     val hasRegions: Boolean get() = regions.isNotEmpty()
 

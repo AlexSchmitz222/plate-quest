@@ -17,7 +17,7 @@ import common  # noqa: E402
 COUNTRIES = {  # code: (language, name)
     "nl": ("nl", "Nederland"), "be": ("nl", "België"), "it": ("it", "Italia"), "es": ("es", "España"),
     "pt": ("pt", "Portugal"), "hu": ("hu", "Magyarország"), "dk": ("da", "Danmark"), "se": ("sv", "Sverige"),
-    "fi": ("fi", "Suomi"), "lu": ("lb", "Lëtzebuerg"), "lt": ("lt", "Lietuva"), "ee": ("et", "Eesti"),
+    "fi": ("fi", "Suomi"), "ax": ("sv", "Åland"), "lu": ("lb", "Lëtzebuerg"), "lt": ("lt", "Lietuva"), "ee": ("et", "Eesti"),
 }
 
 
@@ -28,6 +28,12 @@ def main() -> int:
             "license": "CC-BY-SA-4.0",  # no external data: the plates carry no regional code
             "regions": [],
         }
+        if code == "ax":  # the one place with plates of its own: ÅL plus digits
+            common.set_source(
+                pack, id="wikipedia", name="Wikipedia: Vehicle registration plates of Finland (section Åland)", license="CC BY-SA 4.0",
+                covers="The ÅL prefix, the international code AX (since 2025); the number of digits differs between sources, so the example is only an example",
+                url="https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Finland")
+            pack["plate"] = {"background": "#FFFFFF", "ink": "#1B1B1B", "eu": "AX", "parts": [{"text": "ÅL 12345"}]}
         common.write_pack(common.pack_path(code), pack, [])
     return 0
 
