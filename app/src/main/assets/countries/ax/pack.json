@@ -2,6 +2,7 @@
  "code": "AX",
  "language": "sv",
  "name": "Åland",
+ "partOf": "FI",
  "license": "CC-BY-SA-4.0",
  "sources": [
   {

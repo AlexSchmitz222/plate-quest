@@ -47,7 +47,7 @@ import io.github.alexschmitz222.platequest.core.Stats
 /** "Fortschritt": how far along each country is. A tap on a country opens its collection. */
 @Composable
 fun ProgressScreen(vm: AtlasViewModel, onOpen: (Country) -> Unit, onPage: (ProgressPage) -> Unit, modifier: Modifier = Modifier) {
-    val progress = vm.countries.associateWith { vm.atlas.progress(it) }
+    val progress = vm.mainCountries.associateWith { vm.progressWithExtras(it) }
     val found = progress.values.sumOf { it.found }
     val total = progress.values.sumOf { it.total }
     val stats = remember(vm.atlas, vm.countries, vm.defaultCode) { vm.stats() }
@@ -78,11 +78,11 @@ fun ProgressScreen(vm: AtlasViewModel, onOpen: (Country) -> Unit, onPage: (Progr
                         val rank = Ranks.of(found)
                         val title = stringResource(rankRes(rank))
                         val missing = Ranks.missing(found)
-                        Text(
+                        if (vm.gamification) Text(
                             if (missing == null) stringResource(R.string.rank_top, title) else stringResource(R.string.rank_next, title, missing, stringResource(rankRes(rank + 1))),
                             Modifier.padding(top = 8.dp).clickable(onClickLabel = stringResource(R.string.ranks_title)) { onPage(ProgressPage.RANKS) }, style = MaterialTheme.typography.labelLarge,
                         )
-                        val streak = if (vm.chillMode) 0 else remember(vm.atlas) {
+                        val streak = if (vm.chillMode || !vm.gamification) 0 else remember(vm.atlas) {
                             val days = io.github.alexschmitz222.platequest.core.Streaks.days(vm.atlas.all, java.time.ZoneId.systemDefault())
                             io.github.alexschmitz222.platequest.core.Streaks.current(days, java.time.LocalDate.now().toEpochDay())
                         }
@@ -90,10 +90,12 @@ fun ProgressScreen(vm: AtlasViewModel, onOpen: (Country) -> Unit, onPage: (Progr
                     }
                     val context = LocalContext.current
                     val shareTitle = stringResource(R.string.share_progress)
+                    val countriesLabel = androidx.compose.ui.res.pluralStringResource(R.plurals.stat_countries, stats.countries)
+                    val sightingsLabel = stringResource(R.string.stat_sightings)
                     androidx.compose.material3.FilledTonalIconButton({
-                        val lines = vm.countries.map { c -> progress.getValue(c).let { ShareImage.CountryLine(flag(c.code), c.name + if (it.total > 0 && it.found >= it.total) " ★" else "", it.found, it.total) } }
+                        val lines = vm.mainCountries.map { c -> progress.getValue(c).let { ShareImage.CountryLine(flag(c.code), c.name + if (it.total > 0 && it.found >= it.total) " ★" else "", it.found, it.total) } }
                         ShareImage.shareProgress(
-                            context, ShareImage.renderOverall(lines, "${stats.countries} ${context.resources.getQuantityString(R.plurals.stat_countries, stats.countries)} · ${stats.sightings} ${context.getString(R.string.stat_sightings)}", reachedTitles(context, goals)),
+                            context, ShareImage.renderOverall(lines, "${stats.countries} $countriesLabel · ${stats.sightings} $sightingsLabel", if (vm.gamification) reachedTitles(context, goals) else emptyList()),
                             "plate-quest-progress", shareTitle,
                         )
                     }) { SymbolIcon(R.drawable.ic_share_variant_outline, shareTitle) }
@@ -105,17 +107,19 @@ fun ProgressScreen(vm: AtlasViewModel, onOpen: (Country) -> Unit, onPage: (Progr
         vm.selected?.let { country ->
             item(key = "country-${country.code}") { CountryCard(country, progress.getValue(country), onOpen) }
             val goalsHere = CollectionGoals.all(vm.atlas, listOf(country)).filter { !it.complete && it.found > 0 }.sortedByDescending { it.fraction }.take(3)
-            if (goalsHere.isNotEmpty()) item(key = "goals") { CountryGoalsCard(goalsHere) }
+            if (vm.gamification && goalsHere.isNotEmpty()) item(key = "goals") { CountryGoalsCard(goalsHere) }
         }
-        item(key = "latest") { LatestStickers(vm) { onPage(ProgressPage.BADGES) } }
+        if (vm.gamification) item(key = "latest") { LatestStickers(vm) { onPage(ProgressPage.BADGES) } }
         item(key = "links") {
             val stickers = rememberStickers(vm)
-            ElevatedCard(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large) {
+            AppCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(vertical = 4.dp)) {
-                    ProgressLink(R.drawable.ic_flag_outline, stringResource(R.string.link_all_countries), stringResource(R.string.progress_format, stats.countries, vm.countries.size)) { onPage(ProgressPage.COUNTRIES) }
+                    ProgressLink(R.drawable.ic_earth, stringResource(R.string.link_all_countries), stringResource(R.string.progress_format, stats.countries, vm.mainCountries.size)) { onPage(ProgressPage.COUNTRIES) }
                     if (vm.selected?.hasRegions == true) ProgressLink(R.drawable.ic_book_open_page_variant, stringResource(R.string.passport_title), vm.selected?.name ?: "") { onPage(ProgressPage.PASSPORT) }
-                    ProgressLink(R.drawable.ic_medal_outline, stringResource(R.string.badges_title), stringResource(R.string.progress_format, stickers.earned, stickers.total)) { onPage(ProgressPage.BADGES) }
-                    ProgressLink(R.drawable.ic_trophy, stringResource(R.string.ranks_title), stringResource(rankRes(Ranks.of(found)))) { onPage(ProgressPage.RANKS) }
+                    if (vm.gamification) {
+                        ProgressLink(R.drawable.ic_medal_outline, stringResource(R.string.badges_title), stringResource(R.string.progress_format, stickers.earned, stickers.total)) { onPage(ProgressPage.BADGES) }
+                        ProgressLink(R.drawable.ic_trophy, stringResource(R.string.ranks_title), stringResource(rankRes(Ranks.of(found)))) { onPage(ProgressPage.RANKS) }
+                    }
                 }
             }
         }
@@ -135,10 +139,7 @@ private fun StatsRow(stats: Stats) {
 
 @Composable
 private fun StatTile(value: String, label: String, modifier: Modifier = Modifier) {
-    Card(
-        modifier, shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
-    ) {
+    AppCard(modifier) {
         Column(Modifier.fillMaxWidth().padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(value, style = MaterialTheme.typography.headlineMedium)
             Text(label, style = MaterialTheme.typography.labelMedium)

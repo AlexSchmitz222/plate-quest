@@ -14,9 +14,28 @@ data class Country(
     val plate: PlateSample? = null,
     val sources: List<Source> = emptyList(),
     val plateTypes: List<PlateType> = emptyList(),
+    /**
+     * The country this one belongs to (Åland: FI). Such an extra has its own plates and finds (stored under its own
+     * code), but is shown with its parent and counts like a bonus of it, never as a country of its own.
+     */
+    val partOf: String? = null,
 ) {
     val hasRegions: Boolean get() = regions.isNotEmpty()
+    val isExtra: Boolean get() = partOf != null
 
     /** The sources an entry names, in the order of the country's list. */
     fun sourcesOf(region: Region): List<Source> = sources.filter { it.id in region.sources }
 }
+
+/** The countries that stand on their own: chips, country cards, totals and country counts use only these. */
+fun List<Country>.main(): List<Country> = filter { !it.isExtra }
+
+/** The extras that belong to [parent] (Åland for Finland). */
+fun List<Country>.extrasOf(parent: Country): List<Country> = filter { it.partOf == parent.code }
+
+/**
+ * The country the app starts on: the home country if there is one, else the first country by name, the one
+ * the country chips list first (never an extra such as Åland).
+ */
+fun List<Country>.startCountry(homeCode: String?, byName: Comparator<String>): Country? =
+    firstOrNull { it.code == homeCode && !it.isExtra } ?: main().minWithOrNull { a, b -> byName.compare(a.name, b.name) }

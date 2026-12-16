@@ -34,6 +34,33 @@ class AchievementsTest {
         assertEquals("M", stats.mostSeen?.regionCode)
     }
 
+    private val fi = Country("FI", "Finland", emptyList())
+    private val ax = Country("AX", "Åland", emptyList(), partOf = "FI")
+
+    @Test fun `an extra alone makes its parent a visited country and counts as bonus`() {
+        val stats = Achievements.stats(Atlas().markCountry(ax, 1), listOf(de, fi, ax), 10)
+        assertEquals(1, stats.countries)
+        assertEquals(0, stats.found)
+        assertEquals(3 + 1, stats.total) // DE and FI; Åland is not a country of its own
+        assertEquals(1, stats.bonus)
+        assertEquals(0, stats.completedCountries)
+    }
+
+    @Test fun `an extra next to its parent is still one country`() {
+        val stats = Achievements.stats(Atlas().markCountry(fi, 1).markCountry(ax, 2), listOf(de, fi, ax), 10)
+        assertEquals(1, stats.countries)
+        assertEquals(1, stats.found)
+        assertEquals(1, stats.bonus)
+        assertEquals(1, stats.completedCountries) // Finland
+    }
+
+    @Test fun `the parent alone counts as before`() {
+        val stats = Achievements.stats(Atlas().markCountry(fi, 1), listOf(de, fi, ax), 10)
+        assertEquals(1, stats.countries)
+        assertEquals(1, stats.found)
+        assertEquals(0, stats.bonus)
+    }
+
     @Test fun `last week only counts recent first finds`() {
         val atlas = Atlas().mark(de, m, 0).mark(de, mb, 9 * day).mark(de, b, 10 * day)
         assertEquals(2, Achievements.stats(atlas, listOf(de), 10 * day).lastWeek)

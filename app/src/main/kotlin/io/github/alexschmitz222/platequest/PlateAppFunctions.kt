@@ -57,7 +57,7 @@ abstract class BasePlateAppFunctionService : AppFunctionService() {
     @AppFunctionDeclaration(isDescribedByKDoc = true)
     suspend fun collectPlate(plate: String, country: String? = null): PlateResult = withContext(Dispatchers.IO) {
         if (plate.isBlank()) throw AppFunctionInvalidArgumentException("The plate is empty.")
-        val result = PlateEntry.enter(this@BasePlateAppFunctionService, plate.take(80), country)
+        val result = PlateEntry.enter(this@BasePlateAppFunctionService, plate.take(80), country, "assistant")
         val message = PlateEntry.message(CarVoice.localized(this@BasePlateAppFunctionService), result)
         when (result) {
             is PlateEntry.Result.Added -> PlateResult(

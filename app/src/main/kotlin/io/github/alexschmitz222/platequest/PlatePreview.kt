@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.alexschmitz222.platequest.core.Country
 import io.github.alexschmitz222.platequest.core.PlatePart
+import io.github.alexschmitz222.platequest.core.PlateSample
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -62,9 +63,10 @@ private val Marker = Color(0xFFFFB300)
 @Composable
 fun PlatePreview(
     country: Country, modifier: Modifier = Modifier, numbered: Boolean = false, compact: Boolean = false,
-    background: String? = null, ink: String? = null, stripe: String? = null, suffix: String? = null,
+    background: String? = null, ink: String? = null, stripe: String? = null, suffix: String? = null, sample: String? = null, noEu: Boolean = false,
 ) {
-    val plate = country.plate ?: return
+    val basePlate = country.plate ?: return
+    val plate = remember(basePlate, sample) { basePlate.withSample(sample) }
     val backgroundColour = Color(android.graphics.Color.parseColor(background ?: plate.background))
     val inkColour = Color(android.graphics.Color.parseColor(ink ?: plate.ink))
     val collected = plate.collected?.takeIf { !compact }
@@ -83,7 +85,7 @@ fun PlatePreview(
                 .clearAndSetSemantics { contentDescription = plate.text },
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            plate.euLetters?.let { letters -> Numbered(if (numbered) numbers.indexOf(PlateElement.EU) + 1 else 0, report, Modifier.fillMaxHeight()) { EuStrip(letters, compact) } }
+            plate.euLetters?.takeIf { !noEu }?.let { letters -> Numbered(if (numbered) numbers.indexOf(PlateElement.EU) + 1 else 0, report, Modifier.fillMaxHeight()) { EuStrip(letters, compact) } }
             Row(Modifier.padding(horizontal = if (compact) 8.dp else 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 plate.parts.forEachIndexed { i, part ->
                     if (i > 0 && !part.joined) Spacer(Modifier.width(if (compact) 6.dp else 8.dp))
@@ -240,4 +242,18 @@ private fun TerritorialBand(number: String) {
             Text(number, Modifier.drawBehind { underline() }, color = White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
         }
     }
+}
+
+/** The plate with another text (a kind such as electric or diplomatic): the only text part, or else the first one (the code), is replaced. */
+private fun PlateSample.withSample(sample: String?): PlateSample {
+    if (sample == null) return this
+    // A leading "*" replaces the whole text of the plate (for plates with several text parts, such as the Irish one).
+    if (sample.startsWith("*")) {
+        val first = parts.indexOfFirst { it.kind == PlatePart.Kind.TEXT }
+        if (first < 0) return this
+        return copy(parts = parts.filterIndexed { i, p -> p.kind != PlatePart.Kind.TEXT || i == first }.map { if (it.kind == PlatePart.Kind.TEXT) PlatePart(PlatePart.Kind.TEXT, sample.drop(1)) else it })
+    }
+    val texts = parts.filter { it.kind == PlatePart.Kind.TEXT }
+    val target = texts.firstOrNull() ?: return this
+    return copy(parts = parts.map { if (it === target) it.copy(text = sample, collected = it.collected && texts.size > 1) else it })
 }

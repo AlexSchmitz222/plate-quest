@@ -59,6 +59,8 @@ object CarVoice {
     }
 
     /** Shows the conversation; [message] is the answer to the last reply, or null for the prompt. */
+    // Lint cannot see that canNotify() checks POST_NOTIFICATIONS first.
+    @android.annotation.SuppressLint("MissingPermission")
     fun post(context: Context, message: String?) {
         if (!canNotify(context)) return
         val ctx = localized(context)
@@ -110,16 +112,23 @@ object CarVoice {
 class CarConnectionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val store = AtlasStore(context)
-        if (!store.carVoice) return
-        if (CarVoice.projectionActive(context)) {
+        val projecting = CarVoice.projectionActive(context)
+        fun log(result: String) {
+            store.logVoice(VoiceLogEntry(System.currentTimeMillis(), "connection", listOf(intent.action.orEmpty().substringAfterLast('.')), result))
+        }
+        if (!store.carVoice) { log("ignored: car voice input is off"); return }
+        if (projecting) {
+            if (!CarVoice.canNotify(context)) { log("projection on, but notifications are not allowed"); return }
             // Only mark it as automatic if it was not already there by hand.
             val shownByHand = NotificationManagerCompat.from(context).activeNotifications.any { it.id == CarVoice.NOTIFICATION_ID }
             CarVoice.post(context, null)
             if (!shownByHand) store.carAutoShown = true
+            log(if (shownByHand) "projection on, message was already shown" else "projection on, message shown")
         } else if (store.carAutoShown) {
             // Android Auto left: take away what the connection put there, keep what the user turned on.
             CarVoice.disable(context)
-        }
+            log("projection off, message removed")
+        } else log("projection off, nothing to remove")
     }
 }
 

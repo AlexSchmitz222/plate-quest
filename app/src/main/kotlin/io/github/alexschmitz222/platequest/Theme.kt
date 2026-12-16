@@ -79,5 +79,23 @@ fun PlateQuestTheme(mode: ThemeMode, dynamic: Boolean, content: @Composable () -
         dark -> DarkColors
         else -> LightColors
     }
-    MaterialTheme(colorScheme = colors, shapes = RoundedShapes, content = content)
+    MaterialTheme(colorScheme = colors, shapes = RoundedShapes, typography = HyphenatedTypography, content = content)
+}
+
+/**
+ * Long German words (Baden-Württemberg, Fahranfängerin) must break at a syllable, not after any letter,
+ * when the font is large; the system's hyphenation does that for the app's language.
+ */
+private val HyphenatedTypography = androidx.compose.material3.Typography().run {
+    fun androidx.compose.ui.text.TextStyle.hyphenated() = copy(
+        hyphens = androidx.compose.ui.text.style.Hyphens.Auto,
+        lineBreak = androidx.compose.ui.text.style.LineBreak.Paragraph,
+    )
+    copy(
+        displayLarge = displayLarge.hyphenated(), displayMedium = displayMedium.hyphenated(), displaySmall = displaySmall.hyphenated(),
+        headlineLarge = headlineLarge.hyphenated(), headlineMedium = headlineMedium.hyphenated(), headlineSmall = headlineSmall.hyphenated(),
+        titleLarge = titleLarge.hyphenated(), titleMedium = titleMedium.hyphenated(), titleSmall = titleSmall.hyphenated(),
+        bodyLarge = bodyLarge.hyphenated(), bodyMedium = bodyMedium.hyphenated(), bodySmall = bodySmall.hyphenated(),
+        labelLarge = labelLarge.hyphenated(), labelMedium = labelMedium.hyphenated(), labelSmall = labelSmall.hyphenated(),
+    )
 }

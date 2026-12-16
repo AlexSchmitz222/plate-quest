@@ -5,6 +5,45 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 
 ## [Unreleased]
 
+### Neu
+
+- Die Spracheingabe ist robuster: Wörter um das Kennzeichen („Kennzeichen …“, „das Kennzeichen ist …“) werden weggelassen, ein genanntes Land („Luxemburg AB 1234“, „AB 1234 Österreich“, „DE M AB 123“) lässt die App in diesem Land suchen, kleine Hörfehler bei Ortsnamen werden verziehen, und einzeln gehörte Buchstaben vor den Ziffern („Z H 123456“) sind ein Code. Das gilt im Eingabefeld, beim Mikrofon, bei der Antwort im Auto und bei Assistenten.
+- Eine Seite „Spracheingabe“ (Einstellungen, Android Auto, und „Was kann ich sagen?“ auf der Erfassen-Seite): was du sagen kannst, ein Feld zum Ausprobieren, das Schritt für Schritt zeigt, wie ein Satz gelesen wird, und die zuletzt gehörten Sätze.
+- Einstellung „Ränge, Plaketten und Konfetti“ (Einstellungen, Sammeln): Aus bleibt die reine Sammlung mit der Statistik; keine Ränge, Plaketten, Serien, Konfetti, Fahrzeugfahrten, Rang-Symbol und kein Rang im Widget. Funde und Plaketten bleiben und sind beim Einschalten wieder da.
+- Einstellung „Weibliche Formen“ (Deutsch): die Ränge als Fahranfängerin, Beifahrerin, Pendlerin, …
+- Kennzeichenarten mit eigenem Aussehen: Das Beispielkennzeichen einer Art kann einen anderen Text oder keinen EU-Streifen zeigen (bulgarisch Elektro EA, spanisch diplomatisch CD, konsularisch CC, Internationale Organisationen OI und vorläufig P, finnisch diplomatisch, irisch ZV und ZZ, ungarisch diplomatisch, litauisch Elektro und Historisch, niederländisch und schwedisch diplomatisch, französisch vorläufig WW, Luxemburg historisch ohne Streifen).
+
+### Geändert
+
+- Ohne Heimatland startet die App mit dem ersten Land nach Namen (dem ersten Chip), nicht mit dem ersten der internen Liste.
+- Åland steht bei Finnland: kein eigener Chip und keine eigene Länderkarte; Finnlands Erfassen-Karte hat einen Knopf für ein Kennzeichen aus Åland, die Sammlung zeigt beide, und ein Fund aus Åland zählt als Bonus von Finnland (nicht mehr als eigenes Land). Frühere Funde aus Åland bleiben erhalten.
+- Ein Datumsformat überall (mittel, in der App-Sprache); bei den letzten Funden steht „vor 5 Minuten“ oder „vor 3 Stunden“ nur am ersten Tag, danach das Datum.
+- Die Suche nach „mue“, „Muenchen“ oder „koethen“ findet München und Köthen, im Eingabefeld und in der Sammlung.
+- Die Gruppe der bundesweiten Kennzeichen („Bundesweit“) zeigt, wie viele davon gefunden sind.
+- Belohnungen heißen in allen Texten „Plakette“ (bisher teils „Sticker“).
+- Ruhigere, einheitliche Optik: überall ein flacher Kartentyp, glatte Fortschrittsbalken, dieselbe Zeile für ein Kennzeichen in der Erfassen-Liste, der Sammlung und dem Kartendialog (Kürzel, Name in einer Zeile, ein Haken, wo Gefundenes und Fehlendes gemischt sind, eine kleine Karte oder die Flagge) und eine Regel für Knöpfe (gefüllt, getönt, Text).
+- Unterseiten (Einstellungen, Spracheingabe, Kennzeichen-Guide, Alle Länder, …) haben einen Zurück-Pfeil mit linksbündigem Titel und füllen den Bildschirm; die Kopfzeilen bleiben stehen. Zurück führt immer auf die Seite und in die Einstellungsgruppe, aus der du kamst.
+- In der Sammlung gibt es die Bundesland-Chips nur noch auf der Karte (die Liste hat ihre Gruppen); Länder ohne Regionen haben keinen Umschalter Liste/Karte. Leere Filter und Suchen sagen das, statt nichts zu zeigen, und „Nichts gefunden“ auf der Erfassen-Seite ist eine Karte.
+- Eindeutigere Symbole: eigene Icons für Import & Export, Tagesserie, Zurücksetzen, das Datum des ersten Funds, Auto, Töne und Vibration; die Ergebniskarte entfernt einen Fund mit dem Papierkorb statt mit dem Rückgängig-Pfeil; Zurücksetzen und Einführung sind Zeilen in den Einstellungen.
+- Nach einem Update öffnet die App mit einer Seite, die dich in der neuen Version begrüßt und auflistet, was sich geändert hat; danach folgen die Einführungsschritte, die seitdem neu sind. Das ersetzt den Änderungsdialog.
+- Die Einführung hat einen Schritt „Bring deine Funde mit“ (Import einer Sicherung) beim ersten Start mit leerer Sammlung; dort gibt es auch den Schalter für die Spielelemente.
+- Der „Chillmodus“ ist jetzt der Schalter „Tagesserie“ (an zählt die Serie, aus lässt sie weg), so bleibt das Spiel an, auch ohne Serie.
+- Länder ohne Regionen zeigen in der Sammlung nur ihren Status (gesehen am …); „So sind Kennzeichen aufgebaut“ steht nur noch auf der Erfassen-Seite.
+- In der Kennzeichen-Anleitung stehen die Nummern unter dem Kennzeichen, das sein normales Format behält; jede Art hat ihr Kennzeichen oben und den Text darunter; die deutschen Arten zeigen E, H und die gestapelten Monate des Saisonkennzeichens; der Europastreifen hat richtige Sterne.
+
+### Behoben
+
+- Ein Kennzeichen, das mit dem Länderbuchstaben beginnt oder endet („B AB 1234“, „S AB 123“, „M AB 123 E“), wird zuerst als Kennzeichen des gewählten Landes gelesen, nicht als Belgien, Schweden oder Spanien.
+- Ein leicht falsch gehörter Ort wird nur zur Auswahl angeboten („meintest du“) und nur bei Sprache; Getipptes und die Live-Suche raten nie, und nichts wird auf einen Verdacht hin markiert.
+- Die Live-Suche liest einen getippten Satz nur bei mehreren Wörtern wie einen gesprochenen, damit das Tippen flüssig bleibt.
+- Spracheingabe im Auto, von Assistenten und in der App weicht jetzt auf das andere Land aus, das das Kennzeichen kennt, und nutzt dafür den Satz ohne Füllwörter.
+- Das Sprachprotokoll führt die Einträge von Auto, Verbindung und App zusammen (ein Schreiber) und wird beim Öffnen der Seite neu gelesen.
+- „Weibliche Formen“ folgt der in der App gewählten Sprache, nicht der Systemsprache.
+- Ein Import mitten in der Einführung beendet sie nicht mehr.
+- Nach einem Update von einer Version ohne Einführung (z. B. 0.5.x) kommt einmal die ganze Einführung; vorher kam nur das Neue daraus, und gar nichts, wenn die vorige Version nicht gespeichert war.
+- Plaketten, die als erreicht zählen, aber nie im Verlauf standen (Funde aus einem Import oder einer Wiederherstellung), kommen in den Verlauf und werden durch Nachspielen der Funde datiert; die bisher undatierten werden noch einmal versucht.
+- Einzeln gehörte Buchstaben („M E“) werden als ein Code gelesen (ME, Meißen) statt nur als erster Buchstabe.
+
 ## [0.9.1] - 2026-12-15
 
 ### Geändert

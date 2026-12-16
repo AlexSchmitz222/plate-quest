@@ -79,13 +79,13 @@ internal fun ProgressLink(icon: Int, title: String, value: String, onClick: () -
     supportingContent = { Text(value) },
     leadingContent = { SymbolIcon(icon, null) },
     trailingContent = { SymbolIcon(R.drawable.ic_chevron_right, null) },
-    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+    colors = rowColors(),
     modifier = Modifier.clickable(onClick = onClick),
 )
 
 @Composable
 internal fun CountryCard(country: Country, p: io.github.alexschmitz222.platequest.core.Progress, onOpen: (Country) -> Unit) {
-    ElevatedCard(Modifier.fillMaxWidth().softSize().clickable { onOpen(country) }, shape = MaterialTheme.shapes.large) {
+    AppCard(Modifier.fillMaxWidth().softSize(), onClick = { onOpen(country) }) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(flag(country.code), style = MaterialTheme.typography.headlineMedium)
@@ -126,7 +126,7 @@ private fun GoalRow(g: CollectionGoal) {
 /** The goals of the selected country that are under way (the overview shows only a few). */
 @Composable
 internal fun CountryGoalsCard(goals: List<CollectionGoal>) {
-    ElevatedCard(Modifier.fillMaxWidth().softSize(), shape = MaterialTheme.shapes.large) {
+    AppCard(Modifier.fillMaxWidth().softSize()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(stringResource(R.string.badges_next), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
             goals.forEach { GoalRow(it) }
@@ -168,11 +168,11 @@ private fun goalEmoji(kind: GoalKind, countryCode: String): String = if (kind ==
 
 /** Emoji and title of something that was reached, for the "latest" list. */
 @Composable
-private fun reachedLabel(r: Reached): Pair<String, String> {
+private fun reachedLabel(vm: AtlasViewModel, r: Reached): Pair<String, String> {
     val context = LocalContext.current
     return when (r) {
         is Reached.Achievement -> r.kind.symbol().repeat(milestoneCount(r.kind, r.target)) to achievementTitle(context, r.kind, r.target)
-        is Reached.Goal -> goalEmoji(r.kind, r.countryCode) to goalTitle(context, r.kind, r.state, r.countryCode)
+        is Reached.Goal -> goalEmoji(r.kind, r.countryCode) to goalTitle(context, r.kind, vm.shownState(r.countryCode, r.state), r.countryCode)
         is Reached.Badge -> r.badge.emoji() to stringResource(r.badge.nameRes())
         is Reached.Rank -> "🚗" to stringResource(R.string.rank_reached, stringResource(rankRes(r.rank)))
     }
@@ -191,14 +191,14 @@ fun rememberStickers(vm: AtlasViewModel): Stickers {
     // The texts of the hidden ones must be read in composition, not inside remember.
     val hiddenNames = Badge.entries.map { stringResource(it.nameRes()) to stringResource(it.textRes()) }
     val hiddenLabel = stringResource(R.string.badge_hidden)
-    val seals = vm.countries.map { stringResource(R.string.seal_complete, it.name) }
+    val seals = vm.mainCountries.map { stringResource(R.string.seal_complete, it.name) }
     return remember(vm.atlas, vm.countries, vm.defaultCode, vm.badges, vm.chillMode, hiddenNames, seals) {
         val stats = vm.stats()
         fun order(list: List<Sticker>) = list.sortedWith(compareBy({ !it.earned }, { -it.fraction }))
         Stickers(
             order(vm.goals(stats).map { Sticker("a-${it.kind}-${it.target}", it.kind.symbol(), achievementTitle(context, it.kind, it.target), null, "${it.current}/${it.target}", it.fraction, it.unlocked, milestoneCount(it.kind, it.target), isRare(it.kind, it.target)) }),
             order(CollectionGoals.all(vm.atlas, vm.countries).map { Sticker("g-${it.country.code}-${it.kind}-${it.state}", goalEmoji(it.kind, it.country.code), goalTitle(context, it.kind, it.state, it.country.code), null, "${it.found}/${it.total}", it.fraction, it.complete) }),
-            order(vm.countries.mapIndexed { i, c -> vm.atlas.progress(c).let { p -> Sticker("c-${c.code}", flag(c.code), seals[i], null, "${p.found}/${p.total}", p.fraction.toFloat(), p.total > 0 && p.found >= p.total) } }),
+            order(vm.mainCountries.mapIndexed { i, c -> vm.atlas.progress(c).let { p -> Sticker("c-${c.code}", flag(c.code), seals[i], null, "${p.found}/${p.total}", p.fraction.toFloat(), p.total > 0 && p.found >= p.total) } }),
             Badge.entries.mapIndexed { i, b -> val earned = b.id in vm.badges; Sticker("h-${b.id}", if (earned) b.emoji() else "❔", if (earned) hiddenNames[i].first else hiddenLabel, if (earned) hiddenNames[i].second else null, null, if (earned) 1f else 0f, earned, gold = true) },
         )
     }
@@ -209,17 +209,38 @@ fun rememberStickers(vm: AtlasViewModel): Stickers {
 internal fun reachedWhen(vm: AtlasViewModel, key: String): String? {
     val info = vm.reachedDetail[key] ?: return null
     val millis = info.millis ?: return stringResource(R.string.reached_undated)
-    val date = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date(millis))
+    val date = formatDate(millis)
     val code = info.regionCode ?: vm.countries.firstOrNull { it.code == info.countryCode }?.name
     return if (code != null) stringResource(R.string.reached_with, code, date) else stringResource(R.string.reached_on, date)
 }
 
+/**
+ * When an earned sticker was reached, or null if that is not known: from the log of what was reached, and for a country
+ * seal from the find that completed the country (the latest first sighting among its entries).
+ */
+internal fun stickerMillis(vm: AtlasViewModel, s: Sticker): Long? {
+    if (s.key.startsWith("c-")) {
+        val country = vm.countries.firstOrNull { "c-${it.code}" == s.key } ?: return null
+        val entries = country.regions.filter { !it.bonus }.map { it.code }.ifEmpty { listOf(null) }
+        return entries.map { code -> vm.atlas.sighting(country.code, code)?.firstSeenMillis ?: return null }.maxOrNull()
+    }
+    return stickerKey(vm, s.key)?.let { vm.reachedDetail[it]?.millis }
+}
+
+/** The line under an earned sticker: when it was reached (with which find, where the log knows it), or that the date is unknown. */
+@Composable
+internal fun stickerWhen(vm: AtlasViewModel, s: Sticker): String {
+    stickerKey(vm, s.key)?.let { key -> reachedWhen(vm, key)?.let { if (vm.reachedDetail[key]?.millis != null) return it } }
+    val millis = stickerMillis(vm, s) ?: return stringResource(R.string.reached_undated)
+    return stringResource(R.string.reached_on, formatDate(millis))
+}
+
 /** The key of what a sticker stands for in the log, or null (a country seal is no log entry). */
-private fun stickerKey(id: String): String? {
+private fun stickerKey(vm: AtlasViewModel, id: String): String? {
     val p = id.split('-', limit = 4)
     return when (p[0]) {
         "a" -> "A\t${p[1]}\t${p[2]}"
-        "g" -> "G\t${p[2]}\t${p[1]}\t${p.getOrNull(3).orEmpty().let { if (it == "null") "" else it }}"
+        "g" -> "G\t${p[2]}\t${p[1]}\t${vm.stableStateName(p[1], p.getOrNull(3).orEmpty().let { if (it == "null") "" else it })}"
         "h" -> "B\t${id.removePrefix("h-")}"
         else -> null
     }
@@ -229,7 +250,7 @@ private fun stickerKey(id: String): String? {
 @Composable
 internal fun LatestStickers(vm: AtlasViewModel, onAll: () -> Unit) {
     val latest = vm.reachedLog.reversed().mapNotNull { parseReached(it) }.take(3)
-    ElevatedCard(Modifier.fillMaxWidth().softSize().clickable(onClickLabel = stringResource(R.string.badges_all), onClick = onAll), shape = MaterialTheme.shapes.large) {
+    AppCard(Modifier.fillMaxWidth().softSize(), onClick = onAll, onClickLabel = stringResource(R.string.badges_all)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.badges_latest), Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
@@ -237,7 +258,7 @@ internal fun LatestStickers(vm: AtlasViewModel, onAll: () -> Unit) {
             }
             if (latest.isEmpty()) Text(stringResource(R.string.badges_none), color = MaterialTheme.colorScheme.onSurfaceVariant)
             latest.forEach { r ->
-                val (emoji, name) = reachedLabel(r)
+                val (emoji, name) = reachedLabel(vm, r)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(emoji, style = MaterialTheme.typography.headlineSmall)
                     Column {
@@ -252,10 +273,10 @@ internal fun LatestStickers(vm: AtlasViewModel, onAll: () -> Unit) {
 
 @Composable
 fun AllCountriesPage(vm: AtlasViewModel, onOpen: (Country) -> Unit, onBack: () -> Unit) {
-    val progress = vm.countries.associateWith { vm.atlas.progress(it) }
+    val progress = vm.mainCountries.associateWith { vm.progressWithExtras(it) }
     Page(ProgressPage.COUNTRIES.title, onBack) { padding ->
         LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            items(vm.countries, key = { it.code }) { c -> CountryCard(c, progress.getValue(c), onOpen) }
+            items(vm.mainCountries, key = { it.code }) { c -> CountryCard(c, progress.getValue(c), onOpen) }
         }
     }
 }
@@ -290,7 +311,7 @@ fun BadgesPage(vm: AtlasViewModel, onBack: () -> Unit) {
                         Text(stringResource(R.string.progress_format, all.count { it.earned }, all.size), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
-                items(list, key = { it.key }) { StickerTile(it) { open = it } }
+                items(list, key = { it.key }) { StickerTile(it, stickerMillis(vm, it)) { open = it } }
             }
         }
     }
@@ -302,7 +323,7 @@ fun BadgesPage(vm: AtlasViewModel, onBack: () -> Unit) {
             text = {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                     s.text?.let { Text(it, textAlign = TextAlign.Center) }
-                    if (s.earned) stickerKey(s.key)?.let { key -> reachedWhen(vm, key)?.let { Text(it, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall) } }
+                    if (s.earned) Text(stickerWhen(vm, s), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall)
                     Text(
                         if (s.earned) stringResource(R.string.sticker_earned) else stringResource(R.string.sticker_open, s.progress ?: ""),
                         textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -316,7 +337,7 @@ fun BadgesPage(vm: AtlasViewModel, onBack: () -> Unit) {
 
 /** A sticker looks like a car plaque (as on a number plate): a scalloped disc, a ring, the symbol in the middle. Open ones are grey, with the progress as an arc on the ring. */
 @Composable
-private fun StickerTile(s: Sticker, onClick: () -> Unit) {
+private fun StickerTile(s: Sticker, reachedMillis: Long?, onClick: () -> Unit) {
     val gold = s.gold && s.earned
     val ring = if (gold) androidx.compose.ui.graphics.Color(0xFFE0A800) else if (s.earned) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
     val face = if (gold) androidx.compose.ui.graphics.Color(0xFF5A4300) else if (s.earned) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.surfaceVariant
@@ -358,13 +379,18 @@ private fun StickerTile(s: Sticker, onClick: () -> Unit) {
         Text(s.title, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis, color = if (s.earned) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
         if (s.text != null) Text(s.text, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (!s.earned && s.progress != null) Text(s.progress, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // An earned sticker says when it was reached (a dash where that is not known).
+        if (s.earned) Text(
+            reachedMillis?.let { formatDate(it) } ?: "–",
+            style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
 /** The ranks as a road: the stops reached are filled, the current one is highlighted with a car on it. */
 @Composable
 fun RanksPage(vm: AtlasViewModel, onBack: () -> Unit) {
-    val found = vm.countries.sumOf { c -> vm.atlas.progress(c).found }
+    val found = vm.mainCountries.sumOf { c -> vm.atlas.progress(c).found }
     val current = Ranks.of(found)
     val motion = rememberMotion()
     // Now and then the car is a police car and the lorry an ambulance.

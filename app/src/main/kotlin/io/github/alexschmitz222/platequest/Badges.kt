@@ -52,7 +52,7 @@ fun QuipCard(vm: AtlasViewModel, text: String) {
     if (index != null) last = index
     LaunchedEffect(index) { if (index != null && Quips.isOdd(index)) vm.earn(Badge.POET) }
     Reveal(index != null) {
-        ElevatedCard(shape = MaterialTheme.shapes.large) {
+        AppCard {
             Text(stringResource(quipRes(last)), Modifier.padding(16.dp), style = MaterialTheme.typography.bodyLarge)
         }
     }

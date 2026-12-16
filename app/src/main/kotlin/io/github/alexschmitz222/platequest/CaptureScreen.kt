@@ -5,7 +5,6 @@ import androidx.compose.animation.togetherWith
 import android.app.Activity
 import android.content.Intent
 import android.speech.RecognizerIntent
-import android.text.format.DateUtils
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.platform.LocalContext
@@ -39,6 +38,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -48,7 +49,7 @@ import io.github.alexschmitz222.platequest.core.byState
 
 /** "Erfassen": type or say a plate, see where it comes from. */
 @Composable
-fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
+fun CaptureScreen(vm: AtlasViewModel, onVoice: () -> Unit, onGuide: () -> Unit, modifier: Modifier = Modifier) {
     var text by rememberSaveable { mutableStateOf("") }
     var sheet: Pair<Region, String>? by remember { mutableStateOf(null) }
     val country = vm.selected
@@ -62,6 +63,7 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
             } else {
                 val submit = { vm.enter(text); text = "" }
                 val context = LocalContext.current
+                val speakPrompt = stringResource(R.string.speak_prompt)
                 val speech = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
                     val spoken = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
                     if (result.resultCode == Activity.RESULT_OK && !spoken.isNullOrEmpty()) vm.enterSpoken(spoken)
@@ -78,7 +80,7 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                     if (vm.voiceRequested) {
                         vm.voiceHandled()
                         if (canSpeak) {
-                            speechIntent.putExtra(RecognizerIntent.EXTRA_PROMPT, context.getString(R.string.speak_prompt))
+                            speechIntent.putExtra(RecognizerIntent.EXTRA_PROMPT, speakPrompt)
                             speech.launch(speechIntent)
                         }
                     }
@@ -92,7 +94,7 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                         trailingIcon = if (canSpeak) {
                             {
                                 IconButton({
-                                    speechIntent.putExtra(RecognizerIntent.EXTRA_PROMPT, context.getString(R.string.speak_prompt))
+                                    speechIntent.putExtra(RecognizerIntent.EXTRA_PROMPT, speakPrompt)
                                     speech.launch(speechIntent)
                                 }) { SymbolIcon(R.drawable.ic_microphone, stringResource(R.string.speak)) }
                             }
@@ -105,6 +107,10 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                     FilledIconButton(submit, enabled = text.isNotBlank()) {
                         SymbolIcon(R.drawable.ic_check, stringResource(R.string.add))
                     }
+                }
+                androidx.compose.material3.TextButton(onVoice, Modifier.align(Alignment.End)) {
+                    SymbolIcon(R.drawable.ic_microphone, null, size = 18.dp)
+                    Text(stringResource(R.string.voice_open), Modifier.padding(start = 8.dp))
                 }
                 Reveal(text.isNotBlank() && vm.outcome == null) { LivePreview(vm, text) { vm.chooseHit(it); text = "" } }
             QuipCard(vm, text)
@@ -127,19 +133,19 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                     label = "outcome",
                 ) { o -> when (o) {
                     is Outcome.Added -> ResultCard(vm, o.region)
-                    is Outcome.Missing -> Text(
-                        stringResource(R.string.not_found, o.input),
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                    is Outcome.Choose -> ElevatedCard(shape = MaterialTheme.shapes.large) {
+                    is Outcome.Missing -> AppCard(Modifier.fillMaxWidth()) {
+                        EmptyState(R.drawable.ic_magnify_close, stringResource(R.string.not_found, o.input))
+                    }
+                    is Outcome.Choose -> AppCard {
                         Column(Modifier.padding(vertical = 8.dp)) {
                             Text(stringResource(R.string.pick_one), Modifier.padding(16.dp, 8.dp), style = MaterialTheme.typography.titleMedium)
+                            val geo = country?.let { vm.geo(it) }
                             o.options.forEach { r ->
-                                ListItem(
-                                    headlineContent = { Text(r.name) },
-                                    supportingContent = if (r.origin != null) { { OriginLabel(r) } } else r.stateLabel?.let { { Text(it) } },
-                                    leadingContent = { CodeBadge(r.code, false) },
-                                    modifier = Modifier.clickable { vm.choose(r) },
+                                FindRow(
+                                    r.code, r.name, country != null && vm.atlas.isFound(country.code, r.code), { vm.choose(r) },
+                                    supporting = placeLine(r),
+                                    showCheck = true,
+                                    thumb = geo?.let { { RegionThumb(it, r) } },
                                 )
                             }
                         }
@@ -149,7 +155,7 @@ fun CaptureScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
             }
             TripCard(vm)
             // How a plate is built sits next to the place where plates are typed.
-            PlateInfo(country, Modifier)
+            PlateInfo(country, onGuide)
             // Easy to find without opening the settings: the voice message for the car.
             ShowCarMessageButton(vm)
             RecentFinds(vm) { region, code -> sheet = region to code }
@@ -167,18 +173,16 @@ private fun LivePreview(vm: AtlasViewModel, text: String, onPick: (Hit) -> Unit)
     if (hits.isEmpty()) return
     // The flag only where more than one country is in the list.
     val several = hits.any { it.country.code != vm.selected?.code }
-    ElevatedCard(shape = MaterialTheme.shapes.large) {
+    AppCard {
         Column(Modifier.padding(vertical = 4.dp)) {
             hits.forEach { (country, r) ->
                 val geo = vm.geo(country)
-                ListItem(
-                    overlineContent = if (several) { { Text(flag(country.code) + "  " + country.name) } } else null,
-                    headlineContent = { Text(r.name) },
-                    supportingContent = if (r.origin != null) { { OriginLabel(r) } } else r.stateLabel?.let { { Text(it) } },
-                    leadingContent = { CodeBadge(r.code, true) },
-                    trailingContent = if (geo != null) { { RegionThumb(geo, r, size = 72.dp) } } else null,
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable { onPick(Hit(country, r)) },
+                FindRow(
+                    r.code, r.name, vm.atlas.isFound(country.code, r.code), { onPick(Hit(country, r)) },
+                    overline = if (several) flag(country.code) + "  " + country.name else null,
+                    supporting = placeLine(r),
+                    showCheck = true,
+                    thumb = geo?.let { { RegionThumb(it, r) } },
                 )
             }
         }
@@ -189,13 +193,19 @@ private fun LivePreview(vm: AtlasViewModel, text: String, onPick: (Hit) -> Unit)
 private fun CountryOnly(vm: AtlasViewModel) {
     val country = vm.selected ?: return
     val seen = vm.atlas.isFound(country.code, null)
-    ElevatedCard(shape = MaterialTheme.shapes.large) {
+    AppCard {
         Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(flag(country.code), style = MaterialTheme.typography.displayMedium)
             Text(country.name, style = MaterialTheme.typography.headlineSmall)
-            FilledTonalButton({ vm.markCountry() }) {
+            androidx.compose.material3.Button({ vm.markCountry() }) {
                 SymbolIcon(R.drawable.ic_check_circle, null, size = 18.dp)
                 Text(stringResource(if (seen) R.string.seen_again else R.string.mark_seen), Modifier.padding(start = 8.dp))
+            }
+            // An extra with plates of its own (Åland, ÅL) is marked here, with its parent.
+            vm.extrasOf(country).forEach { extra ->
+                androidx.compose.material3.FilledTonalButton({ vm.markCountry(extra) }) {
+                    Text(stringResource(R.string.mark_extra, flag(extra.code) + " " + extra.name))
+                }
             }
         }
     }
@@ -204,13 +214,13 @@ private fun CountryOnly(vm: AtlasViewModel) {
 @Composable
 private fun ResultCard(vm: AtlasViewModel, region: Region) {
     val country = vm.selected ?: return
-    ElevatedCard(shape = MaterialTheme.shapes.large) {
+    AppCard {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             RegionMap(region, vm.geo(country), online = vm.onlineMaps)
             Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 CodeBadge(region.code, true, large = true)
                 RegionFacts(region, Modifier.weight(1f))
-                IconButton({ vm.toggle(region) }) { SymbolIcon(R.drawable.ic_undo, stringResource(R.string.remove_seen)) }
+                IconButton({ vm.toggle(region) }) { SymbolIcon(R.drawable.ic_delete_outline, stringResource(R.string.remove_seen)) }
             }
             GroupProgress(vm, country, region)
         }
@@ -250,33 +260,31 @@ private fun RecentFinds(vm: AtlasViewModel, onOpen: (Region, String) -> Unit) {
     Column(Modifier.fillMaxWidth()) {
         recent.forEach { find ->
             val region = find.region
-            ListItem(
-                headlineContent = { Text(region?.name ?: find.country.name) },
-                supportingContent = {
+            val geo = if (region != null) vm.geo(find.country) else null
+            FindRow(
+                region?.code ?: find.country.code, region?.name ?: find.country.name, true,
+                region?.let { { onOpen(it, find.country.code) } },
+                supporting = {
                     Column {
                         if (region?.origin != null) OriginLabel(region)
                         Text(since(find.millis))
                     }
                 },
-                leadingContent = {
-                    if (region != null) CodeBadge(region.code, true)
-                    else Text(flag(find.country.code), style = MaterialTheme.typography.headlineMedium)
-                },
-                trailingContent = {
-                    val geo = if (region != null) vm.geo(find.country) else null
-                    if (geo != null && region != null) RegionThumb(geo, region, country = find.country.code)
-                    else Text(find.country.code, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                },
-                modifier = Modifier.clickable(enabled = region != null) { region?.let { onOpen(it, find.country.code) } },
+                thumb = if (geo != null && region != null) { { RegionThumb(geo, region, country = find.country.code) } } else { { FlagThumb(find.country.code) } },
             )
         }
     }
 }
 
-/** "just now" for the first minute, then "5 minutes ago", "yesterday", ... as the system says it. */
+/** The origin town, or else the state: the second line of a region in a list of matches. */
+private fun placeLine(r: Region): (@Composable () -> Unit)? =
+    if (r.origin != null) { { OriginLabel(r) } } else r.stateLabel?.let { { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis) } }
+
+/** "just now", "5 minutes ago", "3 hours ago", and after a day the date, as everywhere else. */
 @Composable
-private fun since(millis: Long): String {
-    val now = System.currentTimeMillis()
-    return if (now - millis < DateUtils.MINUTE_IN_MILLIS) stringResource(R.string.just_now)
-    else DateUtils.getRelativeTimeSpanString(millis, now, DateUtils.MINUTE_IN_MILLIS).toString()
+private fun since(millis: Long): String = when (val age = io.github.alexschmitz222.platequest.core.Dates.age(millis, System.currentTimeMillis())) {
+    io.github.alexschmitz222.platequest.core.Dates.Age.JustNow -> stringResource(R.string.just_now)
+    is io.github.alexschmitz222.platequest.core.Dates.Age.Minutes -> pluralStringResource(R.plurals.ago_minutes, age.count, age.count)
+    is io.github.alexschmitz222.platequest.core.Dates.Age.Hours -> pluralStringResource(R.plurals.ago_hours, age.count, age.count)
+    null -> formatDate(millis)
 }

@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package io.github.alexschmitz222.platequest
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.ui.input.pointer.pointerInput
@@ -21,9 +24,7 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -64,27 +65,11 @@ fun animatedFraction(target: Float): Float {
     return shown
 }
 
-/**
- * The progress bar of the app: wavy (Material 3 Expressive) while something is under way, flat when it is
- * empty or complete. The wave builds up once as the bar fills and then stands still; both kinds have the same
- * stroke and height, so an empty bar is not thicker than a started one and nothing jumps.
- */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+/** A flat progress bar: one calm style wherever a share of something is shown. */
 @Composable
 fun ProgressBar(fraction: Float, modifier: Modifier = Modifier) {
     val shown = animatedFraction(fraction)
-    val bar = modifier.height(16.dp)
-    val stroke = with(androidx.compose.ui.platform.LocalDensity.current) {
-        androidx.compose.ui.graphics.drawscope.Stroke(6.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
-    }
-    if (shown > 0.02f && shown < 0.98f) {
-        LinearWavyProgressIndicator(
-            progress = { shown }, modifier = bar, stroke = stroke, trackStroke = stroke,
-            amplitude = { p -> 0.65f * (p / 0.06f).coerceIn(0f, 1f) }, wavelength = 28.dp, waveSpeed = 0.dp,
-        )
-    } else androidx.compose.foundation.layout.Box(bar, contentAlignment = androidx.compose.ui.Alignment.Center) {
-        LinearProgressIndicator(progress = { shown }, Modifier.fillMaxWidth().height(6.dp), gapSize = 0.dp, drawStopIndicator = {})
-    }
+    LinearProgressIndicator(progress = { shown }, modifier.fillMaxWidth().height(6.dp), gapSize = 0.dp, drawStopIndicator = {})
 }
 
 /** The chevron of a foldable row turns instead of jumping. */
@@ -106,7 +91,11 @@ fun Reveal(visible: Boolean, modifier: Modifier = Modifier, content: @Composable
 fun Modifier.softSize(): Modifier = this.animateContentSize(spring(stiffness = Spring.StiffnessMediumLow))
 
 /** Title of a rank (index into [io.github.alexschmitz222.platequest.core.Ranks.thresholds]). */
-fun rankRes(rank: Int): Int = intArrayOf(R.string.rank_0, R.string.rank_1, R.string.rank_2, R.string.rank_3, R.string.rank_4, R.string.rank_5, R.string.rank_6)[rank]
+/** Whether names that have a feminine form (the ranks) use it; a snapshot state, so that screens reading it follow a change. */
+object Forms { var feminine by androidx.compose.runtime.mutableStateOf(false) }
+
+fun rankRes(rank: Int): Int = (if (Forms.feminine) intArrayOf(R.string.rank_0_f, R.string.rank_1_f, R.string.rank_2_f, R.string.rank_3_f, R.string.rank_4_f, R.string.rank_5_f, R.string.rank_6_f)
+else intArrayOf(R.string.rank_0, R.string.rank_1, R.string.rank_2, R.string.rank_3, R.string.rank_4, R.string.rank_5, R.string.rank_6))[rank]
 
 fun io.github.alexschmitz222.platequest.core.Badge.nameRes(): Int = when (this) {
     io.github.alexschmitz222.platequest.core.Badge.POET -> R.string.badge_poet

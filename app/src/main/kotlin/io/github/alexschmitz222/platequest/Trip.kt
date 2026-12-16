@@ -11,7 +11,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -27,7 +26,7 @@ import androidx.compose.ui.unit.dp
 fun TripCard(vm: AtlasViewModel) {
     if (!vm.tripMode) return
     val running = vm.tripStart != null
-    ElevatedCard(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large) {
+    AppCard(Modifier.fillMaxWidth()) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.trip_title), style = MaterialTheme.typography.titleMedium)
@@ -36,12 +35,13 @@ fun TripCard(vm: AtlasViewModel) {
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            if (running) OutlinedButton({ vm.endTrip() }) { Text(stringResource(R.string.trip_end)) }
+            if (running) androidx.compose.material3.FilledTonalButton({ vm.endTrip() }) { Text(stringResource(R.string.trip_end)) }
             else Button({ vm.startTrip() }) { Text(stringResource(R.string.trip_start)) }
         }
     }
     vm.tripResult?.let { s ->
         val context = LocalContext.current
+        val appName = stringResource(R.string.app_name)
         val text = "${pluralStringResource(R.plurals.trip_new_plates, s.newOrigins, s.newOrigins)}, " +
             pluralStringResource(R.plurals.trip_new_countries, s.newCountries, s.newCountries)
         AlertDialog(
@@ -57,7 +57,7 @@ fun TripCard(vm: AtlasViewModel) {
             confirmButton = { TextButton({ vm.dismissTripResult() }) { Text(stringResource(R.string.close)) } },
             dismissButton = {
                 TextButton({
-                    val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, "$text – ${context.getString(R.string.app_name)}") }
+                    val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, "$text – $appName") }
                     context.startActivity(Intent.createChooser(send, null))
                 }) { Text(stringResource(R.string.share_progress)) }
             },

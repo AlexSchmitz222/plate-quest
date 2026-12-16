@@ -27,7 +27,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -61,18 +60,23 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.remember
 import kotlinx.coroutines.launch
 
 /** The steps of the first start: one decision on each page, with what it means. */
 private enum class Step(@DrawableRes val icon: Int, @StringRes val title: Int, val since: String? = null) {
+    /** After an update: greets in the new version and lists what changed; never part of the first start. */
+    UPDATED(R.drawable.ic_launcher_foreground, R.string.onboarding_update_title),
     WELCOME(R.drawable.ic_launcher_foreground, R.string.welcome_title),
     COUNTRY(R.drawable.ic_home_outline, R.string.onboarding_country_title),
     PLACES(R.drawable.ic_map_marker_outline, R.string.onboarding_places_title),
     MAPS(R.drawable.ic_map, R.string.onboarding_maps_title),
     UPDATES(R.drawable.ic_update, R.string.onboarding_updates_title),
-    CAR(R.drawable.ic_microphone, R.string.onboarding_car_title),
+    CAR(R.drawable.ic_car, R.string.onboarding_car_title),
     LOOK(R.drawable.ic_palette, R.string.onboarding_look_title),
-    PLAY(R.drawable.ic_flag_outline, R.string.onboarding_play_title, since = "0.7.0"),
+    PLAY(R.drawable.ic_gamepad_variant_outline, R.string.onboarding_play_title, since = "0.7.0"),
+    /** Only for a collection that is still empty: a backup can be brought in right at the start. */
+    IMPORT(R.drawable.ic_import, R.string.onboarding_import_title),
     TIPS(R.drawable.ic_information_outline, R.string.summary_tips),
     DONE(R.drawable.ic_check_circle, R.string.onboarding_done_title),
 }
@@ -88,7 +92,11 @@ fun hasNewSteps(last: String): Boolean = Step.entries.any { it.since != null && 
 fun Onboarding(vm: AtlasViewModel) {
     // After an update (tourSince is the version that was installed before) only the steps that came later.
     val tour = vm.tourSince
-    val steps = if (tour == null) Step.entries else Step.entries.filter { it.since != null && io.github.alexschmitz222.platequest.core.Versions.isNewer(it.since, tour) }
+    val steps = remember {
+        val update = vm.whatsNew.isNotEmpty()
+        if (tour == null) Step.entries.filter { (it != Step.UPDATED || update) && (it != Step.IMPORT || vm.atlas.all.isEmpty()) }
+        else Step.entries.filter { it == Step.UPDATED || (it.since != null && io.github.alexschmitz222.platequest.core.Versions.isNewer(it.since, tour)) }
+    }
     val pager = rememberPagerState { steps.size }
     val scope = rememberCoroutineScope()
     val page = pager.currentPage
@@ -127,9 +135,37 @@ private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, onJump: (Ste
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         StepIcon(step)
-        if (tour) Text(stringResource(R.string.onboarding_new), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-        Text(stringResource(step.title), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
+        if (tour && step != Step.UPDATED) Text(stringResource(R.string.onboarding_new), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+        Text(
+            if (step == Step.UPDATED) stringResource(R.string.onboarding_update_title, vm.version) else stringResource(step.title),
+            Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall,
+        )
         when (step) {
+            Step.UPDATED -> {
+                Body(R.string.onboarding_update_text)
+                vm.whatsNew.forEach { r ->
+                    Text(listOfNotNull(r.version, releaseDate(r.date)).joinToString("  ·  "), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                    r.sections.forEach { section ->
+                        Text(section.title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                        section.items.forEach { Text("•  $it", style = MaterialTheme.typography.bodyMedium) }
+                    }
+                }
+            }
+            Step.IMPORT -> {
+                Body(R.string.onboarding_import_text)
+                Details(R.string.onboarding_import_details)
+                val import = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::importFrom) }
+                androidx.compose.material3.FilledTonalButton(
+                    { import.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
+                    Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                ) {
+                    SymbolIcon(R.drawable.ic_import, null, size = 20.dp)
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.import_button))
+                }
+                vm.notice?.let { Text(stringResource(it.res, *it.args), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary) }
+                ImportDetails(vm)
+            }
             Step.WELCOME -> {
                 Body(R.string.welcome_text)
                 Details(R.string.onboarding_welcome_privacy)
@@ -138,25 +174,25 @@ private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, onJump: (Ste
             }
             Step.COUNTRY -> {
                 Body(R.string.onboarding_country_text)
-                OutlinedCard(Modifier.fillMaxWidth()) { CountryNamesToggle(vm, compact = true) }
+                AppCard(Modifier.fillMaxWidth()) { CountryNamesToggle(vm, compact = true) }
                 CountryChoice(vm)
             }
             Step.PLACES -> {
                 Body(R.string.onboarding_places_text)
                 Details(R.string.onboarding_places_details)
-                OutlinedCard(Modifier.fillMaxWidth()) { LocationToggle(vm, compact = true) }
+                AppCard(Modifier.fillMaxWidth()) { LocationToggle(vm, compact = true) }
             }
             Step.MAPS -> {
                 Body(R.string.onboarding_maps_text)
                 Details(R.string.onboarding_maps_details)
-                OutlinedCard(Modifier.fillMaxWidth()) { OnlineMapsToggle(vm, compact = true) }
+                AppCard(Modifier.fillMaxWidth()) { OnlineMapsToggle(vm, compact = true) }
             }
             Step.UPDATES -> {
                 Body(R.string.onboarding_updates_text)
                 Details(R.string.onboarding_updates_details)
-                OutlinedCard(Modifier.fillMaxWidth()) { UpdateCheckToggle(vm, compact = true) }
+                AppCard(Modifier.fillMaxWidth()) { UpdateCheckToggle(vm, compact = true) }
                 val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-                androidx.compose.material3.OutlinedButton({ uriHandler.openUri(UpdateCheck.REPO) }, Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                androidx.compose.material3.TextButton({ uriHandler.openUri(UpdateCheck.REPO) }, Modifier.heightIn(min = 48.dp)) {
                     SymbolIcon(R.drawable.ic_open_in_new, null, size = 20.dp)
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.github_link))
@@ -165,24 +201,27 @@ private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, onJump: (Ste
             Step.CAR -> {
                 Body(R.string.onboarding_car_text)
                 Details(R.string.onboarding_car_details)
-                OutlinedCard(Modifier.fillMaxWidth()) { CarVoiceToggle(vm, compact = true) }
+                AppCard(Modifier.fillMaxWidth()) { CarVoiceToggle(vm, compact = true) }
             }
             Step.LOOK -> {
                 Body(R.string.onboarding_look_text)
                 ThemeChoice(vm)
-                OutlinedCard(Modifier.fillMaxWidth()) { DynamicColorsToggle(vm, compact = true) }
+                AppCard(Modifier.fillMaxWidth()) { DynamicColorsToggle(vm, compact = true) }
             }
             Step.PLAY -> {
                 Body(R.string.onboarding_play_text)
-                OutlinedCard(Modifier.fillMaxWidth()) { ChillModeToggle(vm) }
-                OutlinedCard(Modifier.fillMaxWidth()) { TripModeToggle(vm) }
-                OutlinedCard(Modifier.fillMaxWidth()) { RankIconToggle(vm) }
+                AppCard(Modifier.fillMaxWidth()) {
+                    GamificationToggle(vm)
+                    if (vm.gamification) ChillModeToggle(vm)
+                    TripModeToggle(vm)
+                    RankIconToggle(vm)
+                }
                 Details(R.string.onboarding_play_details)
             }
             Step.TIPS -> {
                 Tip(R.drawable.ic_microphone, stringResource(R.string.tip_shortcut, stringResource(R.string.shortcut_say_short)))
                 Tip(R.drawable.ic_share_variant_outline, stringResource(R.string.tip_share))
-                Tip(R.drawable.ic_backup_restore, stringResource(R.string.tip_backup))
+                Tip(R.drawable.ic_file_arrow_up_down_outline, stringResource(R.string.tip_backup))
                 Tip(R.drawable.ic_cog, stringResource(R.string.tip_settings))
             }
             Step.DONE -> {
@@ -202,14 +241,14 @@ private fun Summary(vm: AtlasViewModel, jump: (Step) -> Unit) {
     val rows = listOf(
         Triple(R.drawable.ic_translate, Step.WELCOME, stringResource(when (vm.language) { "de" -> R.string.sum_lang_de; "en" -> R.string.sum_lang_en; else -> R.string.sum_lang_system })),
         Triple(R.drawable.ic_home_outline, Step.COUNTRY, if (home != null) stringResource(R.string.sum_home_set, flag(home.code) + " " + home.name) else stringResource(R.string.sum_home_none)),
-        Triple(R.drawable.ic_flag_outline, Step.COUNTRY, stringResource(if (vm.countryNames) R.string.sum_names_on else R.string.sum_names_off)),
+        Triple(R.drawable.ic_format_letter_case, Step.COUNTRY, stringResource(if (vm.countryNames) R.string.sum_names_on else R.string.sum_names_off)),
         Triple(R.drawable.ic_map_marker_outline, Step.PLACES, stringResource(if (vm.rememberLocation) R.string.sum_places_on else R.string.sum_places_off)),
         Triple(R.drawable.ic_map, Step.MAPS, stringResource(if (vm.onlineMaps) R.string.sum_maps_on else R.string.sum_maps_off)),
         Triple(R.drawable.ic_update, Step.UPDATES, stringResource(if (vm.updateCheck) R.string.sum_updates_on else R.string.sum_updates_off)),
-        Triple(R.drawable.ic_microphone, Step.CAR, stringResource(if (vm.carVoice) R.string.sum_car_on else R.string.sum_car_off)),
+        Triple(R.drawable.ic_car, Step.CAR, stringResource(if (vm.carVoice) R.string.sum_car_on else R.string.sum_car_off)),
         Triple(R.drawable.ic_palette, Step.LOOK, look),
-        Triple(R.drawable.ic_history, Step.PLAY, stringResource(if (vm.chillMode) R.string.sum_chill_on else R.string.sum_chill_off)),
-        Triple(R.drawable.ic_flag_outline, Step.PLAY, stringResource(if (vm.tripMode) R.string.sum_trip_on else R.string.sum_trip_off)),
+        Triple(R.drawable.ic_gamepad_variant_outline, Step.PLAY, stringResource(if (!vm.gamification) R.string.sum_game_off else if (vm.chillMode) R.string.sum_chill_on else R.string.sum_chill_off)),
+        Triple(R.drawable.ic_bag_suitcase_outline, Step.PLAY, stringResource(if (vm.tripMode) R.string.sum_trip_on else R.string.sum_trip_off)),
         Triple(R.drawable.ic_medal_outline, Step.PLAY, stringResource(if (vm.rankIcon) R.string.sum_rankicon_on else R.string.sum_rankicon_off)),
     )
     Text(stringResource(R.string.summary_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
@@ -240,7 +279,7 @@ private fun Marked(text: String) {
 /** The step's symbol in a round tile; the first step shows the app's own icon. */
 @Composable
 private fun StepIcon(step: Step) {
-    if (step == Step.WELCOME) {
+    if (step == Step.WELCOME || step == Step.UPDATED) {
         Image(
             painterResource(step.icon), null,
             Modifier.size(80.dp).background(colorResource(R.color.ic_launcher_background), CircleShape),

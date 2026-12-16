@@ -116,6 +116,29 @@ class AtlasStore(private val context: Context) {
         get() = preferences.getBoolean("celebration_sound", true)
         set(value) = preferences.edit().putBoolean("celebration_sound", value).apply()
 
+    /** Feminine forms of the rank names (German). */
+    var feminine: Boolean
+        get() = preferences.getBoolean("feminine", false)
+        set(value) = preferences.edit().putBoolean("feminine", value).apply()
+
+    /** The last sentences that were entered by voice or typed (heard, read as, result), newest first, for the voice check page. */
+    /** Adds one line to the log; the app, the car and the receiver all write through here, one at a time, from what is stored. */
+    fun logVoice(entry: VoiceLogEntry) = synchronized(VoiceLogLock) { voiceLog = listOf(entry) + voiceLog }
+
+    var voiceLog: List<VoiceLogEntry>
+        get() = preferences.getString("voice_log", "").orEmpty().lines().mapNotNull { VoiceLogEntry.parse(it) }
+        set(value) = preferences.edit().putString("voice_log", value.take(VoiceLogEntry.MAX).joinToString("\n") { it.line() }).apply()
+
+    /** The version of the dating of old plaques that ran last (1: the first, 2: also plaques that were never logged, and the undated ones again). */
+    var reachedBackfill: Int
+        get() = preferences.getInt("reached_backfill", 0)
+        set(value) = preferences.edit().putInt("reached_backfill", value).apply()
+
+    /** Ranks, achievements, stickers, streaks, confetti and the rank vehicles; off leaves a plain collection. */
+    var gamification: Boolean
+        get() = preferences.getBoolean("gamification", true)
+        set(value) = preferences.edit().putBoolean("gamification", value).apply()
+
     /** Confetti for new finds and achievements. */
     var confetti: Boolean
         get() = preferences.getBoolean("confetti", true)
@@ -129,7 +152,7 @@ class AtlasStore(private val context: Context) {
     /** Back to the defaults for everything under Settings; finds, stickers and statistics stay. */
     fun resetSettings() = synchronized(lock) {
         val keys = listOf("language", "default_country", "theme", "dynamic", "remember_location", "car_voice", "country_names",
-            "online_maps", "celebration_sound", "confetti", "haptics", "update_check", "rank_icon", "chill_mode", "vehicle_sound",
+            "online_maps", "celebration_sound", "confetti", "haptics", "gamification", "voice_log", "feminine", "update_check", "rank_icon", "chill_mode", "vehicle_sound",
             "trip_mode", "trip_start")
         preferences.edit().also { e -> keys.forEach { e.remove(it) } }.commit()
     }
@@ -212,3 +235,6 @@ class AtlasStore(private val context: Context) {
         get() = preferences.getBoolean("onboarded", false)
         set(value) = preferences.edit().putBoolean("onboarded", value).apply()
 }
+
+/** One writer at a time for the voice log. */
+private object VoiceLogLock

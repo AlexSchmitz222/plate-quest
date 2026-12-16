@@ -70,29 +70,29 @@ private enum class Filter { ALL, FOUND, MISSING }
 @Composable
 fun CollectionScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     var mapMode by rememberSaveable { mutableStateOf(false) }
-    // The state chosen in the chips (null: all); it applies to the list and to the map, and is forgotten with the country.
+    // The state chosen in the chips of the map (null: all); the list has its own state groups. Forgotten with the country.
     var stateFilter by rememberSaveable(vm.selected?.code) { mutableStateOf<String?>(null) }
+    val country = vm.selected
     // Country chips and the list/map switch; in the list they scroll away with it, which gives the list more room.
+    // A country without regions has neither list nor map, only its status card, so it gets no switch.
     val header: @Composable () -> Unit = {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             CountryRow(vm)
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+            if (country?.hasRegions == true) SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
                 listOf(false to (R.drawable.ic_format_list_bulleted to R.string.list_view), true to (R.drawable.ic_map to R.string.map_view))
                     .forEachIndexed { i, (map, labelled) ->
                         SegmentedButton(
                             selected = mapMode == map,
                             onClick = { mapMode = map },
                             shape = SegmentedButtonDefaults.itemShape(i, 2),
-                            icon = { SymbolIcon(labelled.first, null, size = 18.dp) },
                         ) { Text(stringResource(labelled.second)) }
                     }
             }
-            StateChips(vm, stateFilter) { stateFilter = it }
+            if (mapMode) StateChips(vm, stateFilter) { stateFilter = it }
         }
     }
-    val country = vm.selected
     if (country != null && country.hasRegions && !mapMode) {
-        RegionList(vm, header, modifier, stateFilter)
+        RegionList(vm, header, modifier)
     } else Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         header()
         if (country != null && !country.hasRegions) CountryStatus(vm, country) else AtlasMap(vm, stateFilter)
@@ -102,30 +102,29 @@ fun CollectionScreen(vm: AtlasViewModel, modifier: Modifier = Modifier) {
 /** A country without regions has one entry only: the card tells whether it was seen and when. */
 @Composable
 private fun CountryStatus(vm: AtlasViewModel, country: Country) {
-    val first = vm.atlas.sighting(country.code, null)?.firstSeenMillis
-    val text = if (first == null) stringResource(R.string.country_not_seen)
-    else stringResource(R.string.country_seen_on, java.text.DateFormat.getDateInstance(java.text.DateFormat.LONG).format(first))
-    ElevatedCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp), shape = MaterialTheme.shapes.large) {
-        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(flag(country.code), style = MaterialTheme.typography.headlineMedium)
-            Column(Modifier.weight(1f)) {
-                Text(country.name, style = MaterialTheme.typography.titleMedium)
-                Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    AppCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+        // The country, then its extras (Åland with Finland), each with whether and when it was seen.
+        (listOf(country) + vm.extrasOf(country)).forEach { c ->
+            val first = vm.atlas.sighting(c.code, null)?.firstSeenMillis
+            val text = if (first == null) stringResource(R.string.country_not_seen)
+            else stringResource(R.string.country_seen_on, formatDate(first))
+            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(flag(c.code), style = MaterialTheme.typography.headlineMedium)
+                Column(Modifier.weight(1f)) {
+                    Text(c.name, style = MaterialTheme.typography.titleMedium)
+                    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (first != null) SymbolIcon(R.drawable.ic_check_circle, stringResource(R.string.filter_found), tint = MaterialTheme.colorScheme.primary)
             }
-            if (first != null) SymbolIcon(R.drawable.ic_check_circle, null)
         }
     }
 }
 
 /** The sample plate; a tap opens the guide "How plates are built" on a page of its own (it holds the text and the kinds of plates). */
 @Composable
-fun PlateInfo(country: Country, modifier: Modifier = Modifier.padding(horizontal = 16.dp)) {
+fun PlateInfo(country: Country, onOpen: () -> Unit) {
     if (country.description == null) return
-    var open by rememberSaveable(country.code) { mutableStateOf(false) }
-    ElevatedCard(
-        modifier.fillMaxWidth().clickable(onClickLabel = stringResource(R.string.plate_guide_open)) { open = true },
-        shape = MaterialTheme.shapes.large,
-    ) {
+    AppCard(Modifier.fillMaxWidth(), onClick = onOpen, onClickLabel = stringResource(R.string.plate_guide_open)) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 SymbolIcon(R.drawable.ic_information_outline, null)
@@ -135,7 +134,6 @@ fun PlateInfo(country: Country, modifier: Modifier = Modifier.padding(horizontal
             PlatePreview(country, Modifier.fillMaxWidth())
         }
     }
-    if (open) PlateGuide(country) { open = false }
 }
 
 /** "All" and one chip per state of the selected country (only where there are several); a completed state has a check mark. */
@@ -183,19 +181,13 @@ private fun AtlasMap(vm: AtlasViewModel, stateFilter: String? = null) {
         text = {
             Column {
                 choices.forEach { r ->
-                    ListItem(
-                        headlineContent = { Text(r.name) },
-                        leadingContent = { Text(r.code, style = MaterialTheme.typography.titleMedium) },
-                        trailingContent = if (found.contains(r.code)) { { SymbolIcon(R.drawable.ic_check_circle, stringResource(R.string.filter_found)) } } else null,
-                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clickable { sheet = r; choices = emptyList() },
-                    )
+                    FindRow(r.code, r.name, found.contains(r.code), { sheet = r; choices = emptyList() }, showCheck = true)
                 }
             }
         },
         confirmButton = { androidx.compose.material3.TextButton({ choices = emptyList() }) { Text(stringResource(R.string.close)) } },
     )
-    ElevatedCard(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp).verticalScroll(rememberScrollState()), shape = MaterialTheme.shapes.large) {
+    AppCard(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp).verticalScroll(rememberScrollState())) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val stateProgress = stateFilter?.let { st -> vm.atlas.byState(country).firstOrNull { it.state == st }?.progress }
             Text(
@@ -224,7 +216,7 @@ private fun AtlasMap(vm: AtlasViewModel, stateFilter: String? = null) {
             }
             val context = LocalContext.current
             val shareTitle = stringResource(R.string.share_progress)
-            androidx.compose.material3.OutlinedButton({
+            androidx.compose.material3.FilledTonalButton({
                 val stats = vm.stats()
                 val goals = reachedTitles(context, vm.goals(stats))
                 ShareImage.shareProgress(
@@ -243,7 +235,7 @@ private fun AtlasMap(vm: AtlasViewModel, stateFilter: String? = null) {
 }
 
 @Composable
-private fun RegionList(vm: AtlasViewModel, header: @Composable () -> Unit, modifier: Modifier = Modifier, stateFilter: String? = null) {
+private fun RegionList(vm: AtlasViewModel, header: @Composable () -> Unit, modifier: Modifier = Modifier) {
     val country = vm.selected ?: return
     var filter by rememberSaveable { mutableIntStateOf(0) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -306,19 +298,35 @@ private fun RegionList(vm: AtlasViewModel, header: @Composable () -> Unit, modif
                 }
             }
         }
+    // The search folds like the capture field: no case, no accents, "ue" for "ü".
+    val folded = io.github.alexschmitz222.platequest.core.PlateParser.foldName(query)
+    val shown = groups.associateWith { g ->
+        g.entries.filter { e ->
+            (filter == Filter.ALL.ordinal || (filter == Filter.FOUND.ordinal) == e.found) &&
+                (filter != Filter.MISSING.ordinal || !e.region.bonus) &&
+                (query.isBlank() || e.region.code.contains(query.trim(), true) ||
+                    folded.isNotEmpty() && io.github.alexschmitz222.platequest.core.PlateParser.foldName(e.region.name).contains(folded) ||
+                    folded.isNotEmpty() && e.region.origin?.let { io.github.alexschmitz222.platequest.core.PlateParser.foldName(it).contains(folded) } == true)
+        }
+    }
     LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = listState) {
+        if (shown.values.all { it.isEmpty() }) item(key = "empty") {
+            EmptyState(
+                if (query.isNotBlank()) R.drawable.ic_magnify_close else R.drawable.ic_format_list_bulleted,
+                when {
+                    query.isNotBlank() -> stringResource(R.string.list_empty_search, query)
+                    filter == Filter.FOUND.ordinal -> stringResource(R.string.list_empty_found)
+                    else -> stringResource(R.string.list_empty_missing)
+                },
+            )
+        }
         run {
-            groups.filter { stateFilter == null || it.state == stateFilter }.forEach { g ->
-                val entries = g.entries.filter { e ->
-                    (filter == Filter.ALL.ordinal || (filter == Filter.FOUND.ordinal) == e.found) &&
-                        (filter != Filter.MISSING.ordinal || !e.region.bonus) &&
-                        (query.isBlank() || e.region.code.contains(query, true) || e.region.name.contains(query, true) ||
-                            e.region.origin?.contains(query, true) == true)
-                }
+            groups.forEach { g ->
+                val entries = shown.getValue(g)
                 if (entries.isEmpty()) return@forEach
                 if (g !== loose) stickyHeader(key = "h-${g.state}") {
                     val key = g.state.orEmpty()
-                    val open = query.isNotBlank() || stateFilter != null || key == openState
+                    val open = query.isNotBlank() || key == openState
                     Surface(color = MaterialTheme.colorScheme.surface) {
                         Surface(
                             Modifier.animateItem().fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).clickable(
@@ -331,27 +339,22 @@ private fun RegionList(vm: AtlasViewModel, header: @Composable () -> Unit, modif
                             val p = g.progress
                             Row(Modifier.heightIn(min = 56.dp).padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Text(g.state ?: stringResource(R.string.other), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                                if (p.total > 0) Text(stringResource(R.string.progress_format, p.found, p.total), style = MaterialTheme.typography.titleSmall)
+                                // A group of bonus codes only ("Bundesweit") counts its bonus finds instead.
+                                Text(
+                                    if (p.total > 0) stringResource(R.string.progress_format, p.found, p.total) else stringResource(R.string.progress_format, p.bonus, g.entries.size),
+                                    style = MaterialTheme.typography.titleSmall,
+                                )
                                 SymbolIcon(R.drawable.ic_chevron_right, null, Modifier.size(32.dp).rotate(animatedRotation(open)).padding(start = 4.dp))
                             }
                         }
                     }
                 }
-                items(if (g === loose || query.isNotBlank() || stateFilter != null || g.state.orEmpty() == openState) entries else emptyList(), key = { "${g.state}-${it.region.code}" }) { e ->
-                    ListItem(
-                        headlineContent = { Text(e.region.name) },
-                        supportingContent = e.region.origin?.let { { OriginLabel(e.region) } },
-                        leadingContent = { CodeBadge(e.region.code, e.found) },
-                        trailingContent = if (e.found || geo != null) {
-                            {
-                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                    if (e.found) SymbolIcon(R.drawable.ic_check_circle, stringResource(R.string.filter_found), tint = MaterialTheme.colorScheme.primary)
-                                    if (geo != null) RegionThumb(geo, e.region)
-                                }
-                            }
-                        } else null,
-                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
-                        modifier = Modifier.animateItem().clickable { sheet = e.region },
+                items(if (g === loose || query.isNotBlank() || g.state.orEmpty() == openState) entries else emptyList(), key = { "${g.state}-${it.region.code}" }) { e ->
+                    FindRow(
+                        e.region.code, e.region.name, e.found, { sheet = e.region }, Modifier.animateItem(),
+                        supporting = e.region.origin?.let { { OriginLabel(e.region) } },
+                        showCheck = true,
+                        thumb = geo?.let { { RegionThumb(it, e.region) } },
                     )
                 }
             }

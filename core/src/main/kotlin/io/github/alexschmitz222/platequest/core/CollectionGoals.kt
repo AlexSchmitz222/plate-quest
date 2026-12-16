@@ -18,7 +18,7 @@ data class CollectionGoal(val country: Country, val kind: GoalKind, val state: S
 
 /** Goals derived from the collection; nothing is stored. Bonus codes never count. */
 object CollectionGoals {
-    fun all(atlas: Atlas, countries: List<Country>): List<CollectionGoal> = countries.filter { it.hasRegions }.flatMap { country ->
+    fun all(atlas: Atlas, countries: List<Country>): List<CollectionGoal> = countries.main().filter { it.hasRegions }.flatMap { country ->
         val short = country.regions.filter { !it.bonus && it.code.length == 1 }
         val shortGoal = if (short.size >= 2) {
             listOf(CollectionGoal(country, GoalKind.SHORT_CODES, null, short.count { atlas.isFound(country.code, it.code) }, short.size))

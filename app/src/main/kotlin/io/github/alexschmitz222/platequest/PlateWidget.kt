@@ -34,15 +34,17 @@ class PlateWidget : AppWidgetProvider() {
                 val config = android.content.res.Configuration(context.resources.configuration).apply { setLocale(java.util.Locale.forLanguageTag(tag)) }
                 context.createConfigurationContext(config)
             } ?: context
-            val found = countries.sumOf { atlas.progress(it).found }
+            Forms.feminine = store.feminine
+            val found = countries.filter { it.partOf == null }.sumOf { atlas.progress(it).found }
             val rank = io.github.alexschmitz222.platequest.core.Ranks.of(found)
             val missing = io.github.alexschmitz222.platequest.core.Ranks.missing(found)
-            store.widgetLines = listOf(
+            val game = store.gamification
+            store.widgetLines = if (game) listOf(
                 localized.getString(rankRes(rank)), localized.resources.getQuantityString(R.plurals.widget_found, found, found),
                 if (missing == null) localized.getString(R.string.widget_top) else localized.resources.getQuantityString(R.plurals.widget_missing, missing, missing),
-            )
+            ) else listOf(localized.getString(R.string.app_name), localized.resources.getQuantityString(R.plurals.widget_found, found, found), "")
             update(context)
-            LauncherIcon.apply(context, if (store.rankIcon) rank else null)
+            LauncherIcon.apply(context, if (game && store.rankIcon) rank else null)
         }
 
         fun update(context: Context) {

@@ -46,7 +46,11 @@ class PlateParser(regions: Collection<Region>, private val layout: PlateLayout =
     private val byCode: Map<String, Region> = regions.distinctBy { it.code.uppercase(Locale.ROOT) }.associateBy { it.code.uppercase(Locale.ROOT) }
     private val foldedNames: List<Pair<Region, String>> = regions.map { it to foldName(it.name) }
 
-    fun parse(input: String): ParseResult {
+    /**
+     * [fuzzy] also forgives a place a speech recogniser heard slightly wrong; that never gives a [ParseResult.Match]
+     * (the nearest places are only offered), and it is off for typed text and the live search.
+     */
+    fun parse(input: String, fuzzy: Boolean = false): ParseResult {
         val tokens = TOKEN_SPLIT.split(input.trim()).filter { it.isNotEmpty() }
         if (tokens.isEmpty()) return ParseResult.NotFound(input)
 
@@ -55,6 +59,11 @@ class PlateParser(regions: Collection<Region>, private val layout: PlateLayout =
 
         // A single token that is a code of its own, also one with digits ("75", "2A" in France).
         if (tokens.size == 1) byCode[tokens[0].uppercase(Locale.ROOT)]?.let { return ParseResult.Match(it) }
+
+        // Letters said one by one and heard as separate words ("M E" for ME): without digits the joined letters are the code.
+        if (tokens.size in 2..MAX_CODE && tokens.all { it.length == 1 && it[0].isLetter() }) {
+            byCode[tokens.joinToString("").uppercase(Locale.ROOT)]?.let { return ParseResult.Match(it) }
+        }
 
         val spelled = spelledOut(tokens)
         val words = spelled ?: tokens
@@ -73,7 +82,44 @@ class PlateParser(regions: Collection<Region>, private val layout: PlateLayout =
         if (words.size == 1) byCode[joined]?.let { return ParseResult.Match(it) }
         val byName = parseName(input)
         if (byName !is ParseResult.NotFound) return byName
-        return parsePlate(words, input)
+        val plate = parsePlate(words, input)
+        if (plate !is ParseResult.NotFound) return plate
+        // Last resort, for a place a recogniser heard slightly wrong ("Miesbah"): the nearest names, if they are near enough.
+        return if (fuzzy) parseFuzzy(input) else plate
+    }
+
+    /** Places whose name is one or two letters away from the text (one for short words); the best few are offered, never taken. */
+    private fun parseFuzzy(input: String): ParseResult {
+        val query = foldName(input)
+        if (query.length < 5) return ParseResult.NotFound(input)
+        val tolerance = if (query.length >= 9) 2 else 1
+        val scored = foldedNames.flatMap { (region, name) ->
+            listOfNotNull(name, region.origin?.let { foldName(it) }).filter { it.isNotEmpty() }.map { region to editDistance(query, it, tolerance) }
+        }.filter { it.second <= tolerance }
+        val best = scored.minOfOrNull { it.second } ?: return ParseResult.NotFound(input)
+        val hits = scored.filter { it.second == best }.map { it.first }.distinctBy { it.code }.let { all -> all.filterNot { it.bonus }.ifEmpty { all } }
+        return when {
+            hits.size in 1..4 -> ParseResult.Ambiguous(hits)
+            else -> ParseResult.NotFound(input)
+        }
+    }
+
+    /** Levenshtein distance; stops with [limit] + 1 as soon as it is larger than [limit]. */
+    private fun editDistance(a: String, b: String, limit: Int): Int {
+        if (kotlin.math.abs(a.length - b.length) > limit) return limit + 1
+        var previous = IntArray(b.length + 1) { it }
+        for (i in 1..a.length) {
+            val current = IntArray(b.length + 1)
+            current[0] = i
+            var rowMin = current[0]
+            for (j in 1..b.length) {
+                current[j] = minOf(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + if (a[i - 1] == b[j - 1]) 0 else 1)
+                rowMin = minOf(rowMin, current[j])
+            }
+            if (rowMin > limit) return limit + 1
+            previous = current
+        }
+        return previous[b.length]
     }
 
     /**
@@ -120,6 +166,12 @@ class PlateParser(regions: Collection<Region>, private val layout: PlateLayout =
     }
 
     private fun parsePlate(tokens: List<String>, input: String): ParseResult {
+        // Letters said one by one before the digits ("Z H 123456"): the joined letters are the code when the first letter alone is none.
+        // Where both exist ("M E 123") the first letter and a series letter is the usual reading, as typed.
+        val lead = tokens.takeWhile { it.length == 1 && it[0].isLetter() }
+        if (lead.size in 2..MAX_CODE && tokens.size > lead.size && tokens[lead.size].any { it.isDigit() } && byCode[lead.first().uppercase(Locale.ROOT)] == null) {
+            byCode[lead.joinToString("").uppercase(Locale.ROOT)]?.let { return ParseResult.Match(it) }
+        }
         val first = tokens.first().uppercase(Locale.ROOT)
         val letters = first.takeWhile { it.isLetter() }
         // Diplomats in Germany: "0 17-123" is the code "0-17".
@@ -194,16 +246,20 @@ class PlateParser(regions: Collection<Region>, private val layout: PlateLayout =
         return listOf(letters.toString()) + rest
     }
 
-    private companion object {
+    companion object {
         const val MAX_CODE = 3
         const val MAX_SERIES = 2
         val TOKEN_SPLIT = Regex("[^\\p{L}\\p{N}]+")
         val NAME_NOISE = setOf("kreis", "landkreis", "stadtkreis", "stadt", "lk", "sk", "der", "die", "das")
 
-        /** Lower case, no diacritics, no administrative filler words. */
+        /**
+         * Lower case, no diacritics, no administrative filler words. The German spellings without umlauts (ae, oe, ue)
+         * fold to the same letter as the umlaut, so "Muenchen" and "mue" find München; both sides are folded alike.
+         */
         fun foldName(name: String): String {
             val plain = Normalizer.normalize(name.lowercase(Locale.ROOT).replace("ß", "ss"), Normalizer.Form.NFD)
                 .filter { Character.getType(it) != Character.NON_SPACING_MARK.toInt() }
+                .replace("ae", "a").replace("oe", "o").replace("ue", "u")
             return TOKEN_SPLIT.split(plain).filter { it.isNotEmpty() && it !in NAME_NOISE }.joinToString(" ")
         }
     }

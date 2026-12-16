@@ -3,8 +3,10 @@ package io.github.alexschmitz222.platequest
 
 import android.content.Context
 import io.github.alexschmitz222.platequest.core.Country
+import io.github.alexschmitz222.platequest.core.CountryAliases
 import io.github.alexschmitz222.platequest.core.ParseResult
 import io.github.alexschmitz222.platequest.core.Region
+import io.github.alexschmitz222.platequest.core.SpokenResolver
 
 /**
  * A plate entered outside the app's screens (the car's voice reply, an assistant): parse it for a
@@ -20,34 +22,46 @@ object PlateEntry {
         data object NoPacks : Result
     }
 
-    /** [countryCode] (DE, AT, ...) picks the country; without it the start country is used. */
-    fun enter(context: Context, text: String, countryCode: String? = null): Result {
+    /**
+     * [countryCode] (DE, AT, ...) picks the country; without it the start country is used. A sentence may name another
+     * country ("Luxemburg AB 1234") and carry filler words ("Kennzeichen ..."); [source] is only for the voice log.
+     */
+    fun enter(context: Context, text: String, countryCode: String? = null, source: String = "car"): Result {
         val store = AtlasStore(context)
         val language = store.language ?: systemLocale().language
         val packs = store.loadPacks()
         if (packs.isEmpty()) return Result.NoPacks
         val wanted = countryCode?.trim()?.uppercase()?.takeIf { it.isNotEmpty() }
-        val pack = if (wanted != null) packs.firstOrNull { it.code == wanted } ?: return Result.UnknownCountry(wanted)
+        val basePack = if (wanted != null) packs.firstOrNull { it.code == wanted } ?: return Result.UnknownCountry(wanted)
         else packs.firstOrNull { it.code == store.defaultCountry } ?: packs.first()
         val texts = store.loadTexts()
-        val country = pack.toCountry(language, texts)
         val now = System.currentTimeMillis()
-        if (!country.hasRegions) {
+        val resolution = SpokenResolver.resolve(
+            listOf(text), basePack.code, CountryAliases.of(packs, texts), packs.associate { it.code to it.parser(language, texts) },
+        ) { code -> packs.first { it.code == code }.regions.isNotEmpty() }
+        store.logVoice(VoiceLogEntry(now, source, listOf(text), VoiceLogEntry.describe(resolution)))
+        val chosen = resolution.chosen
+        fun countryOf(code: String) = packs.first { it.code == code }.toCountry(language, texts)
+        if (chosen?.wholeCountry == true || (chosen == null && resolution.ambiguous == null && basePack.regions.isEmpty())) {
+            val country = countryOf(chosen?.countryCode ?: basePack.code)
             store.update { it.markCountry(country, now) }
             refresh(context, store, packs, language, texts)
             return Result.CountryAdded(country)
         }
-        return when (val r = pack.parser(language, texts).parse(text)) {
-            is ParseResult.Match -> {
-                val region = country.regions.first { it.code == r.region.code }
-                var repeat = false
-                store.update { atlas -> repeat = atlas.isFound(country.code, region.code); atlas.mark(country, region, now) }
-                refresh(context, store, packs, language, texts)
-                Result.Added(country, region, repeat)
-            }
-            is ParseResult.Ambiguous -> Result.Choose(country, r.candidates.mapNotNull { c -> country.regions.firstOrNull { it.code == c.code } })
-            is ParseResult.NotFound -> Result.Missing(text)
+        val match = resolution.match
+        if (chosen != null && match != null) {
+            val country = countryOf(chosen.countryCode)
+            val region = country.regions.first { it.code == match.code }
+            var repeat = false
+            store.update { atlas -> repeat = atlas.isFound(country.code, region.code); atlas.mark(country, region, now) }
+            refresh(context, store, packs, language, texts)
+            return Result.Added(country, region, repeat)
         }
+        resolution.ambiguous?.let { a ->
+            val country = countryOf(a.countryCode)
+            return Result.Choose(country, (a.result as ParseResult.Ambiguous).candidates.mapNotNull { c -> country.regions.firstOrNull { it.code == c.code } })
+        }
+        return Result.Missing(text)
     }
 
     /** Keeps the widget and the launcher icon up to date when no screen is open. */

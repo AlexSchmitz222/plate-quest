@@ -115,7 +115,8 @@
      "title": "Electric",
      "text": "Green lettering and the letters EA (cars) or EM (motorcycles) in place of the province code, since 2022.",
      "bg": "#FFFFFF",
-     "ink": "#2E7D32"
+     "ink": "#2E7D32",
+     "sample": "EA"
     },
     {
      "title": "Diplomatic",
@@ -625,20 +626,37 @@
    "description": "Since 2000 Spanish plates (1234 BCD) are issued in one series for the whole country and tell nothing about the province. So the country counts as one entry.",
    "types": [
     {
-     "title": "Diplomatic",
-     "text": "CD in white on red; CC for consuls and OI for international organisations.",
+     "title": "Diplomatic (CD)",
+     "text": "CD in white on red, then two digits for the mission and two or three for the vehicle.",
      "bg": "#C62828",
-     "ink": "#FFFFFF"
+     "ink": "#FFFFFF",
+     "sample": "CD 12 123"
+    },
+    {
+     "title": "Consular (CC)",
+     "text": "CC in white on green, built like the diplomatic plate.",
+     "bg": "#2E7D32",
+     "ink": "#FFFFFF",
+     "sample": "CC 12 123"
+    },
+    {
+     "title": "International organisations (OI)",
+     "text": "OI in white on blue, then two or three digits for the organisation and two or three for the vehicle.",
+     "bg": "#1565C0",
+     "ink": "#FFFFFF",
+     "sample": "OI 12 123"
     },
     {
      "title": "Temporary",
-     "text": "White characters on green, for newly imported or not yet registered cars.",
+     "text": "White characters on green: a P, four digits and three letters, for newly imported or not yet registered private cars.",
      "bg": "#2E7D32",
-     "ink": "#FFFFFF"
+     "ink": "#FFFFFF",
+     "sample": "P 1234 BCD"
     },
     {
      "title": "Historic (H)",
-     "text": "An H in front of the number marks a historic vehicle (at least 30 years old)."
+     "text": "An H in front of the number marks a historic vehicle (at least 30 years old).",
+     "sample": "H 1234 BCD"
     }
    ]
   },
@@ -654,7 +672,10 @@
     },
     {
      "title": "Diplomatic",
-     "text": "The letters CD are reserved for diplomatic vehicles."
+     "text": "Blue with white characters: CD with up to four digits (C with up to five); the letters CD are reserved for diplomatic vehicles.",
+     "bg": "#1565C0",
+     "ink": "#FFFFFF",
+     "sample": "CD 1234"
     },
     {
      "title": "Chosen number",
@@ -681,7 +702,8 @@
      "title": "Temporary and garage",
      "text": "Since 2026 plates with a W or WW have a pink background; they are for professionals and for vehicles awaiting their registration.",
      "bg": "#F8BBD0",
-     "ink": "#1B1B1B"
+     "ink": "#1B1B1B",
+     "sample": "WW-123-AB"
     },
     {
      "title": "Collection",
@@ -713,7 +735,8 @@
     },
     {
      "title": "Diplomatic",
-     "text": "CD and six digits, separated by a hyphen (since 2017)."
+     "text": "CD and six digits, separated by a hyphen (since 2017).",
+     "sample": "CD-123456"
     }
    ]
   },
@@ -729,11 +752,13 @@
     },
     {
      "title": "Vintage (ZV)",
-     "text": "The ZV series is available for vehicles over 30 years old."
+     "text": "The ZV series is available for vehicles over 30 years old.",
+     "sample": "*ZV 4723"
     },
     {
      "title": "Temporary (ZZ)",
-     "text": "For vehicles that are in Ireland only for a while or are being exported."
+     "text": "For vehicles that are in Ireland only for a while or are being exported.",
+     "sample": "*ZZ 12345"
     }
    ]
   },
@@ -757,11 +782,13 @@
    "types": [
     {
      "title": "Electric",
-     "text": "An E, another letter and four digits; issued since 2016."
+     "text": "An E, another letter and four digits; issued since 2016.",
+     "sample": "EA 1234"
     },
     {
      "title": "Historic",
-     "text": "An H and five digits, for cars and motorcycles; since 2014."
+     "text": "An H and five digits, for cars and motorcycles; since 2014.",
+     "sample": "H 12345"
     },
     {
      "title": "Diplomatic",
@@ -789,7 +816,8 @@
      "title": "Historic",
      "text": "Classic cars may carry plates in the old style: white on black, without the flag.",
      "bg": "#1B1B1B",
-     "ink": "#FFFFFF"
+     "ink": "#FFFFFF",
+     "noeu": true
     }
    ]
   },
@@ -815,7 +843,8 @@
     },
     {
      "title": "Diplomatic (CD)",
-     "text": "CD-12-34 for embassies and consulates, 12-CD-34 for international organisations."
+     "text": "CD-12-34 for embassies and consulates, 12-CD-34 for international organisations.",
+     "sample": "CD-12-34"
     }
    ]
   },
@@ -866,7 +895,8 @@
      "title": "Diplomatic",
      "text": "Black characters on blue: two letters for the country, three digits and a letter for the category.",
      "bg": "#64B5F6",
-     "ink": "#1B1B1B"
+     "ink": "#1B1B1B",
+     "sample": "AB 123 C"
     },
     {
      "title": "Temporary and export",

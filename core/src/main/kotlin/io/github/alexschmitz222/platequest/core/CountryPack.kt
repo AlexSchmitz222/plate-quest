@@ -25,6 +25,8 @@ data class CountryPack(
     val stateNames: Map<String, String> = emptyMap(),
     /** Where the code sits on the plate (`"layout"` in the pack: start, second-character, after-number). */
     val layout: PlateLayout = PlateLayout.START,
+    /** The country this one is shown with and counted under (`"partOf"` in the pack; Åland: FI). */
+    val partOf: String? = null,
 ) {
     /** A parser for this country's plates over [searchRegions]. */
     fun parser(language: String, texts: Map<String, LanguageTexts>): PlateParser = PlateParser(searchRegions(language, texts), layout)
@@ -53,7 +55,7 @@ data class CountryPack(
                 states = r.states.map { key -> states.firstNotNullOfOrNull { it[key] } ?: stateNames[key] ?: key },
             )
         }
-        return Country(code, first { it.name } ?: name, translated, first { it.description }, plate, sources, first { t -> t.types.takeIf { it.isNotEmpty() } }.orEmpty())
+        return Country(code, first { it.name } ?: name, translated, first { it.description }, plate, sources, first { t -> t.types.takeIf { it.isNotEmpty() } }.orEmpty(), partOf)
     }
 
     companion object {
@@ -99,6 +101,7 @@ data class CountryPack(
                 string(root, "code"), string(root, "language"), string(root, "name"), sources,
                 string(root, "license"), regions, (root["plate"] as? Map<*, *>)?.let(::plate), stateNames,
                 PlateLayout.of(root["layout"] as? String),
+                (root["partOf"] as? String)?.takeIf { it.isNotBlank() },
             )
         }
 

@@ -24,6 +24,13 @@ class PlateParserTest {
     @Test fun `plate with spaces`() = assertEquals(m, match("M AB 123"))
     @Test fun `plate with dashes and lower case`() = assertEquals(mb, match("mb-xy-1234"))
     @Test fun `code and digits only`() = assertEquals(b, match("B 12"))
+    @Test fun `letters heard as separate words are one code`() { assertEquals(mb, match("M B")); assertEquals(ma, match("m a")) }
+    @Test fun `a single letter code followed by a series letter and digits stays`() = assertEquals(m, match("M B 123"))
+    @Test fun `a place heard slightly wrong is only offered, and only for speech`() {
+        assertEquals(null, match("Miesbah"))
+        assertEquals(listOf(mb), (parser.parse("Miesbah", fuzzy = true) as ParseResult.Ambiguous).candidates)
+    }
+    @Test fun `short words are not guessed`() = assertEquals(null, match("Xyzq"))
     @Test fun `code alone`() = assertEquals(mb, match("mb"))
     @Test fun `umlaut codes`() = assertEquals(gue, match("gü ab 1"))
     @Test fun `electric and historic suffix is ignored`() = assertEquals(m, match("M AB 123E"))
@@ -138,5 +145,14 @@ class PlateParserNumericTest {
     @Test fun `the layout is read from the pack`() {
         assertEquals(PlateLayout.AFTER_NUMBER, PlateLayout.of("after-number"))
         assertEquals(PlateLayout.START, PlateLayout.of(null))
+    }
+
+    @Test fun `umlauts can be typed as ae, oe and ue`() {
+        val parser = PlateParser(listOf(Region("M", "München"), Region("MB", "Miesbach"), Region("KÖ", "Köthen"), Region("SO", "Soest")))
+        assertEquals("M", parser.suggest("mue").first().code)
+        assertEquals("M", parser.suggest("Muenchen").first().code)
+        assertEquals("KÖ", parser.suggest("koethen").first().code)
+        assertEquals("SO", parser.suggest("soest").first().code)
+        assertEquals("M", parser.suggest("münch").first().code)
     }
 }

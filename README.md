@@ -55,6 +55,18 @@ Android Auto, tested with the Desktop Head Unit (German interface):
 Status: in development, used on the author's own phone; not in the Play Store yet. The
 platform-independent core is in `core/`, the Android app in `app/`.
 
+## Voice input
+
+Say or type any of these; the page Settings, Android Auto, Voice input (and “What can I say?” on the capture page) lists them, lets you try a sentence and shows what was heard last, also from the car:
+
+- the code, spelled: “M AB 123”, or with the spelling alphabet: “Martha Anton Berta 123”;
+- a place: “Munich”, “Miesbach” (small mishearings are forgiven);
+- with words around it: “plate M AB 123”, “Kennzeichen M AB 123”;
+- with a country, in front or behind, to look in that country: “Luxembourg AB 1234”, “Austria W 123”, “M AB 123 Germany”; a country code such as “DE M AB 123” works when digits follow;
+- single letters that are heard apart (“M E”) count as one code (ME).
+
+In the car, reply to the notification with the same sentences.
+
 ## Data sources
 
 - Germany: Kraftfahrt-Bundesamt, *Kfz-Kennzeichen und auslaufende Kennzeichen in Deutschland*

@@ -125,7 +125,7 @@ private class HomeScreen(context: CarContext) : RefreshingScreen(context) {
         val d = CarData(carContext)
         val items = ItemList.Builder()
         val byName = Collator.getInstance(d.locale)
-        val sorted = d.countries.sortedWith(compareBy<Country> { it.code != d.homeCode }.thenComparator { a, b -> byName.compare(a.name, b.name) })
+        val sorted = d.countries.filter { it.partOf == null }.sortedWith(compareBy<Country> { it.code != d.homeCode }.thenComparator { a, b -> byName.compare(a.name, b.name) })
         val rows = listOf(row(d.ctx.getString(R.string.car_recent_title)) { push(RecentScreen(carContext)) }) + sorted.map { country ->
             val p = d.atlas.progress(country)
             row(country.name, d.ctx.getString(R.string.progress_format, p.found, p.total)) { push(CountryScreen(carContext, country.code)) }
@@ -164,7 +164,10 @@ private class CountryScreen(context: CarContext, private val code: String) : Ref
             ?: return list(d, R.string.car_nothing) { addItem(row(d.ctx.getString(R.string.car_nothing))) }
         return list(d, country.name) { limit ->
             if (!country.hasRegions) {
-                addItem(row(country.name, d.ctx.getString(if (d.atlas.isFound(code, null)) R.string.car_collected else R.string.car_not_yet)))
+                // The country and its extras (Åland with Finland), each seen or not.
+                (listOf(country) + d.countries.filter { it.partOf == code }).forEach { c ->
+                    addItem(row(c.name, d.ctx.getString(if (d.atlas.isFound(c.code, null)) R.string.car_collected else R.string.car_not_yet)))
+                }
                 return@list
             }
             // A to Z like the rest of the app; the group that only holds bonus codes ("Bundesweit") comes last.

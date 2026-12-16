@@ -6,6 +6,45 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Voice input is more robust: words around the plate (“Kennzeichen …”, “the plate is …”) are left out, a country named in the sentence (“Luxembourg AB 1234”, “AB 1234 Austria”, “DE M AB 123”) makes the app look in that country, small mishearings of a place name are forgiven, and single letters heard apart before digits (“Z H 123456”) are one code. It applies to the capture field, the microphone, the car reply and assistants.
+- A page “Voice input” (Settings, Android Auto, and “What can I say?” on the capture page): what you can say, a field to try a sentence that shows step by step how it is read, and the last sentences that were heard.
+- Setting “Ranks, stickers and confetti” (Settings, Collecting): off leaves the plain collection with the statistics; no ranks, stickers, streaks, confetti, vehicle rides, rank icon or rank in the widget. Finds and stickers stay and come back when it is switched on again.
+- Setting “Feminine forms” (German): the ranks as Fahranfängerin, Beifahrerin, Pendlerin, …
+- Plate kinds with their own look: the sample plate of a kind can show another text or no EU strip (Bulgarian electric EA, Spanish diplomatic CD, consular CC, international organisations OI and temporary P, Finnish diplomatic, Irish ZV and ZZ, Hungarian diplomatic, Lithuanian electric and historic, Dutch diplomatic, Swedish diplomatic, French temporary WW, Luxembourg historic without the strip). Formats come from the English Wikipedia and were checked against the DGT, Traficom and Revenue pages.
+
+### Changed
+
+- Without a home country the app starts on the first country by name (the one the chips list first), not on the first of its internal list.
+- Åland is shown with Finland: no chip or country card of its own; Finland's capture card has a button for an Åland plate, its collection shows both, and an Åland find counts as a bonus of Finland (it no longer counts as a country of its own). Earlier Åland finds are kept.
+- One date format everywhere (medium, in the app language); the latest finds say “5 minutes ago” or “3 hours ago” only for the first day, then the date.
+- Searching for “mue”, “Muenchen” or “koethen” finds München and Köthen, in the capture field and in the collection.
+- The group of nationwide codes (“Bundesweit”) shows how many of them were found.
+- Texts use one word for rewards: “sticker” (German: “Plakette” instead of a mix with “Sticker”).
+- A calmer, more uniform look: one flat card style everywhere, flat progress bars, the same row for a code in the capture list, the collection and the map dialog (code, name in one line, a check where found and missing are mixed, a small map or the flag), and one rule for buttons (filled, tonal, text).
+- Sub-pages (settings, voice input, plate guide, all countries, …) have a back arrow with the title on the left and fill the screen; the bars at the top stay in place. Back always returns to the page and settings group you came from.
+- In the collection the state chips are only on the map (the list has its state groups); countries without regions have no list/map switch. Empty filters and searches say so instead of showing nothing, and “Nothing found” on the capture page is a card.
+- Clearer symbols: own icons for import & export, day streak, resetting, the first-seen date, the car, sounds and vibration; the result card removes a find with a bin instead of an undo arrow; resetting and the introduction are rows in the settings.
+- After an update the app opens with a page that welcomes you in the new version and lists what changed, followed by the introduction steps that are new since; this replaces the changelog dialog.
+- The introduction has a step “Bring your finds along” (import of a backup) on a first start with an empty collection; it also offers the switch for the playful features.
+- “Chill mode” became the switch “Day streak” (on counts the streak, off leaves it out), so the game can stay on without a streak.
+- Countries without regions show only their status (seen on …) in the collection; “How plates are built” stays on the capture page.
+- In the plate guide the numbers stand under the plate, which keeps its normal shape; each kind has its plate on top and the text below; the German kinds show E, H and the stacked months of a seasonal plate; the European strip has proper stars.
+
+### Fixed
+
+- A plate that starts or ends with a country's strip letter (“B AB 1234”, “S AB 123”, “M AB 123 E”) is read as a plate of the selected country first, not as Belgium, Sweden or Spain.
+- A place heard slightly wrong is only offered as a choice (“did you mean”) and only for speech; typed text and the live search never guess, and nothing is marked on a guess.
+- The live search reads a typed sentence like a spoken one only when it has several words, so typing stays fast.
+- Voice input in the car, from assistants and from the app now falls back to the other country that knows the plate, using the sentence without its filler words.
+- The voice log keeps the entries of the car, the connection and the app together (one writer) and is read again when the page opens.
+- “Feminine forms” follows the language chosen in the app, not the system language.
+- Importing a backup inside the introduction no longer ends it.
+- After an update from a version that had no introduction (e.g. 0.5.x) the whole introduction is shown once; only what is new in it was shown before, and nothing at all when the version before was not stored.
+- Plaques that count as reached but were never logged (finds that came in through an import or a restore) are added to the log and dated by replaying the finds; the ones that stayed undated before are tried again.
+- Letters heard as separate words (“M E”) are read as one code (ME, Meißen) instead of the first letter alone.
+
 ## [0.9.1] - 2026-12-15
 
 ### Changed

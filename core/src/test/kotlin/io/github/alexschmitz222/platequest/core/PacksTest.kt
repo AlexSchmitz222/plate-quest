@@ -94,6 +94,13 @@ class PacksTest {
         }
     }
 
+    @Test fun `plate kinds can change the sample text and drop the EU strip`() {
+        fun kinds(code: String) = load(code).toCountry("en", ShippedAssets.texts).plateTypes
+        assertEquals("CD-12-34", kinds("nl").first { it.title.startsWith("Diplomatic") }.sample)
+        assertTrue(kinds("lu").first { it.title == "Historic" }.noEu)
+        assertEquals("EA", kinds("bg").first { it.title == "Electric" }.sample)
+    }
+
     @Test fun `every country but Aaland lists plate kinds in english and german`() {
         for ((name, pack) in ShippedAssets.packs) {
             if (name == "ax") continue
@@ -108,6 +115,16 @@ class PacksTest {
         // Codes that exist in several countries are why the search over all countries shows flags.
         val codes = ShippedAssets.packs.values.filter { it.regions.isNotEmpty() }.flatMap { p -> p.regions.map { it.code.uppercase() }.distinct() }
         assertTrue(codes.groupingBy { it }.eachCount().any { it.value > 1 })
+    }
+
+    @Test fun `an extra belongs to a shipped country that is no extra itself`() {
+        val extras = ShippedAssets.packs.values.filter { it.partOf != null }
+        assertEquals(listOf("AX"), extras.map { it.code })
+        for (extra in extras) {
+            val parent = ShippedAssets.packs.values.single { it.code == extra.partOf }
+            assertEquals(null, parent.partOf, extra.code)
+        }
+        assertEquals("FI", load("ax").toCountry("de").partOf)
     }
 
     @Test fun `codes overlap between countries, so parsers are per country`() {

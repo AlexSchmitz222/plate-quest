@@ -85,7 +85,8 @@
      "title": "Elektro",
      "text": "Grüne Schrift und die Buchstaben EA (Autos) oder EM (Motorräder) statt des Provinzcodes, seit 2022.",
      "bg": "#FFFFFF",
-     "ink": "#2E7D32"
+     "ink": "#2E7D32",
+     "sample": "EA"
     },
     {
      "title": "Diplomatisch",
@@ -208,20 +209,37 @@
    "description": "Spanische Kennzeichen (1234 BCD) werden seit 2000 landesweit in einer Reihe vergeben und verraten keine Provinz. Das Land zählt deshalb als ein Eintrag.",
    "types": [
     {
-     "title": "Diplomatisch",
-     "text": "CD in Weiß auf Rot; CC für Konsuln und OI für internationale Organisationen.",
+     "title": "Diplomatisch (CD)",
+     "text": "CD in Weiß auf Rot, dann zwei Ziffern für die Mission und zwei oder drei für das Fahrzeug.",
      "bg": "#C62828",
-     "ink": "#FFFFFF"
+     "ink": "#FFFFFF",
+     "sample": "CD 12 123"
+    },
+    {
+     "title": "Konsularisch (CC)",
+     "text": "CC in Weiß auf Grün, aufgebaut wie das diplomatische Kennzeichen.",
+     "bg": "#2E7D32",
+     "ink": "#FFFFFF",
+     "sample": "CC 12 123"
+    },
+    {
+     "title": "Internationale Organisationen (OI)",
+     "text": "OI in Weiß auf Blau, dann zwei oder drei Ziffern für die Organisation und zwei oder drei für das Fahrzeug.",
+     "bg": "#1565C0",
+     "ink": "#FFFFFF",
+     "sample": "OI 12 123"
     },
     {
      "title": "Vorläufig",
-     "text": "Weiße Zeichen auf Grün, für neu eingeführte oder noch nicht zugelassene Autos.",
+     "text": "Weiße Zeichen auf Grün: ein P, vier Ziffern und drei Buchstaben, für neu eingeführte oder noch nicht zugelassene Privatfahrzeuge.",
      "bg": "#2E7D32",
-     "ink": "#FFFFFF"
+     "ink": "#FFFFFF",
+     "sample": "P 1234 BCD"
     },
     {
      "title": "Historisch (H)",
-     "text": "Ein H vor der Nummer kennzeichnet ein historisches Fahrzeug (mindestens 30 Jahre alt)."
+     "text": "Ein H vor der Nummer kennzeichnet ein historisches Fahrzeug (mindestens 30 Jahre alt).",
+     "sample": "H 1234 BCD"
     }
    ]
   },
@@ -237,7 +255,10 @@
     },
     {
      "title": "Diplomatisch",
-     "text": "Die Buchstaben CD sind diplomatischen Fahrzeugen vorbehalten."
+     "text": "Blau mit weißen Zeichen: CD mit bis zu vier Ziffern (C mit bis zu fünf); die Buchstaben CD sind Diplomatenfahrzeugen vorbehalten.",
+     "bg": "#1565C0",
+     "ink": "#FFFFFF",
+     "sample": "CD 1234"
     },
     {
      "title": "Wunschnummer",
@@ -264,7 +285,8 @@
      "title": "Vorläufig und Garage",
      "text": "Seit 2026 haben Kennzeichen mit W oder WW einen rosa Grund; sie sind für Gewerbetreibende und für Fahrzeuge, deren Zulassung noch aussteht.",
      "bg": "#F8BBD0",
-     "ink": "#1B1B1B"
+     "ink": "#1B1B1B",
+     "sample": "WW-123-AB"
     },
     {
      "title": "Sammlerfahrzeuge",
@@ -296,7 +318,8 @@
     },
     {
      "title": "Diplomatisch",
-     "text": "CD und sechs Ziffern, durch einen Bindestrich getrennt (seit 2017)."
+     "text": "CD und sechs Ziffern, durch einen Bindestrich getrennt (seit 2017).",
+     "sample": "CD-123456"
     }
    ]
   },
@@ -312,11 +335,13 @@
     },
     {
      "title": "Oldtimer (ZV)",
-     "text": "Die Serie ZV gibt es für Fahrzeuge über 30 Jahre."
+     "text": "Die Serie ZV gibt es für Fahrzeuge über 30 Jahre.",
+     "sample": "*ZV 4723"
     },
     {
      "title": "Vorläufig (ZZ)",
-     "text": "Für Fahrzeuge, die nur vorübergehend in Irland sind oder ausgeführt werden."
+     "text": "Für Fahrzeuge, die nur vorübergehend in Irland sind oder ausgeführt werden.",
+     "sample": "*ZZ 12345"
     }
    ]
   },
@@ -340,11 +365,13 @@
    "types": [
     {
      "title": "Elektro",
-     "text": "Ein E, ein weiterer Buchstabe und vier Ziffern; seit 2016."
+     "text": "Ein E, ein weiterer Buchstabe und vier Ziffern; seit 2016.",
+     "sample": "EA 1234"
     },
     {
      "title": "Historisch",
-     "text": "Ein H und fünf Ziffern, für Autos und Motorräder; seit 2014."
+     "text": "Ein H und fünf Ziffern, für Autos und Motorräder; seit 2014.",
+     "sample": "H 12345"
     },
     {
      "title": "Diplomatisch",
@@ -372,7 +399,8 @@
      "title": "Historisch",
      "text": "Oldtimer dürfen Kennzeichen im alten Stil tragen: Weiß auf Schwarz, ohne Flagge.",
      "bg": "#1B1B1B",
-     "ink": "#FFFFFF"
+     "ink": "#FFFFFF",
+     "noeu": true
     }
    ]
   },
@@ -398,7 +426,8 @@
     },
     {
      "title": "Diplomatisch (CD)",
-     "text": "CD-12-34 für Botschaften und Konsulate, 12-CD-34 für internationale Organisationen."
+     "text": "CD-12-34 für Botschaften und Konsulate, 12-CD-34 für internationale Organisationen.",
+     "sample": "CD-12-34"
     }
    ]
   },
@@ -449,7 +478,8 @@
      "title": "Diplomatisch",
      "text": "Schwarze Zeichen auf Blau: zwei Buchstaben für das Land, drei Ziffern und ein Buchstabe für die Kategorie.",
      "bg": "#64B5F6",
-     "ink": "#1B1B1B"
+     "ink": "#1B1B1B",
+     "sample": "AB 123 C"
     },
     {
      "title": "Vorläufig und Export",

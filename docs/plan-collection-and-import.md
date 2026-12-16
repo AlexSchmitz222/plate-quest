@@ -71,7 +71,16 @@ Why: the folded card holds a long text plus the list of plate kinds; it is too m
 
 ### Still to check after 0.9.1
 
-- Go through every kind of plate of every country and check that its drawing is correct (colours, the characters after the serial such as E, H or the stacked months of a German seasonal plate, stripes, the EU strip). Only the German kinds E, H and seasonal got a `sfx` (suffix) so far; other countries may need it too, and kinds without a drawing of their own look like the standard plate.
+- (Checked 2026-12-16, see below.) Go through every kind of plate of every country and check that its drawing is correct (colours, the characters after the serial such as E, H or the stacked months of a German seasonal plate, stripes, the EU strip). Only the German kinds E, H and seasonal got a `sfx` (suffix) so far; other countries may need it too, and kinds without a drawing of their own look like the standard plate.
+
+Result of the check: kinds now may change the sample text (`sample`) or drop the EU strip (`noeu`) in `assets/i18n`: BG electric (EA), ES historic (H), FR temporary (WW), HU diplomatic (CD-123456), LT electric and historic, NL diplomatic (CD-12-34), SE diplomatic (AB 123 C), LU historic (no strip). Still drawn like the standard plate because the packs state no format that could be drawn without guessing: BE W and CD, ES diplomatic and temporary (CD, CC, OI), FI historic (M) and CD, IE ZV and ZZ, IT CD and EE, PT CD/CC/FM, RO temporary and CD/TC, HU OT, BG diplomatic (C, CC, CT), DK commercial; research the formats before drawing them.
+
+## 8. Findings from use (2026-12-16)
+
+- (Voice recognition made robust in 0.9.2: filler words, country in the sentence, fuzzy places, check page. Open: the automatic notification at Android Auto connect.) Voice input works only when the notification is started by hand (check: is the car voice message not shown or not reacting otherwise?).
+- Voice input hears "M E" instead of "ME" and then picks München: join single letters (and spelled-out letters) before the search; test with "M E", "M U", "B A".
+- A switch to turn gamification off (ranks, achievements, confetti, sound, streaks), keeping the plain collection.
+- Optional feminine forms for the rank names and similar texts (German; decide on a style: "Sammlerin", pair forms or neutral); make it a setting.
 
 ## Risks
 

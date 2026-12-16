@@ -29,6 +29,7 @@ def main() -> int:
             "regions": [],
         }
         if code == "ax":  # the one place with plates of its own: ÅL plus digits
+            pack["partOf"] = "FI"  # an autonomous region of Finland: shown and counted with it, its finds stay under AX
             common.set_source(
                 pack, id="wikipedia", name="Wikipedia: Vehicle registration plates of Finland (section Åland)", license="CC BY-SA 4.0",
                 covers="The ÅL prefix, the international code AX (since 2025); the number of digits differs between sources, so the example is only an example",

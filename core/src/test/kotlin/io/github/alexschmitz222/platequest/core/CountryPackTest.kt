@@ -124,4 +124,18 @@ class CountryPackTest {
         }
         assertFailsWith<JsonException> { CountryPack.parse("""{"code":"X","language":"x","name":"x","license":"l","regions":[{"code":"X","name":"x"}]}""") }
     }
+
+    @Test fun `the start country is the home country, else the first by name, never an extra`() {
+        val de = Country("DE", "Deutschland", emptyList())
+        val at = Country("AT", "Österreich", emptyList())
+        val ax = Country("AX", "Åland", emptyList(), partOf = "FI")
+        val fi = Country("FI", "Finnland", emptyList())
+        val byName = java.text.Collator.getInstance(java.util.Locale.GERMAN) as Comparator<String>
+        val all = listOf(at, ax, de, fi)
+        assertEquals(de, all.startCountry("DE", byName))
+        assertEquals(de, all.startCountry(null, byName))
+        assertEquals(de, all.startCountry("XX", byName))
+        assertEquals(de, all.startCountry("AX", byName)) // an extra is never the start
+        assertEquals(null, emptyList<Country>().startCountry(null, byName))
+    }
 }

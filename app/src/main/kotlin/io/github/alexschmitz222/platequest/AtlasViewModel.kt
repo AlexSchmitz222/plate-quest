@@ -22,6 +22,9 @@ import io.github.alexschmitz222.platequest.core.Atlas
 import io.github.alexschmitz222.platequest.core.AtlasExport
 import io.github.alexschmitz222.platequest.core.AtlasImport
 import io.github.alexschmitz222.platequest.core.Country
+import io.github.alexschmitz222.platequest.core.extrasOf
+import io.github.alexschmitz222.platequest.core.main
+import io.github.alexschmitz222.platequest.core.startCountry
 import io.github.alexschmitz222.platequest.core.GeoPack
 import io.github.alexschmitz222.platequest.core.ParseResult
 import io.github.alexschmitz222.platequest.core.PlateParser
@@ -112,10 +115,16 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         val last = store.lastSeenVersion
         if (last == current) return
         store.lastSeenVersion = current
-        // A fresh install has nothing to announce; an update from before this feature has no stored version.
-        if (last == null && !store.onboarded) return
-        // An existing install is shown only what is new in the introduction (once).
-        if (last != null && (store.onboarded || store.load().all.isNotEmpty()) && hasNewSteps(last)) tourSince = last
+        val existing = store.load().all.isNotEmpty()
+        if (!store.onboarded) {
+            // Never saw the introduction (an update from before it existed, e.g. 0.5.x): show all of it once.
+            if (existing) onboardingOpen = true
+            // A fresh install has nothing to announce.
+            else if (last == null) return
+        } else if (last != null) {
+            // The introduction was seen: a welcome page for the new version, then only the steps that are new in it since.
+            tourSince = last
+        }
         whatsNew = loadChangelog(app, languageCode())
             .filter { !Versions.isNewer(it.version, current) && (last == null || Versions.isNewer(it.version, last)) }
             .let { if (last == null) it.take(1) else it }
@@ -126,11 +135,43 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     var defaultCode: String? by mutableStateOf(store.defaultCountry); private set
     var themeMode: ThemeMode by mutableStateOf(ThemeMode.of(store.themeMode)); private set
     var dynamicColors: Boolean by mutableStateOf(store.dynamicColors); private set
-    private var selectedCode: String? by mutableStateOf(defaultCode ?: countries.firstOrNull()?.code)
+    private var selectedCode: String? by mutableStateOf(countries.startCountry(defaultCode, java.text.Collator.getInstance() as Comparator<String>)?.code)
     // Codes overlap between countries (BE is Beckum and Bern), so each country has its own parser.
     // It knows the names in the app language, in English and as in the pack.
     private var parsers: Map<String, PlateParser> = buildParsers()
-    val selected: Country? get() = countries.firstOrNull { it.code == selectedCode }
+    // An extra (Åland) is never selected on its own: it is shown with its parent.
+    val selected: Country? get() = countries.firstOrNull { it.code == selectedCode }?.let { c -> c.partOf?.let { p -> countries.firstOrNull { it.code == p } } ?: c }
+
+    /** The countries that stand on their own (chips, cards, totals); [countries] also holds the extras such as Åland. */
+    val mainCountries: List<Country> get() = countries.main()
+
+    /** The extras shown with [country] (Åland with Finland). */
+    fun extrasOf(country: Country): List<Country> = countries.extrasOf(country)
+
+    /** A country's progress with the finds of its extras added as bonus, as its card shows it. */
+    fun progressWithExtras(country: Country): io.github.alexschmitz222.platequest.core.Progress =
+        atlas.progress(country).let { p -> p.copy(bonus = p.bonus + extrasOf(country).sumOf { atlas.progress(it).found }) }
+
+    /** The names and codes by which a sentence can name a country ("Luxemburg AB 1234"). */
+    private val aliases = io.github.alexschmitz222.platequest.core.CountryAliases.of(packs, texts)
+
+    /** The last sentences that were heard or typed, newest first (the voice check page shows them). */
+    var voiceLog: List<VoiceLogEntry> by mutableStateOf(store.voiceLog); private set
+    fun clearVoiceLog() { voiceLog = emptyList(); store.voiceLog = emptyList() }
+
+    /** How a sentence is read (without storing anything): for the voice check page and for [enterSpoken]. */
+    fun resolveSpoken(alternatives: List<String>, fuzzy: Boolean = true): io.github.alexschmitz222.platequest.core.Resolution =
+        io.github.alexschmitz222.platequest.core.SpokenResolver.resolve(alternatives, selected?.code ?: countries.first().code, aliases, parsers, fuzzy) { code ->
+            countries.firstOrNull { it.code == code }?.hasRegions == true
+        }
+
+    private fun logVoice(source: String, heard: List<String>, resolution: io.github.alexschmitz222.platequest.core.Resolution) {
+        store.logVoice(VoiceLogEntry(System.currentTimeMillis(), source, heard, VoiceLogEntry.describe(resolution)))
+        refreshVoiceLog()
+    }
+
+    /** Reads the log again: the car, an assistant or the connection receiver write to it while the app is open. */
+    fun refreshVoiceLog() { voiceLog = store.voiceLog }
 
     private fun buildParsers() = packs.associate { it.code to it.parser(languageCode(), texts) }
 
@@ -161,6 +202,18 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     fun suggestAll(text: String): List<Hit> {
         val own = selected?.let { sel -> parsers.getValue(sel.code).suggest(text).map { Hit(sel, it) } }.orEmpty()
         if (text.isBlank()) return own
+        // A sentence that names a country or carries filler words ("Kennzeichen Luxemburg AB 1234") is read like a spoken one.
+        // Only a sentence of several words (a single word is a code or a place for the plain search), and without guessing.
+        if (text.trim().split(Regex("\\s+")).size < 2) return suggestAllPlain(text, own)
+        val said = resolveSpoken(listOf(text), fuzzy = false)
+        val sayingCountry = said.chosen?.takeIf { it.result is ParseResult.Match }?.let { a -> countries.firstOrNull { it.code == a.countryCode } }
+        if (sayingCountry != null && said.match != null && own.none { it.country.code == sayingCountry.code && it.region.code == said.match!!.code }) {
+            return (listOf(Hit(sayingCountry, said.match!!)) + own).take(8)
+        }
+        return suggestAllPlain(text, own)
+    }
+
+    private fun suggestAllPlain(text: String, own: List<Hit>): List<Hit> {
         val others = countries.filter { it.hasRegions && it.code != selected?.code }.flatMap { c ->
             parsers.getValue(c.code).suggestRanked(text, 3).filter { it.second <= 1 }.map { (r, rank) -> Triple(c, r, rank) }
         }.sortedWith(compareBy({ it.third }, { if (it.first.code == defaultCode) 0 else 1 }, { it.first.name }))
@@ -170,37 +223,47 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** Takes a hit of [suggestAll]: switches to its country, then adds it. */
     fun chooseHit(hit: Hit) { select(hit.country); choose(hit.region) }
 
-    fun enter(text: String) {
-        val country = selected ?: return
-        outcome = when (val r = parsers.getValue(country.code).parse(text)) {
-            is ParseResult.Match -> { mark(country, r.region); Outcome.Added(r.region) }
-            is ParseResult.Ambiguous -> Outcome.Choose(r.candidates)
-            is ParseResult.NotFound -> {
+    /** A typed plate, code or place; like a spoken sentence it may carry filler words and a country. */
+    fun enter(text: String) { enterHeard(listOf(text), "typed") }
+
+    /**
+     * Takes the alternatives of a speech recogniser: each is read without filler words and with a country if one is
+     * named ("Kennzeichen Luxemburg AB 1234"); the first that names exactly one origin wins, otherwise the first
+     * ambiguous one is offered, otherwise the best guess is "not found".
+     */
+    fun enterSpoken(candidates: List<String>) { enterHeard(candidates, "voice") }
+
+    private fun enterHeard(heard: List<String>, source: String) {
+        val current = selected ?: return
+        val resolution = resolveSpoken(heard, fuzzy = source != "typed")
+        logVoice(source, heard, resolution)
+        val chosen = resolution.chosen
+        val countryOf = { code: String -> countries.first { it.code == code } }
+        outcome = when {
+            chosen?.wholeCountry == true -> { select(countryOf(chosen.countryCode)); markCountry(); null }
+            resolution.match != null -> {
+                val country = countryOf(chosen!!.countryCode)
+                if (country.code != current.code) select(country)
+                mark(country, resolution.match!!); Outcome.Added(resolution.match!!)
+            }
+            resolution.ambiguous != null -> {
+                val a = resolution.ambiguous!!
+                if (a.countryCode != current.code) select(countryOf(a.countryCode))
+                Outcome.Choose((a.result as ParseResult.Ambiguous).candidates)
+            }
+            else -> {
                 // Not a plate of the selected country: when exactly one other country knows it, it is that one.
-                val others = countries.filter { it.hasRegions && it.code != country.code }
-                    .mapNotNull { c -> (parsers.getValue(c.code).parse(text) as? ParseResult.Match)?.let { c to it.region } }
+                // The sentence without its filler words is what is looked up, and what the message names.
+                val readings = resolution.attempts.map { it.reading.text }.filter { it.isNotBlank() }.distinct()
+                val text = readings.firstOrNull() ?: heard.firstOrNull().orEmpty()
+                val others = countries.filter { it.hasRegions && it.code != current.code }.mapNotNull { c ->
+                    readings.firstNotNullOfOrNull { r -> (parsers.getValue(c.code).parse(r) as? ParseResult.Match)?.let { c to it.region } }
+                }
                 if (others.size == 1) {
                     val (c, region) = others.single()
                     select(c); mark(c, region); Outcome.Added(region)
-                } else Outcome.Missing(r.input)
+                } else Outcome.Missing(text)
             }
-        }
-    }
-
-    /**
-     * Takes the alternatives of a speech recogniser: the first one that names exactly one origin
-     * wins, otherwise the first ambiguous one is offered, otherwise the best guess is "not found".
-     */
-    fun enterSpoken(candidates: List<String>) {
-        val country = selected ?: return
-        val parser = parsers.getValue(country.code)
-        val results = candidates.map { it to parser.parse(it) }
-        val match = results.firstNotNullOfOrNull { (_, r) -> r as? ParseResult.Match }
-        val ambiguous = results.firstNotNullOfOrNull { (_, r) -> r as? ParseResult.Ambiguous }
-        outcome = when {
-            match != null -> { mark(country, match.region); Outcome.Added(match.region) }
-            ambiguous != null -> Outcome.Choose(ambiguous.candidates)
-            else -> Outcome.Missing(candidates.firstOrNull().orEmpty())
         }
     }
 
@@ -210,8 +273,8 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     }
 
     /** A country without regions (NL, BE) is collected as a whole. */
-    fun markCountry() {
-        val country = selected ?: return
+    fun markCountry(country: Country? = selected) {
+        if (country == null) return
         celebrate(country.code to null) { atlas = store.update { it.markCountry(country, System.currentTimeMillis()) } }
     }
 
@@ -249,29 +312,64 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     private fun gameComplete(): Boolean =
         goals(stats()).all { it.unlocked } &&
             CollectionGoals.all(atlas, countries).all { it.complete } &&
-            countries.all { c -> atlas.progress(c).let { it.total > 0 && it.found >= it.total } } &&
+            mainCountries.all { c -> atlas.progress(c).let { it.total > 0 && it.found >= it.total } } &&
             io.github.alexschmitz222.platequest.core.Badge.entries.filter { it != io.github.alexschmitz222.platequest.core.Badge.COMPLETE }.all { it.id in badges }
 
     /** Everything that counts as reached right now, to see what a change added. */
     private fun reachedNow(): Set<Reached> =
         goals(stats()).filter { it.unlocked }
             .map { Reached.Achievement(it.kind, it.target) }.toSet() +
-            CollectionGoals.all(atlas, countries).filter { it.complete }.map { Reached.Goal(it.kind, it.country.code, it.state) } +
+            CollectionGoals.all(atlas, countries).filter { it.complete }.map { Reached.Goal(it.kind, it.country.code, stableState(it.country.code, it.state)) } +
             badges.mapNotNull { io.github.alexschmitz222.platequest.core.Badge.of(it) }.map { Reached.Badge(it) } +
-            (1..io.github.alexschmitz222.platequest.core.Ranks.of(countries.sumOf { atlas.progress(it).found })).map { Reached.Rank(it) }
+            (1..io.github.alexschmitz222.platequest.core.Ranks.of(mainCountries.sumOf { atlas.progress(it).found })).map { Reached.Rank(it) }
+
+    /**
+     * The names of the states in every language of the app, by country: any name maps to the English one, which is what the log keeps
+     * (the log must not change when the language does). Built from the packs; [shownState] goes the other way for the app language.
+     */
+    private val stateAliases: Map<String, Map<String, String>> = packs.associate { pack ->
+        val english = pack.toCountry("en", texts).regions
+        val map = HashMap<String, String>()
+        for (lang in texts.keys + pack.language) pack.toCountry(lang, texts).regions.forEachIndexed { i, r ->
+            r.states.forEachIndexed { j, name -> english.getOrNull(i)?.states?.getOrNull(j)?.let { map[name] = it } }
+        }
+        pack.code to map
+    }
+    /** For the sticker book, whose ids carry the shown name. */
+    fun stableStateName(country: String, name: String): String = if (name.isEmpty()) "" else stableState(country, name).orEmpty()
+    private fun stableState(country: String, name: String?): String? = name?.let { stateAliases[country]?.get(it) ?: it }
+
+    /** The state as shown in the app language, from the stable (English) name the log keeps. */
+    fun shownState(country: String, stable: String?): String? {
+        stable ?: return null
+        val c = countries.firstOrNull { it.code == country } ?: return stable
+        val en = packs.firstOrNull { it.code == country }?.toCountry("en", texts)?.regions ?: return stable
+        for ((i, r) in en.withIndex()) {
+            val j = r.states.indexOf(stable)
+            if (j >= 0) c.regions.getOrNull(i)?.states?.getOrNull(j)?.let { return it }
+        }
+        return stable
+    }
+
+    /** A log key from before names were kept in English: the state of a goal is looked up under any language. */
+    private fun normaliseKey(key: String): String {
+        val p = key.split('\t')
+        if (p.size != 4 || p[0] != "G") return key
+        return "G\t${p[1]}\t${p[2]}\t${stableState(p[2], p[3].ifEmpty { null }).orEmpty()}"
+    }
 
     /** Chill mode: no day streak (declared before [reachedLog], whose first fill reads it). */
     var chillMode by mutableStateOf(store.chillMode); private set
 
     /** Everything reached so far, oldest first (the badges page shows the latest). Filled with what is reached on the first start of this feature. */
-    var reachedLog: List<String> by mutableStateOf(store.reachedLog ?: reachedNow().map { it.key() }.also { store.reachedLog = it }); private set
+    var reachedLog: List<String> by mutableStateOf((store.reachedLog ?: reachedNow().map { it.key() }).map(::normaliseKey).distinct().also { store.reachedLog = it }); private set
 
     /** When and by which find each entry of [reachedLog] was reached; old entries are filled in by [backfillReached]. */
-    var reachedDetail: Map<String, ReachedInfo> by mutableStateOf(store.reachedDetail ?: emptyMap()); private set
+    var reachedDetail: Map<String, ReachedInfo> by mutableStateOf((store.reachedDetail ?: emptyMap()).entries.groupBy({ normaliseKey(it.key) }, { it.value }).mapValues { (_, v) -> v.firstOrNull { it.millis != null } ?: v.first() }); private set
 
     private fun reachedKeys(a: Atlas, now: Long): Set<String> =
         (goals(Achievements.stats(a, countries, now, defaultCode, bestStreak = 0)).filter { it.unlocked }.map { Reached.Achievement(it.kind, it.target).key() } +
-            CollectionGoals.all(a, countries).filter { it.complete }.map { Reached.Goal(it.kind, it.country.code, it.state).key() } +
+            CollectionGoals.all(a, countries).filter { it.complete }.map { Reached.Goal(it.kind, it.country.code, stableState(it.country.code, it.state)).key() } +
             (1..io.github.alexschmitz222.platequest.core.Ranks.of(countries.sumOf { a.progress(it).found })).map { Reached.Rank(it).key() }).toSet()
 
     /**
@@ -279,6 +377,14 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
      * brings a plaque back is the one that earned it. Hidden stickers cannot be replayed and stay without a date.
      */
     private suspend fun backfillReached() {
+        // Plaques that count as reached but were never logged (finds that came in through an import, a restore or an older version) are added to the log.
+        val unlogged = reachedNow().map { it.key() }.filter { it !in reachedLog }
+        if (unlogged.isNotEmpty()) { reachedLog = reachedLog + unlogged; store.reachedLog = reachedLog }
+        // Once more for the ones that stayed undated before this version: the replay may date them now.
+        if (store.reachedBackfill < 2) {
+            reachedDetail = reachedDetail.filterValues { it.millis != null }
+            store.reachedBackfill = 2
+        }
         val missing = reachedLog.filter { it !in reachedDetail }
         if (missing.isEmpty()) return
         val found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
@@ -317,10 +423,13 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
             val info = ReachedInfo(System.currentTimeMillis(), cause?.first, cause?.second)
             reachedDetail = reachedDetail + added.associate { it.key() to info }
             store.reachedDetail = reachedDetail
-            reached = added.toList()
-            celebrations++
-            // A new rank gets its own vehicle.
-            added.filterIsInstance<Reached.Rank>().maxOfOrNull { it.rank }?.let { startRide(rankVehicle(it, kotlin.random.Random.nextInt(4) == 0).ordinal, sound = vehicleSound) }
+            // What is reached is logged either way (so that switching on later does not celebrate it all at once), but only shown with the game on.
+            if (gamification) {
+                reached = added.toList()
+                celebrations++
+                // A new rank gets its own vehicle.
+                added.filterIsInstance<Reached.Rank>().maxOfOrNull { it.rank }?.let { startRide(rankVehicle(it, kotlin.random.Random.nextInt(4) == 0).ordinal, sound = vehicleSound) }
+            }
         }
     }
 
@@ -357,7 +466,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         val isNew = !atlas.isFound(country.code, region.code)
         val before = celebrations
         markNow(country, region)
-        if (isNew && celebrations == before && !region.bonus) smallCelebrations++
+        if (gamification && isNew && celebrations == before && !region.bonus) smallCelebrations++
     }
 
     private fun markNow(country: Country, region: Region) = celebrate(country.code to region.code) {
@@ -408,6 +517,13 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
 
     fun chooseCelebrationSound(on: Boolean) { celebrationSound = on; store.celebrationSound = on }
 
+    /** False: no ranks, stickers, streaks, confetti or vehicles (finds and statistics stay). Declared before the first use in [celebrate]. */
+    var gamification by mutableStateOf(store.gamification); private set
+    fun chooseGamification(on: Boolean) { gamification = on; store.gamification = on; if (!on) chooseRankIcon(false) else refreshWidget() }
+
+    var feminine by mutableStateOf(store.feminine.also { Forms.feminine = it }); private set
+    fun chooseFeminine(on: Boolean) { feminine = on; store.feminine = on; Forms.feminine = on; refreshWidget() }
+
     var confetti by mutableStateOf(store.confetti); private set
     fun chooseConfetti(on: Boolean) { confetti = on; store.confetti = on }
 
@@ -421,7 +537,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         chooseTheme(ThemeMode.SYSTEM); chooseDynamicColors(false)
         chooseRememberLocation(false); chooseCarVoice(false); chooseCountryNames(true)
         chooseOnlineMaps(false); chooseCelebrationSound(true); chooseConfetti(true); chooseHaptics(true)
-        chooseUpdateCheck(false); chooseRankIcon(false); chooseChillMode(false); chooseVehicleSound(true); chooseTripMode(false)
+        chooseGamification(true); chooseFeminine(false); chooseUpdateCheck(false); chooseRankIcon(false); chooseChillMode(false); chooseVehicleSound(true); chooseTripMode(false)
         store.resetSettings()
     }
 
@@ -430,6 +546,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** The newer release the last check found, unless the banner for it was dismissed. */
     var availableUpdate: String? by mutableStateOf(pendingUpdate()); private set
 
+    val version: String get() = currentVersion()
     private fun currentVersion() = app.packageManager.getPackageInfo(app.packageName, 0).versionName.orEmpty()
 
     private fun pendingUpdate(): String? =
@@ -508,9 +625,9 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
 
     /** Ends the introduction; with [celebrate] ("Let's go!") the confetti plays on the first screen. */
     fun finishOnboarding(celebrate: Boolean = false) {
-        onboarded = true; store.onboarded = true; onboardingOpen = false; tourSince = null
+        onboarded = true; store.onboarded = true; onboardingOpen = false; tourSince = null; whatsNew = emptyList()
         defaultCode?.let { selectedCode = it }
-        if (celebrate) celebrations++
+        if (celebrate && gamification) celebrations++
     }
 
     fun repeatOnboarding() { onboardingOpen = true }
@@ -559,11 +676,22 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     }
 
     /** Merges a backup into the collection; nothing is lost. Reads this app's backups and other apps' exports. */
+    /** What the last import did, for the optional detail view. */
+    var importReport: ImportReport? by mutableStateOf(null); private set
+    fun dismissImportReport() { importReport = null }
+
     fun importFrom(uri: Uri) {
         notice = runCatching {
             val text = app.contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() }
             val result = AtlasImport.read(text, countries.ifEmpty { packs.map { it.toCountry(languageCode(), texts) } })
             atlas = store.update { it.merge(result.atlas) }
+            importReport = ImportReport(
+                result.imported, result.skipped,
+                result.atlas.all.groupBy { it.countryCode }.map { (code, list) ->
+                    val country = countries.firstOrNull { it.code == code }
+                    ImportedCountry(code, country?.name ?: code, list.size, list.map { s -> s.regionCode?.let { r -> country?.regions?.firstOrNull { it.code == r }?.code } ?: s.regionCode.orEmpty() }.filter { it.isNotEmpty() }.sorted())
+                }.sortedByDescending { it.finds },
+            )
             result
         }.fold({ r ->
             if (r.skipped.isEmpty()) Notice(R.string.import_count, r.imported)
@@ -596,6 +724,8 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
 }
 
 /** A message for a snackbar: a string resource with its format arguments. */
+class ImportedCountry(val code: String, val name: String, val finds: Int, val codes: List<String>)
+class ImportReport(val imported: Int, val skipped: List<String>, val countries: List<ImportedCountry>)
 class Notice(val res: Int, vararg val args: Any)
 
 /** The system language, whatever the app currently forces on its own context. */

@@ -87,14 +87,17 @@ object Achievements {
 
     /** [homeCode] is the home country; finds elsewhere count as "abroad" (nothing does while it is null). */
     fun stats(atlas: Atlas, countries: List<Country>, nowMillis: Long, homeCode: String? = null, zone: java.time.ZoneId = java.time.ZoneId.systemDefault(), bestStreak: Int = 0): Stats {
-        val progress = countries.map { atlas.progress(it) }
+        // An extra (Åland) adds to its parent: its finds are bonus, and it makes the parent a visited country.
+        val progress = countries.main().map { atlas.progress(it) }
+        val extras = countries.filter { it.isExtra }.associateWith { atlas.progress(it) }
+        val visited = countries.filter { c -> atlas.progress(c).let { it.found > 0 || it.bonus > 0 } }.map { it.partOf ?: it.code }.toSet()
         val all = atlas.all
         return Stats(
             found = progress.sumOf { it.found },
             total = progress.sumOf { it.total },
-            bonus = progress.sumOf { it.bonus },
+            bonus = progress.sumOf { it.bonus } + extras.values.sumOf { it.found + it.bonus },
             sightings = all.sumOf { it.count },
-            countries = progress.count { it.found > 0 || it.bonus > 0 },
+            countries = visited.size,
             completedCountries = progress.count { it.complete },
             completedStates = countries.filter { it.hasRegions }.sumOf { c ->
                 atlas.byState(c).count { g -> g.state != null && g.progress.complete }
