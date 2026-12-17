@@ -178,6 +178,8 @@ PLATE_FORMATS = {
     "lu": (["@@ ####", "#{4,5}", "@@ ###", "@ ####"], EUROPE_FORMATS),
     "lt": (["@@@ ###"], EUROPE_FORMATS),
     "ee": (["### @@@"], EUROPE_FORMATS),
+    "no": (["@@ #{4,5}"], ("Vehicle_registration_plates_of_Norway", "Vehicle registration plates of Norway")),
+    "sk": (["@@ ### @@"], ("Vehicle_registration_plates_of_Slovakia", "Vehicle registration plates of Slovakia")),
 }
 
 
@@ -209,6 +211,8 @@ PLATE_TYPE_SOURCES = {
     "lu": wiki_types("Luxembourg", "Vehicle_registration_plates_of_Luxembourg"),
     "lt": wiki_types("Lithuania", "Vehicle_registration_plates_of_Lithuania"),
     "ee": wiki_types("Estonia", "Vehicle_registration_plates_of_Estonia"),
+    "no": wiki_types("Norway", "Vehicle_registration_plates_of_Norway"),
+    "sk": wiki_types("Slovakia", "Vehicle_registration_plates_of_Slovakia"),
 }
 
 

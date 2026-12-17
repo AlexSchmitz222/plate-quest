@@ -160,7 +160,7 @@ data class CountryPack(
             return PlateSample(
                 colour("background"),
                 colour("ink"),
-                string("eu"), parts, string("territorial"),
+                string("eu"), parts, string("territorial"), map["stars"] != false,
             )
         }
     }

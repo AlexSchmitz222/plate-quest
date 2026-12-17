@@ -3,6 +3,14 @@
 
 Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Version nur, was man als Nutzer merkt.
 
+## [0.12.0] - 2026-12-17
+
+### Neu
+
+- Länder, die du nicht sammeln möchtest, lassen sich ausschalten: Einstellungen, Sammeln, „Zu sammelnde Länder“. Ein ausgeschaltetes Land verschwindet von den Länder-Chips, aus Sammlung, Fortschritt, Widget und Auto; seine Funde bleiben gespeichert und sind wieder da, wenn du es einschaltest. Das letzte Land lässt sich nicht ausschalten. Die Einführung erwähnt es in einer Zeile.
+- Norwegen und die Slowakei, je als ein Fund (slowakische Kennzeichen tragen seit 2023 keinen Bezirk mehr; Norwegens Serien folgen Zulassungsgebieten, die nicht aufgelistet sind), mit ihren Kennzeichenarten (Norwegen: Elektro, Grün, Diplomatisch, Händler, Abseits der Straße, Wettbewerb, Militär, Ausfuhr und Touristen, Wunschkennzeichen; Slowakei: Elektro, Diplomatisch, Händler, Kurzzeitig, Einfuhr, Wunschkennzeichen), geprüft an den englischen Wikipedia-Artikeln (CC BY-SA 4.0).
+- Das Beispielkennzeichen von Norwegen zeigt den blauen Streifen ohne Sternenkreis.
+
 ## [0.11.1] - 2026-12-17
 
 ### Neu

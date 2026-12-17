@@ -21,6 +21,9 @@
     <string name="map_partial">Schraffiert: Von diesem Gebiet ist erst ein Teil der Kürzel gesammelt. Tippen, um eines zu wählen.</string>
     <string name="close">Schließen</string>
     <string name="start_country">Heimatland</string>
+    <string name="countries_to_collect">Zu sammelnde Länder</string>
+    <string name="countries_to_collect_info">Schalte die Länder aus, die du nicht sammeln möchtest. Sie verschwinden von den Länder-Chips, aus der Sammlung, dem Fortschritt, dem Widget und dem Auto. Ihre Funde bleiben gespeichert und sind wieder da, sobald du das Land wieder einschaltest.</string>
+    <string name="country_stays_on">Mindestens ein Land bleibt an</string>
     <string name="language_label">Sprache</string>
     <string name="language_system">System</string>
     <string name="language_de">Deutsch</string>
@@ -231,6 +234,7 @@
     <string name="onboarding_look_title">Aussehen</string>
     <string name="onboarding_look_text">Hell, dunkel oder wie das System, und auf Wunsch mit den Farben deines Hintergrundbilds (ab Android 12).</string>
     <string name="onboarding_done_title">Alles bereit</string>
+    <string name="onboarding_country_off">Länder, die du nicht sammeln möchtest, kannst du in den Einstellungen unter „Sammeln“ ausschalten.</string>
     <string name="onboarding_done_text">Tippe oder sag ein Kennzeichen, um es zu sammeln.</string>
     <string name="tip_shortcut">Halte das App-Symbol gedrückt und wähle „%s“, um gleich mit dem Mikrofon zu starten.</string>
     <string name="tip_share">Teile ein Kennzeichen als Text aus einer anderen App, um es hier nachzuschlagen.</string>

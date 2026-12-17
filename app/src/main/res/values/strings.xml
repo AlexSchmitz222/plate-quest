@@ -21,6 +21,9 @@
     <string name="pick_code">Which code?</string>
     <string name="map_partial">Hatched: only some of this area\'s codes are collected. Tap it to choose one.</string>
     <string name="start_country">Home country</string>
+    <string name="countries_to_collect">Countries to collect</string>
+    <string name="countries_to_collect_info">Switch off the countries you do not want to collect. They disappear from the country chips, the collection, the progress, the widget and the car. Their finds stay saved and are back when you switch the country on again.</string>
+    <string name="country_stays_on">At least one country stays on</string>
     <string name="language_label">Language</string>
     <string name="language_system">System</string>
     <string name="language_de">Deutsch</string>
@@ -231,6 +234,7 @@
     <string name="onboarding_look_title">How it looks</string>
     <string name="onboarding_look_text">Light, dark or like the system, and if you like, with the colours of your wallpaper (Android 12 and newer).</string>
     <string name="onboarding_done_title">All set</string>
+    <string name="onboarding_country_off">Countries you do not want to collect can be switched off in Settings, under Collecting.</string>
     <string name="onboarding_done_text">Type or say a plate to collect it.</string>
     <string name="tip_shortcut">Long-press the app icon and choose “%s” to start right away with the microphone.</string>
     <string name="tip_share">Share a plate as text from another app to look it up here.</string>

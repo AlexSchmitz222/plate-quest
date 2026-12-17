@@ -3,6 +3,13 @@
 
 State at the end of the session of 2026-12-17: release 0.10.0 is on GitHub (signed, arm64 only). Sections 0 to 4 below are older notes; what is done is marked DONE.
 
+## 0.12.0 work (2026-12-17, not released yet)
+
+- DONE: countries can be switched off (Settings, Collecting, "Countries to collect"; `AtlasStore.disabledCountries`, `enabled()` in `core`). Finds of a switched-off country stay stored; import keeps all packs. Checked on the emulator (update path, existing install): switch off DE and FI, start country falls back, progress shows 2 of 18. Not checked: a fresh install with the new intro line only through "repeat introduction"; the car screens and the widget with a country off (code path is the same `loadPacks()`).
+- DONE: Norway and Slovakia as whole countries with their plate kinds (Wikipedia, CC BY-SA).
+- Still open, researched on 2026-12-17: Poland (powiat codes, ~380), Croatia (town codes, ~30), Slovenia (11 area codes) have regional plates, so they need a region list and shapes; shipping them as whole countries would break the stored finds later. Shapes: Natural Earth only has voivodeships / counties / 193 municipalities, which do not match the plate areas; Eurostat GISCO LAU municipalities would allow grouping by name or TERYT, but the "specific download provisions" of GISCO could not be read (JS page), so the licence is unverified. National sources (GUGiK PRG, DGU, GURS) were not reached. Next step: read the GISCO provisions or the national licence pages; then build with a script like `build_geo.py`. Greece, Serbia, Latvia, UK stay open as in `europe-roadmap.md`.
+- Norway: the letter series are handed out by registration area (Statens vegvesen lists them per area); if regions are wanted later, finds stored as "one find" stay valid country finds, but would need a migration rule.
+
 ## Open after 0.10.0 (2026-12-17)
 
 - DONE (0.10.1): the share picture uses the translated outline attribution (`country.outline`).

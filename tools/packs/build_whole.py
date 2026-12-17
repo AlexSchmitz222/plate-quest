@@ -4,7 +4,7 @@
 
 Their current plates carry no regional code, only a serial number issued for the whole country
 (Netherlands, Belgium, Italy, Spain, Portugal, Hungary, Denmark, Sweden, Finland, Luxembourg,
-Lithuania, Estonia; checked against the English Wikipedia articles "Vehicle registration plates of
+Lithuania, Estonia, Norway, Slovakia; checked against the English Wikipedia articles "Vehicle registration plates of
 <country>" on 2026-12-14), so there are no regions to collect: the country counts as one item. The
 packs contain no third-party data; the sample plate (`plate`) is written by hand and kept.
 """
@@ -18,6 +18,7 @@ COUNTRIES = {  # code: (language, name)
     "nl": ("nl", "Nederland"), "be": ("nl", "België"), "it": ("it", "Italia"), "es": ("es", "España"),
     "pt": ("pt", "Portugal"), "hu": ("hu", "Magyarország"), "dk": ("da", "Danmark"), "se": ("sv", "Sverige"),
     "fi": ("fi", "Suomi"), "ax": ("sv", "Åland"), "lu": ("lb", "Lëtzebuerg"), "lt": ("lt", "Lietuva"), "ee": ("et", "Eesti"),
+    "no": ("nb", "Norge"), "sk": ("sk", "Slovensko"),
 }
 
 

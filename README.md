@@ -91,7 +91,7 @@ In the car, reply to the notification with the same sentences.
 - Czechia, Romania, Bulgaria, Ireland: the codes from the English Wikipedia articles *Vehicle
   registration plates of …* (CC BY-SA 4.0, revision in the pack), checked against Wikidata; region
   names from Wikidata (CC0); maps from Natural Earth (public domain).
-- Italy, Spain, Portugal, Hungary, Denmark, Sweden, Finland, Luxembourg, Lithuania, Estonia (and the
+- Italy, Spain, Portugal, Hungary, Denmark, Sweden, Finland, Luxembourg, Lithuania, Estonia, Norway, Slovakia (and the
   Netherlands and Belgium): their plates show no region, so each counts as one entry; no external data.
 
 ## Data and privacy

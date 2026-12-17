@@ -1,0 +1,74 @@
+{
+ "code": "SK",
+ "language": "sk",
+ "name": "Slovensko",
+ "license": "CC-BY-SA-4.0",
+ "sources": [
+  {
+   "id": "plate-types",
+   "name": "Wikipedia: Vehicle registration plates of Slovakia (plate varieties)",
+   "license": "CC BY-SA 4.0",
+   "covers": "Descriptions of special plate kinds (colours, prefixes)",
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Slovakia"
+  },
+  {
+   "id": "plate-formats",
+   "name": "Wikipedia: Vehicle registration plates of Slovakia (plate formats)",
+   "license": "CC BY-SA 4.0",
+   "covers": "How a whole plate is written, for the search by format",
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Slovakia"
+  }
+ ],
+ "plate": {
+  "background": "#FFFFFF",
+  "ink": "#1B1B1B",
+  "eu": "SK",
+  "parts": [
+   {
+    "text": "AB 123 CD"
+   }
+  ]
+ },
+ "plateKinds": [
+  {
+   "id": "electric",
+   "ink": "#2E7D32",
+   "sample": "EL 123 AB",
+   "prefix": "E"
+  },
+  {
+   "id": "diplomatic",
+   "background": "#1565C0",
+   "ink": "#FFD600",
+   "sample": "EE 10144",
+   "prefix": "EE"
+  },
+  {
+   "id": "dealer",
+   "ink": "#C62828"
+  },
+  {
+   "id": "temporary",
+   "background": "#FDD835",
+   "stripe": "#C62828"
+  },
+  {
+   "id": "import",
+   "ink": "#2E7D32",
+   "sample": "C 13231"
+  },
+  {
+   "id": "personalised",
+   "sample": "AB JULIA"
+  }
+ ],
+ "formats": {
+  "patterns": [
+   "@@ ### @@"
+  ],
+  "src": [
+   "plate-formats"
+  ]
+ },
+ "regions": []
+}

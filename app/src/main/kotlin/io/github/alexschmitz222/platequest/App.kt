@@ -39,7 +39,7 @@ private enum class Tab(@DrawableRes val icon: Int, @StringRes val label: Int) {
     PROGRESS(R.drawable.ic_trophy, R.string.nav_progress),
 }
 
-private enum class Page { SETTINGS, BACKUP, LICENCES, CHANGELOG, VOICE, GUIDE, COUNTRIES, BADGES, RANKS, PASSPORT, GALLERY, STATE, SOURCES }
+private enum class Page { SETTINGS, COUNTRY_SWITCH, BACKUP, LICENCES, CHANGELOG, VOICE, GUIDE, COUNTRIES, BADGES, RANKS, PASSPORT, GALLERY, STATE, SOURCES }
 
 /** The open pages are saved by name, so a stack survives rotation and process death. */
 private val stackSaver = listSaver<androidx.compose.runtime.MutableState<List<Page>>, String>(
@@ -139,7 +139,8 @@ fun PlateQuestApp(vm: AtlasViewModel) {
     }, transitionSpec = slideTransition(motion) { s: List<Page> -> s.size }, label = "page") { shown ->
     pageStates.SaveableStateProvider(stateKey(shown)) {
     when (shown.lastOrNull()) {
-        Page.SETTINGS -> SettingsPage(vm, ::back, { open(Page.BACKUP) }, { open(Page.LICENCES) }, { open(Page.CHANGELOG) }, { open(Page.VOICE) }, if (BuildConfig.DEBUG) { { open(Page.GALLERY) } } else null)
+        Page.SETTINGS -> SettingsPage(vm, ::back, { open(Page.COUNTRY_SWITCH) }, { open(Page.BACKUP) }, { open(Page.LICENCES) }, { open(Page.CHANGELOG) }, { open(Page.VOICE) }, if (BuildConfig.DEBUG) { { open(Page.GALLERY) } } else null)
+        Page.COUNTRY_SWITCH -> CountriesPage(vm, ::back)
         Page.BACKUP -> BackupPage(vm, ::back)
         Page.LICENCES -> LicencesPage(vm, ::back)
         Page.CHANGELOG -> ChangelogPage(::back)

@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.12.0] - 2026-12-17
+
+### Added
+
+- Countries you do not want to collect can be switched off: Settings, Collecting, “Countries to collect”. A country that is off disappears from the country chips, the collection, the progress, the widget and the car; its finds stay saved and are back when you switch it on again. The last country cannot be switched off. The introduction mentions it in one line.
+- Norway and Slovakia, each as one find (Slovakia’s plates carry no district since 2023; Norway’s series follow registration areas that are not listed), with their plate kinds (Norway: electric, green, diplomatic, dealer, off-road, competition, military, export and tourist, personalised; Slovakia: electric, diplomatic, dealer, temporary, import, personalised), checked against the English Wikipedia articles (CC BY-SA 4.0).
+- The sample plate of Norway shows the blue strip without the circle of stars (`"stars": false`).
+
 ## [0.11.1] - 2026-12-17
 
 ### Added

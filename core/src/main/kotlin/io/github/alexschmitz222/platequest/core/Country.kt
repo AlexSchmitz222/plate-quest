@@ -56,3 +56,10 @@ fun List<Country>.extrasOf(parent: Country): List<Country> = filter { it.partOf 
  */
 fun List<Country>.startCountry(homeCode: String?, byName: Comparator<String>): Country? =
     firstOrNull { it.code == homeCode && !it.isExtra } ?: main().minWithOrNull { a, b -> byName.compare(a.name, b.name) }
+
+/**
+ * The packs that are switched on: a country the user turned off is left out together with its extras (Åland with
+ * Finland). Never empty: if everything was turned off (a damaged setting), all packs stay on.
+ */
+fun List<CountryPack>.enabled(disabled: Set<String>): List<CountryPack> =
+    filter { it.code !in disabled && (it.partOf == null || it.partOf !in disabled) }.ifEmpty { this }

@@ -26,6 +26,8 @@ import io.github.alexschmitz222.platequest.core.ImportResult
 import io.github.alexschmitz222.platequest.core.Country
 import io.github.alexschmitz222.platequest.core.FormatSearch
 import io.github.alexschmitz222.platequest.core.extrasOf
+import io.github.alexschmitz222.platequest.core.CountryPack
+import io.github.alexschmitz222.platequest.core.enabled
 import io.github.alexschmitz222.platequest.core.main
 import io.github.alexschmitz222.platequest.core.startCountry
 import io.github.alexschmitz222.platequest.core.GeoPack
@@ -84,12 +86,19 @@ sealed interface Outcome {
 
 class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     private val store = AtlasStore(app)
-    val packs = store.loadPacks()
+    /** Every shipped pack, also the countries the user turned off (licences, import, the country page). */
+    val packs = store.loadAllPacks()
     private val texts = store.loadTexts()
+
+    /** Codes of the countries turned off in the settings. */
+    var disabledCountries: Set<String> by mutableStateOf(store.disabledCountries); private set
+
+    /** The packs that are collected: [packs] without the countries turned off. */
+    private var activePacks: List<CountryPack> = packs.enabled(disabledCountries)
 
     /** Language chosen in the app, or null for the system language. */
     var language: String? by mutableStateOf(store.language); private set
-    var countries: List<Country> by mutableStateOf(packs.map { it.toCountry(languageCode(), texts) }); private set
+    var countries: List<Country> by mutableStateOf(activePacks.map { it.toCountry(languageCode(), texts) }); private set
 
     private val geoCache = mutableMapOf<String, GeoPack?>()
 
@@ -160,7 +169,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         atlas.progress(country).let { p -> p.copy(bonus = p.bonus + extrasOf(country).sumOf { atlas.progress(it).found }) }
 
     /** The names and codes by which a sentence can name a country ("Luxemburg AB 1234"). */
-    private val aliases = io.github.alexschmitz222.platequest.core.CountryAliases.of(packs, texts)
+    private var aliases = io.github.alexschmitz222.platequest.core.CountryAliases.of(activePacks, texts)
 
     /** The last sentences that were heard or typed, newest first (the voice check page shows them). */
     var voiceLog: List<VoiceLogEntry> by mutableStateOf(store.voiceLog); private set
@@ -180,15 +189,38 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** Reads the log again: the car, an assistant or the connection receiver write to it while the app is open. */
     fun refreshVoiceLog() { voiceLog = store.voiceLog }
 
-    private fun buildParsers() = packs.associate { it.code to it.parser(languageCode(), texts) }
+    private fun buildParsers() = activePacks.associate { it.code to it.parser(languageCode(), texts) }
 
     private fun languageCode() = language ?: systemLocale().language
 
     fun chooseLanguage(code: String?) {
         language = code
         store.language = code
-        countries = packs.map { it.toCountry(languageCode(), texts) }
+        countries = activePacks.map { it.toCountry(languageCode(), texts) }
         parsers = buildParsers()
+    }
+
+    /** Every country that can be switched on or off (no extras such as Åland), in the app language, for the countries page. */
+    val switchableCountries: List<Country> get() = packs.map { it.toCountry(languageCode(), texts) }.main()
+
+    fun isCountryOn(country: Country) = country.code !in disabledCountries
+
+    /**
+     * Switches collecting a country on or off. Its finds stay stored, hidden and not counted. The last country
+     * cannot be turned off; a country that was the start country or the selection falls back to the first one.
+     */
+    fun setCountryOn(country: Country, on: Boolean) {
+        val next = if (on) disabledCountries - country.code else disabledCountries + country.code
+        if (packs.filter { it.partOf == null }.all { it.code in next }) return
+        disabledCountries = next
+        store.disabledCountries = next
+        activePacks = packs.enabled(next)
+        countries = activePacks.map { it.toCountry(languageCode(), texts) }
+        aliases = io.github.alexschmitz222.platequest.core.CountryAliases.of(activePacks, texts)
+        parsers = buildParsers()
+        if (countries.none { it.code == selectedCode }) selectedCode = countries.startCountry(defaultCode, java.text.Collator.getInstance() as Comparator<String>)?.code
+        outcome = null
+        refreshWidget()
     }
 
     /** The start country; choosing the current one again clears it. */
@@ -789,12 +821,13 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     fun importFrom(uri: Uri) {
         notice = runCatching {
             val text = app.contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() }
-            val result = AtlasImport.read(text, countries.ifEmpty { packs.map { it.toCountry(languageCode(), texts) } })
+            val everyCountry = packs.map { it.toCountry(languageCode(), texts) }
+            val result = AtlasImport.read(text, everyCountry)
             atlas = store.update { it.merge(result.atlas) }
             importReport = ImportReport(
                 result.imported, result.skipped,
                 result.atlas.all.groupBy { it.countryCode }.map { (code, list) ->
-                    val country = countries.firstOrNull { it.code == code }
+                    val country = everyCountry.firstOrNull { it.code == code }
                     ImportedCountry(code, country?.name ?: code, list.size, list.map { s -> s.regionCode?.let { r -> country?.regions?.firstOrNull { it.code == r }?.code } ?: s.regionCode.orEmpty() }.filter { it.isNotEmpty() }.sorted())
                 }.sortedByDescending { it.finds },
             )

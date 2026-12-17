@@ -827,6 +827,78 @@
   "AX": {
    "name": "Åland",
    "description": "Åland is a self-governing Finnish region with its own plates. They start with ÅL, followed by digits (for example ÅL 12345), and replaced the usual Finnish three letters and digits in 2011. Since 2025 the international code on the plate is AX instead of FIN. The plates carry no further place, so Åland counts as one find."
+  },
+  "NO": {
+   "name": "Norway",
+   "description": "Norwegian plates (AB 12345) are issued by series that were handed out by registration area, but the plate shows no region to collect. So the country counts as one find.",
+   "plateKinds": {
+    "electric": {
+     "title": "Electric",
+     "text": "Electric cars carry one of the letter pairs EL, EK, EV, EB, EC, ED, EE, EF, EH, EJ, EN, EP, ER, EA or EU (E and a letter) instead of the usual two letters; hybrids do not."
+    },
+    "green": {
+     "title": "Green",
+     "text": "Black characters on green: vans and small trucks with one row of seats, taxed more lightly than white plates."
+    },
+    "diplomatic": {
+     "title": "Diplomatic",
+     "text": "Yellow characters on blue: CD and four or five digits; the first two digits name the embassy or mission."
+    },
+    "dealer": {
+     "title": "Dealer",
+     "text": "White characters on red, issued to car dealers for transfers and test drives; trailers get a T after the number."
+    },
+    "off-road": {
+     "title": "Off-road",
+     "text": "Yellow characters on black: vehicles that never use public roads, such as logging and mining machines, snowmobiles and airport vehicles, and vehicles registered on Svalbard."
+    },
+    "competition": {
+     "title": "Competition",
+     "text": "White characters on black: rally and other competition cars."
+    },
+    "military": {
+     "title": "Military",
+     "text": "Black characters on orange: military cars, trucks and buses."
+    },
+    "export-and-tourist": {
+     "title": "Export and tourist",
+     "text": "White with red edges that show the month and year of expiry; digits only, no letters."
+    },
+    "personalised": {
+     "title": "Personalised",
+     "text": "Since 2017 two to seven letters and digits of your choice, for a fee, on cars and vans for ten years."
+    }
+   }
+  },
+  "SK": {
+   "name": "Slovakia",
+   "description": "Since January 2023 Slovak plates (AB 123 CD) carry no district code any more, only letters issued in sequence; older plates still show the district. So the country counts as one find.",
+   "plateKinds": {
+    "electric": {
+     "title": "Electric",
+     "text": "Green characters on white; since 2023 these plates carry EL or EV instead of the first two letters (E and a letter)."
+    },
+    "diplomatic": {
+     "title": "Diplomatic",
+     "text": "Older plates: yellow characters on dark blue, EE or ZZ and five digits. Since 2025: black on white, CD and five digits."
+    },
+    "dealer": {
+     "title": "Dealer",
+     "text": "Red characters on white; the serial begins with an M."
+    },
+    "temporary": {
+     "title": "Temporary",
+     "text": "Yellow background with a red stripe that marks the expiry (older design); the serial begins with a V."
+    },
+    "import": {
+     "title": "Import",
+     "text": "Green characters, a C or CL and five digits; valid for one year at most."
+    },
+    "personalised": {
+     "title": "Personalised",
+     "text": "Two letters and five letters or digits of your choice, for a fee; Q and W are allowed here, unlike on other plates."
+    }
+   }
   }
  }
 }

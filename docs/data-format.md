@@ -19,6 +19,9 @@ Texts in the country's own language. Main keys: `code`, `language`, `name`, `par
 `license`, `sources` and `defaultSources`, `layout`, `plate` (the sample plate), `plateKinds`, `formats`, `states`
 (key → name), `regions`. Parsed by `CountryPack` in `core/`.
 
+The sample plate `plate` has `background`, `ink`, `eu` (the letters of the blue strip; absent for Switzerland), `stars` (`false` for a strip
+without the circle of stars, Norway) and `parts`.
+
 ### formats
 
 `{"patterns": ["#-@@@-###", "@@@-###"], "src": ["plate-formats"]}`: how a whole plate of the country is written, for

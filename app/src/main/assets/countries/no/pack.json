@@ -1,0 +1,98 @@
+{
+ "code": "NO",
+ "language": "nb",
+ "name": "Norge",
+ "license": "CC-BY-SA-4.0",
+ "sources": [
+  {
+   "id": "plate-types",
+   "name": "Wikipedia: Vehicle registration plates of Norway (plate varieties)",
+   "license": "CC BY-SA 4.0",
+   "covers": "Descriptions of special plate kinds (colours, prefixes)",
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Norway"
+  },
+  {
+   "id": "plate-formats",
+   "name": "Wikipedia: Vehicle registration plates of Norway (plate formats)",
+   "license": "CC BY-SA 4.0",
+   "covers": "How a whole plate is written, for the search by format",
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Norway"
+  }
+ ],
+ "plate": {
+  "background": "#FFFFFF",
+  "ink": "#1B1B1B",
+  "eu": "N",
+  "parts": [
+   {
+    "text": "DP 70231"
+   }
+  ],
+  "stars": false
+ },
+ "plateKinds": [
+  {
+   "id": "electric",
+   "sample": "EL 12345",
+   "prefix": "E"
+  },
+  {
+   "id": "green",
+   "background": "#008F72"
+  },
+  {
+   "id": "diplomatic",
+   "background": "#1A85FF",
+   "ink": "#FFD600",
+   "sample": "CD 12345",
+   "prefix": "CD",
+   "noEu": true
+  },
+  {
+   "id": "dealer",
+   "background": "#C62828",
+   "ink": "#FFFFFF",
+   "sample": "ABC 12",
+   "noEu": true
+  },
+  {
+   "id": "off-road",
+   "background": "#1B1B1B",
+   "ink": "#FFD600",
+   "sample": "DJ 45765",
+   "noEu": true
+  },
+  {
+   "id": "competition",
+   "background": "#1B1B1B",
+   "ink": "#FFFFFF",
+   "sample": "AA 12345",
+   "noEu": true
+  },
+  {
+   "id": "military",
+   "background": "#F57C00",
+   "sample": "12345",
+   "noEu": true
+  },
+  {
+   "id": "export-and-tourist",
+   "stripe": "#C62828",
+   "sample": "12345",
+   "noEu": true
+  },
+  {
+   "id": "personalised",
+   "sample": "PERSONA"
+  }
+ ],
+ "formats": {
+  "patterns": [
+   "@@ #{4,5}"
+  ],
+  "src": [
+   "plate-formats"
+  ]
+ },
+ "regions": []
+}

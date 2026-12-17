@@ -184,6 +184,7 @@ private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, onJump: (Ste
             }
             Step.COUNTRY -> {
                 Body(R.string.onboarding_country_text)
+                Body(R.string.onboarding_country_off)
                 AppCard(Modifier.fillMaxWidth()) { CountryNamesToggle(vm, compact = true) }
                 CountryChoice(vm)
             }

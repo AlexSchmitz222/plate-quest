@@ -705,6 +705,98 @@
      "name": "Wikipedia: Vehicle registration plates of Finland, Åland (Kennzeichenformate)"
     }
    }
+  },
+  "NO": {
+   "name": "Norwegen",
+   "description": "Norwegische Kennzeichen (AB 12345) stammen aus Serien, die nach Zulassungsgebiet vergeben wurden, zeigen aber keine Region, die man sammeln könnte. Das Land zählt deshalb als ein Fund.",
+   "plateKinds": {
+    "electric": {
+     "title": "Elektro",
+     "text": "Elektroautos tragen statt der üblichen zwei Buchstaben eines der Paare EL, EK, EV, EB, EC, ED, EE, EF, EH, EJ, EN, EP, ER, EA oder EU (E und ein Buchstabe); Hybride nicht."
+    },
+    "green": {
+     "title": "Grün",
+     "text": "Schwarze Zeichen auf Grün: Transporter und kleine Lastwagen mit nur einer Sitzreihe, geringer besteuert als Fahrzeuge mit weißen Schildern."
+    },
+    "diplomatic": {
+     "title": "Diplomatisch",
+     "text": "Gelbe Zeichen auf Blau: CD und vier oder fünf Ziffern; die ersten beiden Ziffern nennen die Botschaft oder Vertretung."
+    },
+    "dealer": {
+     "title": "Händler",
+     "text": "Weiße Zeichen auf Rot, für Autohändler zu Überführungs- und Probefahrten; Anhänger bekommen ein T hinter der Nummer."
+    },
+    "off-road": {
+     "title": "Abseits der Straße",
+     "text": "Gelbe Zeichen auf Schwarz: Fahrzeuge, die nie öffentliche Straßen befahren, etwa Forst- und Bergbaumaschinen, Schneemobile und Flughafenfahrzeuge, sowie Fahrzeuge auf Spitzbergen."
+    },
+    "competition": {
+     "title": "Wettbewerb",
+     "text": "Weiße Zeichen auf Schwarz: Rallye- und andere Wettbewerbsfahrzeuge."
+    },
+    "military": {
+     "title": "Militär",
+     "text": "Schwarze Zeichen auf Orange: Militärautos, -lastwagen und -busse."
+    },
+    "export-and-tourist": {
+     "title": "Ausfuhr und Touristen",
+     "text": "Weiß mit roten Rändern, die Monat und Jahr des Ablaufs zeigen; nur Ziffern, keine Buchstaben."
+    },
+    "personalised": {
+     "title": "Wunschkennzeichen",
+     "text": "Seit 2017 zwei bis sieben frei gewählte Buchstaben und Ziffern, gegen Gebühr, für zehn Jahre auf Autos und Transportern."
+    }
+   },
+   "sources": {
+    "plate-types": {
+     "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
+     "name": "Wikipedia: Vehicle registration plates of Norway (Kennzeichenarten)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: Vehicle registration plates of Norway (Kennzeichenformate)"
+    }
+   }
+  },
+  "SK": {
+   "name": "Slowakei",
+   "description": "Seit Januar 2023 tragen slowakische Kennzeichen (AB 123 CD) keinen Bezirkscode mehr, nur noch der Reihe nach vergebene Buchstaben; ältere Kennzeichen zeigen den Bezirk noch. Das Land zählt deshalb als ein Fund.",
+   "plateKinds": {
+    "electric": {
+     "title": "Elektro",
+     "text": "Grüne Zeichen auf Weiß; seit 2023 tragen diese Kennzeichen EL oder EV statt der ersten zwei Buchstaben (E und ein Buchstabe)."
+    },
+    "diplomatic": {
+     "title": "Diplomatisch",
+     "text": "Ältere Kennzeichen: gelbe Zeichen auf Dunkelblau, EE oder ZZ und fünf Ziffern. Seit 2025: Schwarz auf Weiß, CD und fünf Ziffern."
+    },
+    "dealer": {
+     "title": "Händler",
+     "text": "Rote Zeichen auf Weiß; die Serie beginnt mit einem M."
+    },
+    "temporary": {
+     "title": "Kurzzeitig",
+     "text": "Gelber Grund mit rotem Streifen, der den Ablauf zeigt (älteres Muster); die Serie beginnt mit einem V."
+    },
+    "import": {
+     "title": "Einfuhr",
+     "text": "Grüne Zeichen, ein C oder CL und fünf Ziffern; höchstens ein Jahr gültig."
+    },
+    "personalised": {
+     "title": "Wunschkennzeichen",
+     "text": "Zwei Buchstaben und fünf frei gewählte Buchstaben oder Ziffern, gegen Gebühr; Q und W sind hier erlaubt, anders als sonst."
+    }
+   },
+   "sources": {
+    "plate-types": {
+     "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
+     "name": "Wikipedia: Vehicle registration plates of Slovakia (Kennzeichenarten)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: Vehicle registration plates of Slovakia (Kennzeichenformate)"
+    }
+   }
   }
  }
 }

@@ -149,7 +149,7 @@ private enum class SettingsGroup(@StringRes val title: Int, @DrawableRes val ico
 
 /** "Einstellungen": a short list of groups; each group opens its own page, so none of them is long. */
 @Composable
-fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, onLicences: () -> Unit, onChangelog: () -> Unit, onVoice: () -> Unit, onGallery: (() -> Unit)? = null) {
+fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onCountries: () -> Unit, onBackup: () -> Unit, onLicences: () -> Unit, onChangelog: () -> Unit, onVoice: () -> Unit, onGallery: (() -> Unit)? = null) {
     val language = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language
     var group by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<SettingsGroup?>(null) }
     BackHandler(group != null) { group = null }
@@ -203,6 +203,7 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
                     if (vm.gamification && language == "de") item { FeminineToggle(vm) }
                 }
                 SettingsGroup.COLLECTING -> {
+                    item { LinkRow(R.drawable.ic_earth, R.string.countries_to_collect, onCountries) }
                     item { SectionTitle(R.string.start_country) }
                     item { CountryChoice(vm, Modifier.padding(vertical = Spacing.small)) }
                     item { CountryNamesToggle(vm) }
@@ -525,6 +526,35 @@ internal fun CountryChoice(vm: AtlasViewModel, modifier: Modifier = Modifier) {
         countries.forEach { c ->
             var peek by remember { mutableStateOf(false) }
             FilterChip(vm.defaultCode == c.code, { vm.toggleDefault(c) }, label = { CountryChipLabel(c, names, peek) }, modifier = Modifier.peekOnLongPress { peek = it }.semantics { contentDescription = c.name })
+        }
+    }
+}
+
+/**
+ * "Zu sammelnde Länder": one switch per country. A country that is off disappears from the chips, the collection, the
+ * progress, the widget and the car; its finds stay saved. The last country that is on cannot be switched off.
+ */
+@Composable
+fun CountriesPage(vm: AtlasViewModel, onBack: () -> Unit) {
+    val title = stringResource(R.string.countries_to_collect)
+    val collator = remember { java.text.Collator.getInstance() }
+    val all = remember(vm.countries, vm.disabledCountries) { vm.switchableCountries.sortedWith { a, b -> collator.compare(a.name, b.name) } }
+    val onCount = all.count { vm.isCountryOn(it) }
+    Page(title, onBack, info = { InfoButton(title, stringResource(R.string.countries_to_collect_info)) }) { padding ->
+        LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
+            items(all, key = { it.code }) { country ->
+                val on = vm.isCountryOn(country)
+                val last = on && onCount == 1
+                FilledRow(Modifier.toggleable(on, enabled = !last, role = Role.Switch) { vm.setCountryOn(country, it) }) {
+                    ListItem(
+                        headlineContent = { Text(country.name) },
+                        supportingContent = if (last) { { Text(stringResource(R.string.country_stays_on)) } } else null,
+                        leadingContent = { Text(flag(country.code)) },
+                        trailingContent = { Switch(on, null, enabled = !last) },
+                        colors = rowColors(),
+                    )
+                }
+            }
         }
     }
 }

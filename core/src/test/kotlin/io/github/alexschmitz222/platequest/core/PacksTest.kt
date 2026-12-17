@@ -77,7 +77,7 @@ class PacksTest {
     }
 
     @Test fun `netherlands and belgium are collected as a whole`() {
-        for (name in listOf("nl", "be", "it", "es", "pt", "hu", "dk", "se", "fi", "ax", "lu", "lt", "ee")) {
+        for (name in listOf("nl", "be", "it", "es", "pt", "hu", "dk", "se", "fi", "ax", "lu", "lt", "ee", "no", "sk")) {
             val country = load(name).toCountry("de")
             assertEquals(false, country.hasRegions, name)
             val atlas = Atlas().markCountry(country, 1)
@@ -163,6 +163,15 @@ class PacksTest {
         assertEquals("FI", load("ax").toCountry("de").partOf)
     }
 
+    @Test fun `a switched off country takes its extras along and the last one stays on`() {
+        val all = ShippedAssets.packs.values.toList()
+        assertEquals(all.size, all.enabled(emptySet()).size)
+        val withoutFi = all.enabled(setOf("FI")).map { it.code }
+        assertTrue("FI" !in withoutFi && "AX" !in withoutFi && "DE" in withoutFi)
+        // A damaged setting that switches everything off must not leave the app empty.
+        assertEquals(all.size, all.enabled(all.map { it.code }.toSet()).size)
+    }
+
     @Test fun `codes overlap between countries, so parsers are per country`() {
         val shared = packs.getValue("de").regions.map { it.code }.toSet() intersect
             packs.getValue("ch").regions.map { it.code }.toSet()
@@ -171,7 +180,7 @@ class PacksTest {
 
     @Test fun `every country has a sample plate and a description and name in every shipped language`() {
         assertEquals(
-            listOf("at", "ax", "be", "bg", "ch", "cz", "de", "dk", "ee", "es", "fi", "fr", "hu", "ie", "it", "lt", "lu", "nl", "pt", "ro", "se"),
+            listOf("at", "ax", "be", "bg", "ch", "cz", "de", "dk", "ee", "es", "fi", "fr", "hu", "ie", "it", "lt", "lu", "nl", "no", "pt", "ro", "se", "sk"),
             ShippedAssets.countryCodes,
         )
         for ((name, pack) in ShippedAssets.packs) {

@@ -61,7 +61,7 @@ class PlateFormatTest {
         assertEquals(listOf("BE"), matching("1-ABC-123"))
         assertEquals(listOf("ES"), matching("1234 BCD"))
         assertEquals(listOf("DK"), matching("AB 12 345"))
-        assertEquals(listOf("AT", "FR", "IT"), matching("AB-123-CD"))
+        assertEquals(listOf("AT", "FR", "IT", "SK"), matching("AB-123-CD"))
     }
 }
 
@@ -78,8 +78,8 @@ class FormatSearchTest {
     }
 
     @Test fun `countries come selected first, then home, then by name, without those already offered`() {
-        assertEquals(listOf("IT", "AT", "FR"), FormatSearch.countries("AB-123-CD", countries, selected = "IT", home = "AT").map { it.code })
-        assertEquals(listOf("FR", "IT"), FormatSearch.countries("AB-123-CD", countries, selected = "DE", home = "FR", except = setOf("AT")).map { it.code })
+        assertEquals(listOf("IT", "AT", "FR", "SK"), FormatSearch.countries("AB-123-CD", countries, selected = "IT", home = "AT").map { it.code })
+        assertEquals(listOf("FR", "IT", "SK"), FormatSearch.countries("AB-123-CD", countries, selected = "DE", home = "FR", except = setOf("AT")).map { it.code })
         assertEquals(emptyList(), FormatSearch.countries(" ", countries, null, null))
     }
 }

@@ -12,6 +12,8 @@ data class PlateSample(
     val euLetters: String?,
     val parts: List<PlatePart>,
     val territorial: String? = null,
+    /** False for a blue strip of a country outside the EU (Norway): the letters without the circle of stars. */
+    val stars: Boolean = true,
 ) {
     /** The part that is collected, for the caption: the marked characters or the regional number. */
     val collected: String? get() = territorial ?: parts.firstOrNull { it.collected }?.text

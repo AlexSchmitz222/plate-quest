@@ -6,6 +6,7 @@ import androidx.core.content.edit
 import io.github.alexschmitz222.platequest.core.Atlas
 import io.github.alexschmitz222.platequest.core.AtlasExport
 import io.github.alexschmitz222.platequest.core.CountryPack
+import io.github.alexschmitz222.platequest.core.enabled
 import io.github.alexschmitz222.platequest.core.LanguageTexts
 import io.github.alexschmitz222.platequest.core.GeoPack
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -41,11 +42,19 @@ class AtlasStore(private val context: Context) {
         atlas
     }
 
-    /** All country packs shipped as `assets/countries/<code>/pack.json`. */
-    fun loadPacks(): List<CountryPack> =
+    /** All country packs shipped as `assets/countries/<code>/pack.json`, also the ones the user turned off. */
+    fun loadAllPacks(): List<CountryPack> =
         context.assets.list("countries").orEmpty().sorted().map { dir ->
             context.assets.open("countries/$dir/pack.json").use { CountryPack.parse(it.readBytes().decodeToString()) }
         }
+
+    /** The packs the user collects: all of them except the countries turned off in the settings. */
+    fun loadPacks(): List<CountryPack> = loadAllPacks().enabled(disabledCountries)
+
+    /** Codes of the countries the user does not want to collect; their finds stay stored but are hidden and not counted. */
+    var disabledCountries: Set<String>
+        get() = preferences.getStringSet("disabled_countries", null).orEmpty().toSet()
+        set(value) = preferences.edit { putStringSet("disabled_countries", value) }
 
     /** The texts of every language, from `assets/texts/<language>.json`, by language. */
     fun loadTexts(): Map<String, LanguageTexts> =
@@ -154,7 +163,7 @@ class AtlasStore(private val context: Context) {
     fun resetSettings() = synchronized(lock) {
         val keys = listOf("language", "default_country", "theme", "dynamic", "remember_location", "car_voice", "country_names",
             "online_maps", "celebration_sound", "confetti", "haptics", "gamification", "voice_log", "feminine", "update_check", "rank_icon", "chill_mode", "vehicle_sound",
-            "trip_mode", "trip_start")
+            "trip_mode", "trip_start", "disabled_countries")
         preferences.edit(commit = true) { keys.forEach { remove(it) } }
     }
 

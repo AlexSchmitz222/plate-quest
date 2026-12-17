@@ -90,7 +90,7 @@ fun PlatePreview(
                 .clearAndSetSemantics { contentDescription = plate.text },
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            plate.euLetters?.takeIf { !noEu }?.let { letters -> Numbered(if (numbered) numbers.indexOf(PlateElement.EU) + 1 else 0, report, Modifier.fillMaxHeight()) { EuStrip(letters, compact) } }
+            plate.euLetters?.takeIf { !noEu }?.let { letters -> Numbered(if (numbered) numbers.indexOf(PlateElement.EU) + 1 else 0, report, Modifier.fillMaxHeight()) { EuStrip(letters, compact, plate.stars) } }
             Row(Modifier.padding(horizontal = if (compact) 8.dp else 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 plate.parts.forEachIndexed { i, part ->
                     if (i > 0 && !part.joined) Spacer(Modifier.width(if (compact) 6.dp else 8.dp))
@@ -213,11 +213,11 @@ private fun Crest(modifier: Modifier) {
 
 /** The blue European strip with the circle of stars and the country letters. */
 @Composable
-private fun EuStrip(letters: String, compact: Boolean = false) {
+private fun EuStrip(letters: String, compact: Boolean = false, stars: Boolean = true) {
     Box(Modifier.width(if (compact) 32.dp else 36.dp).fillMaxHeight().background(EuBlue), contentAlignment = Alignment.Center) {
         Column(Modifier.fillMaxHeight().padding(vertical = 5.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.SpaceEvenly) {
             // Twelve five-pointed stars on a circle, as on the flag (the circle takes two thirds of its height).
-            Canvas(Modifier.size(if (compact) 20.dp else 22.dp)) {
+            if (stars) Canvas(Modifier.size(if (compact) 20.dp else 22.dp)) {
                 val outer = (if (compact) 2.0.dp else 2.3.dp).toPx()
                 val r = size.minDimension / 2 - outer - 0.6.dp.toPx()
                 for (i in 0 until 12) {
