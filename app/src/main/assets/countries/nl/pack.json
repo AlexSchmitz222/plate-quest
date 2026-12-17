@@ -22,5 +22,25 @@
    }
   ]
  },
+ "plateKinds": [
+  {
+   "id": "standard"
+  },
+  {
+   "id": "blue",
+   "background": "#64B5F6",
+   "ink": "#1B1B1B"
+  },
+  {
+   "id": "trade",
+   "background": "#2E7D32",
+   "ink": "#FFFFFF"
+  },
+  {
+   "id": "diplomatic",
+   "sample": "CD-12-34",
+   "prefix": "CD"
+  }
+ ],
  "regions": []
 }

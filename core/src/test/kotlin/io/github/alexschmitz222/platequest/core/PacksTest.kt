@@ -108,6 +108,42 @@ class PacksTest {
         }
     }
 
+    @Test fun `every plate kind has an english text and every english text has a kind`() {
+        val en = ShippedAssets.texts.getValue("en").countries
+        for ((name, pack) in ShippedAssets.packs) {
+            val ids = pack.plateKinds.map { it.id }
+            assertEquals(ids.toSet(), en[name.uppercase()]?.kinds?.keys.orEmpty(), name)
+            for ((language, texts) in ShippedAssets.texts) {
+                val unknown = texts.countries[name.uppercase()]?.kinds?.keys.orEmpty() - ids.toSet()
+                assertTrue(unknown.isEmpty(), "$name $language: texts for unknown kinds $unknown")
+            }
+        }
+    }
+
+    @Test fun `a plate kind with a prefix shows it in its sample and names it in the text`() {
+        for ((name, pack) in ShippedAssets.packs) for (kind in pack.plateKinds) {
+            val prefix = kind.prefix ?: continue
+            assertTrue(kind.sample?.startsWith(prefix) == true, "$name ${kind.id}: the sample must start with $prefix")
+            val text = ShippedAssets.texts.getValue("en").countries.getValue(name.uppercase()).kinds.getValue(kind.id).text
+            assertTrue(text.contains(prefix), "$name ${kind.id}: the text must name $prefix")
+        }
+    }
+
+    @Test fun `a text that says a plate starts with letters has them as its prefix`() {
+        val startsWith = Regex("""\b[Ss]tarts? with ([A-Z]{1,3})\b|\b[Bb]egins? with ([A-Z]{1,3})\b""")
+        for ((name, pack) in ShippedAssets.packs) for (kind in pack.plateKinds) {
+            val text = ShippedAssets.texts.getValue("en").countries.getValue(name.uppercase()).kinds.getValue(kind.id).text
+            val said = startsWith.find(text)?.groupValues?.drop(1)?.firstOrNull { it.isNotEmpty() } ?: continue
+            assertEquals(said, kind.prefix, "$name ${kind.id}: the text says it starts with $said")
+        }
+    }
+
+    @Test fun `a country with regions ships its shapes`() {
+        for ((name, pack) in ShippedAssets.packs) if (pack.regions.isNotEmpty()) {
+            assertTrue(java.io.File("../app/src/main/assets/countries/$name/shapes.json").exists(), "$name has no shapes.json")
+        }
+    }
+
     @Test fun `ranked suggestions put the code itself first and a place after it`() {
         val de = ShippedAssets.packs.getValue("de").parser("en", ShippedAssets.texts)
         assertEquals("MB" to 0, de.suggestRanked("MB").first().let { it.first.code to it.second })
@@ -156,7 +192,18 @@ class PacksTest {
                 val states = pack.regions.flatMap { it.states }.toSet()
                 assertEquals(emptySet(), t.names.keys - codes, "$language $country names")
                 assertEquals(emptySet(), t.states.keys - states, "$language $country states")
+                assertEquals(emptySet(), t.sources.keys - pack.sources.map { it.id }.toSet(), "$language $country sources")
             }
+        }
+    }
+
+    @Test fun `what a source is used for is translated for every source in german and kept in english`() {
+        for (pack in ShippedAssets.packs.values) {
+            val german = pack.toCountry("de", ShippedAssets.texts).sources
+            val english = pack.toCountry("en", ShippedAssets.texts).sources
+            assertEquals(pack.sources.map { it.id }.toSet(), ShippedAssets.texts.getValue("de").countries[pack.code]?.sources?.keys.orEmpty(), pack.code)
+            assertEquals(pack.sources.map { it.covers }, english.map { it.covers }, pack.code)
+            german.zip(pack.sources).forEach { (de, own) -> assertTrue(de.covers != own.covers, "${pack.code} ${own.id} still English") }
         }
     }
 

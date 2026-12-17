@@ -5,16 +5,42 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-17
+
 ### Neu
 
+- Die Kopfzeile der Sammlung bleibt beim Wechsel zwischen Liste und Karte gleich: nur die Suche schiebt sich weg, der Filterknopf bleibt und wählt auf der Karte das Bundesland (der Chip über der Karte entfällt, das gezeigte Bundesland steht neben der Zahl), die Karte bekommt mehr Platz.
 - Die Spracheingabe ist robuster: Wörter um das Kennzeichen („Kennzeichen …“, „das Kennzeichen ist …“) werden weggelassen, ein genanntes Land („Luxemburg AB 1234“, „AB 1234 Österreich“, „DE M AB 123“) lässt die App in diesem Land suchen, kleine Hörfehler bei Ortsnamen werden verziehen, und einzeln gehörte Buchstaben vor den Ziffern („Z H 123456“) sind ein Code. Das gilt im Eingabefeld, beim Mikrofon, bei der Antwort im Auto und bei Assistenten.
-- Eine Seite „Spracheingabe“ (Einstellungen, Android Auto, und „Was kann ich sagen?“ auf der Erfassen-Seite): was du sagen kannst, ein Feld zum Ausprobieren, das Schritt für Schritt zeigt, wie ein Satz gelesen wird, und die zuletzt gehörten Sätze.
-- Einstellung „Ränge, Plaketten und Konfetti“ (Einstellungen, Sammeln): Aus bleibt die reine Sammlung mit der Statistik; keine Ränge, Plaketten, Serien, Konfetti, Fahrzeugfahrten, Rang-Symbol und kein Rang im Widget. Funde und Plaketten bleiben und sind beim Einschalten wieder da.
+- Eine Seite „Was du sagen kannst“ (Einstellungen, Spracheingabe): was du sagen kannst, ein Feld zum Ausprobieren, das Schritt für Schritt zeigt, wie ein Satz gelesen wird, und die zuletzt gehörten Sätze.
+- Einstellung „Gamification“ (Einstellungen, Sammeln): Aus bleibt die reine Sammlung mit der Statistik; keine Ränge, Plaketten, Serien, Konfetti, Fahrzeugfahrten, Rang-Symbol und kein Rang im Widget. Funde und Plaketten bleiben und sind beim Einschalten wieder da.
 - Einstellung „Weibliche Formen“ (Deutsch): die Ränge als Fahranfängerin, Beifahrerin, Pendlerin, …
 - Kennzeichenarten mit eigenem Aussehen: Das Beispielkennzeichen einer Art kann einen anderen Text oder keinen EU-Streifen zeigen (bulgarisch Elektro EA, spanisch diplomatisch CD, konsularisch CC, Internationale Organisationen OI und vorläufig P, finnisch diplomatisch, irisch ZV und ZZ, ungarisch diplomatisch, litauisch Elektro und Historisch, niederländisch und schwedisch diplomatisch, französisch vorläufig WW, Luxemburg historisch ohne Streifen).
 
 ### Geändert
+- Wortwahl in beiden Sprachen geprüft: „Kürzel“, wo die Buchstaben gemeint sind, ein Wort für die Gebiete auf der Karte, „Nach Updates suchen“, „erneut gesehen“ und an/aus; das echte Siegel auf deutschen Kennzeichen heißt nicht mehr Plakette; Quellen, Lizenzen und Umrisse auf den Lizenzseiten stehen auch auf Deutsch da.
+- Ein langer Name in einer Liste bleibt neben Kürzel und kleiner Karte, solange er dort in höchstens drei Zeilen passt, ohne ein Wort zu trennen.
+- Wofür eine Datenquelle verwendet wird (Quellen und Lizenzen), steht jetzt auch auf Deutsch da.
+- Die Suche nach neuen Versionen (eine Anfrage an die Release-Liste von GitHub bei jedem Start, es wird nichts heruntergeladen) ist jetzt standardmäßig an; eine selbst getroffene Wahl bleibt. Nach dem Update erklärt eine Seite der Einführung, warum, und hat den Schalter zum Ausschalten. Die App fragt erst im Netz nach, wenn die Einführung oder diese Seite gesehen wurde.
+- Bei sehr großer Schrift (200 %) werden keine Wörter mehr zerteilt: Auswahlen mit zwei oder drei Optionen stehen untereinander, Schalter-Zeilen geben dem Titel die ganze Breite (ⓘ und Schalter darunter), die Statistik zeigt zwei Zahlen pro Zeile, und die Beschriftungen der Navigationsleiste bleiben einzeilig.
+- Die Meldung nach dem Import zählt richtig („1 Fund“, nicht „1 Funde“).
+- Screenreader nennen auf der Willkommensseite nach einem Update die Version statt eines Platzhalters.
+- Screenreader lesen auf den Länder-Chips den Ländernamen, auch wenn der Chip nur das Kürzel zeigt.
+- Erfassen: Beim Tippen besteht die Seite nur aus dem Feld (Zurück-Pfeil darin) und den Vorschlägen, die Leisten verschwinden; Vorschläge und „Bitte wählen“ sind antippbare, gefüllte Zeilen ohne Karte; der Hinweis heißt „Kürzel oder Ort“.
+- Fortschrittsbalken und -ringe: Die Welle steht still.
+- Fortschritt: Der Rang hat einen eigenen Block (Titel, Balken, „noch N bis X“), die Serie ist eine vierte Spalte in der Zahlenkarte, „Nächstes Ziel“ ersetzt „Nächste Plaketten“ und „Zuletzt erreicht“, der Ring ist wellig.
+- Einstellungen: Theme und Sprache sind verbundene Knopfgruppen (Symbole nur bei normaler Schriftgröße), „Weibliche Formen“ steht unter der Sprache, Einführung wiederholen, Zurücksetzen sowie Export/Import sind Pillen (App zurücksetzen in der Fehlerfarbe).
+- Listenzeilen, die etwas öffnen (Kürzel, Funde), sind gefüllte, abgerundete Flächen mit Abstand dazwischen und wirken so als Knöpfe.
+- Teilen ist überall derselbe runde Knopf oben rechts (Fund-Details, Karte, Fortschrittskarte, Reiseergebnis).
+- Karte: füllt die freie Höhe und ist immer komplett zu sehen; Zoom und Basiskarte sind runde Knöpfe auf der Karte, Teilen steht in der Kopfzeile; ein gewähltes Bundesland zeigt nur seine eigenen Bezirke (Umriss: nichts gefunden, schraffiert: teils, gefüllt: alles); Fortschritt und Bundesland-Filter teilen sich eine Zeile; das Bundesland-Sheet hat gefüllte, antippbare Zeilen.
+- Karte: die Bundesland-Chips sind ein Filter-Chip mit Auswahl-Sheet (eine Zeile pro Land mit Fortschritt); Symbole in Kopfzeilen sind runde, getönte Knöpfe.
+- Sammlung: eine Kachel pro Bundesland mit welligem Fortschrittsring, die eine Seite mit den Kürzeln des Landes öffnet; Suche und Filter sind Symbole; Liste/Karte ist eine verbundene Knopfgruppe; der Fortschrittsbalken ist wieder wellig.
 
+- Ein Fund wird in einer Snackbar mit der Aktion „Details“ gemeldet („EBE Ebersberg · 5 von 151 in Bayern“, bei einem Wiederfund „RO Rosenheim erneut gefunden“) statt in einer Ergebniskarte unter dem Feld; die Tastatur bleibt für das nächste Kürzel offen, und Details öffnet das Detailblatt.
+- In Listen steht die Herkunft als einfacher Text; die farbigen Kürzel-Buchstaben gibt es nur im Detail.
+- Das Detail eines Kürzels ist ruhiger: Name unter dem Kürzel, die Karte ohne Quellenzeile (der Kartenhinweis liegt auf der Karte), die Fakten als eine dichte Liste (Bundesland, Herkunft, wie oft, erstes und letztes Datum, Ort), die Notiz als stille Zeile, die beim Tippen ihr Feld öffnet, Knöpfe in voller Breite (Entfernen in Rot) und alle Quellen und Lizenzen gesammelt unten mit Link zur Lizenzseite.
+- Lange Namen sind keine Textwand mehr: Ein Sonderkennzeichen eines Bundeslands lässt das Bundesland vor dem Namen weg („Innenministerium (mit Polizei)“ unter dem Bundesland), Listenzeilen dürfen zwei Zeilen nutzen, und Ergebniskarte und Detailblatt setzen den Namen unter das Kürzel in voller Breite.
+- Erklärungen stehen hinter einem (i)-Knopf, der ein Blatt öffnet; unter einer Einstellung bleibt nur eine kurze Zeile (Einstellungen, Karte, Ränge, Reisepass, Einführung, Reise). Jeder Knopf ist eine Pille; Auswahlen mit zwei oder drei Möglichkeiten sind verbundene Knopfgruppen. Kürzel-Plaketten sind zentriert und zeigen bei einem Fund ein Häkchen.
+- Ruhigere Seiten: „So sind Kennzeichen aufgebaut“ ist auf der Erfassen-Seite eine Zeile (die Plakette steht im Guide), die Bundesland-Kopfzeilen in der Sammlung sind schlichte Zeilen statt getönter Blöcke, die drei Zahlen auf der Fortschrittsseite teilen sich eine Karte, „Zuletzt erreicht“ zeigt zwei Einträge, und ausgeblendete Teile unter dem Eingabefeld lassen keine Lücke mehr.
 - Ohne Heimatland startet die App mit dem ersten Land nach Namen (dem ersten Chip), nicht mit dem ersten der internen Liste.
 - Åland steht bei Finnland: kein eigener Chip und keine eigene Länderkarte; Finnlands Erfassen-Karte hat einen Knopf für ein Kennzeichen aus Åland, die Sammlung zeigt beide, und ein Fund aus Åland zählt als Bonus von Finnland (nicht mehr als eigenes Land). Frühere Funde aus Åland bleiben erhalten.
 - Ein Datumsformat überall (mittel, in der App-Sprache); bei den letzten Funden steht „vor 5 Minuten“ oder „vor 3 Stunden“ nur am ersten Tag, danach das Datum.
@@ -26,10 +52,21 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 - In der Sammlung gibt es die Bundesland-Chips nur noch auf der Karte (die Liste hat ihre Gruppen); Länder ohne Regionen haben keinen Umschalter Liste/Karte. Leere Filter und Suchen sagen das, statt nichts zu zeigen, und „Nichts gefunden“ auf der Erfassen-Seite ist eine Karte.
 - Eindeutigere Symbole: eigene Icons für Import & Export, Tagesserie, Zurücksetzen, das Datum des ersten Funds, Auto, Töne und Vibration; die Ergebniskarte entfernt einen Fund mit dem Papierkorb statt mit dem Rückgängig-Pfeil; Zurücksetzen und Einführung sind Zeilen in den Einstellungen.
 - Nach einem Update öffnet die App mit einer Seite, die dich in der neuen Version begrüßt und auflistet, was sich geändert hat; danach folgen die Einführungsschritte, die seitdem neu sind. Das ersetzt den Änderungsdialog.
-- Die Einführung hat einen Schritt „Bring deine Funde mit“ (Import einer Sicherung) beim ersten Start mit leerer Sammlung; dort gibt es auch den Schalter für die Spielelemente.
+- Die Einführung hat einen Schritt „Bring deine Funde mit“ (Import einer Sicherung) beim ersten Start mit leerer Sammlung; dort gibt es auch den Schalter für Gamification.
 - Der „Chillmodus“ ist jetzt der Schalter „Tagesserie“ (an zählt die Serie, aus lässt sie weg), so bleibt das Spiel an, auch ohne Serie.
 - Länder ohne Regionen zeigen in der Sammlung nur ihren Status (gesehen am …); „So sind Kennzeichen aufgebaut“ steht nur noch auf der Erfassen-Seite.
 - In der Kennzeichen-Anleitung stehen die Nummern unter dem Kennzeichen, das sein normales Format behält; jede Art hat ihr Kennzeichen oben und den Text darunter; die deutschen Arten zeigen E, H und die gestapelten Monate des Saisonkennzeichens; der Europastreifen hat richtige Sterne.
+- Datenordner umbenannt: `assets/i18n` heißt jetzt `assets/texts`, `assets/map` heißt `assets/basemap`, und die Umrisse stehen in `shapes.json` mit einem Bezirk pro Zeile (vorher `geo.json`). Das Format steht in `docs/data-format.md`. Gespeicherte Daten ändern sich nicht.
+- Die übrigen Textknöpfe außerhalb von Dialogen sind jetzt Pillen (Einführung: Überspringen, Zurück, Weiter; Importdetails; „Release-Seite öffnen“; GitHub-Link; Sprachprotokoll leeren). Die Meldung „Entfernt · Rückgängig“ erscheint auch auf der Bundesland-Seite.
+- Dunkle Kennzeichen (schwarz, dunkelblau) haben im Dunkelmodus einen Rand in der Umrissfarbe des Themes und verschwinden nicht mehr auf der Seite.
+- Ein Wort pro Sache: Ein Land ohne Regionen „zählt als ein Fund“ (vorher „Eintrag“), die Statistik heißt auf Englisch „Seen“, die deutsche Sprachhilfe sagt „Kürzel“ statt „Code“. Die Begriffe stehen in der `CLAUDE.md`.
+- Kennzeichentexte sagen „Fahrzeug“ statt „Auto“: Ein Kennzeichen kennzeichnet ein Fahrzeug, das nicht unbedingt ein Auto ist.
+- Vorhersage-Zurück: Die Zurück-Geste zeigt, wie die Seite schrumpft und dem Finger folgt, bevor sie zurückkehrt (Android 13+ mit eingeschalteter Gesten-Vorschau). Aus bei „Animationen entfernen“.
+- „Weibliche Formen“ gilt jetzt auch für die Plakettennamen „Kennzeichen-Poetin“ und „Frühaufsteherin“ und für die Hinweise, die den ersten Rang nennen.
+- Eine Abstandsleiter überall (4, 8, 16, 24 aus `Spacing`): derselbe Rand zum Bildschirm auf jeder Seite, derselbe Innenabstand in Karten, dieselben Abstände zwischen Blöcken, Zeilen und Karten. In der Kartenkopfzeile brechen Bundesland-Chip und Zähler auf zwei Zeilen um, statt abgeschnitten zu werden; die Ziffernkreise der Kennzeichen-Hilfe werden bei großer Schrift nicht mehr abgeschnitten.
+- Jede Zeile, die eine Seite öffnet oder eine Einstellung schaltet, ist eine gefüllte, abgerundete Zeile (Einstellungen mit Unterseiten, Links im Fortschritt) und als Knopf erkennbar. Die Einstellungsseiten haben denselben Seitenrand und denselben Abstand zwischen Zeilen wie die anderen Listen.
+- Ein Bewegungsschema (`Motion.kt`): Kopf- und Navigationsleiste klappen beim Tippen ein, der Wechsel zwischen Liste, Karte und Land blendet über statt zu springen, und alle Überblendungen und Federn nutzen dieselben Zeiten. Alles steht still bei „Animationen entfernen“. „Mehr dazu“ in der Einführung ist ein Chip, und jede antippbare Zeile im Detail-Sheet ist gefüllt.
+- Das Detail-Sheet listet keine Quellen mehr; eine Zeile „Quellen und Lizenzen“ öffnet eine Seite zu diesem Fund (Datenquellen mit Lizenz und Verwendung, Umriss, Online-Karte falls an) mit dem Weg zu allen Lizenzen.
 
 ### Behoben
 
@@ -43,11 +80,14 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 - Nach einem Update von einer Version ohne Einführung (z. B. 0.5.x) kommt einmal die ganze Einführung; vorher kam nur das Neue daraus, und gar nichts, wenn die vorige Version nicht gespeichert war.
 - Plaketten, die als erreicht zählen, aber nie im Verlauf standen (Funde aus einem Import oder einer Wiederherstellung), kommen in den Verlauf und werden durch Nachspielen der Funde datiert; die bisher undatierten werden noch einmal versucht.
 - Einzeln gehörte Buchstaben („M E“) werden als ein Code gelesen (ME, Meißen) statt nur als erster Buchstabe.
+- Die Kennzeichenhilfe zeigt jede Kennzeichenart so, wie ihr Text sie beschreibt: belgische Diplomatenkennzeichen beginnen mit CD, estnische sind weiß auf Blau, portugiesische rot ohne EU-Streifen, und die finnischen historischen, italienischen CD und EE, luxemburgischen CD sowie rumänischen CD- und vorläufigen Kennzeichen haben ihr Format. Das Aussehen der Arten steht jetzt in der `pack.json` des Landes (`plateKinds`, mit stabiler id) und nicht mehr in den Übersetzungen; Tests prüfen, dass Text und Bild zusammenpassen.
+- Landeskennzeichen in den Listen (NRW 5, BWL 4, …) zeigen den Umriss ihres Bundeslands statt des ganzen Landes; bundesweite (BD, Bundeswehr, Diplomaten) zeigen weiter das Land.
 
 ## [0.9.1] - 2026-12-15
 
 ### Geändert
 
+- Lint ist sauber: dokumentierte Ausnahmen in `app/lint.xml`, KTX-Erweiterungen, Plurale für Zahlen, `androidx.car.app` 1.8.0.
 - „So sind Kennzeichen aufgebaut“ öffnet eine eigene Seite: das Beispielkennzeichen mit nummerierten Teilen und je einer Zeile, zu jeder Kennzeichenart ein kleines Kennzeichen in seinen Farben, die Beschreibung zuletzt.
 - Die Rangfarben folgen der üblichen Seltenheitsreihenfolge: Grau, Grün, Blau, Lila, Orange, Rot, Gold (vorher: Grau, Grün, Orange, Blau, Lila, Rot, Gold).
 

@@ -29,6 +29,21 @@ data class Region(
     /** All states for display ("Baden-Württemberg / Sachsen-Anhalt"), null without any. */
     val stateLabel: String? get() = states.joinToString(" / ").ifEmpty { null }
 
+    /**
+     * [name] without a leading "<state>: " (a special plate of one state repeats the state, which the
+     * list already shows), for lists and headers. Search, sharing and speech keep using [name].
+     */
+    val title: String get() = states.singleOrNull()?.let { name.removePrefix("$it: ").ifBlank { name } } ?: name
+
+    /** The short form in the last bracket of [name] ("... (UNOOSA/UN-SPIDER)"), if it is one short word starting in capitals (a special plate only: "(Westerwald)" is a place). */
+    val abbreviation: String? get() {
+        if (!special || !name.endsWith(")")) return null
+        val open = name.lastIndexOf('(')
+        if (open < 0) return null
+        return name.substring(open + 1, name.length - 1).trim()
+            .takeIf { it.length in 1..20 && it.none(Char::isWhitespace) && it.take(2).all(Char::isUpperCase) }
+    }
+
     /** Retired and special codes are collected as a bonus and do not count towards the total. */
     val bonus: Boolean get() = retired || special
 

@@ -11,6 +11,6 @@ object ShippedAssets {
     val packs: Map<String, CountryPack> = countryCodes.associateWith {
         CountryPack.parse(root.resolve("countries/$it/pack.json").readText())
     }
-    val texts: Map<String, LanguageTexts> = root.resolve("i18n").listFiles().orEmpty().filter { it.extension == "json" }
+    val texts: Map<String, LanguageTexts> = root.resolve("texts").listFiles().orEmpty().filter { it.extension == "json" }
         .map { LanguageTexts.parse(it.readText()) }.associateBy { it.language }
 }

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package io.github.alexschmitz222.platequest
 
+import androidx.core.graphics.toColorInt
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -34,6 +35,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -67,13 +69,16 @@ fun PlatePreview(
 ) {
     val basePlate = country.plate ?: return
     val plate = remember(basePlate, sample) { basePlate.withSample(sample) }
-    val backgroundColour = Color(android.graphics.Color.parseColor(background ?: plate.background))
-    val inkColour = Color(android.graphics.Color.parseColor(ink ?: plate.ink))
+    val backgroundColour = Color((background ?: plate.background).toColorInt())
+    val inkColour = Color((ink ?: plate.ink).toColorInt())
     val collected = plate.collected?.takeIf { !compact }
+    // A dark plate (black ones) would vanish on a dark page: its edge is drawn in the theme's outline colour then.
+    val vanishes = backgroundColour.luminance() < 0.2f && MaterialTheme.colorScheme.background.luminance() < 0.2f
+    val edge = if (vanishes) MaterialTheme.colorScheme.outline else Ink
     // In the numbered form every part carries a number that the legend of the guide explains.
     val numbers = plateElements(plate)
     val centres = remember { mutableStateMapOf<Int, Float>() }
-    var originX by remember { mutableStateOf(0f) }
+    var originX by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
     val report: (Int, Float) -> Unit = { n, x -> centres[n] = x }
     Column(modifier.onGloballyPositioned { originX = it.positionInRoot().x }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(
@@ -81,7 +86,7 @@ fun PlatePreview(
                 .height(if (compact) 52.dp else 64.dp)
                 .clip(RoundedCornerShape(8.dp))
                 .background(backgroundColour)
-                .border(2.dp, Ink, RoundedCornerShape(8.dp))
+                .border(2.dp, edge, RoundedCornerShape(8.dp))
                 .clearAndSetSemantics { contentDescription = plate.text },
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -106,7 +111,7 @@ fun PlatePreview(
                 }
             }
             plate.territorial?.let { Numbered(if (numbered) numbers.indexOf(PlateElement.REGIONAL) + 1 else 0, report, Modifier.fillMaxHeight()) { TerritorialBand(it) } }
-            stripe?.let { Spacer(Modifier.width(2.dp)); Box(Modifier.width(10.dp).fillMaxHeight().background(Color(android.graphics.Color.parseColor(it)))) }
+            stripe?.let { Spacer(Modifier.width(2.dp)); Box(Modifier.width(10.dp).fillMaxHeight().background(Color(it.toColorInt()))) }
         }
         if (numbered) NumberRow(centres, originX)
         if (collected != null) {
@@ -169,7 +174,10 @@ private fun NumberRow(centres: Map<Int, Float>, originX: Float) {
                 Modifier.offset { androidx.compose.ui.unit.IntOffset((x - originX - 10.dp.toPx()).toInt(), 2.dp.roundToPx()) }
                     .size(20.dp).background(Marker, androidx.compose.foundation.shape.CircleShape),
                 contentAlignment = Alignment.Center,
-            ) { Text(number.toString(), color = Ink, fontSize = 12.sp, fontWeight = FontWeight.Bold) }
+            ) {
+                // The disc has a fixed size, so its digit must not grow with the font scale (it would be pushed out of the disc).
+                Text(number.toString(), color = Ink, fontSize = with(density) { 12.dp.toSp() }, fontWeight = FontWeight.Bold)
+            }
         }
     }
 }

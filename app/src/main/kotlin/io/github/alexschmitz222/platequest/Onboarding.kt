@@ -75,6 +75,11 @@ private enum class Step(@DrawableRes val icon: Int, @StringRes val title: Int, v
     CAR(R.drawable.ic_car, R.string.onboarding_car_title),
     LOOK(R.drawable.ic_palette, R.string.onboarding_look_title),
     PLAY(R.drawable.ic_gamepad_variant_outline, R.string.onboarding_play_title, since = "0.7.0"),
+    /**
+     * After an update to 0.10.0 or later: the update check is now on by default; why, and the switch to turn it off.
+     * Never part of the first start (UPDATES asks there). Shown to every updater; the switch shows their own choice.
+     */
+    UPDATES_ON(R.drawable.ic_update, R.string.onboarding_updates_on_title, since = "0.10.0"),
     /** Only for a collection that is still empty: a backup can be brought in right at the start. */
     IMPORT(R.drawable.ic_import, R.string.onboarding_import_title),
     TIPS(R.drawable.ic_information_outline, R.string.summary_tips),
@@ -94,8 +99,10 @@ fun Onboarding(vm: AtlasViewModel) {
     val tour = vm.tourSince
     val steps = remember {
         val update = vm.whatsNew.isNotEmpty()
-        if (tour == null) Step.entries.filter { (it != Step.UPDATED || update) && (it != Step.IMPORT || vm.atlas.all.isEmpty()) }
-        else Step.entries.filter { it == Step.UPDATED || (it.since != null && io.github.alexschmitz222.platequest.core.Versions.isNewer(it.since, tour)) }
+        if (tour == null) Step.entries.filter { (it != Step.UPDATED || update) && it != Step.UPDATES_ON && (it != Step.IMPORT || vm.atlas.all.isEmpty()) }
+        else Step.entries.filter {
+            it == Step.UPDATED || (it.since != null && io.github.alexschmitz222.platequest.core.Versions.isNewer(it.since, tour))
+        }
     }
     val pager = rememberPagerState { steps.size }
     val scope = rememberCoroutineScope()
@@ -105,24 +112,28 @@ fun Onboarding(vm: AtlasViewModel) {
     BackHandler(page > 0 || vm.onboarded || vm.onboardingOpen) { if (page > 0) go(page - 1) else vm.finishOnboarding() }
     Surface(Modifier.fillMaxSize()) {
         Column(Modifier.safeDrawingPadding()) {
-            Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = Spacing.small), verticalAlignment = Alignment.CenterVertically) {
                 Spacer(Modifier.weight(1f))
-                if (!last) TextButton({ vm.finishOnboarding() }) { Text(stringResource(R.string.onboarding_skip)) }
+                if (!last) PillButton(stringResource(R.string.onboarding_skip), { vm.finishOnboarding() }, Modifier)
             }
             HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth(), verticalAlignment = Alignment.Top) { i ->
                 StepPage(vm, steps[i], tour != null) { target -> steps.indexOf(target).takeIf { it >= 0 }?.let { go(it) } }
             }
             StepDots(
-                page + pager.currentPageOffsetFraction, steps.size, page,
-                stringResource(R.string.onboarding_step, page + 1, steps.size, stringResource(steps[page].title)),
-                Modifier.align(Alignment.CenterHorizontally).padding(top = 12.dp),
+                { page + pager.currentPageOffsetFraction }, steps.size, page,
+                stringResource(
+                    R.string.onboarding_step, page + 1, steps.size,
+                    if (steps[page] == Step.UPDATED) stringResource(R.string.onboarding_update_title, vm.version) else stringResource(steps[page].title),
+                ),
+                Modifier.align(Alignment.CenterHorizontally).padding(top = Spacing.medium),
             )
-            Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (page > 0) TextButton({ go(page - 1) }) { Text(stringResource(R.string.back)) }
+            Row(Modifier.fillMaxWidth().padding(Spacing.medium), verticalAlignment = Alignment.CenterVertically) {
+                if (page > 0) PillButton(stringResource(R.string.back), { go(page - 1) }, Modifier)
                 Spacer(Modifier.weight(1f))
-                Button({ if (last) vm.finishOnboarding(celebrate = true) else go(page + 1) }) {
-                    Text(stringResource(if (last) R.string.welcome_start else R.string.onboarding_next))
-                }
+                PillButton(
+                    stringResource(if (last) R.string.welcome_start else R.string.onboarding_next),
+                    { if (last) vm.finishOnboarding(celebrate = true) else go(page + 1) }, Modifier, PillKind.Primary,
+                )
             }
         }
     }
@@ -131,15 +142,13 @@ fun Onboarding(vm: AtlasViewModel) {
 @Composable
 private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, onJump: (Step) -> Unit) {
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.medium, vertical = Spacing.small),
+        verticalArrangement = Arrangement.spacedBy(Spacing.medium),
     ) {
         StepIcon(step)
         if (tour && step != Step.UPDATED) Text(stringResource(R.string.onboarding_new), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-        Text(
-            if (step == Step.UPDATED) stringResource(R.string.onboarding_update_title, vm.version) else stringResource(step.title),
-            Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall,
-        )
+        val stepTitle = if (step == Step.UPDATED) stringResource(R.string.onboarding_update_title, vm.version) else stringResource(step.title)
+        Text(stepTitle, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
         when (step) {
             Step.UPDATED -> {
                 Body(R.string.onboarding_update_text)
@@ -153,22 +162,22 @@ private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, onJump: (Ste
             }
             Step.IMPORT -> {
                 Body(R.string.onboarding_import_text)
-                Details(R.string.onboarding_import_details)
+                Details(stepTitle, R.string.onboarding_import_details)
                 val import = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::importFrom) }
                 androidx.compose.material3.FilledTonalButton(
                     { import.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
                     Modifier.fillMaxWidth().heightIn(min = 56.dp),
                 ) {
                     SymbolIcon(R.drawable.ic_import, null, size = 20.dp)
-                    Spacer(Modifier.width(8.dp))
+                    Spacer(Modifier.width(Spacing.small))
                     Text(stringResource(R.string.import_button))
                 }
-                vm.notice?.let { Text(stringResource(it.res, *it.args), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary) }
+                vm.notice?.let { Text(noticeText(it), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary) }
                 ImportDetails(vm)
             }
             Step.WELCOME -> {
                 Body(R.string.welcome_text)
-                Details(R.string.onboarding_welcome_privacy)
+                Details(stepTitle, R.string.onboarding_welcome_privacy)
                 Text(stringResource(R.string.language_label), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                 LanguageChoice(vm)
             }
@@ -179,28 +188,29 @@ private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, onJump: (Ste
             }
             Step.PLACES -> {
                 Body(R.string.onboarding_places_text)
-                Details(R.string.onboarding_places_details)
+                Details(stepTitle, R.string.onboarding_places_details)
                 AppCard(Modifier.fillMaxWidth()) { LocationToggle(vm, compact = true) }
             }
             Step.MAPS -> {
                 Body(R.string.onboarding_maps_text)
-                Details(R.string.onboarding_maps_details)
+                Details(stepTitle, R.string.onboarding_maps_details)
                 AppCard(Modifier.fillMaxWidth()) { OnlineMapsToggle(vm, compact = true) }
+            }
+            Step.UPDATES_ON -> {
+                Body(R.string.onboarding_updates_on_text)
+                Details(stepTitle, R.string.onboarding_updates_details)
+                AppCard(Modifier.fillMaxWidth()) { UpdateCheckToggle(vm, compact = true) }
             }
             Step.UPDATES -> {
                 Body(R.string.onboarding_updates_text)
-                Details(R.string.onboarding_updates_details)
+                Details(stepTitle, R.string.onboarding_updates_details)
                 AppCard(Modifier.fillMaxWidth()) { UpdateCheckToggle(vm, compact = true) }
                 val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-                androidx.compose.material3.TextButton({ uriHandler.openUri(UpdateCheck.REPO) }, Modifier.heightIn(min = 48.dp)) {
-                    SymbolIcon(R.drawable.ic_open_in_new, null, size = 20.dp)
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.github_link))
-                }
+                PillButton(stringResource(R.string.github_link), { uriHandler.openUri(UpdateCheck.REPO) }, Modifier, icon = R.drawable.ic_open_in_new)
             }
             Step.CAR -> {
                 Body(R.string.onboarding_car_text)
-                Details(R.string.onboarding_car_details)
+                Details(stepTitle, R.string.onboarding_car_details)
                 AppCard(Modifier.fillMaxWidth()) { CarVoiceToggle(vm, compact = true) }
             }
             Step.LOOK -> {
@@ -216,7 +226,7 @@ private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, onJump: (Ste
                     TripModeToggle(vm)
                     RankIconToggle(vm)
                 }
-                Details(R.string.onboarding_play_details)
+                Details(stepTitle, R.string.onboarding_play_details)
             }
             Step.TIPS -> {
                 Tip(R.drawable.ic_microphone, stringResource(R.string.tip_shortcut, stringResource(R.string.shortcut_say_short)))
@@ -253,16 +263,16 @@ private fun Summary(vm: AtlasViewModel, jump: (Step) -> Unit) {
     )
     Text(stringResource(R.string.summary_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
     // Each row leads back to its step, to change the choice.
-    rows.forEach { (icon, step, text) ->
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClickLabel = stringResource(R.string.sum_change)) { jump(step) },
-            horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically,
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) { rows.forEach { (icon, step, text) ->
+        FilledRow(Modifier.clickable(onClickLabel = stringResource(R.string.sum_change)) { jump(step) }) { Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = Spacing.medium, vertical = Spacing.small),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.medium), verticalAlignment = Alignment.CenterVertically,
         ) {
             SymbolIcon(icon, null, tint = MaterialTheme.colorScheme.primary)
             Box(Modifier.weight(1f)) { Marked(text) }
             SymbolIcon(R.drawable.ic_chevron_right, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-    }
+        } }
+    } }
 }
 
 /** A sentence with «marked» words in bold and the primary colour (bold, so colour is not the only cue). */
@@ -295,25 +305,24 @@ private fun StepIcon(step: Step) {
 private fun Body(@StringRes text: Int) = Text(stringResource(text), style = MaterialTheme.typography.bodyLarge)
 
 @Composable
-private fun Details(@StringRes text: Int) =
-    Text(stringResource(text), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+private fun Details(title: String, @StringRes text: Int) = InfoLink(title, stringResource(text))
 
 @Composable
-private fun Tip(@DrawableRes icon: Int, text: String) = Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+private fun Tip(@DrawableRes icon: Int, text: String) = Row(horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
     SymbolIcon(icon, null, tint = MaterialTheme.colorScheme.primary)
     Text(text, style = MaterialTheme.typography.bodyMedium)
 }
 
 /** Where in the steps we are: dots for the eye, "Step 2 of 7: ..." for screen readers, read out on each change. */
 @Composable
-private fun StepDots(position: Float, count: Int, page: Int, label: String, modifier: Modifier) {
+private fun StepDots(position: () -> Float, count: Int, page: Int, label: String, modifier: Modifier) {
     Row(
         modifier.clearAndSetSemantics { contentDescription = label; liveRegion = LiveRegionMode.Polite },
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.small),
     ) {
         repeat(count) { i ->
             // The dot grows and shrinks with the swipe itself (position is the page plus how far it is dragged), not on its own timer.
-            val near = (1f - kotlin.math.abs(i - position)).coerceIn(0f, 1f)
+            val near = (1f - kotlin.math.abs(i - position())).coerceIn(0f, 1f)
             Box(
                 Modifier.height(8.dp).width((8f + 16f * near).dp)
                     .background(androidx.compose.ui.graphics.lerp(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.primary, near), CircleShape),

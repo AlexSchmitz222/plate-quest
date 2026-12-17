@@ -2,9 +2,12 @@
 package io.github.alexschmitz222.platequest.core
 
 /**
- * All texts of one app language, as stored in `assets/i18n/<language>.json`:
+ * All texts of one app language, as stored in `assets/texts/<language>.json`:
  * `{"language":"en","countries":{"DE":{"name":"Germany","description":"...",
- *   "names":{"BD":"Federal bodies"},"states":{"nationwide":"Nationwide"}}}}`.
+ *   "names":{"BD":"Federal bodies"},"states":{"nationwide":"Nationwide"},
+ *   "plateKinds":{"diplomatic":{"title":"Diplomatic","text":"..."}},
+ *   "sources":{"kba":"What this source is used for"} or {"kba":{"covers","name","license","version"}},
+ *   "outline":"Where the shapes come from"}}}`.
  * Every entry is optional; what is missing falls back to English and then to the pack's own text
  * (see [CountryPack.toCountry]). A new language is one new file, no pack changes.
  */
@@ -21,13 +24,21 @@ data class LanguageTexts(val language: String, val countries: Map<String, Countr
                     (map["name"] as? String)?.takeIf { it.isNotBlank() },
                     (map["description"] as? String)?.takeIf { it.isNotBlank() },
                     strings(map["names"]), strings(map["states"]),
-                    (map["types"] as? List<*>).orEmpty().map { t ->
-                        val m = t as? Map<*, *> ?: throw JsonException("invalid plate type")
-                        PlateType(
-                            m["title"] as? String ?: throw JsonException("plate type without title"), m["text"] as? String ?: throw JsonException("plate type without text"),
-                            m["bg"] as? String, m["ink"] as? String, m["stripe"] as? String, m["sfx"] as? String, m["sample"] as? String, m["noeu"] as? Boolean ?: false,
+                    (map["plateKinds"] as? Map<*, *>).orEmpty().entries.associate { (id, t) ->
+                        val m = t as? Map<*, *> ?: throw JsonException("invalid plate kind")
+                        id as String to KindText(
+                            m["title"] as? String ?: throw JsonException("plate kind without title"),
+                            m["text"] as? String ?: throw JsonException("plate kind without text"),
                         )
                     },
+                    (map["sources"] as? Map<*, *>).orEmpty().entries.associate { (id, t) ->
+                        id as String to when (t) {
+                            is String -> SourceText(covers = t)
+                            is Map<*, *> -> SourceText(t["covers"] as? String, t["name"] as? String, t["license"] as? String, t["version"] as? String)
+                            else -> throw JsonException("invalid source text")
+                        }
+                    },
+                    (map["outline"] as? String)?.takeIf { it.isNotBlank() },
                 )
             }
             return LanguageTexts(language, countries)
@@ -35,24 +46,23 @@ data class LanguageTexts(val language: String, val countries: Map<String, Countr
     }
 }
 
-/** Texts of one country in one language: its name, the plate description, region names by code, state names. */
+/**
+ * Texts of one country in one language: its name, the plate description, region names by code, state names, plate kinds
+ * by id, and by source id what a source is used for (the pack's `covers`, which is English).
+ */
 data class CountryTexts(
     val name: String? = null,
     val description: String? = null,
     val names: Map<String, String> = emptyMap(),
     val states: Map<String, String> = emptyMap(),
-    val types: List<PlateType> = emptyList(),
+    val kinds: Map<String, KindText> = emptyMap(),
+    val sources: Map<String, SourceText> = emptyMap(),
+    /** Where the map shapes come from, in this language (the shapes file's attribution is English). */
+    val outline: String? = null,
 )
 
-/** A kind of plate of a country (electric, seasonal, historic, ...) with a short explanation. */
-data class PlateType(
-    val title: String, val text: String,
-    /** Colours (`#RRGGBB`) of a plate of this kind, null where it looks like the standard plate; [stripe] is a bar at the right edge. */
-    val background: String? = null, val ink: String? = null, val stripe: String? = null,
-    /** Characters after the serial of the sample plate (E, H, the months of a seasonal plate); a leading space leaves a gap. */
-    val suffix: String? = null,
-    /** The text of the sample plate where this kind looks different (a code such as EA or CD-12-34); null keeps the standard text. */
-    val sample: String? = null,
-    /** True where this kind has no blue European strip. */
-    val noEu: Boolean = false,
-)
+/** The parts of a [Source] that are words, in one language; a missing part keeps the pack's text. */
+data class SourceText(val covers: String? = null, val name: String? = null, val license: String? = null, val version: String? = null)
+
+/** The name and the explanation of one [PlateKind] in one language. */
+data class KindText(val title: String, val text: String)

@@ -3,9 +3,23 @@
 
 package io.github.alexschmitz222.platequest
 
+import androidx.core.net.toUri
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -118,36 +132,55 @@ fun CountryRow(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     val state = androidx.compose.foundation.lazy.rememberLazyListState()
     val selectedIndex = sorted.indexOfFirst { it.code == vm.selected?.code }
     LaunchedEffect(selectedIndex, sorted) { if (selectedIndex >= 0) state.animateScrollToItem(selectedIndex) }
-    LazyRow(modifier, state = state, horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(horizontal = 16.dp)) {
+    LazyRow(modifier, state = state, horizontalArrangement = Arrangement.spacedBy(Spacing.small), contentPadding = PaddingValues(horizontal = Spacing.medium)) {
         items(sorted, key = { it.code }) { c ->
             var peek by remember { mutableStateOf(false) }
             FilterChip(
                 selected = c.code == vm.selected?.code,
                 onClick = { vm.select(c) },
                 label = { CountryChipLabel(c, vm.countryNames, peek) },
-                modifier = Modifier.peekOnLongPress { peek = it },
+                // The label may be only the code ("DE"): a screen reader always gets the name.
+                modifier = Modifier.peekOnLongPress { peek = it }.semantics { contentDescription = c.name },
             )
         }
     }
 }
 
-/** The code in a rounded tile, the way it is stamped on a plate. */
+/**
+ * The code in a rounded tile, the way it is stamped on a plate, centred. A found code is also marked by a border and a
+ * check, not by colour alone; a screen reader hears "found" or "not found yet".
+ */
 @Composable
 fun CodeBadge(code: String, found: Boolean, modifier: Modifier = Modifier, large: Boolean = false) {
-    Surface(
-        modifier.widthIn(min = if (large) 64.dp else 48.dp),
-        shape = RoundedCornerShape(if (large) 16.dp else 12.dp),
-        color = if (found) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
-        contentColor = if (found) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-    ) {
-        Text(
-            code,
-            Modifier.padding(horizontal = 10.dp, vertical = if (large) 14.dp else 8.dp),
-            style = if (large) MaterialTheme.typography.titleLarge else MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Clip,
-        )
+    val shape = RoundedCornerShape(if (large) 16.dp else 12.dp)
+    val state = stringResource(if (found) R.string.state_found else R.string.state_missing)
+    // The room for the check mark is part of the box, so no parent that clips (a scrolling sheet) cuts it off.
+    Box(modifier.padding(top = Spacing.tiny, end = Spacing.tiny).semantics { stateDescription = state }) {
+        Surface(
+            Modifier.widthIn(min = if (large) 64.dp else 48.dp),
+            shape = shape,
+            color = if (found) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest,
+            contentColor = if (found) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+            border = if (found) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
+        ) {
+            Box(Modifier.padding(horizontal = 10.dp, vertical = if (large) 14.dp else 8.dp), contentAlignment = Alignment.Center) {
+                Text(
+                    code,
+                    style = if (large) MaterialTheme.typography.titleLarge else MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Clip,
+                )
+            }
+        }
+        if (found) {
+            Box(
+                Modifier.align(Alignment.TopEnd).offset(4.dp, (-4).dp).size(16.dp)
+                    .background(MaterialTheme.colorScheme.primary, CircleShape),
+                contentAlignment = Alignment.Center,
+            ) { SymbolIcon(R.drawable.ic_check, null, size = 12.dp, tint = MaterialTheme.colorScheme.onPrimary) }
+        }
     }
 }
 
@@ -159,16 +192,20 @@ fun CodeBadge(code: String, found: Boolean, modifier: Modifier = Modifier, large
 @Composable
 fun OriginText(region: Region, modifier: Modifier = Modifier) {
     if (region.origin == null) return
-    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        SymbolIcon(R.drawable.ic_city, stringResource(R.string.origin_label), size = 20.dp)
-        OriginLabel(region, style = MaterialTheme.typography.titleMedium)
+    Row(modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.small)) {
+        SymbolIcon(R.drawable.ic_city, stringResource(R.string.origin_label), size = 20.dp, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        OriginLabel(region, style = MaterialTheme.typography.bodyLarge, highlight = true)
     }
 }
 
-/** Just the origin town with its code letters marked (see [OriginText]), for lists; nothing without an origin. */
+/**
+ * Just the origin town, for lists; nothing without an origin. Only the detail ([highlight]) marks the code letters in
+ * colour: in a list they would compete with the badge and the name.
+ */
 @Composable
-fun OriginLabel(region: Region, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.bodyMedium) {
+fun OriginLabel(region: Region, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.bodyMedium, highlight: Boolean = false) {
     val town = region.origin ?: return
+    if (!highlight) { Text(town, modifier, style = style); return }
     val marked = region.originHighlight().toSet()
     val accent = SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
     val spoken = stringResource(R.string.origin_letters, town, marked.sorted().joinToString(" ") { town[it].uppercase() })
@@ -184,19 +221,22 @@ fun OriginLabel(region: Region, modifier: Modifier = Modifier, style: TextStyle 
  * With [online] the district is drawn on a base map, and [place] (longitude, latitude) is marked.
  */
 @Composable
-fun RegionMap(region: Region, geo: GeoPack?, modifier: Modifier = Modifier, online: Boolean = false, place: Pair<Double, Double>? = null) {
-    val scene = remember(geo, region.code, online, place) { geo?.let { MapScenes.forRegion(it, region.code, mercator = online, place = place) } } ?: return
+fun RegionMap(
+    region: Region, geo: GeoPack?, modifier: Modifier = Modifier, online: Boolean = false, place: Pair<Double, Double>? = null,
+    showAttribution: Boolean = true, aspect: Double = 3.0 / 4.0,
+) {
+    val scene = remember(geo, region.code, online, place, aspect) { geo?.let { MapScenes.forRegion(it, region.code, aspect = aspect, mercator = online, place = place) } } ?: return
     val description = stringResource(R.string.map_of, region.name)
     var big by remember { mutableStateOf(false) }
     if (big) {
         androidx.compose.ui.window.Dialog({ big = false }, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
-            Surface(Modifier.fillMaxWidth().padding(8.dp), shape = MaterialTheme.shapes.extraLarge) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Surface(Modifier.fillMaxWidth().padding(Spacing.small), shape = MaterialTheme.shapes.extraLarge) {
+                Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(region.name, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+                        Text(region.title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
                         androidx.compose.material3.IconButton({ big = false }) { SymbolIcon(R.drawable.ic_close, stringResource(R.string.close)) }
                     }
-                    ZoomableMap(scene, if (online) scene.camera else null, description, Modifier.clip(MaterialTheme.shapes.large)) { zoom -> ZoomButtons(zoom) }
+                    ZoomableMap(scene, if (online) scene.camera else null, description, Modifier.clip(MaterialTheme.shapes.large)) { zoom -> ZoomButtons(zoom, Modifier.align(Alignment.BottomEnd).padding(Spacing.small)) }
                     if (online) MapAttribution()
                 }
             }
@@ -207,29 +247,16 @@ fun RegionMap(region: Region, geo: GeoPack?, modifier: Modifier = Modifier, onli
         val open = Modifier.clip(MaterialTheme.shapes.large).clickable(onClickLabel = stringResource(R.string.open_big_map)) { big = true }
         if (online && camera != null) SceneOnBasemap(scene, camera, description, open)
         else MapCanvas(scene, description, open)
-        Text(
-            geo!!.attribution,
-            Modifier.padding(start = 8.dp, top = 4.dp),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        if (online) MapAttribution(Modifier.padding(start = 4.dp))
-    }
-}
-
-/** Name, state and origin of a region, below the map. */
-@Composable
-fun RegionFacts(region: Region, modifier: Modifier = Modifier) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(region.name, style = MaterialTheme.typography.headlineSmall)
-        region.stateLabel?.let {
-            AssistChip(
-                onClick = {},
-                label = { Text(it) },
-                leadingIcon = { SymbolIcon(R.drawable.ic_map_marker_outline, null, size = 18.dp) },
+        // [showAttribution] false: the geometry credit moves to the sources at the bottom of the detail; the map credit stays here.
+        if (showAttribution) {
+            Text(
+                geo!!.attribution,
+                Modifier.padding(start = Spacing.small, top = Spacing.tiny),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        OriginText(region)
+        if (online) MapAttribution(Modifier.padding(start = Spacing.tiny))
     }
 }
 
@@ -239,125 +266,130 @@ fun RegionSheet(vm: AtlasViewModel, country: Country, region: Region, onClose: (
     // Opens fully, so that the name of the region is always in view and not only the map.
     ModalBottomSheet(onDismissRequest = onClose, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)) { RegionDetail(vm, country, region, onClose) }
 
-/** The content of [RegionSheet]; wide windows show it as a pane next to the list instead of in a sheet. */
+/** Opens the licences page from inside a sheet; provided by the app. */
+val LocalOpenSources = androidx.compose.runtime.compositionLocalOf<(Country, Region) -> Unit> { { _, _ -> } }
+
+/**
+ * The content of [RegionSheet]; wide windows show it as a pane next to the list instead of in a sheet.
+ * Order: name, map, facts (one dense list), note, buttons, and at the bottom the sources and licences.
+ */
 @Composable
 fun RegionDetail(vm: AtlasViewModel, country: Country, region: Region, onClose: () -> Unit, modifier: Modifier = Modifier) {
     val found = vm.atlas.isFound(country.code, region.code)
-    run {
-        Column(
-            modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            // The place of a find is only drawn on the map when the user asks for it.
-            var showPlace by remember(country.code, region.code) { mutableStateOf(false) }
-            val place = vm.atlas.sighting(country.code, region.code)?.takeIf { showPlace && it.hasLocation }?.let { it.longitude!! to it.latitude!! }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+    val sighting = vm.atlas.sighting(country.code, region.code)
+    val context = LocalContext.current
+    val openSources = LocalOpenSources.current
+    val geo = vm.geo(country)
+    Column(
+        modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.medium).padding(bottom = Spacing.large),
+        verticalArrangement = Arrangement.spacedBy(Spacing.medium),
+    ) {
+        // The place of a find is only drawn on the map when the user asks for it.
+        var showPlace by remember(country.code, region.code) { mutableStateOf(false) }
+        val place = sighting?.takeIf { showPlace && it.hasLocation }?.let { it.longitude!! to it.latitude!! }
+        // The badge above the name: a long name gets the whole width and is never cut.
+        // Share is always the last tool button at the top right of what it shares.
+        Row(verticalAlignment = Alignment.Top) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
                 CodeBadge(region.code, found, large = true)
-                Text(region.name, style = MaterialTheme.typography.headlineSmall)
-            }
-            RegionMap(region, vm.geo(country), online = vm.onlineMaps, place = place)
-            // Plain text, not a chip: nothing happens when it is tapped.
-            region.stateLabel?.let {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SymbolIcon(R.drawable.ic_map_marker_outline, null, size = 18.dp)
-                    Text(it, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-            OriginText(region)
-            val sources = country.sourcesOf(region)
-            if (sources.isNotEmpty()) {
                 Text(
-                    stringResource(R.string.region_sources, sources.joinToString(" · ") { it.shortName }),
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    region.title,
+                    style = if (region.title.length <= 30) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.semantics { heading() },
                 )
             }
-            if (found) {
-                vm.atlas.sighting(country.code, region.code)?.let { SightingDetails(it, vm.rememberLocation, region.code, showPlace, vm.onlineMaps, { showPlace = it },
-                    onNote = { note -> vm.setNote(country, region, note) },
-                    onSaveHere = { vm.saveLocationHere(country, region) },
-                    onClearPlace = { vm.clearLocation(country, region) }) }
-                val context = LocalContext.current
+            if (sighting != null) {
                 val title = stringResource(R.string.share_find)
-                FilledTonalButton({ shareFind(context, vm, country, region, title) }, Modifier.fillMaxWidth()) {
-                    SymbolIcon(R.drawable.ic_share_variant_outline, null, size = 18.dp)
-                    Text(title, Modifier.padding(start = 8.dp))
-                }
-                TextButton({ vm.toggle(region, country); onClose() }, Modifier.fillMaxWidth()) {
-                    SymbolIcon(R.drawable.ic_delete_outline, null, size = 18.dp)
-                    Text(stringResource(R.string.remove_seen), Modifier.padding(start = 8.dp))
-                }
-            } else {
-                Button({ vm.toggle(region, country) }, Modifier.fillMaxWidth()) {
-                    SymbolIcon(R.drawable.ic_check, null, size = 18.dp)
-                    Text(stringResource(R.string.mark_seen), Modifier.padding(start = 8.dp))
-                }
+                ToolButton(R.drawable.ic_share_variant_outline, title, { shareFind(context, vm, country, region, title) }, Modifier.padding(start = Spacing.small))
             }
         }
+        RegionMap(region, geo, online = vm.onlineMaps, place = place, showAttribution = false)
+        Column {
+            region.stateLabel?.let { InfoRow(R.drawable.ic_map_marker_outline, it) }
+            OriginText(region)
+            if (sighting != null) SightingFacts(sighting, region.code, showPlace, vm.onlineMaps, { showPlace = it }, { vm.clearLocation(country, region) })
+        }
+        var editingNote by remember(country.code, region.code) { mutableStateOf(false) }
+        if (sighting != null && (editingNote || sighting.note.isNotBlank())) NoteRow(sighting.note, editingNote, { editingNote = it }) { vm.setNote(country, region, it) }
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
+            if (sighting != null) {
+                if (sighting.note.isBlank() && !editingNote) {
+                    PillButton(stringResource(R.string.note_add), { editingNote = true }, icon = R.drawable.ic_pencil_outline)
+                }
+                if (!sighting.hasLocation && vm.rememberLocation) {
+                    val none = stringResource(R.string.place_unknown)
+                    PillButton(stringResource(R.string.save_place), {
+                        if (!vm.saveLocationHere(country, region)) android.widget.Toast.makeText(context, none, android.widget.Toast.LENGTH_SHORT).show()
+                    }, icon = R.drawable.ic_map_marker_outline)
+                }
+                PillButton(stringResource(R.string.remove_seen), { vm.toggle(region, country); onClose() }, kind = PillKind.Danger, icon = R.drawable.ic_delete_outline)
+            } else {
+                PillButton(stringResource(R.string.mark_seen), { vm.toggle(region, country) }, kind = PillKind.Primary, icon = R.drawable.ic_check)
+            }
+        }
+        InfoRow(
+            R.drawable.ic_scale_balance, stringResource(R.string.sources_title), onClick = { onClose(); openSources(country, region) },
+            trailing = { SymbolIcon(R.drawable.ic_chevron_right, null) },
+        )
     }
 }
 
-/** Count, first and last date and the user's note of one find. */
+/** How often and when a find was seen, and where: one line each. */
 @Composable
-private fun SightingDetails(
-    sighting: Sighting, canLocate: Boolean, label: String,
-    showPlace: Boolean, canShowPlace: Boolean, onShowPlace: (Boolean) -> Unit,
-    onNote: (String) -> Unit, onSaveHere: () -> Boolean, onClearPlace: () -> Unit,
+private fun SightingFacts(
+    sighting: Sighting, label: String, showPlace: Boolean, canShowPlace: Boolean,
+    onShowPlace: (Boolean) -> Unit, onClearPlace: () -> Unit,
 ) {
     val context = LocalContext.current
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        // The chips explain themselves when tapped.
-        var hint by remember(sighting.countryCode, sighting.regionCode) { mutableStateOf<Int?>(null) }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            AssistChip({ hint = R.string.hint_seen_times }, label = { Text(pluralStringResource(R.plurals.seen_times, sighting.count, sighting.count)) },
-                leadingIcon = { SymbolIcon(R.drawable.ic_check_circle, null, size = 18.dp) })
-            AssistChip({ hint = R.string.hint_first_seen }, label = { Text(formatDate(sighting.firstSeenMillis)) },
-                leadingIcon = { SymbolIcon(R.drawable.ic_calendar_outline, null, size = 18.dp) })
+    val first = formatDate(sighting.firstSeenMillis)
+    val last = formatDate(sighting.lastSeenMillis)
+    InfoRow(
+        R.drawable.ic_check_circle, pluralStringResource(R.plurals.seen_times, sighting.count, sighting.count),
+        trailing = { InfoButton(stringResource(R.string.seen_info_title), stringResource(R.string.hint_seen_times) + "\n\n" + stringResource(R.string.hint_first_seen)) },
+    )
+    InfoRow(
+        R.drawable.ic_calendar_outline,
+        if (sighting.count > 1 && last != first) stringResource(R.string.seen_first_last, first, last) else stringResource(R.string.seen_first, first),
+    )
+    if (sighting.hasLocation) {
+        // With online maps a tap shows or hides the place on the map; without, it opens a map app.
+        val open = {
+            val uri = "geo:${sighting.latitude},${sighting.longitude}?q=${sighting.latitude},${sighting.longitude}(${android.net.Uri.encode(label)})".toUri()
+            runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, uri)) }
+            Unit
         }
-        hint?.let { Text(stringResource(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        if (sighting.count > 1 && formatDate(sighting.lastSeenMillis) != formatDate(sighting.firstSeenMillis)) {
-            Text(stringResource(R.string.last_seen, formatDate(sighting.lastSeenMillis)),
-                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        if (sighting.hasLocation) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                // With online maps the chip shows or hides the place on the map; without, it opens a map app.
-                val open = {
-                    val uri = android.net.Uri.parse("geo:${sighting.latitude},${sighting.longitude}?q=${sighting.latitude},${sighting.longitude}(${android.net.Uri.encode(label)})")
-                    runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, uri)) }
-                    Unit
-                }
-                val coordinates = "%.2f, %.2f".format(sighting.latitude, sighting.longitude)
-                if (canShowPlace) {
-                    FilterChip(
-                        showPlace, { onShowPlace(!showPlace) }, label = { Text(coordinates) },
-                        leadingIcon = { SymbolIcon(R.drawable.ic_map_marker_outline, null, size = 18.dp) },
-                    )
-                    IconButton(open) { SymbolIcon(R.drawable.ic_open_in_new, stringResource(R.string.open_in_map_app)) }
-                } else {
-                    AssistChip(
-                        onClick = open, label = { Text(coordinates) },
-                        leadingIcon = { SymbolIcon(R.drawable.ic_map_marker_outline, null, size = 18.dp) },
-                    )
-                }
+        InfoRow(
+            R.drawable.ic_map_marker_outline, "%.2f, %.2f".format(sighting.latitude, sighting.longitude),
+            Modifier.semantics { selected = showPlace },
+            onClick = if (canShowPlace) { { onShowPlace(!showPlace) } } else open,
+            trailing = {
+                if (canShowPlace) IconButton(open) { SymbolIcon(R.drawable.ic_open_in_new, stringResource(R.string.open_in_map_app)) }
                 IconButton(onClearPlace) { SymbolIcon(R.drawable.ic_close, stringResource(R.string.remove_place)) }
-            }
-        } else if (canLocate) {
-            val none = stringResource(R.string.place_unknown)
-            TextButton({
-                if (!onSaveHere()) android.widget.Toast.makeText(context, none, android.widget.Toast.LENGTH_SHORT).show()
-            }) {
-                SymbolIcon(R.drawable.ic_map_marker_outline, null, size = 18.dp)
-                Text(stringResource(R.string.save_place), Modifier.padding(start = 8.dp))
-            }
-        }
-        var text by remember(sighting.countryCode, sighting.regionCode) { mutableStateOf(sighting.note) }
-        OutlinedTextField(
-            text, { text = it; onNote(it) }, Modifier.fillMaxWidth(),
-            label = { Text(stringResource(R.string.note)) },
-            leadingIcon = { SymbolIcon(R.drawable.ic_file_document_outline, null) },
-            shape = MaterialTheme.shapes.large,
+            },
         )
     }
+}
+
+/** The note: its text as a row (tap to change) or, while it is edited, the field; it closes when it loses the focus. */
+@Composable
+private fun NoteRow(note: String, editing: Boolean, onEditing: (Boolean) -> Unit, onNote: (String) -> Unit) {
+    if (!editing) {
+        InfoRow(R.drawable.ic_file_document_outline, note, onClick = { onEditing(true) })
+        return
+    }
+    var text by remember { mutableStateOf(note) }
+    val focus = remember { androidx.compose.ui.focus.FocusRequester() }
+    var focused by remember { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(Unit) { focus.requestFocus() }
+    OutlinedTextField(
+        text, { text = it; onNote(it) },
+        Modifier.fillMaxWidth().focusRequester(focus).onFocusChanged { if (focused && !it.isFocused) onEditing(false); focused = it.isFocused },
+        label = { Text(stringResource(R.string.note)) },
+        leadingIcon = { SymbolIcon(R.drawable.ic_file_document_outline, null) },
+        shape = MaterialTheme.shapes.large,
+        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Done),
+        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { onEditing(false) }),
+    )
 }
 
 private fun shareFind(context: android.content.Context, vm: AtlasViewModel, country: Country, region: Region, title: String) {
@@ -368,6 +400,9 @@ private fun shareFind(context: android.content.Context, vm: AtlasViewModel, coun
 
 
 /** Tells what the confetti was for; it opens a moment after the confetti started so that the confetti is seen first. */
+/** Above this font scale list rows leave out the small map. */
+internal const val MAX_THUMB_FONT_SCALE = 1.15f
+
 /**
  * One code or find in a list, the same on every page: the code on the left, the name in one line (the full text is
  * in the detail sheet), and on the right a check where the list mixes found and missing entries, then a small map.
@@ -381,25 +416,59 @@ fun FindRow(
     modifier: Modifier = Modifier,
     overline: String? = null,
     supporting: (@Composable () -> Unit)? = null,
-    showCheck: Boolean = false,
+    subtitle: String? = null,
+    titleLines: Int = 3,
     thumb: (@Composable () -> Unit)? = null,
 ) {
-    val check = showCheck && found
+    // With a large system font the name needs the width more than the small map does; the detail shows the map.
+    val thumb = thumb.takeIf { LocalDensity.current.fontScale <= MAX_THUMB_FONT_SCALE }
+    // A row that opens something is a filled, rounded surface with a gap to the next one, so it reads as a button.
+    var rowWidth by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    val rowModifier = if (onClick != null) {
+        modifier.onSizeChanged { rowWidth = it.width }.padding(vertical = Spacing.tiny).heightIn(min = 72.dp).clip(MaterialTheme.shapes.large).clickable(onClick = onClick)
+    } else modifier.onSizeChanged { rowWidth = it.width }.heightIn(min = 72.dp)
+    val colors = if (onClick != null) androidx.compose.material3.ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer) else rowColors()
+    // A long name next to the badge and the small map is squeezed into a narrow column. Only when it would be split
+    // mid-word there or need more than [titleLines] lines do the badge and the map share a line and the name get the
+    // whole width below them; "Mühldorf am Inn / Rosenheim" stays next to the badge in two lines.
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val style = MaterialTheme.typography.bodyLarge
+    val stack = thumb != null && rowWidth > 0 && with(LocalDensity.current) {
+        val column = rowWidth - (Spacing.medium * 4 + BadgeRoom + ThumbSize).roundToPx()
+        column <= 0 || measurer.measure(title, style, constraints = androidx.compose.ui.unit.Constraints(maxWidth = column)).let { r ->
+            r.lineCount > titleLines || (0 until r.lineCount - 1).any { i ->
+                val end = r.getLineEnd(i)
+                end in 1 until title.length && title[end - 1].isLetter() && title[end].isLetter()
+            }
+        }
+    }
+    if (stack) {
+        androidx.compose.material3.ListItem(
+            headlineContent = {
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        CodeBadge(code, found)
+                        overline?.let { Text(it, Modifier.padding(start = Spacing.medium).weight(1f), style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                            ?: Spacer(Modifier.weight(1f))
+                        thumb()
+                    }
+                    Text(title, maxLines = titleLines, overflow = TextOverflow.Ellipsis)
+                }
+            },
+            supportingContent = supporting ?: subtitle?.let { { Text(it) } },
+            colors = colors,
+            modifier = rowModifier,
+        )
+        return
+    }
     androidx.compose.material3.ListItem(
         overlineContent = overline?.let { { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis) } },
-        headlineContent = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-        supportingContent = supporting,
+        headlineContent = { Text(title, maxLines = titleLines, overflow = TextOverflow.Ellipsis) },
+        supportingContent = supporting ?: subtitle?.let { { Text(it) } },
         leadingContent = { CodeBadge(code, found) },
-        trailingContent = if (check || thumb != null) {
-            {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    if (check) SymbolIcon(R.drawable.ic_check_circle, stringResource(R.string.filter_found), tint = MaterialTheme.colorScheme.primary)
-                    thumb?.invoke()
-                }
-            }
-        } else null,
-        colors = rowColors(),
-        modifier = modifier.heightIn(min = 72.dp).then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
+        trailingContent = thumb,
+        colors = colors,
+        modifier = rowModifier,
     )
 }
 
@@ -416,7 +485,7 @@ fun FlagThumb(code: String) {
 /** What an empty list or search shows instead of a blank space. */
 @Composable
 fun EmptyState(@DrawableRes icon: Int, text: String, modifier: Modifier = Modifier) {
-    Column(modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(modifier.fillMaxWidth().padding(Spacing.large), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
         SymbolIcon(icon, null, size = 48.dp, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(text, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }
@@ -430,6 +499,19 @@ fun formatDate(millis: Long): String =
 /** List rows take the colour of what they lie on, so the same row looks right on a page and in a card. */
 @Composable
 fun rowColors() = androidx.compose.material3.ListItemDefaults.colors(containerColor = Color.Transparent)
+
+/**
+ * The one look of a tappable list row (settings, links, switches): a filled, rounded surface
+ * so that a row is recognised as a button and rows of a list read the same on every page. [action] is the
+ * clickable or toggleable of the row. The page supplies the side margin and the gap between rows ([Spacing.small]).
+ */
+@Composable
+fun FilledRow(modifier: Modifier, content: @Composable () -> Unit) {
+    Box(
+        Modifier.fillMaxWidth()
+            .clip(MaterialTheme.shapes.large).background(MaterialTheme.colorScheme.surfaceContainer).then(modifier),
+    ) { content() }
+}
 
 /**
  * The one card of the app: flat, in the low container colour, with the large shape. A card that opens something
@@ -464,7 +546,7 @@ fun ReachedDialog(vm: AtlasViewModel) {
         onDismissRequest = { vm.dismissReached() },
         title = { androidx.compose.material3.Text(resources.getQuantityString(R.plurals.reached_title, reached.size)) },
         text = {
-            androidx.compose.foundation.layout.Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+            androidx.compose.foundation.layout.Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(Spacing.small)) {
                 reached.forEach { r ->
                     val title = when (r) {
                         is Reached.Achievement -> achievementTitle(context, r.kind, r.target)
@@ -474,7 +556,7 @@ fun ReachedDialog(vm: AtlasViewModel) {
                     }
                     androidx.compose.foundation.layout.Row(
                         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-                        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
+                        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(Spacing.medium),
                     ) {
                         SymbolIcon(R.drawable.ic_check_circle, null, tint = androidx.compose.material3.MaterialTheme.colorScheme.primary)
                         androidx.compose.material3.Text(title, style = androidx.compose.material3.MaterialTheme.typography.bodyLarge)
@@ -490,7 +572,7 @@ fun ReachedDialog(vm: AtlasViewModel) {
 
 /** A newer release exists (found by the optional update check): a card with a link to the release page. */
 @Composable
-fun UpdateBanner(vm: AtlasViewModel, modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) {
+fun UpdateBanner(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     val shownVersion = vm.availableUpdate
     // Keep the last version while the card folds away.
     var version by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(shownVersion ?: "") }
@@ -501,12 +583,12 @@ fun UpdateBanner(vm: AtlasViewModel, modifier: androidx.compose.ui.Modifier = an
         shape = androidx.compose.material3.MaterialTheme.shapes.large,
         colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = androidx.compose.material3.MaterialTheme.colorScheme.tertiaryContainer),
     ) {
-        androidx.compose.foundation.layout.Column(Modifier.padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+        androidx.compose.foundation.layout.Column(Modifier.padding(Spacing.medium), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(Spacing.small)) {
             androidx.compose.material3.Text(
                 androidx.compose.ui.res.stringResource(R.string.update_available, version.removePrefix("v")),
                 style = androidx.compose.material3.MaterialTheme.typography.titleMedium,
             )
-            androidx.compose.foundation.layout.Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+            androidx.compose.foundation.layout.Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(Spacing.small)) {
                 androidx.compose.material3.FilledTonalButton({ uriHandler.openUri(UpdateCheck.RELEASES_PAGE) }, Modifier.heightIn(min = 48.dp)) {
                     androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.update_open))
                 }

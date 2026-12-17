@@ -12,16 +12,16 @@ from pathlib import Path
 
 UA = {"User-Agent": "plate-data-check/0.1"}
 COUNTRIES = Path("app/src/main/assets/countries")
-I18N = Path("app/src/main/assets/i18n")
+TEXTS = Path("app/src/main/assets/texts")
 
 
 def pack_path(code: str) -> Path:
-    """The raw data of a country: assets/countries/<code>/pack.json (the offline map is geo.json next to it)."""
+    """The raw data of a country: assets/countries/<code>/pack.json (the offline map is shapes.json next to it)."""
     return COUNTRIES / code.lower() / "pack.json"
 
 
-def geo_path(code: str) -> Path:
-    return COUNTRIES / code.lower() / "geo.json"
+def shapes_path(code: str) -> Path:
+    return COUNTRIES / code.lower() / "shapes.json"
 
 
 def fetch(url: str, timeout: int = 120) -> bytes:
@@ -146,7 +146,7 @@ def wiki_types(country: str, article: str, checked: str = "") -> dict:
                 covers="Descriptions of special plate kinds (colours, prefixes)" + checked, url=f"https://en.wikipedia.org/wiki/{article}")
 
 
-# Where the descriptions of plate varieties (assets/i18n, "types") come from; they are texts, not regions.
+# Where the descriptions of plate varieties (assets/texts, "plateKinds") come from; they are texts, not regions.
 PLATE_TYPE_SOURCES = {
     "cz": wiki_types("the Czech Republic", "Vehicle_registration_plates_of_the_Czech_Republic"),
     "ro": wiki_types("Romania", "Vehicle_registration_plates_of_Romania"),
@@ -167,7 +167,7 @@ PLATE_TYPE_SOURCES = {
 }
 
 
-PACK_KEYS = ("code", "language", "name", "partOf", "license", "sources", "defaultSources", "layout", "plate", "states", "regions")
+PACK_KEYS = ("code", "language", "name", "partOf", "license", "sources", "defaultSources", "layout", "plate", "plateKinds", "states", "regions")
 
 
 def normalise_sources(pack: dict) -> None:
@@ -203,7 +203,7 @@ def write_pack(out: Path, pack: dict, problems: list[str]) -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     if out.exists():  # data that is written by hand stays when a pack is built again
         old = json.loads(out.read_text(encoding="utf-8"))
-        for key in ("plate",):
+        for key in ("plate", "plateKinds"):
             if key in old and key not in pack:
                 pack[key] = old[key]
     dump_pack(out, pack)

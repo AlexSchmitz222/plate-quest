@@ -186,7 +186,7 @@ def build(country: str, spec: dict, features: list[dict], epsilon: float) -> lis
 
     # Names for the other app languages.
     for lang, names_out in (("en", english), ("de", german)):
-        path = common.I18N / f"{lang}.json"
+        path = common.TEXTS / f"{lang}.json"
         texts = json.loads(path.read_text(encoding="utf-8"))
         entry = texts["countries"].setdefault(country.upper(), {})
         if names_out:
@@ -219,7 +219,7 @@ def build(country: str, spec: dict, features: list[dict], epsilon: float) -> lis
     if unused:
         problems.append(f"{country}: shapes without a code: {sorted(unused)}")
     simplified = geo.simplify_shapes(shapes, epsilon, math.cos(math.radians(spec["lat"])))
-    geo.write_geo(common.geo_path(country), country.upper(), "Natural Earth (public domain); simplified",
+    geo.write_geo(common.shapes_path(country), country.upper(), "Natural Earth (public domain); simplified",
                   SCALE, shapes, simplified, codes, {})
     print(f"{country}: {len(regions)} codes, {len(shapes)} shapes", file=sys.stderr)
     return problems

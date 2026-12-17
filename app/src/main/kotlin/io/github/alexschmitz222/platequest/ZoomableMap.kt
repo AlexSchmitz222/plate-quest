@@ -54,7 +54,7 @@ private const val MAX_ZOOM = 32f
 fun ZoomableMap(
     scene: MapScene, camera: SceneCamera?, description: String, modifier: Modifier = Modifier,
     onTap: ((SceneShape) -> Unit)? = null,
-    controls: @Composable (ZoomControls) -> Unit = {},
+    controls: @Composable androidx.compose.foundation.layout.BoxScope.(ZoomControls) -> Unit = {},
 ) {
     var zoom by remember { mutableFloatStateOf(1f) }
     var pan by remember { mutableStateOf(Offset.Zero) }
@@ -71,10 +71,9 @@ fun ZoomableMap(
         zoom = next
     }
     val centre = Offset(width / 2, height / 2)
-    Column(modifier) {
-    // Above the map, so the buttons are in reach without scrolling past a tall map.
-    controls(ZoomControls(canZoomIn = zoom < MAX_ZOOM, canZoomOut = zoom > 1f, zoomIn = { transform(1.6f, centre, Offset.Zero) }, zoomOut = { transform(1 / 1.6f, centre, Offset.Zero) }))
-    BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(1f / scene.aspect).clipToBounds()) {
+    // The controls lie over the map, so they take no room of their own and the map can use the whole height.
+    val zoomControls = ZoomControls(canZoomIn = zoom < MAX_ZOOM, canZoomOut = zoom > 1f, zoomIn = { transform(1.6f, centre, Offset.Zero) }, zoomOut = { transform(1 / 1.6f, centre, Offset.Zero) })
+    BoxWithConstraints(modifier.fillMaxWidth().aspectRatio(1f / scene.aspect).clipToBounds()) {
         // The measured size is used right here; the state copy is only for the buttons above the map.
         val boxWidth = constraints.maxWidth.toFloat()
         val boxHeight = boxWidth * scene.aspect
@@ -132,7 +131,7 @@ fun ZoomableMap(
             },
             overBasemap = camera != null, zoom = shownZoom, pan = shownPan, onTap = onTap,
         )
-    }
+        controls(zoomControls)
     }
 }
 
@@ -142,12 +141,8 @@ class ZoomControls(val canZoomIn: Boolean, val canZoomOut: Boolean, val zoomIn: 
 /** The plus and minus buttons: the way to zoom without a two finger gesture. */
 @Composable
 fun ZoomButtons(controls: ZoomControls, modifier: Modifier = Modifier) {
-    Row(modifier) {
-        FilledTonalIconButton(controls.zoomOut, enabled = controls.canZoomOut) {
-            SymbolIcon(R.drawable.ic_minus, stringResource(R.string.zoom_out))
-        }
-        FilledTonalIconButton(controls.zoomIn, enabled = controls.canZoomIn) {
-            SymbolIcon(R.drawable.ic_plus, stringResource(R.string.zoom_in))
-        }
+    Column(modifier, verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(Spacing.tiny)) {
+        ToolButton(R.drawable.ic_plus, stringResource(R.string.zoom_in), controls.zoomIn, enabled = controls.canZoomIn)
+        ToolButton(R.drawable.ic_minus, stringResource(R.string.zoom_out), controls.zoomOut, enabled = controls.canZoomOut)
     }
 }

@@ -16,8 +16,8 @@ android {
         applicationId = "io.github.alexschmitz222.platequest"
         minSdk = 29
         targetSdk = 36
-        versionCode = 18
-        versionName = "0.9.1"
+        versionCode = 19
+        versionName = "0.10.0"
     }
 
     // The changelog is shown in the app: it is copied into the assets at build time, so there is one source.
@@ -46,17 +46,24 @@ android {
         }
     }
 
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
 
     // No cloud backup: data leaves the device only through the JSON export.
-    lint { warningsAsErrors = false }
+    lint { warningsAsErrors = false; lintConfig = file("lint.xml") }
 }
 
-kotlin { jvmToolchain(21) }
+kotlin {
+    jvmToolchain(21)
+    // The Expressive components (connected button groups, wavy progress) are used across the app.
+    compilerOptions {
+        optIn.add("androidx.compose.material3.ExperimentalMaterial3ExpressiveApi")
+        optIn.add("androidx.compose.material3.ExperimentalMaterial3Api")
+    }
+}
 
 dependencies {
     implementation(project(":core"))
-    implementation("androidx.car.app:app:1.7.0")
+    implementation("androidx.car.app:app:1.8.0")
     // AppFunctions: lets an assistant (Gemini) call "enter a plate" on Android 16 and up.
     implementation("androidx.appfunctions:appfunctions:1.0.0")
     ksp("androidx.appfunctions:appfunctions-compiler:1.0.0")

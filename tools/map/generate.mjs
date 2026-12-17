@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Writes app/src/main/assets/map/style-<light|dark>-<language>.json from VersaTiles Style.
+// Writes app/src/main/assets/basemap/style-<light|dark>-<language>.json from VersaTiles Style.
 // Needs network (inlineSources resolves the TileJSON of tiles.versatiles.org). Run: npm install && npm run build
 import { osm, inlineSources } from '@versatiles/style';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const out = join(dirname(fileURLToPath(import.meta.url)), '../../app/src/main/assets/map');
+const out = join(dirname(fileURLToPath(import.meta.url)), '../../app/src/main/assets/basemap');
 mkdirSync(out, { recursive: true });
 
 // A muted palette keeps the district shapes and circles of the app readable on top of the map.

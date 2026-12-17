@@ -99,3 +99,22 @@ private val HyphenatedTypography = androidx.compose.material3.Typography().run {
         labelLarge = labelLarge.hyphenated(), labelMedium = labelMedium.hyphenated(), labelSmall = labelSmall.hyphenated(),
     )
 }
+
+/** The few distances of the app: between items in a group, between groups, and the outer margin of a page. */
+/** Window widths from which the layout switches to two panes (medium and expanded width classes). */
+val WideWidth = 600.dp
+val ExpandedWidth = 840.dp
+
+/** The small map at the end of a list row, and the room the code badge on its left takes at most. */
+val ThumbSize = 56.dp
+val BadgeRoom = 64.dp
+
+/** The small symbol inside a button or chip (next to its text). */
+val SmallIcon = 18.dp
+
+object Spacing {
+    val tiny = 4.dp
+    val small = 8.dp
+    val medium = 16.dp
+    val large = 24.dp
+}

@@ -6,16 +6,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-17
+
 ### Added
 
+- The collection header stays the same when you switch between list and map: only the search button slides out; the filter button stays and picks the state on the map (the chip above the map is gone, the shown state stands next to the count), so the map gets more room.
 - Voice input is more robust: words around the plate (“Kennzeichen …”, “the plate is …”) are left out, a country named in the sentence (“Luxembourg AB 1234”, “AB 1234 Austria”, “DE M AB 123”) makes the app look in that country, small mishearings of a place name are forgiven, and single letters heard apart before digits (“Z H 123456”) are one code. It applies to the capture field, the microphone, the car reply and assistants.
-- A page “Voice input” (Settings, Android Auto, and “What can I say?” on the capture page): what you can say, a field to try a sentence that shows step by step how it is read, and the last sentences that were heard.
-- Setting “Ranks, stickers and confetti” (Settings, Collecting): off leaves the plain collection with the statistics; no ranks, stickers, streaks, confetti, vehicle rides, rank icon or rank in the widget. Finds and stickers stay and come back when it is switched on again.
+- A page “What you can say” (Settings, Voice input): what you can say, a field to try a sentence that shows step by step how it is read, and the last sentences that were heard.
+- Setting “Gamification” (Settings, Collecting): off leaves the plain collection with the statistics; no ranks, stickers, streaks, confetti, vehicle rides, rank icon or rank in the widget. Finds and stickers stay and come back when it is switched on again.
 - Setting “Feminine forms” (German): the ranks as Fahranfängerin, Beifahrerin, Pendlerin, …
 - Plate kinds with their own look: the sample plate of a kind can show another text or no EU strip (Bulgarian electric EA, Spanish diplomatic CD, consular CC, international organisations OI and temporary P, Finnish diplomatic, Irish ZV and ZZ, Hungarian diplomatic, Lithuanian electric and historic, Dutch diplomatic, Swedish diplomatic, French temporary WW, Luxembourg historic without the strip). Formats come from the English Wikipedia and were checked against the DGT, Traficom and Revenue pages.
 
 ### Changed
+- Wording checked in both languages: “code” where the letters are meant, one word each for the areas on the map, “Check for updates”, “seen again” and on/off; the real seal on a German plate is no longer called a sticker; sources, licences and outlines on the licence pages are in German too.
+- A long name in a list stays next to the code and the small map as long as it fits there in up to three lines without splitting a word.
+- What a data source is used for (Sources and licences) is shown in German too.
+- The update check (one question to GitHub's release list at every start, nothing is downloaded) is now on by default; a choice you made yourself stays. After the update a page of the introduction says why and has the switch to turn it off. The app asks the network only once the introduction or that page has been seen.
+- With a very large font (200 %) nothing splits words any more: choices of two or three options stand one under the other, switch rows give the title the whole width with (i) and switch below it, the statistics show two numbers per row and the navigation labels stay on one line.
+- The import message counts in the right number (“1 find”, not “1 finds”).
+- Screen readers announce the welcome page after an update with its version instead of a placeholder.
+- Screen readers read the country name on the country chips even when the chip shows only the code.
+- Capture: while typing, the page is only the field (back arrow inside) and its suggestions, the bars leave; suggestions and "pick one" are tappable filled rows without a card; the hint is "Code or place".
+- Progress bars and rings: the wave stands still.
+- Progress: the rank has its own block (title, bar, "N more to reach X"), the streak is a fourth column in the numbers card, "Next goal" replaces "Next stickers" and "Latest stickers", the ring is wavy.
+- Settings: theme and language are connected button groups (symbols only at normal font size), "Female forms" sits under the language, repeat introduction/reset/export/import are pills (reset app in the error colour).
+- List rows that open something (codes, finds) are filled, rounded surfaces with a gap between them, so they read as buttons.
+- Share is the same round button at the top right everywhere (find detail, map, progress card, trip result).
+- Map: fills the free height and is always seen complete; zoom and base map are round buttons on the map, share sits in the header row; a chosen state shows only its own districts (outline: none found, hatched: some, filled: all); progress and state filter share one row; the state sheet has filled, tappable rows.
+- Map: the state chips are one filter chip with a drop-down that opens a sheet (a row per state with its progress); header icons are round tonal buttons.
+- Collection: one tile per state with a wavy progress ring, opening a page with that state's codes; search and filter are icons; list/map is a connected button group; the progress bar is wavy again.
 
+- A find is announced in a snackbar with a “Details” action (“EBE Ebersberg · 5 of 151 in Bavaria”, or “RO Rosenheim found again” for a repeat) instead of a result card under the field; the keyboard stays open for the next code, and Details opens the detail sheet.
+- In lists the origin town is plain text; the coloured code letters are only in the detail.
+- The detail of a code is calmer: name under the badge, the map without a source line (the map credit sits on the map), the facts as one dense list (state, origin, how often, first and last date, place), the note as one quiet row that opens its field when tapped, full-width buttons (remove in red), and all sources and licences together at the bottom with a link to the licences page.
+- Long names are no longer a wall of text: a special plate of one state drops the state in front of its name (“Innenministerium (mit Polizei)” under the state), list rows may use two lines, and the capture result and the detail sheet put the name under the badge with the full width.
+- Explanations sit behind an (i) button that opens a sheet; under a setting only one short line remains (settings, map, ranks, passport, introduction, trip). Every button is a pill; two- and three-way choices are connected button groups. Code badges are centred and show a check when found.
+- Calmer pages: “How plates are built” is one row on the capture page (the plate is on the guide page), the state headers in the collection are plain rows instead of tinted blocks, the three numbers on the progress page share one card, “Latest stickers” shows two, and hidden parts under the capture field leave no gap.
 - Without a home country the app starts on the first country by name (the one the chips list first), not on the first of its internal list.
 - Åland is shown with Finland: no chip or country card of its own; Finland's capture card has a button for an Åland plate, its collection shows both, and an Åland find counts as a bonus of Finland (it no longer counts as a country of its own). Earlier Åland finds are kept.
 - One date format everywhere (medium, in the app language); the latest finds say “5 minutes ago” or “3 hours ago” only for the first day, then the date.
@@ -31,6 +57,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - “Chill mode” became the switch “Day streak” (on counts the streak, off leaves it out), so the game can stay on without a streak.
 - Countries without regions show only their status (seen on …) in the collection; “How plates are built” stays on the capture page.
 - In the plate guide the numbers stand under the plate, which keeps its normal shape; each kind has its plate on top and the text below; the German kinds show E, H and the stacked months of a seasonal plate; the European strip has proper stars.
+- Data folders renamed: `assets/i18n` is now `assets/texts`, `assets/map` is `assets/basemap`, and the outlines are `shapes.json` with one district per line (was `geo.json`). The format is described in `docs/data-format.md`. No stored data changes.
+- The remaining text buttons outside dialogs are pills now (introduction: Skip, Back, Next; import details; “Open release page”; GitHub link; clear the voice log). The “Removed · Undo” message also shows on the state page.
+- Dark plates (black, dark blue) get an edge in the theme’s outline colour in dark mode, so they no longer vanish on the page.
+- One word per thing: a country without regions “counts as one find” (was “entry”), the statistic is “Seen” (was “Sightings”), the German voice help says “Kürzel” instead of “Code”. The terms are listed in `CLAUDE.md`.
+- Plate texts say “vehicle” (Fahrzeug), not “car” (Auto): a plate identifies a vehicle, which need not be a car.
+- Predictive back: the back gesture shows the page shrinking and following the finger before it returns (Android 13+ with the gesture preview switched on). Off with “Remove animations”.
+- “Feminine forms” (German) now also covers the sticker names “Kennzeichen-Poetin” and “Frühaufsteherin” and the hints that name the first rank.
+- One spacing ladder everywhere (4, 8, 16, 24 from `Spacing`): the same margin to the screen edge on every page, the same padding inside cards, the same gaps between blocks, rows and cards. In the map header the state chip and the count wrap onto two lines instead of being cut; the numbered discs of the plate guide are no longer clipped at a large font size.
+- Every row that opens a page or switches a setting is a filled, rounded row (Settings and its pages, the links on Progress), so it is recognised as a button. The settings pages have the same side margin and the same gap between rows as the other lists.
+- One motion scheme (`Motion.kt`): the top and bottom bars fold away while typing, the switch between list, map and a country fades instead of jumping, and every fade and spring uses the same durations. All of it stays still with “Remove animations”. “More” in the introduction is a chip, and every tappable row in the detail sheet is filled.
+- The detail sheet no longer lists sources; one row “Sources and licences” opens a page for that find (data sources with licence and what they cover, the outline, the online map if it is on) with a link to all licences.
 
 ### Fixed
 
@@ -44,11 +81,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - After an update from a version that had no introduction (e.g. 0.5.x) the whole introduction is shown once; only what is new in it was shown before, and nothing at all when the version before was not stored.
 - Plaques that count as reached but were never logged (finds that came in through an import or a restore) are added to the log and dated by replaying the finds; the ones that stayed undated before are tried again.
 - Letters heard as separate words (“M E”) are read as one code (ME, Meißen) instead of the first letter alone.
+- The plate guide shows each kind of plate as its text says: Belgian diplomatic plates start with CD, Estonian ones are white on blue, Portuguese ones are red without the EU strip, and the Finnish historic, Italian CD and EE, Luxembourg CD and Romanian CD and temporary plates have their format. The look of the kinds now sits in each country's `pack.json` (`plateKinds`, by stable id) and not in the translations; tests check that text and picture agree.
+- State body plates in the lists (NRW 5, BWL 4, ...) show the outline of their state instead of the whole country; nationwide ones (BD, army, diplomats) still show the country.
 
 ## [0.9.1] - 2026-12-15
 
 ### Changed
 
+- Lint is clean: documented exceptions in `app/lint.xml`, KTX extensions, plurals for counts, `androidx.car.app` 1.8.0.
 - “How plates are built” opens a page of its own: the sample plate with numbered parts and one line for each, a small plate in its own colours for every kind of plate, and the description last.
 - The rank colours follow the usual rarity order: grey, green, blue, purple, orange, red, gold (before: grey, green, orange, blue, purple, red, gold).
 

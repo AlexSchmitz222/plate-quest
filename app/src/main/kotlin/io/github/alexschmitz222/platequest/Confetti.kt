@@ -44,10 +44,10 @@ fun Confetti(trigger: Int, played: Int, sound: Boolean = true, enabled: Boolean 
         LaunchedEffect(trigger) { if (sound) CelebrationSound.play(context); onPlayed(trigger) }
         return
     }
-    // The keyboard would cover the lower half where the confetti starts.
+    // The keyboard would cover the lower half where the big confetti starts; the small one (a new code) leaves it, so that typing goes on.
     val focus = androidx.compose.ui.platform.LocalFocusManager.current
     val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
-    LaunchedEffect(trigger) { keyboard?.hide(); focus.clearFocus() }
+    LaunchedEffect(trigger) { if (!small) { keyboard?.hide(); focus.clearFocus() } }
     val scale = remember(trigger) { Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) }
     if (scale == 0f) { LaunchedEffect(trigger) { onPlayed(trigger) }; return }
     val pieces = remember(trigger) {

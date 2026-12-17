@@ -102,6 +102,36 @@
    }
   ]
  },
+ "plateKinds": [
+  {
+   "id": "electric",
+   "suffix": "E"
+  },
+  {
+   "id": "historic",
+   "suffix": "H"
+  },
+  {
+   "id": "seasonal",
+   "suffix": " 04\n10"
+  },
+  {
+   "id": "green",
+   "background": "#FFFFFF",
+   "ink": "#2E7D32"
+  },
+  {
+   "id": "red",
+   "background": "#FFFFFF",
+   "ink": "#C62828"
+  },
+  {
+   "id": "yellow-stripe",
+   "background": "#FFFFFF",
+   "ink": "#1B1B1B",
+   "stripe": "#F7C600"
+  }
+ ],
  "states": {
   "baden-wuerttemberg": "Baden-Württemberg",
   "bayern": "Bayern",

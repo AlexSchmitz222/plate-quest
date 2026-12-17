@@ -51,6 +51,13 @@
    }
   ]
  },
+ "plateKinds": [
+  {
+   "id": "diplomatic",
+   "background": "#FFFFFF",
+   "ink": "#1565C0"
+  }
+ ],
  "regions": [
   {
    "code": "A",

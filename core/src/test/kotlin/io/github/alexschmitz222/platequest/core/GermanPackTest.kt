@@ -4,6 +4,8 @@ package io.github.alexschmitz222.platequest.core
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 /** Checks the shipped German pack (built by `tools/packs/build_de.py`) for structural errors. */
@@ -18,6 +20,18 @@ class GermanPackTest {
         assertEquals(53, german.regions.count { it.retired })
         assertEquals(german.regions.size, german.regions.map { it.code }.toSet().size)
         assertEquals(Triple(19, 307, 390), Triple(codes(1), codes(2), codes(3)))
+    }
+
+    @Test fun `a state body plate draws its state, a nationwide plate the whole country`() {
+        val geo = GeoPack.parse(File("../app/src/main/assets/countries/de/shapes.json").readText())
+        fun districts(code: String) = german.codesOfStateOf(german.regions.first { it.code == code })
+            .let { MapScenes.outline(geo, it)?.shapes?.size }
+        val nrw = assertNotNull(districts("NRW 5"))
+        val whole = geo.districts.size
+        assertTrue(nrw in 20..100 && nrw < whole, "NRW has $nrw of $whole districts")
+        assertNotEquals(districts("BWL 4"), nrw)
+        assertEquals(emptySet(), german.codesOfStateOf(german.regions.first { it.code == "BD 20" }))
+        assertEquals(emptySet(), german.codesOfStateOf(german.regions.first { it.code == "Y" }))
     }
 
     @Test fun `codes are upper case letters`() =

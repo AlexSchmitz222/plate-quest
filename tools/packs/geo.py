@@ -130,6 +130,18 @@ def simplify_shapes(shapes: dict[str, tuple[str, list]], epsilon: float, x_scale
     return {key: [p for p in polys if p] for key, polys in result.items()}
 
 
+def dump_shapes(data: dict) -> str:
+    """One district per line, so that a change of the data shows as a change of single lines."""
+    def dumps(value):
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    head = {k: v for k, v in data.items() if k not in ("districts", "codes", "points")}
+    districts = data["districts"]
+    lines = [dumps(head)[:-1] + ',"districts":[']
+    lines += [dumps(d) + ("," if i < len(districts) - 1 else "") for i, d in enumerate(districts)]
+    lines += ["],", f'"codes":{dumps(data["codes"])},', f'"points":{dumps(data["points"])}}}']
+    return "\n".join(lines) + "\n"
+
+
 def write_geo(out: Path, country: str, attribution: str, scale: int, shapes: dict, simplified: dict,
               codes: dict, points: dict) -> None:
     data = {
@@ -140,7 +152,7 @@ def write_geo(out: Path, country: str, attribution: str, scale: int, shapes: dic
         "codes": codes, "points": points,
     }
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    out.write_text(dump_shapes(data), encoding="utf-8")
     count = sum(len(r) // 2 for d in data["districts"] for p in d["polygons"] for r in p)
     print(f"{country}: {len(data['districts'])} shapes, {len(codes)} codes, {len(points)} markers, "
           f"{count} points, {out.stat().st_size // 1024} KiB", file=sys.stderr)

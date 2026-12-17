@@ -22,5 +22,17 @@
    }
   ]
  },
+ "plateKinds": [
+  {
+   "id": "diplomatic",
+   "sample": "CD 0213 XG",
+   "prefix": "CD"
+  },
+  {
+   "id": "foreign-visitors",
+   "sample": "EE 123 AB",
+   "prefix": "EE"
+  }
+ ],
  "regions": []
 }

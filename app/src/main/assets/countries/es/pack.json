@@ -22,5 +22,40 @@
    }
   ]
  },
+ "plateKinds": [
+  {
+   "id": "diplomatic",
+   "background": "#C62828",
+   "ink": "#FFFFFF",
+   "sample": "CD 12 123",
+   "prefix": "CD"
+  },
+  {
+   "id": "consular",
+   "background": "#2E7D32",
+   "ink": "#FFFFFF",
+   "sample": "CC 12 123",
+   "prefix": "CC"
+  },
+  {
+   "id": "international-organisations",
+   "background": "#1565C0",
+   "ink": "#FFFFFF",
+   "sample": "OI 12 123",
+   "prefix": "OI"
+  },
+  {
+   "id": "temporary",
+   "background": "#2E7D32",
+   "ink": "#FFFFFF",
+   "sample": "P 1234 BCD",
+   "prefix": "P"
+  },
+  {
+   "id": "historic",
+   "sample": "H 1234 BCD",
+   "prefix": "H"
+  }
+ ],
  "regions": []
 }

@@ -22,5 +22,14 @@
    }
   ]
  },
+ "plateKinds": [
+  {
+   "id": "diplomatic",
+   "background": "#1565C0",
+   "ink": "#FFFFFF",
+   "sample": "CD 1234",
+   "prefix": "CD"
+  }
+ ],
  "regions": []
 }

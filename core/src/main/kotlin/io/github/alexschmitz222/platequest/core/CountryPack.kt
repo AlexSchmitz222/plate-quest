@@ -3,7 +3,7 @@ package io.github.alexschmitz222.platequest.core
 
 /**
  * The raw data of one country, as stored in `assets/countries/<code>/pack.json` (the offline map is
- * `geo.json` next to it):
+ * `shapes.json` next to it):
  * `{"code":"DE","language":"de","name":"Deutschland","source":"...","license":"...",
  *   "plate":{...},"states":{"bayern":"Bayern","nationwide":"Bundesweit"},"regions":[{"code":"MB","name":"Miesbach"},{"code":"AL","name":"Altena","retired":true},
  *   {"code":"Y","name":"Bundeswehr","special":true}]}`.
@@ -12,7 +12,8 @@ package io.github.alexschmitz222.platequest.core
  * or `"states"` (a list, for codes shared by several states) and `"origin"` (see [Region]). States are
  * referred to by a stable key (`bayern`, `nationwide`); [stateNames] gives each key its name in the
  * pack's language, and the language files translate by the same key. [plate] is the sample plate
- * ([PlateSample]). [regions] may be empty (NL, BE).
+ * ([PlateSample]); [plateKinds] are the kinds of plates of the country with their look, by a stable id (the language
+ * files hold their texts by the same id). [regions] may be empty (NL, BE).
  */
 data class CountryPack(
     val code: String,
@@ -27,6 +28,7 @@ data class CountryPack(
     val layout: PlateLayout = PlateLayout.START,
     /** The country this one is shown with and counted under (`"partOf"` in the pack; Åland: FI). */
     val partOf: String? = null,
+    val plateKinds: List<PlateKind> = emptyList(),
 ) {
     /** A parser for this country's plates over [searchRegions]. */
     fun parser(language: String, texts: Map<String, LanguageTexts>): PlateParser = PlateParser(searchRegions(language, texts), layout)
@@ -40,7 +42,7 @@ data class CountryPack(
 
     /**
      * The country in the app [language]: name, description, region and state names come from the texts of
-     * that language, else from English, else from the pack itself. A country shows its own language
+     * that language, else from English, else from the pack itself (so do what the sources are used for). A country shows its own language
      * as written in the pack (plus any text the language file adds, such as the description).
      */
     fun toCountry(language: String, texts: Map<String, LanguageTexts> = emptyMap()): Country {
@@ -55,7 +57,19 @@ data class CountryPack(
                 states = r.states.map { key -> states.firstNotNullOfOrNull { it[key] } ?: stateNames[key] ?: key },
             )
         }
-        return Country(code, first { it.name } ?: name, translated, first { it.description }, plate, sources, first { t -> t.types.takeIf { it.isNotEmpty() } }.orEmpty(), partOf)
+        val shown = sources.map { s ->
+            fun part(get: (SourceText) -> String?) = chain.firstNotNullOfOrNull { t -> t.sources[s.id]?.let(get) }
+            s.copy(
+                covers = part { it.covers } ?: s.covers, name = part { it.name } ?: s.name,
+                license = part { it.license } ?: s.license, version = part { it.version } ?: s.version,
+            )
+        }
+        return Country(code, first { it.name } ?: name, translated, first { it.description }, plate, shown, plateTypes(chain), partOf, first { it.outline })
+    }
+
+    /** The kinds of plates with the first text found for each: the app language, then English. */
+    private fun plateTypes(chain: List<CountryTexts>): List<PlateType> = plateKinds.mapNotNull { kind ->
+        chain.firstNotNullOfOrNull { it.kinds[kind.id] }?.let { PlateType(kind, it.title, it.text) }
     }
 
     companion object {
@@ -102,6 +116,20 @@ data class CountryPack(
                 string(root, "license"), regions, (root["plate"] as? Map<*, *>)?.let(::plate), stateNames,
                 PlateLayout.of(root["layout"] as? String),
                 (root["partOf"] as? String)?.takeIf { it.isNotBlank() },
+                (root["plateKinds"] as? List<*> ?: emptyList<Any?>()).map(::plateKind).also { kinds ->
+                    if (kinds.map { it.id }.toSet().size != kinds.size) throw JsonException("duplicate plate kind ids")
+                },
+            )
+        }
+
+        private fun plateKind(value: Any?): PlateKind {
+            val m = value as? Map<*, *> ?: throw JsonException("plate kind must be an object")
+            fun string(key: String) = (m[key] as? String)?.takeIf { it.isNotBlank() }
+            fun colour(key: String) = string(key)?.also { if (!Regex("#[0-9a-fA-F]{6}").matches(it)) throw JsonException("plate kind $key must be #rrggbb") }
+            return PlateKind(
+                string("id") ?: throw JsonException("plate kind without id"),
+                colour("background"), colour("ink"), colour("stripe"), m["suffix"] as? String, string("sample"),
+                m["noEu"] == true, string("prefix"),
             )
         }
 

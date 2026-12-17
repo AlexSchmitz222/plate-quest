@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package io.github.alexschmitz222.platequest
 
+import androidx.core.graphics.withTranslation
+import androidx.core.graphics.withClip
+import androidx.core.graphics.createBitmap
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -40,7 +43,7 @@ object ShareImage {
     private const val SEA = 0xFFEDF2F4.toInt()
 
     fun render(country: Country, region: Region, geo: GeoPack?, dateText: String?): Bitmap {
-        val bitmap = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
+        val bitmap = createBitmap(WIDTH, HEIGHT)
         val canvas = Canvas(bitmap)
         canvas.drawColor(BACKGROUND)
 
@@ -56,8 +59,7 @@ object ShareImage {
             val w = WIDTH - 2 * MARGIN
             val frame = RectF(MARGIN, y, MARGIN + w, y + w * scene.aspect)
             val clip = Path().apply { addRoundRect(frame, 40f, 40f, Path.Direction.CW) }
-            canvas.save()
-            canvas.clipPath(clip)
+            canvas.withClip(clip) {
             canvas.drawColor(SEA)
             canvas.translate(frame.left, frame.top)
             val fill = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -80,7 +82,7 @@ object ShareImage {
                 fill.color = 0xFFFFFFFF.toInt(); canvas.drawCircle(m[0] * w, m[1] * w, 16f, fill)
                 fill.color = 0xFFBA1A1A.toInt(); canvas.drawCircle(m[0] * w, m[1] * w, 11f, fill)
             }
-            canvas.restore()
+            }
             y = frame.bottom + 70f
         } else y = 200f
 
@@ -122,19 +124,18 @@ object ShareImage {
         val bounds = RectF().also { path.computeBounds(it, true) }
         val gap = width / 160f
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = TEAL; style = Paint.Style.STROKE; strokeWidth = gap / 4 }
-        canvas.save()
-        canvas.clipPath(path)
-        var c = bounds.left + bounds.top
-        while (c <= bounds.right + bounds.bottom) {
-            canvas.drawLine(c - bounds.top, bounds.top, c - bounds.bottom, bounds.bottom, paint)
-            c += gap
+        canvas.withClip(path) {
+            var c = bounds.left + bounds.top
+            while (c <= bounds.right + bounds.bottom) {
+                canvas.drawLine(c - bounds.top, bounds.top, c - bounds.bottom, bounds.bottom, paint)
+                c += gap
+            }
         }
-        canvas.restore()
     }
 
     /** The picture of a country's progress: the map with the found districts, the numbers, goals reached. */
     fun renderProgress(country: Country, geo: GeoPack, found: Set<String>, progress: Progress, goals: List<String>): Bitmap {
-        val bitmap = Bitmap.createBitmap(WIDTH, 1700, Bitmap.Config.ARGB_8888)
+        val bitmap = createBitmap(WIDTH, 1700)
         val canvas = Canvas(bitmap)
         canvas.drawColor(BACKGROUND)
         canvas.drawText(appName, MARGIN, 105f, paint(TEAL, 44f, bold = true))
@@ -146,10 +147,7 @@ object ShareImage {
         val maxH = 880f
         val w = minOf(maxW, maxH / scene.aspect)
         val left = (WIDTH - w) / 2
-        canvas.save()
-        canvas.translate(left, 250f)
-        drawScene(canvas, scene, w, 1.2f)
-        canvas.restore()
+        canvas.withTranslation(left, 250f) { drawScene(canvas, scene, w, 1.2f) }
         var y = 250f + maxOf(w * scene.aspect, 200f) + 100f
 
         canvas.drawText("${progress.found} / ${progress.total}", MARGIN, y, paint(TEAL, 110f, bold = true))
@@ -164,7 +162,7 @@ object ShareImage {
     /** The picture of the whole collection: every country with its bar, the totals, goals reached. */
     fun renderOverall(lines: List<CountryLine>, summary: String, goals: List<String>): Bitmap {
         val height = 380 + lines.size * 150 + goals.size * 70 + 120
-        val bitmap = Bitmap.createBitmap(WIDTH, height, Bitmap.Config.ARGB_8888)
+        val bitmap = createBitmap(WIDTH, height)
         val canvas = Canvas(bitmap)
         canvas.drawColor(BACKGROUND)
         canvas.drawText(appName, MARGIN, 105f, paint(TEAL, 44f, bold = true))

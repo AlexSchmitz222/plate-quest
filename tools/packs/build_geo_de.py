@@ -62,7 +62,7 @@ def centroid(rings: list[list[tuple[float, float]]]) -> tuple[float, float]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pack", type=Path, default=common.pack_path("de"))
-    ap.add_argument("--out", type=Path, default=common.geo_path("de"))
+    ap.add_argument("--out", type=Path, default=common.shapes_path("de"))
     ap.add_argument("--epsilon", type=float, default=0.004)
     ap.add_argument("--preview", type=Path)
     args = ap.parse_args()

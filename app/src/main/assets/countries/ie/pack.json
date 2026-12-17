@@ -51,6 +51,21 @@
    }
   ]
  },
+ "plateKinds": [
+  {
+   "id": "trade",
+   "background": "#1B5E20",
+   "ink": "#FFFFFF"
+  },
+  {
+   "id": "vintage",
+   "sample": "*ZV 4723"
+  },
+  {
+   "id": "temporary",
+   "sample": "*ZZ 12345"
+  }
+ ],
  "regions": [
   {
    "code": "C",

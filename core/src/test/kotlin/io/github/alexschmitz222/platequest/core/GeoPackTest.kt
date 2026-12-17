@@ -93,6 +93,15 @@ class GeoPackTest {
         assertEquals(plain.aspect, with.aspect)
     }
 
+    @Test fun `the outline of several codes draws all their districts in one frame`() {
+        val geo = GeoPack.parse(tiny)
+        val both = assertNotNull(MapScenes.outline(geo, setOf("AA", "BB")))
+        assertEquals(listOf("A", "B"), both.shapes.map { it.id }.sorted())
+        assertEquals(listOf("B"), assertNotNull(MapScenes.outline(geo, setOf("BB", "ZZ"))).shapes.map { it.id })
+        assertNull(MapScenes.outline(geo, setOf("ZZ")))
+        assertNull(MapScenes.outline(geo, emptySet()))
+    }
+
     @Test fun `mercator atlas carries a camera`() {
         assertNotNull(MapScenes.atlas(GeoPack.parse(tiny), emptySet(), mercator = true).camera)
         assertNull(MapScenes.atlas(GeoPack.parse(tiny), emptySet()).camera)
@@ -116,6 +125,14 @@ class GeoPackTest {
         assertEquals(ShapeRole.CONTEXT, role(emptySet()))
     }
 
+    @Test fun `a chosen state shows only its own districts`() {
+        val geo = GeoPack.parse(tiny)
+        val scene = MapScenes.atlas(geo, setOf("AA", "AB"), focusCodes = setOf("AA"))
+        assertEquals(listOf("A"), scene.shapes.map { it.id })
+        assertEquals(ShapeRole.FOUND, scene.shapes.single().role)
+        assertEquals(ShapeRole.CONTEXT, MapScenes.atlas(geo, emptySet(), focusCodes = setOf("AA")).shapes.single().role)
+    }
+
     @Test fun `scene keeps the requested proportions`() {
         val scene = assertNotNull(MapScenes.forRegion(GeoPack.parse(tiny), "AA", aspect = 0.5))
         assertEquals(0.5f, scene.aspect, 0.001f)
@@ -127,7 +144,7 @@ class GeoPackTest {
 }
 
 class GermanGeoTest {
-    private val geo = GeoPack.parse(File("../app/src/main/assets/countries/de/geo.json").readText())
+    private val geo = GeoPack.parse(File("../app/src/main/assets/countries/de/shapes.json").readText())
     private val pack = CountryPack.parse(File("../app/src/main/assets/countries/de/pack.json").readText())
 
     @Test fun `all 401 districts are there`() = assertEquals(401, geo.districts.size)
@@ -158,7 +175,7 @@ class GermanGeoTest {
 }
 
 class OtherGeoTest {
-    private fun geo(code: String) = GeoPack.parse(File("../app/src/main/assets/countries/$code/geo.json").readText())
+    private fun geo(code: String) = GeoPack.parse(File("../app/src/main/assets/countries/$code/shapes.json").readText())
     private fun pack(code: String) = CountryPack.parse(File("../app/src/main/assets/countries/$code/pack.json").readText())
 
     @Test fun `every Austrian and Swiss code has a shape`() {

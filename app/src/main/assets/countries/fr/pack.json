@@ -38,6 +38,25 @@
   ],
   "territorial": "75"
  },
+ "plateKinds": [
+  {
+   "id": "temporary-and-garage",
+   "background": "#F8BBD0",
+   "ink": "#1B1B1B",
+   "sample": "WW-123-AB",
+   "prefix": "W"
+  },
+  {
+   "id": "collection",
+   "background": "#1B1B1B",
+   "ink": "#FFFFFF"
+  },
+  {
+   "id": "diplomatic",
+   "background": "#2E7D32",
+   "ink": "#FFFFFF"
+  }
+ ],
  "states": {
   "auvergne-rhone-alpes": "Auvergne-Rhône-Alpes",
   "bourgogne-franche-comte": "Bourgogne-Franche-Comté",

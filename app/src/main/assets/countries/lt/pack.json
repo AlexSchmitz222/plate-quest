@@ -22,5 +22,22 @@
    }
   ]
  },
+ "plateKinds": [
+  {
+   "id": "electric",
+   "sample": "EA 1234",
+   "prefix": "E"
+  },
+  {
+   "id": "historic",
+   "sample": "H 12345",
+   "prefix": "H"
+  },
+  {
+   "id": "diplomatic",
+   "background": "#2E7D32",
+   "ink": "#FFFFFF"
+  }
+ ],
  "regions": []
 }

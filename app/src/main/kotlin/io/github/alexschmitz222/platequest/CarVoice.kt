@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package io.github.alexschmitz222.platequest
 
+import androidx.core.net.toUri
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -26,7 +27,7 @@ import java.util.Locale
 object CarVoice {
     private const val CHANNEL = "car_voice"
     internal const val NOTIFICATION_ID = 42
-    private val CONNECTION_URI = android.net.Uri.parse("content://androidx.car.app.connection")
+    private val CONNECTION_URI = "content://androidx.car.app.connection".toUri()
     private const val CONNECTION_PROJECTION = 2
     const val KEY_REPLY = "reply"
     const val ACTION_REPLY = "io.github.alexschmitz222.platequest.CAR_REPLY"

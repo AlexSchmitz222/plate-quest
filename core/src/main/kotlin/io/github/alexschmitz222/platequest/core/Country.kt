@@ -19,12 +19,24 @@ data class Country(
      * code), but is shown with its parent and counts like a bonus of it, never as a country of its own.
      */
     val partOf: String? = null,
+    /** Where the map shapes come from, in the app language; null keeps the shapes file's own attribution. */
+    val outline: String? = null,
 ) {
     val hasRegions: Boolean get() = regions.isNotEmpty()
     val isExtra: Boolean get() = partOf != null
 
     /** The sources an entry names, in the order of the country's list. */
     fun sourcesOf(region: Region): List<Source> = sources.filter { it.id in region.sources }
+
+    /**
+     * The regular codes of the one state a [region] lies in (NRW 5: the codes of North Rhine-Westphalia), to draw that
+     * state for a special plate without a district of its own; empty for a region of several or no states, or a state
+     * without regular codes (nationwide).
+     */
+    fun codesOfStateOf(region: Region): Set<String> {
+        val state = region.states.singleOrNull() ?: return emptySet()
+        return regions.filter { !it.bonus && state in it.states }.map { it.code }.toSet()
+    }
 }
 
 /** The countries that stand on their own: chips, country cards, totals and country counts use only these. */

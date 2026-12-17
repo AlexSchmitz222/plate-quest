@@ -103,7 +103,7 @@ def main() -> int:
     else:
         problems += [f"{c}: no shape" for c in missing]
     simplified = geo.simplify_shapes(shapes, args.epsilon, math.cos(math.radians(lat)))
-    out = common.geo_path(country)
+    out = common.shapes_path(country)
     geo.write_geo(out, country.upper(), attribution, SCALE, shapes, simplified, codes, {})
     for p in problems:
         print("PROBLEM:", p, file=sys.stderr)

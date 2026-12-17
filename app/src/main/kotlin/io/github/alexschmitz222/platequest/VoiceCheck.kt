@@ -51,11 +51,10 @@ import io.github.alexschmitz222.platequest.core.Resolution
 fun VoiceCheck(vm: AtlasViewModel, onBack: () -> Unit) {
     // The car, an assistant and the connection receiver write to the log while the app is open.
     androidx.compose.runtime.LaunchedEffect(Unit) { vm.refreshVoiceLog() }
-    Page(R.string.voice_title, onBack) { padding ->
-        Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Heading(R.string.voice_help_title)
+    Page(R.string.voice_help_title, onBack) { padding ->
+        Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
             AppCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
                     listOf(R.string.voice_help_1, R.string.voice_help_2, R.string.voice_help_3, R.string.voice_help_4, R.string.voice_help_5, R.string.voice_help_6)
                         .forEach { Text("•  " + stringResource(it), style = MaterialTheme.typography.bodyMedium) }
                 }
@@ -66,13 +65,13 @@ fun VoiceCheck(vm: AtlasViewModel, onBack: () -> Unit) {
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.voice_log_title), Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
-                if (vm.voiceLog.isNotEmpty()) TextButton({ vm.clearVoiceLog() }) { Text(stringResource(R.string.voice_log_clear)) }
+                if (vm.voiceLog.isNotEmpty()) PillButton(stringResource(R.string.voice_log_clear), { vm.clearVoiceLog() }, Modifier)
             }
             if (vm.voiceLog.isEmpty()) Text(stringResource(R.string.voice_log_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
             val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
             vm.voiceLog.forEach { entry ->
                 AppCard(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.tiny)) {
                         Text(io.github.alexschmitz222.platequest.core.Dates.dateTime(entry.millis, locale) + " · " + sourceLabel(entry.source), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         entry.heard.forEachIndexed { i, h -> Text("${if (i == 0) "“" else "   “"}$h”", style = MaterialTheme.typography.bodyMedium) }
                         Text("→ " + entry.result, style = MaterialTheme.typography.titleSmall, color = if (entry.result == "not found") MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
@@ -113,7 +112,7 @@ private fun Tryout(vm: AtlasViewModel) {
         }
     }
     val canSpeak = remember { intent.resolveActivity(context.packageManager) != null }
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
         OutlinedTextField(
             text, { text = it; heard = listOf(it) }, Modifier.fillMaxWidth(),
             placeholder = { Text(stringResource(R.string.voice_try_hint)) },
@@ -136,7 +135,7 @@ private fun Reading(resolution: Resolution, vm: AtlasViewModel) {
         Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = if (ok) MaterialTheme.colorScheme.primaryContainer else if (resolution.ambiguous != null) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.errorContainer),
     ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.tiny)) {
             Text(VoiceLogEntry.describe(resolution), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.voice_attempts), style = MaterialTheme.typography.labelMedium)
             resolution.attempts.forEach { AttemptRow(it, vm, picked = it === chosen) }

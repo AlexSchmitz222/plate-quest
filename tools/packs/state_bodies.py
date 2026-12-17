@@ -97,7 +97,7 @@ def entries(german_states: dict[str, str], english_states: dict[str, str]) -> tu
 
 if __name__ == "__main__":
     pack = json.loads(common.pack_path("de").read_text(encoding="utf-8"))
-    en = json.loads((common.I18N / "en.json").read_text(encoding="utf-8"))["countries"]["DE"]["states"]
+    en = json.loads((common.TEXTS / "en.json").read_text(encoding="utf-8"))["countries"]["DE"]["states"]
     de, eng, revision = entries(pack["states"], en)
     for (code, name) in de:
         print(code, "|", name, "|", eng[code])

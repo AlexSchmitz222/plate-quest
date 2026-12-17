@@ -1,0 +1,626 @@
+{
+ "language": "de",
+ "countries": {
+  "AT": {
+   "name": "Österreich",
+   "description": "Ein österreichisches Kennzeichen beginnt mit dem Bezirkskürzel: ein bis drei Buchstaben für den Bezirk oder die Stadt mit eigenem Statut, in der das Fahrzeug zugelassen ist (W ist Wien, KG ist Klosterneuburg). Danach folgen das Wappen des Bundeslandes und eine fortlaufende Kombination aus Ziffern und Buchstaben, die das einzelne Fahrzeug kennzeichnet. Das unterstrichene Bezirkskürzel wird gesammelt. Kennzeichen von Bundesstellen, Bundesheer, Polizei und Diplomaten zählen als Bonus.",
+   "plateKinds": {
+    "electric": {
+     "title": "Elektro",
+     "text": "Grüne Schrift auf weißem Grund, nur für Elektrofahrzeuge (seit 2017)."
+    },
+    "personalised": {
+     "title": "Wunschkennzeichen",
+     "text": "Buchstaben und Ziffern darf der Halter selbst wählen; ein reserviertes gilt 15 Jahre."
+    },
+    "interchangeable": {
+     "title": "Wechselkennzeichen",
+     "text": "Ein Kennzeichen kann nacheinander an bis zu drei gleichartigen Fahrzeugen verwendet werden."
+    }
+   },
+   "sources": {
+    "oesterreich": "Kürzel und Bezirksnamen (eine Seite je Bundesland)",
+    "oesterreich-special": "Sonderkennzeichen (Bundesbehörden, Bundesheer, Polizei, Diplomaten)",
+    "plate-types": {
+     "covers": "Elektro-, Wunsch- und Wechselkennzeichen",
+     "license": "Amtliches Werk, urheberrechtsfrei (§ 7 UrhG)"
+    }
+   },
+   "outline": "© Statistik Austria, CC BY 4.0; vereinfacht"
+  },
+  "BE": {
+   "name": "Belgien",
+   "description": "Belgische Kennzeichen (z. B. 1-ABC-123) werden vom DIV für das ganze Land vergeben und enthalten weder Region noch Ort. Das Kennzeichen gehört dem Halter, nicht dem Fahrzeug, und zieht mit ihm auf ein neues Fahrzeug um. Pro Region gibt es also nichts zu sammeln: Das Land zählt als ein Fund.",
+   "plateKinds": {
+    "standard": {
+     "title": "Normal",
+     "text": "Rote Zeichen, die sonst kein Land verwendet."
+    },
+    "trade": {
+     "title": "Händler",
+     "text": "Grüne Zeichen auf Weiß, für Hersteller und Händler; jedes Jahr erneuert."
+    },
+    "w-plate": {
+     "title": "W-Kennzeichen",
+     "text": "Für Personen, die nur vorübergehend in Belgien sind (vorläufige Zulassung)."
+    },
+    "diplomatic": {
+     "title": "Diplomatisch",
+     "text": "Beginnen mit CD (Corps Diplomatique), danach ein Punkt und vier Zeichen."
+    }
+   },
+   "sources": {
+    "plate-types": {
+     "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
+     "name": "Wikipedia: Vehicle registration plates of Belgium (Kennzeichenarten)"
+    }
+   }
+  },
+  "BG": {
+   "name": "Bulgarien",
+   "description": "Ein bulgarisches Kennzeichen beginnt mit dem Kürzel der Provinz (CA 1234 AB für Sofia). Es steht in kyrillischen Buchstaben, die wie lateinische aussehen, also einfach abtippen: CA, PB, TX.",
+   "names": {
+    "A": "Burgas",
+    "B": "Warna",
+    "BH": "Widin",
+    "BP": "Wraza",
+    "BT": "Weliko Tarnowo",
+    "C": "Oblast Sofia-Stadt",
+    "CA": "Oblast Sofia-Stadt",
+    "CB": "Oblast Sofia-Stadt",
+    "CC": "Silistra",
+    "CH": "Sliwen",
+    "CM": "Smoljan",
+    "CO": "Oblast Sofia",
+    "CT": "Stara Sagora",
+    "E": "Blagoewgrad",
+    "EB": "Gabrowo",
+    "EH": "Plewen",
+    "H": "Schumen",
+    "K": "Kardschali",
+    "KH": "Kjustendil",
+    "M": "Montana",
+    "OB": "Lowetsch",
+    "P": "Russe",
+    "PA": "Pasardschik",
+    "PB": "Plowdiw",
+    "PK": "Pernik",
+    "PP": "Rasgrad",
+    "T": "Targowischte",
+    "TX": "Dobritsch",
+    "X": "Chaskowo",
+    "Y": "Jambol"
+   },
+   "plateKinds": {
+    "electric": {
+     "title": "Elektro",
+     "text": "Grüne Schrift und die Buchstaben EA (Autos) oder EM (Motorräder) statt des Provinzcodes, seit 2022."
+    },
+    "diplomatic": {
+     "title": "Diplomatisch",
+     "text": "Weiße Zeichen auf Rot; C für Diplomaten, CC für Konsuln, CT für sonstiges Personal. Die ersten Ziffern nennen das Land der Mission."
+    }
+   },
+   "sources": {
+    "wikipedia": {
+     "covers": "Kürzel und die Regionen, für die sie stehen (kyrillische Buchstaben als ihre lateinischen Doppelgänger gespeichert)",
+     "version": "Version 1389347934"
+    },
+    "wikidata": {
+     "covers": "Regionsnamen in der Landessprache, auf Englisch und auf Deutsch",
+     "name": "Wikidata: Bezeichnungen der ISO-3166-2-Gebiete"
+    },
+    "plate-types": {
+     "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
+     "name": "Wikipedia: Vehicle registration plates of Bulgaria (Kennzeichenarten)"
+    }
+   },
+   "outline": "Natural Earth (gemeinfrei); vereinfacht"
+  },
+  "CH": {
+   "name": "Schweiz",
+   "description": "Ein Schweizer Kontrollschild beginnt mit dem Kürzel des Kantons, der es ausgegeben hat (ZH ist Zürich), daneben steht das Kantonswappen, danach eine Nummer mit bis zu sechs Ziffern (ZH 123456), die das einzelne Fahrzeug kennzeichnet. Gesammelt wird das Kantonskürzel. Sonderserien (Armee, Diplomaten, Garagen- und provisorische Schilder) zählen als Bonus.",
+   "plateKinds": {
+    "standard": {
+     "title": "Normal",
+     "text": "Schwarze Schrift auf Weiß."
+    },
+    "mopeds-and-light-vehicles": {
+     "title": "Mofas und leichte Fahrzeuge",
+     "text": "Gelber Grund (Kleinmotorräder und Mofas)."
+    },
+    "farm-vehicles": {
+     "title": "Landwirtschaft",
+     "text": "Grüner Grund (landwirtschaftliche Fahrzeuge)."
+    }
+   },
+   "sources": {
+    "bfs": {
+     "covers": "Kantonsnamen; die Kantonsabkürzungen sind die Kürzel",
+     "license": "Offene Behördendaten, Quellenangabe erforderlich"
+    },
+    "wikipedia-ch": {
+     "covers": "Besondere Kennzeichenarten (Militär, Diplomaten, Konsulate, Händler); der Artikel nennt die Verordnung VFBF",
+     "version": "Version 272764271"
+    },
+    "plate-types": {
+     "covers": "Farben der Standard-, Mofa- und Landwirtschaftskennzeichen",
+     "name": "Wikipedia: Vehicle registration plates of Switzerland (Kennzeichenfarben)"
+    }
+   },
+   "outline": "© swisstopo (swissBOUNDARIES3D); vereinfacht"
+  },
+  "CZ": {
+   "name": "Tschechien",
+   "description": "Ein tschechisches Kennzeichen (1A2 3456) zeigt die Region (kraj) an zweiter Stelle: A ist Prag, B Südmähren, T Mährisch-Schlesien. Gesammelt werden diese 14 Buchstaben.",
+   "names": {
+    "A": "Prag",
+    "P": "Region Pilsen"
+   },
+   "plateKinds": {
+    "diplomatic": {
+     "title": "Diplomatisch",
+     "text": "Blaue Schrift auf Weiß, für diplomatische und konsularische Vertretungen und internationale Organisationen."
+    }
+   },
+   "sources": {
+    "wikipedia": {
+     "covers": "Kürzel und die Regionen, für die sie stehen",
+     "version": "Version 1372467542"
+    },
+    "wikidata": {
+     "covers": "Regionsnamen in der Landessprache, auf Englisch und auf Deutsch",
+     "name": "Wikidata: Bezeichnungen der ISO-3166-2-Gebiete"
+    },
+    "plate-types": {
+     "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
+     "name": "Wikipedia: Vehicle registration plates of the Czech Republic (Kennzeichenarten)"
+    }
+   },
+   "outline": "Natural Earth (gemeinfrei); vereinfacht"
+  },
+  "DE": {
+   "name": "Deutschland",
+   "description": "Ein deutsches Kennzeichen besteht aus drei Teilen. Vorne steht das Kürzel (amtlich: Unterscheidungszeichen): ein bis drei Buchstaben für den Landkreis oder die Stadt, in der das Fahrzeug zugelassen ist (M ist München, MB ist Miesbach). Danach folgt das Siegel der Zulassungsstelle mit dem Wappen des Bundeslandes. Hinten stehen ein bis zwei Buchstaben und bis zu vier Ziffern (M AB 1234), die das einzelne Fahrzeug kennzeichnen. Das unterstrichene Kürzel wird gesammelt: Es steht für den Kreis, nicht für das Fahrzeug. Kennzeichen von Bund, Ländern, Bundeswehr und Diplomaten zählen als Bonus.",
+   "plateKinds": {
+    "electric": {
+     "title": "Elektro (E)",
+     "text": "Ein E hinter den Ziffern kennzeichnet ein Elektrofahrzeug, das örtlich Vorteile haben kann."
+    },
+    "historic": {
+     "title": "Historisch (H)",
+     "text": "Ein H hinter den Ziffern kennzeichnet ein historisches Fahrzeug (Oldtimer)."
+    },
+    "seasonal": {
+     "title": "Saison",
+     "text": "Die Monate, in denen das Fahrzeug benutzt werden darf, stehen auf dem Kennzeichen."
+    },
+    "green": {
+     "title": "Grün",
+     "text": "Grüne Schrift auf Weiß: Das Fahrzeug ist steuerbefreit (z. B. land- und forstwirtschaftliche Fahrzeuge)."
+    },
+    "red": {
+     "title": "Rot",
+     "text": "Rote Schrift: Händler und Oldtimer-Probefahrten."
+    },
+    "yellow-stripe": {
+     "title": "Gelber Streifen",
+     "text": "Ein gelber Streifen am Rand kennzeichnet eine Kurzzeitzulassung."
+    }
+   },
+   "sources": {
+    "kba": {
+     "covers": "Kürzel, Kreisnamen und ausgelaufene Kürzel",
+     "license": "Das KBA erlaubt Vervielfältigung und Verbreitung mit Quellenangabe"
+    },
+    "bkg": "Bundesländer der Kreise und die Gemeinden, aus denen die Herkunftsorte stammen",
+    "bmvi": {
+     "covers": "Herkunft der Kürzel (für welchen Ort ein Kürzel zuerst vergeben wurde)",
+     "license": "Nur Fakten, abgeglichen mit den offenen Daten oben; kein Text übernommen"
+    },
+    "wikidata": {
+     "covers": "Herkunftsorte, die das BMVI-Merkblatt nicht nennt",
+     "name": "Wikidata: Sitze aufgelöster Kreise (Eigenschaft P395, Kfz-Kennzeichen)"
+    },
+    "fzv": {
+     "covers": "Sonderkennzeichen (Bundesbehörden, Polizei, Bundeswehr, NATO, THW, Landesregierungen)",
+     "license": "Amtliches Werk, urheberrechtsfrei (§ 5 UrhG)"
+    },
+    "berlin-diplomats": {
+     "covers": "Diplomatenkürzel 0-<Kürzel> und die Länder, für die sie stehen",
+     "version": "Stand 2012"
+    },
+    "wikipedia-diplomats": {
+     "covers": "Diplomatenkürzel, die der Berliner Liste fehlen (Kosovo, Montenegro, neuere Staaten, internationale Organisationen 170 bis 199 und ab 300); der Artikel nennt das Bundesverkehrsministerium",
+     "version": "Version 272786195"
+    },
+    "wikipedia-origins": {
+     "covers": "Herkunftsorte, die die BKG-Daten und das BMVI-Merkblatt nicht nennen",
+     "version": "Version 273002130"
+    },
+    "wikipedia-kfz": {
+     "covers": "Nummerierte BD-Kennzeichen der Bundesbehörden; bestätigt 0-1 bis 0-4 (Staatsspitze); Ministeriumsnamen wie im Artikel; die Ziffer nach einem Landeskürzel (NRW 5, BWL 4, …): die Regel für NRW, die Polizeimuster einiger Länder, für die übrigen die empfohlene, nicht verbindliche Zuordnung",
+     "version": "Version 270991598"
+    },
+    "plate-types": {
+     "covers": "Elektro-, Oldtimer-, Saison-, grüne, rote und Kurzzeitkennzeichen",
+     "name": "Wikipedia: Vehicle registration plates of Germany (Kennzeichenarten)"
+    }
+   },
+   "outline": "© BKG (VG250), dl-de/by-2-0; vereinfacht"
+  },
+  "DK": {
+   "name": "Dänemark",
+   "description": "Dänische Kennzeichen (AB 12 345) sind eine fortlaufende Nummer ohne Bezug zu einem Ort. Das Land zählt deshalb als ein Fund.",
+   "plateKinds": {
+    "commercial": {
+     "title": "Gewerblich",
+     "text": "Gelbe Kennzeichen für als Nutzfahrzeug zugelassene Fahrzeuge."
+    },
+    "diplomatic": {
+     "title": "Diplomatisch",
+     "text": "Diplomatische Fahrzeuge können besondere blaue Kennzeichen bekommen; Motorräder nur weiße."
+    }
+   },
+   "sources": {
+    "plate-types": {
+     "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
+     "name": "Wikipedia: Vehicle registration plates of Denmark (Kennzeichenarten)"
+    }
+   }
+  },
+  "EE": {
+   "name": "Estland",
+   "description": "Estnische Kennzeichen (123 ABC) zeigen seit 2013 keine Region mehr. Das Land zählt deshalb als ein Fund.",
+   "plateKinds": {
+    "diplomatic": {
+     "title": "Diplomatisch",
+     "text": "Weiße Zeichen auf Blau: CD und vier Ziffern; die ersten beiden Ziffern nennen das Land."
+    }
+   },
+   "sources": {
+    "plate-types": {
+     "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
+     "name": "Wikipedia: Vehicle registration plates of Estonia (Kennzeichenarten)"
+    }
+   }
+  },
+  "ES": {
+   "name": "Spanien",
+   "description": "Spanische Kennzeichen (1234 BCD) werden seit 2000 landesweit in einer Reihe vergeben und verraten keine Provinz. Das Land zählt deshalb als ein Fund.",
+   "plateKinds": {
+    "diplomatic": {
+     "title": "Diplomatisch (CD)",
+     "text": "CD in Weiß auf Rot, dann zwei Ziffern für die Mission und zwei oder drei für das Fahrzeug."
+    },
+    "consular": {
+     "title": "Konsularisch (CC)",
+     "text": "CC in Weiß auf Grün, aufgebaut wie das diplomatische Kennzeichen."
+    },
+    "international-organisations": {
+     "title": "Internationale Organisationen (OI)",
+     "text": "OI in Weiß auf Blau, dann zwei oder drei Ziffern für die Organisation und zwei oder drei für das Fahrzeug."
+    },
+    "temporary": {
+     "title": "Vorläufig",
+     "text": "Weiße Zeichen auf Grün: ein P, vier Ziffern und drei Buchstaben, für neu eingeführte oder noch nicht zugelassene Privatfahrzeuge."
+    },
+    "historic": {
+     "title": "Historisch (H)",
+     "text": "Ein H vor der Nummer kennzeichnet ein historisches Fahrzeug (mindestens 30 Jahre alt)."
+    }
+   },
+   "sources": {
+    "plate-types": {
+     "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe) (Farben und Formate geprüft an der DGT-Seite „Matrículas de todos los colores“, 2021)",
+     "name": "Wikipedia: Vehicle registration plates of Spain (Kennzeichenarten)"
+    }
+   }
+  },
+  "FI": {
+   "name": "Finnland",
+   "description": "Finnische Kennzeichen (ABC-123) haben seit 1989 keinen Bezug zu einem Ort; nur Åland hat eigene Kennzeichen. Das Land zählt deshalb als ein Fund.",
+   "plateKinds": {
+    "historic": {
+     "title": "Historisch",
+     "text": "Schwarze Kennzeichen mit weißen Zeichen für historische Fahrzeuge (erstmals 1972 oder früher in Betrieb); sie beginnen mit M."
+    },
+    "diplomatic": {
+     "title": "Diplomatisch",
+     "text": "Blau mit weißen Zeichen: CD mit bis zu vier Ziffern (C mit bis zu fünf); die Buchstaben CD sind Diplomatenfahrzeugen vorbehalten."
+    },
+    "chosen-number": {
+     "title": "Wunschnummer",
+     "text": "Der Halter kann ein Kennzeichen mit einer gewählten Nummer beantragen, wenn sie frei ist."
+    }
+   },
+   "sources": {
+    "plate-types": {
+     "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe) (Diplomatenkennzeichen geprüft an Traficom, „Registration plates used in Finland“)",
+     "name": "Wikipedia: Vehicle registration plates of Finland (Kennzeichenarten)"
+    }
+   }
+  },
+  "FR": {
+   "name": "Frankreich",
+   "description": "Seit 2009 sehen französische Kennzeichen so aus: AB-123-CD. Buchstaben und Ziffern werden der Reihe nach vergeben und sagen nichts darüber, wo das Fahrzeug zugelassen ist; sie kennzeichnen das einzelne Fahrzeug. Seitlich steht die Gebietskennung: das Logo einer Region und die Nummer eines ihrer Départements, die der Halter frei wählen darf (75 ist Paris). Gesammelt wird die Département-Nummer. Ältere Kennzeichen (123 ABC 75) enden mit der Département-Nummer. Sonderserien (Armee, Diplomaten, Garagen- und provisorische Schilder) zählen als Bonus.",
+   "names": {
+    "W": "Garagenkennzeichen (Test- und Vorführfahrten)",
+    "WW": "Vorläufige Kennzeichen",
+    "CMD": "Diplomatisches Korps, Missionschef",
+    "CD": "Diplomatisches Korps",
+    "C": "Konsularisches Korps",
+    "K": "Personal von Vertretungen und internationalen Organisationen"
+   },
+   "states": {
+    "nationwide": "Landesweit"
+   },
+   "plateKinds": {
+    "temporary-and-garage": {
+     "title": "Vorläufig und Garage",
+     "text": "Seit 2026 haben Kennzeichen mit W oder WW einen rosa Grund; sie sind für Gewerbetreibende und für Fahrzeuge, deren Zulassung noch aussteht."
+    },
+    "collection": {
+     "title": "Sammlerfahrzeuge",
+     "text": "Schwarze Kennzeichen für Fahrzeuge über 30 Jahre."
+    },
+    "diplomatic": {
+     "title": "Diplomatisch",
+     "text": "Grüne Kennzeichen für Botschaften, Konsulate und einige internationale Organisationen."
+    }
+   },
+   "sources": {
+    "insee": "Départementnummern (die Kürzel) und -namen",
+    "wikipedia-fr": {
+     "covers": "Besondere Kennzeichenserien (Händler, vorläufige, Diplomaten und Konsulate)",
+     "version": "Version 273007176"
+    },
+    "plate-types": "Vorläufige und Händlerkennzeichen (seit 2026 rosa), Oldtimer- und Diplomatenkennzeichen"
+   },
+   "outline": "© IGN (ADMIN EXPRESS), Licence Ouverte 2.0; vereinfacht"
+  },
+  "HU": {
+   "name": "Ungarn",
+   "description": "Ungarische Kombinationen haben keinen Bezug zu einem Ort. Das Land zählt deshalb als ein Fund.",
+   "plateKinds": {
+    "electric": {
+     "title": "Elektro",
+     "text": "Hellgrüner Grund mit schwarzen Zeichen, für Elektrofahrzeuge."
+    },
+    "historic": {
+     "title": "Historisch (OT)",
+     "text": "OT-Kennzeichen (Oldtimer) für Fahrzeuge von historischem Wert."
+    },
+    "diplomatic": {
+     "title": "Diplomatisch",
+     "text": "CD und sechs Ziffern, durch einen Bindestrich getrennt (seit 2017)."
+    }
+   },
+   "sources": {
+    "plate-types": {
+     "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
+     "name": "Wikipedia: Vehicle registration plates of Hungary (Kennzeichenarten)"
+    }
+   }
+  },
+  "IE": {
+   "name": "Irland",
+   "description": "Ein irisches Kennzeichen zeigt Jahr, County und Nummer (241-D-12345 ist Dublin, 2024). Gesammelt werden die County-Buchstaben in der Mitte; LK, TN, TS und WD gab es bis 2014, sie zählen als Bonus.",
+   "plateKinds": {
+    "trade": {
+     "title": "Händler",
+     "text": "Werden für ein Jahr an Kfz-Händler und Werkstätten ausgegeben, um nicht zugelassene oder unversteuerte Fahrzeuge zu bewegen."
+    },
+    "vintage": {
+     "title": "Oldtimer (ZV)",
+     "text": "Die Serie ZV gibt es für Fahrzeuge über 30 Jahre."
+    },
+    "temporary": {
+     "title": "Vorläufig (ZZ)",
+     "text": "Für Fahrzeuge, die nur vorübergehend in Irland sind oder ausgeführt werden."
+    }
+   },
+   "sources": {
+    "wikipedia": {
+     "covers": "Kürzel und die Regionen, für die sie stehen",
+     "version": "Version 1378565489"
+    },
+    "wikidata": {
+     "covers": "Regionsnamen in der Landessprache, auf Englisch und auf Deutsch",
+     "name": "Wikidata: Bezeichnungen der ISO-3166-2-Gebiete"
+    },
+    "plate-types": {
+     "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe) (Beispiele für ZV und ZZ von der Revenue-Seite zu ZZ-Zulassungen und ZV-Kennzeichen)",
+     "name": "Wikipedia: Vehicle registration plates of Ireland (Kennzeichenarten)"
+    }
+   },
+   "outline": "Natural Earth (gemeinfrei); vereinfacht"
+  },
+  "IT": {
+   "name": "Italien",
+   "description": "Italienische Kennzeichen zeigen seit 1994 keinen Herkunftsort mehr (AB 123 CD); das Provinzkürzel im rechten Feld ist freiwillig. Das Land zählt deshalb als ein Fund.",
+   "plateKinds": {
+    "diplomatic": {
+     "title": "Diplomatisch (CD)",
+     "text": "CD für das Diplomatische Korps; die letzten beiden Buchstaben sind der Code der Botschaft. CC steht für Konsuln."
+    },
+    "foreign-visitors": {
+     "title": "Ausländische Besucher (EE)",
+     "text": "EE (Escursionisti Esteri) gab es für in Italien gekaufte Fahrzeuge, die ausgeführt oder vorübergehend genutzt wurden."
+    }
+   },
+   "sources": {
+    "plate-types": {
+     "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
+     "name": "Wikipedia: Vehicle registration plates of Italy (Kennzeichenarten)"
+    }
+   }
+  },
+  "LT": {
+   "name": "Litauen",
+   "description": "Litauische Kennzeichen (ABC 123) tragen seit 2004 keinen Regionalcode mehr. Das Land zählt deshalb als ein Fund.",
+   "plateKinds": {
+    "electric": {
+     "title": "Elektro",
+     "text": "Ein E, ein weiterer Buchstabe und vier Ziffern; seit 2016."
+    },
+    "historic": {
+     "title": "Historisch",
+     "text": "Ein H und fünf Ziffern, für Autos und Motorräder; seit 2014."
+    },
+    "diplomatic": {
+     "title": "Diplomatisch",
+     "text": "Grün mit weißen Zeichen; die ersten zwei von sechs Ziffern nennen die Mission."
+    }
+   },
+   "sources": {
+    "plate-types": {
+     "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
+     "name": "Wikipedia: Vehicle registration plates of Lithuania (Kennzeichenarten)"
+    }
+   }
+  },
+  "LU": {
+   "name": "Luxemburg",
+   "description": "Die gelben Kennzeichen Luxemburgs werden landesweit vergeben und verraten keine Region. Das Land zählt deshalb als ein Fund.",
+   "plateKinds": {
+    "diplomatic": {
+     "title": "Diplomatisch",
+     "text": "CD-Kennzeichen sehen aus wie die normalen in Schwarz auf Gelb; zwei Ziffernpaare, das erste für die Botschaft."
+    },
+    "red-plates": {
+     "title": "Rote Kennzeichen",
+     "text": "Für den Kfz-Handel und für vorläufige Zulassungen."
+    },
+    "historic": {
+     "title": "Historisch",
+     "text": "Oldtimer dürfen Kennzeichen im alten Stil tragen: Weiß auf Schwarz, ohne Flagge."
+    }
+   },
+   "sources": {
+    "plate-types": {
+     "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
+     "name": "Wikipedia: Vehicle registration plates of Luxembourg (Kennzeichenarten)"
+    }
+   }
+  },
+  "NL": {
+   "name": "Niederlande",
+   "description": "Niederländische Kennzeichen enthalten keine Region. Die RDW vergibt die Kombinationen aus Buchstaben und Ziffern (z. B. 12-AB-34) landesweit in einer Reihe, und das Muster verrät nur, wann ein Kennzeichen ausgegeben wurde. Pro Region gibt es also nichts zu sammeln: Das Land zählt als ein Fund.",
+   "plateKinds": {
+    "standard": {
+     "title": "Normal",
+     "text": "Schwarze Zeichen auf reflektierendem Gelb."
+    },
+    "blue": {
+     "title": "Blau",
+     "text": "Taxis (und einige alte Fahrzeuge) haben blaue Kennzeichen."
+    },
+    "trade": {
+     "title": "Händler",
+     "text": "Weiße Zeichen auf Grün, für den Kfz-Handel."
+    },
+    "diplomatic": {
+     "title": "Diplomatisch (CD)",
+     "text": "CD-12-34 für Botschaften und Konsulate, 12-CD-34 für internationale Organisationen."
+    }
+   },
+   "sources": {
+    "plate-types": {
+     "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
+     "name": "Wikipedia: Vehicle registration plates of the Netherlands (Kennzeichenarten)"
+    }
+   }
+  },
+  "PT": {
+   "name": "Portugal",
+   "description": "Portugiesische Kennzeichen (AA-00-AA) haben keinen Bezug zu einem Ort. Das Land zählt deshalb als ein Fund.",
+   "plateKinds": {
+    "diplomatic": {
+     "title": "Diplomatisch",
+     "text": "CD für Diplomaten, CC für Konsuln und FM für Botschaftspersonal ohne diplomatischen Status: drei Ziffern für das Land, die Buchstaben, drei weitere Ziffern. Rote Zeichen auf Weiß, ohne EU-Streifen."
+    }
+   },
+   "sources": {
+    "plate-types": {
+     "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
+     "name": "Wikipedia: Vehicle registration plates of Portugal (Kennzeichenarten)"
+    }
+   }
+  },
+  "RO": {
+   "name": "Rumänien",
+   "description": "Ein rumänisches Kennzeichen beginnt mit dem Kürzel des Kreises (CJ 12 ABC für Cluj; B für Bukarest), denselben Buchstaben wie die amtliche Kreisabkürzung.",
+   "names": {
+    "B": "Bukarest"
+   },
+   "plateKinds": {
+    "zero-emission": {
+     "title": "Emissionsfrei",
+     "text": "Grüne Kennzeichen seit 2022, nur für Elektro- und Wasserstofffahrzeuge."
+    },
+    "diplomatic": {
+     "title": "Diplomatisch",
+     "text": "Blaue Zeichen: CD für Diplomaten; TC für ausländische NATO-Offiziere, Konsulate und einige Organisationen; danach sechs Ziffern."
+    },
+    "temporary-short-term": {
+     "title": "Vorläufig (kurz)",
+     "text": "Rote Schrift; die Nummer beginnt mit einer Null. Vor allem für Ausländer mit vorübergehendem Wohnsitz und für Leasingfahrzeuge."
+    },
+    "temporary-long-term": {
+     "title": "Vorläufig (lang)",
+     "text": "Wie das kurze Kennzeichen, aber in Schwarz, und die Nummer beginnt nie mit Null."
+    }
+   },
+   "sources": {
+    "wikipedia": {
+     "covers": "Kürzel und die Regionen, für die sie stehen",
+     "version": "Version 1389384527"
+    },
+    "wikidata": {
+     "covers": "Regionsnamen in der Landessprache, auf Englisch und auf Deutsch",
+     "name": "Wikidata: Bezeichnungen der ISO-3166-2-Gebiete"
+    },
+    "plate-types": {
+     "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
+     "name": "Wikipedia: Vehicle registration plates of Romania (Kennzeichenarten)"
+    }
+   },
+   "outline": "Natural Earth (gemeinfrei); vereinfacht"
+  },
+  "SE": {
+   "name": "Schweden",
+   "description": "Schwedische Kennzeichen (ABC 12A) haben keinen Bezug zu einem Ort; Buchstaben für die Provinz gab es nur vor 1974. Das Land zählt deshalb als ein Fund.",
+   "plateKinds": {
+    "diplomatic": {
+     "title": "Diplomatisch",
+     "text": "Schwarze Zeichen auf Blau: zwei Buchstaben für das Land, drei Ziffern und ein Buchstabe für die Kategorie."
+    },
+    "temporary-and-export": {
+     "title": "Vorläufig und Export",
+     "text": "Rote Kennzeichen mit weißen Zeichen, ausgegeben mit einer vorübergehenden Zulassung."
+    },
+    "personalised": {
+     "title": "Wunschkennzeichen",
+     "text": "Selbst gewählte Buchstaben und Ziffern sind seit 1988 erlaubt; die Verkehrsbehörde genehmigt sie."
+    }
+   },
+   "sources": {
+    "plate-types": {
+     "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
+     "name": "Wikipedia: Vehicle registration plates of Sweden (Kennzeichenarten)"
+    }
+   }
+  },
+  "AX": {
+   "name": "Åland",
+   "description": "Åland ist eine autonome finnische Region mit eigenen Kennzeichen. Sie beginnen mit ÅL, gefolgt von Ziffern (zum Beispiel ÅL 12345), und lösten 2011 die finnische Form aus drei Buchstaben und Ziffern ab. Seit 2025 steht auf dem Kennzeichen das internationale Kürzel AX statt FIN. Die Kennzeichen tragen keinen weiteren Ort, deshalb zählt Åland als ein Fund.",
+   "sources": {
+    "wikipedia": {
+     "covers": "Das Präfix ÅL und der internationale Code AX (seit 2025); die Zahl der Ziffern unterscheidet sich je nach Quelle, das Beispiel ist daher nur ein Beispiel",
+     "name": "Wikipedia: Vehicle registration plates of Finland (Abschnitt Åland)"
+    }
+   }
+  }
+ }
+}

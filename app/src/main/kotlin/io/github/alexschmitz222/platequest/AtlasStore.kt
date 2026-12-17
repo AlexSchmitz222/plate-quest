@@ -2,6 +2,7 @@
 package io.github.alexschmitz222.platequest
 
 import android.content.Context
+import androidx.core.content.edit
 import io.github.alexschmitz222.platequest.core.Atlas
 import io.github.alexschmitz222.platequest.core.AtlasExport
 import io.github.alexschmitz222.platequest.core.CountryPack
@@ -46,26 +47,26 @@ class AtlasStore(private val context: Context) {
             context.assets.open("countries/$dir/pack.json").use { CountryPack.parse(it.readBytes().decodeToString()) }
         }
 
-    /** The texts of every language, from `assets/i18n/<language>.json`, by language. */
+    /** The texts of every language, from `assets/texts/<language>.json`, by language. */
     fun loadTexts(): Map<String, LanguageTexts> =
-        context.assets.list("i18n").orEmpty().filter { it.endsWith(".json") }.map { name ->
-            context.assets.open("i18n/$name").use { LanguageTexts.parse(it.readBytes().decodeToString()) }
+        context.assets.list("texts").orEmpty().filter { it.endsWith(".json") }.map { name ->
+            context.assets.open("texts/$name").use { LanguageTexts.parse(it.readBytes().decodeToString()) }
         }.associateBy { it.language }
 
-    /** Offline map data of a country (`assets/countries/<code>/geo.json`), or null if there is none yet. */
+    /** Offline map data of a country (`assets/countries/<code>/shapes.json`), or null if there is none yet. */
     fun loadGeo(countryCode: String): GeoPack? = runCatching {
-        context.assets.open("countries/${countryCode.lowercase()}/geo.json").use { GeoPack.parse(it.readBytes().decodeToString()) }
+        context.assets.open("countries/${countryCode.lowercase()}/shapes.json").use { GeoPack.parse(it.readBytes().decodeToString()) }
     }.getOrNull()
 
     /** Code of the country shown at start, or null if the user has not chosen one. */
     var defaultCountry: String?
         get() = preferences.getString("default_country", null)
-        set(value) = preferences.edit().putString("default_country", value).apply()
+        set(value) = preferences.edit { putString("default_country", value) }
 
     /** Fallback for a reset the system refused: removes the find file and the settings by hand. */
     fun resetFiles() = synchronized(lock) {
         file.delete()
-        preferences.edit().clear().commit()
+        preferences.edit(commit = true) { clear() }
         revision.value++
     }
 
@@ -74,52 +75,52 @@ class AtlasStore(private val context: Context) {
     /** Language chosen in the app (`de`, `en`), or null for the system language. */
     var language: String?
         get() = preferences.getString("language", null)
-        set(value) = preferences.edit().putString("language", value).apply()
+        set(value) = preferences.edit { putString("language", value) }
 
     /** `system`, `light` or `dark`. */
     var themeMode: String
         get() = preferences.getString("theme", "system") ?: "system"
-        set(value) = preferences.edit().putString("theme", value).apply()
+        set(value) = preferences.edit { putString("theme", value) }
 
     /** Use the colours of the wallpaper (Android 12 and newer) instead of the app's own palette. */
     var dynamicColors: Boolean
         get() = preferences.getBoolean("dynamic", false)
-        set(value) = preferences.edit().putBoolean("dynamic", value).apply()
+        set(value) = preferences.edit { putBoolean("dynamic", value) }
 
     /** Remember roughly where a find was made. Off unless the user turns it on. */
     var rememberLocation: Boolean
         get() = preferences.getBoolean("remember_location", false)
-        set(value) = preferences.edit().putBoolean("remember_location", value).apply()
+        set(value) = preferences.edit { putBoolean("remember_location", value) }
 
     /** Show the voice reply notification for Android Auto. */
     var carVoice: Boolean
         get() = preferences.getBoolean("car_voice", false)
-        set(value) = preferences.edit().putBoolean("car_voice", value).apply()
+        set(value) = preferences.edit { putBoolean("car_voice", value) }
 
     /** Country chips show the full name (true, the default) or the code (DE, BE, ...). */
     var countryNames: Boolean
         get() = preferences.getBoolean("country_names", true)
-        set(value) = preferences.edit().putBoolean("country_names", value).apply()
+        set(value) = preferences.edit { putBoolean("country_names", value) }
 
     /** True while the voice message on screen was put there by the Android Auto connection (not by hand). */
     var carAutoShown: Boolean
         get() = preferences.getBoolean("car_auto_shown", false)
-        set(value) = preferences.edit().putBoolean("car_auto_shown", value).apply()
+        set(value) = preferences.edit { putBoolean("car_auto_shown", value) }
 
     /** Show a map of saved places from the OpenStreetMap tile server (needs the internet). */
     var onlineMaps: Boolean
         get() = preferences.getBoolean("online_maps", false)
-        set(value) = preferences.edit().putBoolean("online_maps", value).apply()
+        set(value) = preferences.edit { putBoolean("online_maps", value) }
 
     /** Play a short sound with the confetti (also skipped when the phone is silent or on vibrate). */
     var celebrationSound: Boolean
         get() = preferences.getBoolean("celebration_sound", true)
-        set(value) = preferences.edit().putBoolean("celebration_sound", value).apply()
+        set(value) = preferences.edit { putBoolean("celebration_sound", value) }
 
     /** Feminine forms of the rank names (German). */
     var feminine: Boolean
         get() = preferences.getBoolean("feminine", false)
-        set(value) = preferences.edit().putBoolean("feminine", value).apply()
+        set(value) = preferences.edit { putBoolean("feminine", value) }
 
     /** The last sentences that were entered by voice or typed (heard, read as, result), newest first, for the voice check page. */
     /** Adds one line to the log; the app, the car and the receiver all write through here, one at a time, from what is stored. */
@@ -127,95 +128,95 @@ class AtlasStore(private val context: Context) {
 
     var voiceLog: List<VoiceLogEntry>
         get() = preferences.getString("voice_log", "").orEmpty().lines().mapNotNull { VoiceLogEntry.parse(it) }
-        set(value) = preferences.edit().putString("voice_log", value.take(VoiceLogEntry.MAX).joinToString("\n") { it.line() }).apply()
+        set(value) = preferences.edit { putString("voice_log", value.take(VoiceLogEntry.MAX).joinToString("\n") { it.line() }) }
 
     /** The version of the dating of old plaques that ran last (1: the first, 2: also plaques that were never logged, and the undated ones again). */
     var reachedBackfill: Int
         get() = preferences.getInt("reached_backfill", 0)
-        set(value) = preferences.edit().putInt("reached_backfill", value).apply()
+        set(value) = preferences.edit { putInt("reached_backfill", value) }
 
     /** Ranks, achievements, stickers, streaks, confetti and the rank vehicles; off leaves a plain collection. */
     var gamification: Boolean
         get() = preferences.getBoolean("gamification", true)
-        set(value) = preferences.edit().putBoolean("gamification", value).apply()
+        set(value) = preferences.edit { putBoolean("gamification", value) }
 
     /** Confetti for new finds and achievements. */
     var confetti: Boolean
         get() = preferences.getBoolean("confetti", true)
-        set(value) = preferences.edit().putBoolean("confetti", value).apply()
+        set(value) = preferences.edit { putBoolean("confetti", value) }
 
     /** Short vibrations as feedback (a saved find, the parade). */
     var haptics: Boolean
         get() = preferences.getBoolean("haptics", true)
-        set(value) = preferences.edit().putBoolean("haptics", value).apply()
+        set(value) = preferences.edit { putBoolean("haptics", value) }
 
     /** Back to the defaults for everything under Settings; finds, stickers and statistics stay. */
     fun resetSettings() = synchronized(lock) {
         val keys = listOf("language", "default_country", "theme", "dynamic", "remember_location", "car_voice", "country_names",
             "online_maps", "celebration_sound", "confetti", "haptics", "gamification", "voice_log", "feminine", "update_check", "rank_icon", "chill_mode", "vehicle_sound",
             "trip_mode", "trip_start")
-        preferences.edit().also { e -> keys.forEach { e.remove(it) } }.commit()
+        preferences.edit(commit = true) { keys.forEach { remove(it) } }
     }
 
-    /** Ask GitHub at every start whether a newer release exists (needs the internet; off by default). */
+    /** Ask GitHub at every start whether a newer release exists (needs the internet; on by default since 0.10.0). */
     var updateCheck: Boolean
-        get() = preferences.getBoolean("update_check", false)
-        set(value) = preferences.edit().putBoolean("update_check", value).apply()
+        get() = preferences.getBoolean("update_check", true)
+        set(value) = preferences.edit { putBoolean("update_check", value) }
 
 
     /** The newest release found by the last check, and the one the user dismissed the banner for. */
     var latestVersion: String?
         get() = preferences.getString("latest_version", null)
-        set(value) = preferences.edit().putString("latest_version", value).apply()
+        set(value) = preferences.edit { putString("latest_version", value) }
 
     var dismissedVersion: String?
         get() = preferences.getString("dismissed_version", null)
-        set(value) = preferences.edit().putString("dismissed_version", value).apply()
+        set(value) = preferences.edit { putString("dismissed_version", value) }
 
     /** The version that was running when the app was last started; null before the first start with this feature. */
     var lastSeenVersion: String?
         get() = preferences.getString("last_seen_version", null)
-        set(value) = preferences.edit().putString("last_seen_version", value).apply()
+        set(value) = preferences.edit { putString("last_seen_version", value) }
 
     /** Ids of the hidden badges that were earned, oldest first ([io.github.alexschmitz222.platequest.core.Badge]). */
     var badges: List<String>
         get() = preferences.getString("badges_ordered", "").orEmpty().split(',').filter { it.isNotEmpty() }
-        set(value) = preferences.edit().putString("badges_ordered", value.joinToString(",")).apply()
+        set(value) = preferences.edit { putString("badges_ordered", value.joinToString(",")) }
 
     /** What the home-screen widget shows: rank, count and what is missing for the next rank (written by the app). */
     var widgetLines: List<String>
         get() = (preferences.getString("widget_lines", null) ?: "").split('\n')
-        set(value) = preferences.edit().putString("widget_lines", value.joinToString("\n")).apply()
+        set(value) = preferences.edit { putString("widget_lines", value.joinToString("\n")) }
 
     /** The longest day streak so far (kept when finds are removed or the dates of a find move on). */
     var bestStreak: Int
         get() = preferences.getInt("best_streak", 0)
-        set(value) = preferences.edit().putInt("best_streak", value).apply()
+        set(value) = preferences.edit { putInt("best_streak", value) }
 
     /** The launcher icon follows the rank. */
     var rankIcon: Boolean
         get() = preferences.getBoolean("rank_icon", false)
-        set(value) = preferences.edit().putBoolean("rank_icon", value).apply()
+        set(value) = preferences.edit { putBoolean("rank_icon", value) }
 
     /** Chill mode: no day streak (neither the line nor its stickers). */
     var chillMode: Boolean
         get() = preferences.getBoolean("chill_mode", false)
-        set(value) = preferences.edit().putBoolean("chill_mode", value).apply()
+        set(value) = preferences.edit { putBoolean("chill_mode", value) }
 
     /** Play the engine or siren sound of the surprise vehicles. */
     var vehicleSound: Boolean
         get() = preferences.getBoolean("vehicle_sound", true)
-        set(value) = preferences.edit().putBoolean("vehicle_sound", value).apply()
+        set(value) = preferences.edit { putBoolean("vehicle_sound", value) }
 
     /** The trip mode (a start button and a summary on the capture page) is switched on. */
     var tripMode: Boolean
         get() = preferences.getBoolean("trip_mode", false)
-        set(value) = preferences.edit().putBoolean("trip_mode", value).apply()
+        set(value) = preferences.edit { putBoolean("trip_mode", value) }
 
     /** When the running trip started, or null. */
     var tripStart: Long?
         get() = preferences.getLong("trip_start", -1L).takeIf { it >= 0 }
-        set(value) = preferences.edit().apply { if (value == null) remove("trip_start") else putLong("trip_start", value) }.apply()
+        set(value) = preferences.edit { if (value == null) remove("trip_start") else putLong("trip_start", value) }
 
     /** Keys of everything that was reached (badges), oldest first; null before this was recorded. */
     /** When and by which find each thing in [reachedLog] was reached: lines `millis TAB country TAB region TAB key`. */
@@ -224,16 +225,16 @@ class AtlasStore(private val context: Context) {
             val p = line.split('\t', limit = 4)
             if (p.size < 4) null else p[3] to ReachedInfo(p[0].toLongOrNull(), p[1].ifEmpty { null }, p[2].ifEmpty { null })
         }?.toMap()
-        set(value) = preferences.edit().putString("reached_detail", value?.entries?.joinToString("\n") { (k, v) -> "${v.millis ?: ""}\t${v.countryCode.orEmpty()}\t${v.regionCode.orEmpty()}\t$k" }).apply()
+        set(value) = preferences.edit { putString("reached_detail", value?.entries?.joinToString("\n") { (k, v) -> "${v.millis ?: ""}\t${v.countryCode.orEmpty()}\t${v.regionCode.orEmpty()}\t$k" }) }
 
     var reachedLog: List<String>?
         get() = preferences.getString("reached_log", null)?.split('\n')?.filter { it.isNotEmpty() }
-        set(value) = preferences.edit().putString("reached_log", value?.joinToString("\n")).apply()
+        set(value) = preferences.edit { putString("reached_log", value?.joinToString("\n")) }
 
     /** The first-start screen was shown. */
     var onboarded: Boolean
         get() = preferences.getBoolean("onboarded", false)
-        set(value) = preferences.edit().putBoolean("onboarded", value).apply()
+        set(value) = preferences.edit { putBoolean("onboarded", value) }
 }
 
 /** One writer at a time for the voice log. */

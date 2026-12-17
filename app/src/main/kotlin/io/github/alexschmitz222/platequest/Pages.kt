@@ -13,6 +13,7 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -50,9 +51,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import io.github.alexschmitz222.platequest.core.Changelog
+import io.github.alexschmitz222.platequest.core.Country
+import io.github.alexschmitz222.platequest.core.Region
 import io.github.alexschmitz222.platequest.core.ChangelogRelease
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.runtime.LaunchedEffect
@@ -60,6 +64,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
@@ -69,12 +74,25 @@ internal fun Page(
     @StringRes title: Int,
     onBack: () -> Unit,
     snackbar: SnackbarHostState? = null,
+    info: (@Composable () -> Unit)? = null,
+    content: @Composable (PaddingValues) -> Unit,
+) = Page(stringResource(title), onBack, snackbar, info, content)
+
+/** The same frame with a title that is not a string resource (the name of a state). */
+@Composable
+internal fun Page(
+    title: String,
+    onBack: () -> Unit,
+    snackbar: SnackbarHostState? = null,
+    /** The explanation of the page as an (i) button at the top right ([InfoButton]), instead of a loose text on the page. */
+    info: (@Composable () -> Unit)? = null,
     content: @Composable (PaddingValues) -> Unit,
 ) = Scaffold(
     topBar = {
         TopAppBar(
-            title = { Text(stringResource(title)) },
-            navigationIcon = { IconButton(onBack) { SymbolIcon(R.drawable.ic_arrow_left, stringResource(R.string.back)) } },
+            title = { Text(title, Modifier.semantics { heading() }) },
+            navigationIcon = { ToolButton(R.drawable.ic_arrow_left, stringResource(R.string.back), onBack, Modifier.padding(start = Spacing.small)) },
+            actions = { info?.invoke() },
         )
     },
     snackbarHost = { snackbar?.let { SnackbarHost(it) } },
@@ -85,47 +103,39 @@ internal fun Page(
 private fun SectionTitle(@StringRes text: Int) =
     Text(
         stringResource(text),
-        Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 4.dp),
+        Modifier.padding(top = Spacing.medium).semantics { heading() },
         style = MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.primary,
     )
 
-/** A row that does something at once or asks first; a destructive one is drawn in the error colour. */
 @Composable
-private fun ActionRow(@DrawableRes icon: Int, @StringRes title: Int, destructive: Boolean = false, onClick: () -> Unit) {
-    val tint = if (destructive) MaterialTheme.colorScheme.error else androidx.compose.ui.graphics.Color.Unspecified
+private fun LinkRow(@DrawableRes icon: Int, @StringRes title: Int, onClick: () -> Unit) = FilledRow(Modifier.clickable(onClick = onClick)) {
     ListItem(
-        headlineContent = { Text(stringResource(title), color = tint) },
-        leadingContent = { SymbolIcon(icon, null, tint = if (destructive) tint else androidx.compose.material3.LocalContentColor.current) },
+        headlineContent = { Text(stringResource(title)) },
+        leadingContent = { SymbolIcon(icon, null) },
+        trailingContent = { SymbolIcon(R.drawable.ic_chevron_right, null) },
         colors = rowColors(),
-        modifier = Modifier.clickable(onClick = onClick),
     )
 }
-
-@Composable
-private fun LinkRow(@DrawableRes icon: Int, @StringRes title: Int, onClick: () -> Unit) = ListItem(
-    headlineContent = { Text(stringResource(title)) },
-    leadingContent = { SymbolIcon(icon, null) },
-    trailingContent = { SymbolIcon(R.drawable.ic_chevron_right, null) },
-    modifier = Modifier.clickable(onClick = onClick),
-)
 
 /** Opens the project's GitHub issue page with the versions filled in; the app itself sends nothing. */
 @Composable
 private fun ReportProblemRow() {
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
     val context = LocalContext.current
-    ListItem(
-        headlineContent = { Text(stringResource(R.string.report_problem)) },
-        supportingContent = { Text(stringResource(R.string.report_problem_note)) },
-        leadingContent = { SymbolIcon(R.drawable.ic_bug_outline, null) },
-        trailingContent = { SymbolIcon(R.drawable.ic_open_in_new, null) },
-        modifier = Modifier.clickable {
-            val version = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
-            val info = "Plate Quest $version, Android ${android.os.Build.VERSION.RELEASE}, ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}"
-            uriHandler.openUri(UpdateCheck.NEW_ISSUE + "?body=" + android.net.Uri.encode("\n\n---\n$info"))
-        },
-    )
+    FilledRow(Modifier.clickable {
+        val version = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
+        val info = "Plate Quest $version, Android ${android.os.Build.VERSION.RELEASE}, ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}"
+        uriHandler.openUri(UpdateCheck.NEW_ISSUE + "?body=" + android.net.Uri.encode("\n\n---\n$info"))
+    }) {
+        ListItem(
+            headlineContent = { Text(stringResource(R.string.report_problem)) },
+            supportingContent = { Text(stringResource(R.string.report_problem_short)) },
+            leadingContent = { SymbolIcon(R.drawable.ic_bug_outline, null) },
+            trailingContent = { SymbolIcon(R.drawable.ic_open_in_new, null) },
+            colors = rowColors(),
+        )
+    }
 }
 
 private enum class SettingsGroup(@StringRes val title: Int, @DrawableRes val icon: Int) {
@@ -133,13 +143,13 @@ private enum class SettingsGroup(@StringRes val title: Int, @DrawableRes val ico
     COLLECTING(R.string.settings_collecting, R.drawable.ic_flag_outline),
     ONLINE(R.string.settings_online, R.drawable.ic_map_marker_outline),
     EFFECTS(R.string.settings_effects, R.drawable.ic_bell_outline),
-    CAR(R.string.settings_car, R.drawable.ic_car),
+    CAR(R.string.settings_car, R.drawable.ic_microphone),
     ABOUT(R.string.settings_about, R.drawable.ic_information_outline),
 }
 
 /** "Einstellungen": a short list of groups; each group opens its own page, so none of them is long. */
 @Composable
-fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, onLicences: () -> Unit, onChangelog: () -> Unit, onVoice: () -> Unit) {
+fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, onLicences: () -> Unit, onChangelog: () -> Unit, onVoice: () -> Unit, onGallery: (() -> Unit)? = null) {
     val language = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language
     var group by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<SettingsGroup?>(null) }
     BackHandler(group != null) { group = null }
@@ -147,20 +157,18 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
     Page(current?.title ?: R.string.settings, { if (current == null) onBack() else group = null }) { padding ->
         val motion = rememberMotion()
         AnimatedContent(current, transitionSpec = slideTransition(motion) { g: SettingsGroup? -> g?.ordinal?.plus(1) ?: 0 }, label = "settings") { shown ->
-        LazyColumn(Modifier.padding(padding)) {
+        LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(horizontal = Spacing.medium, vertical = Spacing.small), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
             when (shown) {
                 null -> {
                     SettingsGroup.entries.forEach { g -> item { LinkRow(g.icon, g.title) { group = g } } }
                     item { SectionTitle(R.string.feedback_section) }
                     item { ReportProblemRow() }
                     item { SectionTitle(R.string.introduction) }
-            item {
-                ActionRow(R.drawable.ic_play_circle_outline, R.string.repeat_welcome) { vm.repeatOnboarding() }
-            }
+            item { PillButton(stringResource(R.string.repeat_welcome), { vm.repeatOnboarding() }, Modifier.fillMaxWidth().padding(vertical = Spacing.small), icon = R.drawable.ic_play_circle_outline) }
             item { SectionTitle(R.string.reset_section) }
             item {
                 var confirm by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
-                ActionRow(R.drawable.ic_cog_refresh_outline, R.string.reset_settings) { confirm = true }
+                PillButton(stringResource(R.string.reset_settings), { confirm = true }, Modifier.fillMaxWidth().padding(vertical = Spacing.small), icon = R.drawable.ic_cog_refresh_outline)
                 if (confirm) androidx.compose.material3.AlertDialog(
                     onDismissRequest = { confirm = false },
                     title = { Text(stringResource(R.string.reset_settings_title)) },
@@ -171,7 +179,7 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
             }
             item {
                 var confirm by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
-                ActionRow(R.drawable.ic_delete_outline, R.string.reset_app, destructive = true) { confirm = true }
+                PillButton(stringResource(R.string.reset_app), { confirm = true }, Modifier.fillMaxWidth().padding(vertical = Spacing.small), kind = PillKind.Danger, icon = R.drawable.ic_delete_outline)
                 if (confirm) androidx.compose.material3.AlertDialog(
                     onDismissRequest = { confirm = false },
                     icon = { SymbolIcon(R.drawable.ic_delete_outline, null, tint = MaterialTheme.colorScheme.error) },
@@ -187,19 +195,19 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
             }
                 }
                 SettingsGroup.LOOK -> {
-                    item { ThemeChoice(vm, Modifier.padding(horizontal = 16.dp)) }
+                    item { ThemeChoice(vm, Modifier.padding(vertical = Spacing.small)) }
                     item { DynamicColorsToggle(vm) }
                     if (vm.gamification) item { RankIconToggle(vm) }
                     item { SectionTitle(R.string.language_label) }
-                    item { LanguageChoice(vm, Modifier.padding(horizontal = 16.dp)) }
+                    item { LanguageChoice(vm, Modifier.padding(vertical = Spacing.small)) }
+                    if (vm.gamification && language == "de") item { FeminineToggle(vm) }
                 }
                 SettingsGroup.COLLECTING -> {
                     item { SectionTitle(R.string.start_country) }
-                    item { CountryChoice(vm, Modifier.padding(horizontal = 16.dp)) }
+                    item { CountryChoice(vm, Modifier.padding(vertical = Spacing.small)) }
                     item { CountryNamesToggle(vm) }
                     item { TripModeToggle(vm) }
                     item { GamificationToggle(vm) }
-                    if (vm.gamification && language == "de") item { FeminineToggle(vm) }
                     if (vm.gamification) item { ChillModeToggle(vm) }
                 }
                 SettingsGroup.ONLINE -> {
@@ -219,24 +227,27 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
                 SettingsGroup.CAR -> {
                     item { VoiceCheckRow(onVoice) }
                     item { CarVoiceToggle(vm) }
-                    item { ShowCarMessageButton(vm, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), always = true) }
+                    item { ShowCarMessageButton(vm, Modifier.padding(vertical = Spacing.small), always = true) }
                 }
                 SettingsGroup.ABOUT -> {
             item { LinkRow(R.drawable.ic_file_arrow_up_down_outline, R.string.import_export, onBackup) }
             item { LinkRow(R.drawable.ic_scale_balance, R.string.licences, onLicences) }
             item { LinkRow(R.drawable.ic_history, R.string.changelog, onChangelog) }
+            if (onGallery != null) item { LinkRow(R.drawable.ic_palette_swatch, R.string.design_gallery, onGallery) }
             item {
                 val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-                ListItem(
-                    headlineContent = { Text(stringResource(R.string.github_link)) },
-                    leadingContent = { SymbolIcon(R.drawable.ic_open_in_new, null) },
-                    modifier = Modifier.clickable { uriHandler.openUri(UpdateCheck.REPO) },
-                )
+                FilledRow(Modifier.clickable { uriHandler.openUri(UpdateCheck.REPO) }) {
+                    ListItem(
+                        headlineContent = { Text(stringResource(R.string.github_link)) },
+                        leadingContent = { SymbolIcon(R.drawable.ic_open_in_new, null) },
+                        colors = rowColors(),
+                    )
+                }
             }
             item {
                 val context = LocalContext.current
                 val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
-                var taps by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
+                var taps by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
                 val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
                 Column {
                     ListItem(
@@ -267,12 +278,12 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onBackup: () -> Unit, o
 fun ImportDetails(vm: AtlasViewModel) {
     val report = vm.importReport ?: return
     var open by remember(report) { mutableStateOf(false) }
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        TextButton({ open = !open }) { Text(stringResource(if (open) R.string.import_details_hide else R.string.import_details_show)) }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
+        PillButton(stringResource(if (open) R.string.import_details_hide else R.string.import_details_show), { open = !open })
         if (open) {
             report.countries.forEach { c ->
                 Column {
-                    Text(flag(c.code) + " " + c.name + " · " + stringResource(R.string.import_details_finds, c.finds), style = MaterialTheme.typography.titleSmall)
+                    Text(flag(c.code) + " " + c.name + " · " + pluralStringResource(R.plurals.import_details_finds, c.finds, c.finds), style = MaterialTheme.typography.titleSmall)
                     if (c.codes.isNotEmpty()) Text(c.codes.joinToString(", "), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -290,32 +301,30 @@ fun BackupPage(vm: AtlasViewModel, onBack: () -> Unit) {
     val snackbar = remember { SnackbarHostState() }
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri -> uri?.let(vm::exportTo) }
     val import = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::importFrom) }
-    val notice = vm.notice?.let { stringResource(it.res, *it.args) }
+    val notice = vm.notice?.let { noticeText(it) }
     LaunchedEffect(notice) {
         notice?.let { snackbar.showSnackbar(it); vm.dismissNotice() }
     }
     Page(R.string.import_export, onBack, snackbar) { padding ->
-        Column(Modifier.padding(padding).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(Modifier.padding(padding).padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
             AppCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
+                    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
                         SymbolIcon(R.drawable.ic_export, null)
                         Text(stringResource(R.string.export_title), style = MaterialTheme.typography.titleMedium)
                     }
                     Text(stringResource(R.string.export_text), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    FilledTonalButton({ export.launch("plate-quest-backup.json") }) { Text(stringResource(R.string.export_button)) }
+                    PillButton(stringResource(R.string.export_button), { export.launch("plate-quest-backup.json") })
                 }
             }
             AppCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
+                    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
                         SymbolIcon(R.drawable.ic_import, null)
                         Text(stringResource(R.string.import_title), style = MaterialTheme.typography.titleMedium)
                     }
                     Text(stringResource(R.string.import_text), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    FilledTonalButton({ import.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) {
-                        Text(stringResource(R.string.import_button))
-                    }
+                    PillButton(stringResource(R.string.import_button), { import.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) })
                     ImportDetails(vm)
                 }
             }
@@ -344,17 +353,17 @@ fun ChangelogPage(onBack: () -> Unit) {
     val language = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language
     val releases = remember(language) { loadChangelog(context, language) }
     Page(R.string.changelog, onBack) { padding ->
-        LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
             item { Text(stringResource(R.string.changelog_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             items(releases, key = { it.version }) { r ->
                 AppCard(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
                         Text(
                             listOfNotNull(r.version, releaseDate(r.date)).joinToString("  ·  "),
                             Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium,
                         )
                         r.sections.forEach { section ->
-                            Text(section.title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 4.dp))
+                            Text(section.title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = Spacing.tiny))
                             section.items.forEach { Text("•  $it", style = MaterialTheme.typography.bodyMedium) }
                         }
                     }
@@ -365,13 +374,68 @@ fun ChangelogPage(onBack: () -> Unit) {
 }
 
 /** "Lizenzen": the app's own licences and the source and licence of every data set. */
+/** "Sources and licences" of one find: where its data, its outline and the map come from, and the way to all licences. */
+@Composable
+fun SourcesPage(vm: AtlasViewModel, country: Country, region: Region, onBack: () -> Unit, onAllLicences: () -> Unit) {
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    Page(R.string.sources_title, onBack) { padding ->
+        LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
+            item { Text(region.code + " · " + region.title, style = MaterialTheme.typography.titleMedium) }
+            val sources = country.sourcesOf(region)
+            item {
+                AppCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
+                        Text(stringResource(R.string.sources_data), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                        if (sources.isEmpty()) Text(stringResource(R.string.no_external_data), style = MaterialTheme.typography.bodyMedium)
+                        sources.forEach { source ->
+                            Column(verticalArrangement = Arrangement.spacedBy(Spacing.tiny)) {
+                                Text(source.name, style = MaterialTheme.typography.bodyMedium)
+                                Text(stringResource(R.string.source_covers, source.covers), style = MaterialTheme.typography.bodySmall, color = muted)
+                                Text(listOfNotNull(source.license, source.version, source.url).joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = muted)
+                            }
+                        }
+                    }
+                }
+            }
+            vm.geo(country)?.let { geo ->
+                item {
+                    AppCard(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
+                            Text(stringResource(R.string.sources_outline), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                            Text(country.outline ?: geo.attribution, style = MaterialTheme.typography.bodySmall, color = muted)
+                        }
+                    }
+                }
+            }
+            if (vm.onlineMaps) item {
+                AppCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
+                        Text(stringResource(R.string.online_maps), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                        Text(stringResource(R.string.licence_maps), style = MaterialTheme.typography.bodySmall, color = muted)
+                    }
+                }
+            }
+            item {
+                FilledRow(Modifier.clickable(onClick = onAllLicences)) {
+                    ListItem(
+                        headlineContent = { Text(stringResource(R.string.licences_all)) },
+                        leadingContent = { SymbolIcon(R.drawable.ic_scale_balance, null) },
+                        trailingContent = { SymbolIcon(R.drawable.ic_chevron_right, null) },
+                        colors = rowColors(),
+                    )
+                }
+            }
+        }
+    }
+}
+
 @Composable
 fun LicencesPage(vm: AtlasViewModel, onBack: () -> Unit) {
     Page(R.string.licences, onBack) { padding ->
-        LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
             item {
                 AppCard(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
                         Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium)
                         Text(stringResource(R.string.licence_app), style = MaterialTheme.typography.bodyMedium)
                     }
@@ -380,15 +444,16 @@ fun LicencesPage(vm: AtlasViewModel, onBack: () -> Unit) {
             // An extra (Åland) is listed in the card of its parent, under its own name.
             items(vm.packs.filter { it.partOf == null }, key = { it.code }) { main ->
                 AppCard(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
                     (listOf(main) + vm.packs.filter { it.partOf == main.code }).forEach { pack ->
                         val country = vm.countries.first { it.code == pack.code }
                         Text(flag(pack.code) + "  " + country.name, style = if (pack === main) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleSmall)
-                        if (pack.sources.isEmpty()) {
+                        // The country's sources, not the pack's: they carry what they are used for in the app language.
+                        if (country.sources.isEmpty()) {
                             Text(stringResource(R.string.no_external_data), style = MaterialTheme.typography.bodyMedium)
                         }
-                        pack.sources.forEach { source ->
-                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        country.sources.forEach { source ->
+                            Column(verticalArrangement = Arrangement.spacedBy(Spacing.tiny)) {
                                 Text(source.name, style = MaterialTheme.typography.bodyMedium)
                                 Text(
                                     stringResource(R.string.source_covers, source.covers),
@@ -401,14 +466,14 @@ fun LicencesPage(vm: AtlasViewModel, onBack: () -> Unit) {
                             }
                         }
                         Text(pack.license, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        vm.geo(country)?.let { Text(it.attribution, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                        vm.geo(country)?.let { Text(country.outline ?: it.attribution, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     }
                     }
                 }
             }
             item {
                 AppCard(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
                         Text(stringResource(R.string.online_maps), style = MaterialTheme.typography.titleMedium)
                         Text(stringResource(R.string.licence_maps), style = MaterialTheme.typography.bodyMedium)
                     }
@@ -416,7 +481,7 @@ fun LicencesPage(vm: AtlasViewModel, onBack: () -> Unit) {
             }
             item {
                 AppCard(Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.licence_icons), Modifier.padding(20.dp), style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.licence_icons), Modifier.padding(Spacing.medium), style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }
@@ -427,37 +492,27 @@ fun LicencesPage(vm: AtlasViewModel, onBack: () -> Unit) {
 
 /** System, light or dark. */
 @Composable
-internal fun ThemeChoice(vm: AtlasViewModel, modifier: Modifier = Modifier) {
-    val modes = listOf(
-        ThemeMode.SYSTEM to R.string.theme_system,
-        ThemeMode.LIGHT to R.string.theme_light,
-        ThemeMode.DARK to R.string.theme_dark,
-    )
-    SingleChoiceSegmentedButtonRow(modifier.fillMaxWidth()) {
-        modes.forEachIndexed { i, (mode, label) ->
-            SegmentedButton(
-                selected = vm.themeMode == mode,
-                onClick = { vm.chooseTheme(mode) },
-                shape = SegmentedButtonDefaults.itemShape(i, modes.size),
-            ) { Text(stringResource(label)) }
-        }
-    }
-}
+internal fun ThemeChoice(vm: AtlasViewModel, modifier: Modifier = Modifier) = ChoiceGroup(
+    listOf(
+        Choice(ThemeMode.SYSTEM, stringResource(R.string.theme_system), R.drawable.ic_theme_light_dark),
+        Choice(ThemeMode.LIGHT, stringResource(R.string.theme_light), R.drawable.ic_white_balance_sunny),
+        Choice(ThemeMode.DARK, stringResource(R.string.theme_dark), R.drawable.ic_weather_night),
+    ),
+    vm.themeMode, { vm.chooseTheme(it) }, modifier.fillMaxWidth(),
+)
 
 /** System language, German or English; the activity is recreated so that every text follows. */
 @Composable
 internal fun LanguageChoice(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     val activity = androidx.activity.compose.LocalActivity.current
-    val options = listOf<Pair<String?, Int>>(null to R.string.language_system, "de" to R.string.language_de, "en" to R.string.language_en)
-    SingleChoiceSegmentedButtonRow(modifier.fillMaxWidth()) {
-        options.forEachIndexed { i, (code, label) ->
-            SegmentedButton(
-                selected = vm.language == code,
-                onClick = { if (vm.language != code) { vm.chooseLanguage(code); activity?.recreate() } },
-                shape = SegmentedButtonDefaults.itemShape(i, options.size),
-            ) { Text(stringResource(label)) }
-        }
-    }
+    ChoiceGroup(
+        listOf(
+            Choice<String?>(null, stringResource(R.string.language_system)),
+            Choice("de", stringResource(R.string.language_de)),
+            Choice("en", stringResource(R.string.language_en)),
+        ),
+        vm.language, { code -> if (vm.language != code) { vm.chooseLanguage(code); activity?.recreate() } }, modifier.fillMaxWidth(),
+    )
 }
 
 /** The home country as chips: flag and name (sorted by name) or flag and code, as chosen. */
@@ -466,37 +521,25 @@ internal fun LanguageChoice(vm: AtlasViewModel, modifier: Modifier = Modifier) {
 internal fun CountryChoice(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     val names = vm.countryNames
     val countries = if (names) remember(vm.countries) { vm.mainCountries.sortedWith(compareBy(java.text.Collator.getInstance()) { it.name }) } else vm.mainCountries
-    FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(Spacing.small), verticalArrangement = Arrangement.spacedBy(Spacing.tiny)) {
         countries.forEach { c ->
             var peek by remember { mutableStateOf(false) }
-            FilterChip(vm.defaultCode == c.code, { vm.toggleDefault(c) }, label = { CountryChipLabel(c, names, peek) }, modifier = Modifier.peekOnLongPress { peek = it })
+            FilterChip(vm.defaultCode == c.code, { vm.toggleDefault(c) }, label = { CountryChipLabel(c, names, peek) }, modifier = Modifier.peekOnLongPress { peek = it }.semantics { contentDescription = c.name })
         }
     }
 }
 
 /** Country names (Germany) or codes (DE) on the chips. */
 @Composable
-internal fun CountryNamesToggle(vm: AtlasViewModel, compact: Boolean = false) {
-    ListItem(
-        headlineContent = { Text(stringResource(R.string.country_names)) },
-        supportingContent = if (compact) null else { { Text(stringResource(R.string.country_names_hint)) } },
-        leadingContent = { SymbolIcon(R.drawable.ic_format_letter_case, null) },
-        trailingContent = { Switch(vm.countryNames, null) },
-        colors = rowColors(),
-        modifier = Modifier.toggleable(vm.countryNames, role = Role.Switch, onValueChange = vm::chooseCountryNames),
-    )
-}
+internal fun CountryNamesToggle(vm: AtlasViewModel, compact: Boolean = false) =
+    SettingToggle(R.drawable.ic_format_letter_case, R.string.country_names, vm.countryNames, vm::chooseCountryNames, R.string.country_names_short, R.string.country_names_hint, compact = compact)
 
 @Composable
 internal fun DynamicColorsToggle(vm: AtlasViewModel, compact: Boolean = false) {
     val supported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-    ListItem(
-        headlineContent = { Text(stringResource(R.string.dynamic_colors)) },
-        supportingContent = if (compact && supported) null else { { Text(stringResource(if (supported) R.string.dynamic_colors_hint else R.string.dynamic_unsupported)) } },
-        leadingContent = { SymbolIcon(R.drawable.ic_palette_swatch, null) },
-        trailingContent = { Switch(vm.dynamicColors && supported, null, enabled = supported) },
-        colors = rowColors(),
-        modifier = Modifier.toggleable(vm.dynamicColors && supported, enabled = supported, role = Role.Switch, onValueChange = vm::chooseDynamicColors),
+    SettingToggle(
+        R.drawable.ic_palette_swatch, R.string.dynamic_colors, vm.dynamicColors && supported, vm::chooseDynamicColors,
+        short = if (supported) R.string.dynamic_colors_hint else R.string.dynamic_unsupported, enabled = supported, compact = compact && supported,
     )
 }
 
@@ -512,156 +555,69 @@ internal fun LocationToggle(vm: AtlasViewModel, compact: Boolean = false) {
         else if (LocationHelper.hasPermission(context)) vm.chooseRememberLocation(true)
         else permission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
     }
-    ListItem(
-        colors = rowColors(),
-        modifier = Modifier.toggleable(vm.rememberLocation, role = Role.Switch, onValueChange = onLocation),
-        headlineContent = { Text(stringResource(R.string.remember_location)) },
-        supportingContent = if (compact) null else { { Text(stringResource(R.string.remember_location_hint)) } },
-        leadingContent = { SymbolIcon(R.drawable.ic_map_marker_outline, null) },
-        trailingContent = { Switch(vm.rememberLocation, null) },
-    )
+    SettingToggle(R.drawable.ic_map_marker_outline, R.string.remember_location, vm.rememberLocation, onLocation, R.string.remember_location_short, R.string.remember_location_hint, compact = compact)
 }
 
 @Composable
-internal fun OnlineMapsToggle(vm: AtlasViewModel, compact: Boolean = false) {
-    ListItem(
-        headlineContent = { Text(stringResource(R.string.online_maps)) },
-        supportingContent = if (compact) null else { { Text(stringResource(R.string.online_maps_hint)) } },
-        leadingContent = { SymbolIcon(R.drawable.ic_map, null) },
-        trailingContent = { Switch(vm.onlineMaps, null) },
-        colors = rowColors(),
-        modifier = Modifier.toggleable(vm.onlineMaps, role = Role.Switch, onValueChange = { vm.chooseOnlineMaps(it) }),
-    )
-}
+internal fun OnlineMapsToggle(vm: AtlasViewModel, compact: Boolean = false) =
+    SettingToggle(R.drawable.ic_map, R.string.online_maps, vm.onlineMaps, { vm.chooseOnlineMaps(it) }, R.string.online_maps_short, R.string.online_maps_hint, compact = compact)
 
 @Composable
-internal fun FeminineToggle(vm: AtlasViewModel) {
-    ListItem(
-        headlineContent = { Text(stringResource(R.string.feminine)) },
-        supportingContent = { Text(stringResource(R.string.feminine_hint)) },
-        trailingContent = { Switch(vm.feminine, null) },
-        colors = rowColors(),
-        modifier = Modifier.toggleable(vm.feminine, role = Role.Switch, onValueChange = { vm.chooseFeminine(it) }),
-    )
-}
+internal fun FeminineToggle(vm: AtlasViewModel) =
+    SettingToggle(R.drawable.ic_gender_female, R.string.feminine, vm.feminine, { vm.chooseFeminine(it) }, R.string.feminine_short, R.string.feminine_hint)
 
 @Composable
 internal fun VoiceCheckRow(onOpen: () -> Unit) {
-    ListItem(
-        headlineContent = { Text(stringResource(R.string.voice_title)) },
-        supportingContent = { Text(stringResource(R.string.voice_help_title) + " · " + stringResource(R.string.voice_log_title)) },
-        leadingContent = { SymbolIcon(R.drawable.ic_microphone, null) },
-        modifier = Modifier.clickable(onClick = onOpen),
-    )
+    FilledRow(Modifier.clickable(onClick = onOpen)) {
+        ListItem(
+            headlineContent = { Text(stringResource(R.string.voice_help_title)) },
+            supportingContent = { Text(stringResource(R.string.voice_try_title) + " · " + stringResource(R.string.voice_log_title)) },
+            leadingContent = { SymbolIcon(R.drawable.ic_microphone, null) },
+            trailingContent = { SymbolIcon(R.drawable.ic_chevron_right, null) },
+            colors = rowColors(),
+        )
+    }
 }
 
 @Composable
-internal fun GamificationToggle(vm: AtlasViewModel) {
-    ListItem(
-        headlineContent = { Text(stringResource(R.string.gamification)) },
-        supportingContent = { Text(stringResource(R.string.gamification_hint)) },
-        leadingContent = { SymbolIcon(R.drawable.ic_gamepad_variant_outline, null) },
-        trailingContent = { Switch(vm.gamification, null) },
-        colors = rowColors(),
-        modifier = Modifier.toggleable(vm.gamification, role = Role.Switch, onValueChange = { vm.chooseGamification(it) }),
-    )
-}
+internal fun GamificationToggle(vm: AtlasViewModel) =
+    SettingToggle(R.drawable.ic_gamepad_variant_outline, R.string.gamification, vm.gamification, { vm.chooseGamification(it) }, R.string.gamification_short, R.string.gamification_hint)
 
 @Composable
-internal fun ConfettiToggle(vm: AtlasViewModel) {
-    ListItem(
-        headlineContent = { Text(stringResource(R.string.confetti)) },
-        supportingContent = { Text(stringResource(R.string.confetti_hint)) },
-        leadingContent = { SymbolIcon(R.drawable.ic_party_popper, null) },
-        trailingContent = { Switch(vm.confetti, null) },
-        colors = rowColors(),
-        modifier = Modifier.toggleable(vm.confetti, role = Role.Switch, onValueChange = { vm.chooseConfetti(it) }),
-    )
-}
+internal fun ConfettiToggle(vm: AtlasViewModel) =
+    SettingToggle(R.drawable.ic_party_popper, R.string.confetti, vm.confetti, { vm.chooseConfetti(it) }, R.string.confetti_short, R.string.confetti_hint)
 
 @Composable
-internal fun HapticsToggle(vm: AtlasViewModel) {
-    ListItem(
-        headlineContent = { Text(stringResource(R.string.haptics)) },
-        supportingContent = { Text(stringResource(R.string.haptics_hint)) },
-        leadingContent = { SymbolIcon(R.drawable.ic_vibrate, null) },
-        trailingContent = { Switch(vm.haptics, null) },
-        colors = rowColors(),
-        modifier = Modifier.toggleable(vm.haptics, role = Role.Switch, onValueChange = { vm.chooseHaptics(it) }),
-    )
-}
+internal fun HapticsToggle(vm: AtlasViewModel) =
+    SettingToggle(R.drawable.ic_vibrate, R.string.haptics, vm.haptics, { vm.chooseHaptics(it) }, R.string.haptics_short, R.string.haptics_hint)
 
 @Composable
-internal fun CelebrationSoundToggle(vm: AtlasViewModel) {
-    ListItem(
-        headlineContent = { Text(stringResource(R.string.celebration_sound)) },
-        supportingContent = { Text(stringResource(R.string.celebration_sound_hint)) },
-        leadingContent = { SymbolIcon(R.drawable.ic_music_note_outline, null) },
-        trailingContent = { Switch(vm.celebrationSound, null) },
-        colors = rowColors(),
-        modifier = Modifier.toggleable(vm.celebrationSound, role = Role.Switch, onValueChange = { vm.chooseCelebrationSound(it) }),
-    )
-}
+internal fun CelebrationSoundToggle(vm: AtlasViewModel) =
+    SettingToggle(R.drawable.ic_music_note_outline, R.string.celebration_sound, vm.celebrationSound, { vm.chooseCelebrationSound(it) }, R.string.celebration_sound_short, R.string.celebration_sound_hint)
 
 @Composable
-internal fun VehicleSoundToggle(vm: AtlasViewModel) {
-    ListItem(
-        headlineContent = { Text(stringResource(R.string.vehicle_sound)) },
-        supportingContent = { Text(stringResource(R.string.vehicle_sound_hint)) },
-        leadingContent = { SymbolIcon(R.drawable.ic_car_side, null) },
-        trailingContent = { Switch(vm.vehicleSound, null) },
-        colors = rowColors(),
-        modifier = Modifier.toggleable(vm.vehicleSound, role = Role.Switch, onValueChange = { vm.chooseVehicleSound(it) }),
-    )
-}
+internal fun VehicleSoundToggle(vm: AtlasViewModel) =
+    SettingToggle(R.drawable.ic_car_side, R.string.vehicle_sound, vm.vehicleSound, { vm.chooseVehicleSound(it) }, R.string.vehicle_sound_short, R.string.vehicle_sound_hint)
 
 @Composable
-internal fun ChillModeToggle(vm: AtlasViewModel, compact: Boolean = false) {
-    ListItem(
-        headlineContent = { Text(stringResource(R.string.chill_mode)) },
-        supportingContent = if (compact) null else { { Text(stringResource(R.string.chill_mode_hint)) } },
-        leadingContent = { SymbolIcon(R.drawable.ic_fire, null) },
-        trailingContent = { Switch(!vm.chillMode, null) },
-        colors = rowColors(),
-        modifier = Modifier.toggleable(!vm.chillMode, role = Role.Switch, onValueChange = { vm.chooseChillMode(!it) }),
-    )
-}
+internal fun ChillModeToggle(vm: AtlasViewModel, compact: Boolean = false) =
+    SettingToggle(R.drawable.ic_fire, R.string.chill_mode, !vm.chillMode, { vm.chooseChillMode(!it) }, R.string.chill_mode_short, R.string.chill_mode_hint, compact = compact)
 
 @Composable
-internal fun RankIconToggle(vm: AtlasViewModel, compact: Boolean = false) {
-    ListItem(
-        headlineContent = { Text(stringResource(R.string.rank_icon)) },
-        supportingContent = if (compact) null else { { Text(stringResource(R.string.rank_icon_hint)) } },
-        leadingContent = { SymbolIcon(R.drawable.ic_medal_outline, null) },
-        trailingContent = { Switch(vm.rankIcon, null) },
-        colors = rowColors(),
-        modifier = Modifier.toggleable(vm.rankIcon, role = Role.Switch, onValueChange = { vm.chooseRankIcon(it) }),
-    )
-}
+internal fun RankIconToggle(vm: AtlasViewModel, compact: Boolean = false) =
+    SettingToggle(R.drawable.ic_medal_outline, R.string.rank_icon, vm.rankIcon, { vm.chooseRankIcon(it) }, R.string.rank_icon_short, formRes(R.string.rank_icon_hint, R.string.rank_icon_hint_f), compact = compact)
 
 @Composable
-internal fun TripModeToggle(vm: AtlasViewModel, compact: Boolean = false) {
-    ListItem(
-        headlineContent = { Text(stringResource(R.string.trip_mode)) },
-        supportingContent = if (compact) null else { { Text(stringResource(R.string.trip_mode_hint)) } },
-        leadingContent = { SymbolIcon(R.drawable.ic_bag_suitcase_outline, null) },
-        trailingContent = { Switch(vm.tripMode, null) },
-        colors = rowColors(),
-        modifier = Modifier.toggleable(vm.tripMode, role = Role.Switch, onValueChange = { vm.chooseTripMode(it) }),
-    )
-}
+internal fun TripModeToggle(vm: AtlasViewModel, compact: Boolean = false) =
+    SettingToggle(R.drawable.ic_bag_suitcase_outline, R.string.trip_mode, vm.tripMode, { vm.chooseTripMode(it) }, R.string.trip_mode_short, R.string.trip_mode_hint, compact = compact)
 
 /** "Check for updates now": asks GitHub at once and says what it found; an update is only linked, never installed. */
 @Composable
 internal fun UpdateNow(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
     val status = vm.updateStatus
-    androidx.compose.foundation.layout.Column(modifier.softSize().padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        FilledTonalButton({ vm.checkUpdateNow() }, Modifier.fillMaxWidth().heightIn(min = 56.dp), enabled = status != AtlasViewModel.UpdateStatus.Checking) {
-            SymbolIcon(R.drawable.ic_update, null, size = 20.dp)
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.update_now))
-        }
+    androidx.compose.foundation.layout.Column(modifier.softSize().padding(vertical = Spacing.small), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
+        PillButton(stringResource(R.string.update_now), { vm.checkUpdateNow() }, icon = R.drawable.ic_update, enabled = status != AtlasViewModel.UpdateStatus.Checking)
         val message = when (status) {
             AtlasViewModel.UpdateStatus.None -> null
             AtlasViewModel.UpdateStatus.Checking -> stringResource(R.string.update_checking)
@@ -671,24 +627,14 @@ internal fun UpdateNow(vm: AtlasViewModel, modifier: Modifier = Modifier) {
         }
         if (message != null) Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyMedium)
         Reveal(status is AtlasViewModel.UpdateStatus.Newer) {
-            androidx.compose.material3.TextButton({ uriHandler.openUri(UpdateCheck.RELEASES_PAGE) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Text(stringResource(R.string.update_open))
-            }
+            PillButton(stringResource(R.string.update_open), { uriHandler.openUri(UpdateCheck.RELEASES_PAGE) })
         }
     }
 }
 
 @Composable
-internal fun UpdateCheckToggle(vm: AtlasViewModel, compact: Boolean = false) {
-    ListItem(
-        headlineContent = { Text(stringResource(R.string.update_check)) },
-        supportingContent = if (compact) null else { { Text(stringResource(R.string.update_check_hint)) } },
-        leadingContent = { SymbolIcon(R.drawable.ic_update, null) },
-        trailingContent = { Switch(vm.updateCheck, null) },
-        colors = rowColors(),
-        modifier = Modifier.toggleable(vm.updateCheck, role = Role.Switch, onValueChange = { vm.chooseUpdateCheck(it) }),
-    )
-}
+internal fun UpdateCheckToggle(vm: AtlasViewModel, compact: Boolean = false) =
+    SettingToggle(R.drawable.ic_update, R.string.update_check, vm.updateCheck, { vm.chooseUpdateCheck(it) }, R.string.update_check_short, R.string.update_check_hint, compact = compact)
 
 /** True while Android Auto projects to a car; asked again every few seconds while the page is shown. */
 @Composable
@@ -709,16 +655,9 @@ private fun rememberCarConnected(): Boolean {
 internal fun ShowCarMessageButton(vm: AtlasViewModel, modifier: Modifier = Modifier, always: Boolean = false) {
     val connected = rememberCarConnected()
     Reveal(vm.carVoice && (always || connected), modifier) {
-        Column {
-            androidx.compose.material3.FilledTonalButton({ vm.showCarMessage() }, Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                SymbolIcon(R.drawable.ic_message_text_outline, null, size = 20.dp)
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.car_show_now))
-            }
-            if (!connected) Text(
-                stringResource(R.string.car_show_now_hint), Modifier.padding(top = 4.dp),
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            PillButton(stringResource(R.string.car_show_now), { vm.showCarMessage() }, Modifier.weight(1f), icon = R.drawable.ic_message_text_outline)
+            if (!connected) InfoButton(stringResource(R.string.car_show_now), stringResource(R.string.car_show_now_hint))
         }
     }
 }
@@ -739,12 +678,12 @@ internal fun rememberCarVoiceSwitch(vm: AtlasViewModel): (Boolean) -> Unit {
 @Composable
 internal fun CarVoiceToggle(vm: AtlasViewModel, compact: Boolean = false) {
     val onCarVoice = rememberCarVoiceSwitch(vm)
-    ListItem(
-        colors = rowColors(),
-        modifier = Modifier.toggleable(vm.carVoice, role = Role.Switch, onValueChange = onCarVoice),
-        headlineContent = { Text(stringResource(R.string.car_voice)) },
-        supportingContent = if (compact) null else { { Text(stringResource(R.string.car_voice_hint)) } },
-        leadingContent = { SymbolIcon(R.drawable.ic_message_text_outline, null) },
-        trailingContent = { Switch(vm.carVoice, null) },
-    )
+    SettingToggle(R.drawable.ic_message_text_outline, R.string.car_voice, vm.carVoice, onCarVoice, R.string.car_voice_short, R.string.car_voice_hint, compact = compact)
+}
+
+/** The text of a [Notice], in the app language. */
+@Composable
+fun noticeText(n: Notice): String {
+    val first = if (n.count != null) pluralStringResource(n.res, n.count, *n.args) else stringResource(n.res, *n.args)
+    return n.then?.let { first + " " + noticeText(it) } ?: first
 }

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package io.github.alexschmitz222.platequest
 
+import androidx.compose.runtime.mutableIntStateOf
 import android.app.Application
 import android.content.res.Resources
 import android.net.Uri
@@ -70,7 +71,8 @@ data class Hit(val country: Country, val region: Region)
 
 /** What the entry field last produced. */
 sealed interface Outcome {
-    data class Added(val region: Region) : Outcome
+    /** [isNew]: the first time this code was found (a repeat only raises its count). */
+    data class Added(val region: Region, val isNew: Boolean = true) : Outcome
     data class Choose(val options: List<Region>) : Outcome
     data class Missing(val input: String) : Outcome
 }
@@ -244,7 +246,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
             resolution.match != null -> {
                 val country = countryOf(chosen!!.countryCode)
                 if (country.code != current.code) select(country)
-                mark(country, resolution.match!!); Outcome.Added(resolution.match!!)
+                added(country, resolution.match!!)
             }
             resolution.ambiguous != null -> {
                 val a = resolution.ambiguous!!
@@ -261,7 +263,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
                 }
                 if (others.size == 1) {
                     val (c, region) = others.single()
-                    select(c); mark(c, region); Outcome.Added(region)
+                    select(c); added(c, region)
                 } else Outcome.Missing(text)
             }
         }
@@ -269,7 +271,13 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
 
     fun choose(region: Region) {
         val country = selected ?: return
-        mark(country, region); outcome = Outcome.Added(region)
+        outcome = added(country, region)
+    }
+
+    private fun added(country: Country, region: Region): Outcome.Added {
+        val isNew = !atlas.isFound(country.code, region.code)
+        mark(country, region)
+        return Outcome.Added(region, isNew)
     }
 
     /** A country without regions (NL, BE) is collected as a whole. */
@@ -277,6 +285,17 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         if (country == null) return
         celebrate(country.code to null) { atlas = store.update { it.markCountry(country, System.currentTimeMillis()) } }
     }
+
+    /** A new find to announce in a snackbar (with "Details"), until it is gone; [region] opens its detail. */
+    data class FoundNotice(val text: String, val countryCode: String, val region: Region)
+    var foundNotice: FoundNotice? by mutableStateOf(null); private set
+    fun announceFound(notice: FoundNotice) { foundNotice = notice }
+    fun clearFoundNotice() { foundNotice = null }
+
+    /** The detail the snackbar's action asks for; the capture page opens its sheet and clears this. */
+    var detailRequest: FoundNotice? by mutableStateOf(null); private set
+    fun requestDetail(notice: FoundNotice) { detailRequest = notice }
+    fun clearDetailRequest() { detailRequest = null }
 
     /** The find that was just removed (with its code for the message), until the Undo snackbar is gone. */
     var removedFind: Pair<io.github.alexschmitz222.platequest.core.Sighting, String>? by mutableStateOf(null); private set
@@ -287,7 +306,10 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         atlas = store.update { it.restore(sighting) }
     }
 
-    /** Marks a region as seen or, if it was found already, removes it again (mistaken entry). */
+    /**
+     * Marks a region as seen or, if it was found already, removes it again (mistaken entry); only the removal has an
+     * Undo, because the detail sheet stays open after "Seen" (a snackbar would sit behind it) and offers "Remove".
+     */
     fun toggle(region: Region, country: Country? = selected) {
         country ?: return
         if (atlas.isFound(country.code, region.code)) {
@@ -299,10 +321,10 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     }
 
     /** Bumped whenever a new achievement is reached; the app plays the confetti for it. */
-    var celebrations by mutableStateOf(0); private set
+    var celebrations by mutableIntStateOf(0); private set
 
     /** Bumped for every new plate that is no achievement; the app plays a small confetti for it. */
-    var smallCelebrations by mutableStateOf(0); private set
+    var smallCelebrations by mutableIntStateOf(0); private set
     var smallCelebrated = 0
 
     /** The hidden badges earned so far (ids). */
@@ -440,7 +462,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     }
 
     /** Bumped for every ride of the "pit stop" surprise; the app drives a vehicle across the screen. */
-    var rides by mutableStateOf(0); private set
+    var rides by mutableIntStateOf(0); private set
     var ridePlayed = 0
 
     /** Which vehicle (index, or null for a random one) and whether it makes a sound, per ride. */
@@ -694,8 +716,10 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
             )
             result
         }.fold({ r ->
-            if (r.skipped.isEmpty()) Notice(R.string.import_count, r.imported)
-            else Notice(R.string.import_count_skipped, r.imported, r.skipped.size, r.skipped.take(6).joinToString(", "))
+            Notice(
+                R.plurals.import_count, r.imported, count = r.imported,
+                then = r.skipped.takeIf { it.isNotEmpty() }?.let { s -> Notice(R.plurals.import_skipped, s.size, s.take(6).joinToString(", "), count = s.size) },
+            )
         }, { Notice(R.string.import_failed) })
     }
 
@@ -717,16 +741,17 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { androidx.compose.runtime.snapshotFlow { atlas to countries }.collect { refreshWidget() } }
         // The car's voice reply and an assistant store finds while the app may be open (split screen).
         viewModelScope.launch { AtlasStore.revision.collect { atlas = store.load() } }
-        checkForUpdate()
         announceUpdate()
+        // The network is asked only once the user has seen the choice: not during the first start or the tour after an update.
+        if (store.onboarded && tourSince == null && !onboardingOpen) checkForUpdate()
         viewModelScope.launch { backfillReached() }
     }
 }
 
-/** A message for a snackbar: a string resource with its format arguments. */
 class ImportedCountry(val code: String, val name: String, val finds: Int, val codes: List<String>)
 class ImportReport(val imported: Int, val skipped: List<String>, val countries: List<ImportedCountry>)
-class Notice(val res: Int, vararg val args: Any)
+/** A message: a string resource with its format arguments; with [count] a plurals resource, with [then] a second sentence. */
+class Notice(val res: Int, vararg val args: Any, val count: Int? = null, val then: Notice? = null)
 
 /** The system language, whatever the app currently forces on its own context. */
 fun systemLocale(): Locale = Resources.getSystem().configuration.locales[0]

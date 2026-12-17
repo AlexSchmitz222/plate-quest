@@ -45,6 +45,20 @@
    }
   ]
  },
+ "plateKinds": [
+  {
+   "id": "electric",
+   "background": "#FFFFFF",
+   "ink": "#2E7D32",
+   "sample": "EA",
+   "prefix": "E"
+  },
+  {
+   "id": "diplomatic",
+   "background": "#C62828",
+   "ink": "#FFFFFF"
+  }
+ ],
  "regions": [
   {
    "code": "A",

@@ -12,6 +12,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -37,7 +38,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
@@ -49,14 +54,25 @@ import io.github.alexschmitz222.platequest.core.byState
 
 /** "Erfassen": type or say a plate, see where it comes from. */
 @Composable
-fun CaptureScreen(vm: AtlasViewModel, onVoice: () -> Unit, onGuide: () -> Unit, modifier: Modifier = Modifier) {
+fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, modifier: Modifier = Modifier, onTyping: (Boolean) -> Unit = {}) {
     var text by rememberSaveable { mutableStateOf("") }
+    // While the field has the focus the page is only the field and its suggestions; the bars (App.kt) leave as well.
+    var typing by remember { mutableStateOf(false) }
+    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
+    androidx.compose.runtime.DisposableEffect(typing) { onTyping(typing); onDispose { onTyping(false) } }
+    androidx.activity.compose.BackHandler(typing) { focusManager.clearFocus() }
     var sheet: Pair<Region, String>? by remember { mutableStateOf(null) }
     val country = vm.selected
-    Column(modifier.softSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        UpdateBanner(vm, Modifier.padding(horizontal = 16.dp))
-        CountryRow(vm)
-        Column(Modifier.padding(horizontal = 16.dp).softSize(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    // The snackbar of a new find offers its detail.
+    LaunchedEffect(vm.detailRequest) {
+        vm.detailRequest?.let { sheet = it.region to it.countryCode; vm.clearDetailRequest() }
+    }
+    Column(modifier.softSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
+        if (!typing) {
+            UpdateBanner(vm, Modifier.padding(horizontal = Spacing.medium))
+            CountryRow(vm)
+        }
+        Column(Modifier.padding(horizontal = Spacing.medium).softSize(), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
             if (country == null) { Text(stringResource(R.string.no_packs)); return@Column }
             if (!country.hasRegions) {
                 CountryOnly(vm)
@@ -86,11 +102,14 @@ fun CaptureScreen(vm: AtlasViewModel, onVoice: () -> Unit, onGuide: () -> Unit, 
                     }
                 }
                 LaunchedEffect(vm.sharedText) { vm.sharedText?.let { text = it; vm.sharedTextHandled() } }
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.small)) {
                     OutlinedTextField(
-                        text, { text = it; if (it.isNotEmpty()) vm.dismissOutcome() }, Modifier.weight(1f),
+                        text, { text = it; if (it.isNotEmpty()) vm.dismissOutcome() }, Modifier.weight(1f).onFocusChanged { typing = it.isFocused },
                         placeholder = { Text(stringResource(R.string.plate_hint)) },
-                        leadingIcon = { SymbolIcon(R.drawable.ic_magnify, null) },
+                        leadingIcon = {
+                            if (typing) IconButton({ focusManager.clearFocus() }) { SymbolIcon(R.drawable.ic_arrow_left, stringResource(R.string.back)) }
+                            else SymbolIcon(R.drawable.ic_magnify, null)
+                        },
                         trailingIcon = if (canSpeak) {
                             {
                                 IconButton({
@@ -108,57 +127,58 @@ fun CaptureScreen(vm: AtlasViewModel, onVoice: () -> Unit, onGuide: () -> Unit, 
                         SymbolIcon(R.drawable.ic_check, stringResource(R.string.add))
                     }
                 }
-                androidx.compose.material3.TextButton(onVoice, Modifier.align(Alignment.End)) {
-                    SymbolIcon(R.drawable.ic_microphone, null, size = 18.dp)
-                    Text(stringResource(R.string.voice_open), Modifier.padding(start = 8.dp))
-                }
-                Reveal(text.isNotBlank() && vm.outcome == null) { LivePreview(vm, text) { vm.chooseHit(it); text = "" } }
+                // What may appear under the field (preview, joke, result) has its gap inside, so hidden parts leave none.
+                Column(Modifier.fillMaxWidth()) {
+                Reveal(text.isNotBlank() && vm.outcome == null) { Box(Modifier.padding(top = Spacing.small)) { LivePreview(vm, text) { vm.chooseHit(it); text = "" } } }
             QuipCard(vm, text)
-                // The result card is a confirmation, not a page: it goes away by itself.
+                // A find is announced in a snackbar (App.kt), new or repeated, and the keyboard stays for the next one.
                 val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
-                val motion = rememberMotion()
+                val resources = androidx.compose.ui.platform.LocalResources.current
                 LaunchedEffect(vm.outcome) {
-                    if (vm.outcome is Outcome.Added) {
-                        if (vm.haptics) haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.Confirm)
-                        delay(8000); vm.dismissOutcome()
+                    val added = vm.outcome as? Outcome.Added ?: return@LaunchedEffect
+                    val where = vm.selected
+                    if (where != null) {
+                        val text = if (added.isNew) foundMessage(resources, vm, where, added.region)
+                        else resources.getString(R.string.found_again, "${added.region.code} ${added.region.title}")
+                        if (added.isNew && vm.haptics) haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.Confirm)
+                        vm.announceFound(AtlasViewModel.FoundNotice(text, where.code, added.region))
                     }
+                    vm.dismissOutcome()
                 }
                 androidx.compose.animation.AnimatedContent(
                     vm.outcome,
                     transitionSpec = {
-                        (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(220, delayMillis = 40)) togetherWith
-                            androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(110))) using
+                        (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(Motion.FADE_IN, delayMillis = Motion.DELAY)) togetherWith
+                            androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(Motion.FADE_OUT))) using
                             androidx.compose.animation.SizeTransform(clip = false)
                     },
                     label = "outcome",
-                ) { o -> when (o) {
-                    is Outcome.Added -> ResultCard(vm, o.region)
+                ) { o -> Box(if (o == null) Modifier else Modifier.padding(top = Spacing.small)) { when (o) {
+                    is Outcome.Added -> {}
                     is Outcome.Missing -> AppCard(Modifier.fillMaxWidth()) {
                         EmptyState(R.drawable.ic_magnify_close, stringResource(R.string.not_found, o.input))
                     }
-                    is Outcome.Choose -> AppCard {
-                        Column(Modifier.padding(vertical = 8.dp)) {
-                            Text(stringResource(R.string.pick_one), Modifier.padding(16.dp, 8.dp), style = MaterialTheme.typography.titleMedium)
-                            val geo = country?.let { vm.geo(it) }
-                            o.options.forEach { r ->
-                                FindRow(
-                                    r.code, r.name, country != null && vm.atlas.isFound(country.code, r.code), { vm.choose(r) },
-                                    supporting = placeLine(r),
-                                    showCheck = true,
-                                    thumb = geo?.let { { RegionThumb(it, r) } },
-                                )
-                            }
+                    is Outcome.Choose -> Column {
+                        Text(stringResource(R.string.pick_one), Modifier.padding(bottom = Spacing.small).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                        o.options.forEach { r ->
+                            FindRow(
+                                r.code, r.title, country != null && vm.atlas.isFound(country.code, r.code), { vm.choose(r) },
+                                supporting = placeLine(r), subtitle = r.abbreviation,
+                            )
                         }
                     }
                     null -> {}
-                } }
+                } } }
+                }
             }
-            TripCard(vm)
-            // How a plate is built sits next to the place where plates are typed.
-            PlateInfo(country, onGuide)
-            // Easy to find without opening the settings: the voice message for the car.
-            ShowCarMessageButton(vm)
-            RecentFinds(vm) { region, code -> sheet = region to code }
+            if (!typing) {
+                TripCard(vm)
+                // How a plate is built sits next to the place where plates are typed.
+                PlateInfo(country, onGuide)
+                // Easy to find without opening the settings: the voice message for the car.
+                ShowCarMessageButton(vm)
+                RecentFinds(vm) { region, code -> sheet = region to code }
+            }
         }
     }
     sheet?.let { (region, code) ->
@@ -173,18 +193,14 @@ private fun LivePreview(vm: AtlasViewModel, text: String, onPick: (Hit) -> Unit)
     if (hits.isEmpty()) return
     // The flag only where more than one country is in the list.
     val several = hits.any { it.country.code != vm.selected?.code }
-    AppCard {
-        Column(Modifier.padding(vertical = 4.dp)) {
-            hits.forEach { (country, r) ->
-                val geo = vm.geo(country)
-                FindRow(
-                    r.code, r.name, vm.atlas.isFound(country.code, r.code), { onPick(Hit(country, r)) },
-                    overline = if (several) flag(country.code) + "  " + country.name else null,
-                    supporting = placeLine(r),
-                    showCheck = true,
-                    thumb = geo?.let { { RegionThumb(it, r) } },
-                )
-            }
+    // The rows are buttons of their own, so they stand on the page, not in a card.
+    Column {
+        hits.forEach { (country, r) ->
+            FindRow(
+                r.code, r.title, vm.atlas.isFound(country.code, r.code), { onPick(Hit(country, r)) },
+                overline = if (several) flag(country.code) + "  " + country.name else null,
+                supporting = placeLine(r), subtitle = r.abbreviation,
+            )
         }
     }
 }
@@ -194,12 +210,12 @@ private fun CountryOnly(vm: AtlasViewModel) {
     val country = vm.selected ?: return
     val seen = vm.atlas.isFound(country.code, null)
     AppCard {
-        Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(Modifier.fillMaxWidth().padding(Spacing.large), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
             Text(flag(country.code), style = MaterialTheme.typography.displayMedium)
             Text(country.name, style = MaterialTheme.typography.headlineSmall)
             androidx.compose.material3.Button({ vm.markCountry() }) {
                 SymbolIcon(R.drawable.ic_check_circle, null, size = 18.dp)
-                Text(stringResource(if (seen) R.string.seen_again else R.string.mark_seen), Modifier.padding(start = 8.dp))
+                Text(stringResource(if (seen) R.string.seen_again else R.string.mark_seen), Modifier.padding(start = Spacing.small))
             }
             // An extra with plates of its own (Åland, ÅL) is marked here, with its parent.
             vm.extrasOf(country).forEach { extra ->
@@ -211,58 +227,34 @@ private fun CountryOnly(vm: AtlasViewModel) {
     }
 }
 
-@Composable
-private fun ResultCard(vm: AtlasViewModel, region: Region) {
-    val country = vm.selected ?: return
-    AppCard {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            RegionMap(region, vm.geo(country), online = vm.onlineMaps)
-            Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                CodeBadge(region.code, true, large = true)
-                RegionFacts(region, Modifier.weight(1f))
-                IconButton({ vm.toggle(region) }) { SymbolIcon(R.drawable.ic_delete_outline, stringResource(R.string.remove_seen)) }
-            }
-            GroupProgress(vm, country, region)
-        }
-    }
-}
-
 /**
- * Where the find leaves the user: "3 of 26 in Bavaria" (the region's state, or the whole country if it
- * has none), and a cheer when the last one of the group was found. Bonus entries count towards nothing.
+ * What a new find says in the snackbar: "RO Rosenheim · 4 of 151 in Bavaria" (the region's state, or the whole country
+ * if it has none), and "Bavaria complete!" when it was the last one of the group. Bonus entries count towards nothing.
  */
-@Composable
-private fun GroupProgress(vm: AtlasViewModel, country: Country, region: Region) {
-    if (region.bonus) return
-    val groups = remember(vm.atlas, country) { vm.atlas.byState(country) }
+private fun foundMessage(resources: android.content.res.Resources, vm: AtlasViewModel, country: Country, region: Region): String {
+    val name = "${region.code} ${region.title}"
+    if (region.bonus) return name
+    val groups = vm.atlas.byState(country)
     // Find the group by code: the parser may return the region with its state in another language.
     val group = groups.firstOrNull { g -> g.state != null && g.entries.any { it.region.code == region.code } }
     val p = group?.progress ?: vm.atlas.progress(country)
-    if (p.total <= 1) return
+    if (p.total <= 1) return name
     val where = group?.state ?: country.name
-    val complete = p.found == p.total
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(
-            if (complete) stringResource(R.string.group_complete, where)
-            else stringResource(R.string.group_progress, p.found, p.total, where),
-            style = if (complete) MaterialTheme.typography.titleSmall else MaterialTheme.typography.bodyMedium,
-            color = if (complete) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        ProgressBar(p.found.toFloat() / p.total, Modifier.fillMaxWidth())
-    }
+    val progress = if (p.found == p.total) resources.getString(R.string.group_complete, where) else resources.getString(R.string.group_progress, p.found, p.total, where)
+    return "$name · $progress"
 }
 
 @Composable
 private fun RecentFinds(vm: AtlasViewModel, onOpen: (Region, String) -> Unit) {
-    val recent = vm.recent(5)
+    val recent = vm.recent(3)
     if (recent.isEmpty()) return
-    Text(stringResource(R.string.recent), style = MaterialTheme.typography.titleMedium)
+    Text(stringResource(R.string.recent), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
     Column(Modifier.fillMaxWidth()) {
         recent.forEach { find ->
             val region = find.region
             val geo = if (region != null) vm.geo(find.country) else null
             FindRow(
-                region?.code ?: find.country.code, region?.name ?: find.country.name, true,
+                region?.code ?: find.country.code, region?.title ?: find.country.name, true,
                 region?.let { { onOpen(it, find.country.code) } },
                 supporting = {
                     Column {
@@ -270,7 +262,7 @@ private fun RecentFinds(vm: AtlasViewModel, onOpen: (Region, String) -> Unit) {
                         Text(since(find.millis))
                     }
                 },
-                thumb = if (geo != null && region != null) { { RegionThumb(geo, region, country = find.country.code) } } else { { FlagThumb(find.country.code) } },
+                thumb = if (geo != null && region != null) { { RegionThumb(geo, region, find.country.codesOfStateOf(region), country = find.country.code) } } else { { FlagThumb(find.country.code) } },
             )
         }
     }

@@ -3,14 +3,19 @@
 
 package io.github.alexschmitz222.platequest
 
-import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -34,7 +39,7 @@ private enum class Tab(@DrawableRes val icon: Int, @StringRes val label: Int) {
     PROGRESS(R.drawable.ic_trophy, R.string.nav_progress),
 }
 
-private enum class Page { SETTINGS, BACKUP, LICENCES, CHANGELOG, VOICE, GUIDE, COUNTRIES, BADGES, RANKS, PASSPORT }
+private enum class Page { SETTINGS, BACKUP, LICENCES, CHANGELOG, VOICE, GUIDE, COUNTRIES, BADGES, RANKS, PASSPORT, GALLERY, STATE, SOURCES }
 
 /** The open pages are saved by name, so a stack survives rotation and process death. */
 private val stackSaver = listSaver<androidx.compose.runtime.MutableState<List<Page>>, String>(
@@ -59,6 +64,10 @@ fun PlateQuestApp(vm: AtlasViewModel) {
     // Pages lie on a stack above the main screens; "back" always returns to the page (and its state) it came from.
     var stack by rememberSaveable(saver = stackSaver) { mutableStateOf(emptyList<Page>()) }
     val pageStates = rememberSaveableStateHolder()
+    // The state whose codes the state page lists (see CollectionScreen).
+    var stateKey by rememberSaveable { mutableStateOf<String?>(null) }
+    // The find whose sources the sources page lists: "country|code".
+    var sourcesKey by rememberSaveable { mutableStateOf<String?>(null) }
     fun open(page: Page) { stack = stack + page }
     fun back() { pageStates.removeState(stateKey(stack)); stack = stack.dropLast(1) }
     fun home() { while (stack.isNotEmpty()) back() }
@@ -73,69 +82,112 @@ fun PlateQuestApp(vm: AtlasViewModel) {
     val freshStart = androidx.compose.runtime.remember { !vm.onboarded && vm.atlas.all.isEmpty() }
     if (vm.onboardingOpen || vm.tourSince != null || (!vm.onboarded && freshStart)) { Onboarding(vm); return }
     val paradeHaptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    androidx.compose.runtime.CompositionLocalProvider(LocalOpenSources provides { c, r -> sourcesKey = c.code + "|" + r.code; open(Page.SOURCES) }) {
     androidx.compose.foundation.layout.Box(Modifier.swipeCode { if (vm.haptics) paradeHaptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress); vm.parade() }) {
-    BackHandler(stack.isNotEmpty()) { back() }
+    // One snackbar for the main screens and the pages that offer Undo (the state page).
+    val snackbar = androidx.compose.runtime.remember { androidx.compose.material3.SnackbarHostState() }
+    val removed = vm.removedFind
+    val message = removed?.let { stringResource(R.string.find_removed, it.second) }
+    val undoLabel = stringResource(R.string.undo)
+    androidx.compose.runtime.LaunchedEffect(removed) {
+        if (message != null) {
+            try {
+                val result = snackbar.showSnackbar(message, undoLabel, withDismissAction = true, duration = androidx.compose.material3.SnackbarDuration.Long)
+                if (result == androidx.compose.material3.SnackbarResult.ActionPerformed) vm.undoRemove() else vm.clearRemoved()
+            } finally {
+                // Leaving the page cancels this; the message must not come back stale (a newer removal stays).
+                if (vm.removedFind === removed) vm.clearRemoved()
+            }
+        }
+    }
+    val found = vm.foundNotice
+    val detailsLabel = stringResource(R.string.details)
+    androidx.compose.runtime.LaunchedEffect(found) {
+        if (found != null) {
+            try {
+                val result = snackbar.showSnackbar(found.text, detailsLabel, withDismissAction = true, duration = androidx.compose.material3.SnackbarDuration.Long)
+                if (result == androidx.compose.material3.SnackbarResult.ActionPerformed) { tab = Tab.CAPTURE; vm.requestDetail(found) }
+            } finally {
+                if (vm.foundNotice === found) vm.clearFoundNotice()
+            }
+        }
+    }
     // A deeper page slides in from the right, back out to the left; the main screens are depth 0.
     val motion = rememberMotion()
-    androidx.compose.animation.AnimatedContent(stack, transitionSpec = slideTransition(motion) { s: List<Page> -> s.size }, label = "page") { shown ->
+    // Predictive back: while the gesture runs the page shrinks and follows the finger; cancelling springs it back.
+    var backProgress by androidx.compose.runtime.remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
+    androidx.activity.compose.PredictiveBackHandler(stack.isNotEmpty()) { progress ->
+        try {
+            progress.collect { if (motion) backProgress = it.progress }
+            back()
+        } finally { backProgress = 0f }
+    }
+    androidx.compose.animation.AnimatedContent(stack, Modifier.graphicsLayer {
+        scaleX = 1f - 0.1f * backProgress; scaleY = scaleX; translationX = size.width * 0.05f * backProgress
+    }, transitionSpec = slideTransition(motion) { s: List<Page> -> s.size }, label = "page") { shown ->
     pageStates.SaveableStateProvider(stateKey(shown)) {
     when (shown.lastOrNull()) {
-        Page.SETTINGS -> SettingsPage(vm, ::back, { open(Page.BACKUP) }, { open(Page.LICENCES) }, { open(Page.CHANGELOG) }, { open(Page.VOICE) })
+        Page.SETTINGS -> SettingsPage(vm, ::back, { open(Page.BACKUP) }, { open(Page.LICENCES) }, { open(Page.CHANGELOG) }, { open(Page.VOICE) }, if (BuildConfig.DEBUG) { { open(Page.GALLERY) } } else null)
         Page.BACKUP -> BackupPage(vm, ::back)
         Page.LICENCES -> LicencesPage(vm, ::back)
         Page.CHANGELOG -> ChangelogPage(::back)
         Page.VOICE -> VoiceCheck(vm, ::back)
+        Page.GALLERY -> DesignGallery(::back)
         Page.GUIDE -> vm.selected?.let { PlateGuide(it, ::back) }
         Page.COUNTRIES -> AllCountriesPage(vm, { vm.select(it); tab = Tab.COLLECTION; home() }, ::back)
         Page.BADGES -> BadgesPage(vm, ::back)
         Page.RANKS -> RanksPage(vm, ::back)
         Page.PASSPORT -> PassportPage(vm, ::back)
-        null -> {
-        val snackbar = androidx.compose.runtime.remember { androidx.compose.material3.SnackbarHostState() }
-        val removed = vm.removedFind
-        val message = removed?.let { stringResource(R.string.find_removed, it.second) }
-        val undoLabel = stringResource(R.string.undo)
-        androidx.compose.runtime.LaunchedEffect(removed) {
-            if (message != null) {
-                try {
-                    val result = snackbar.showSnackbar(message, undoLabel, withDismissAction = true, duration = androidx.compose.material3.SnackbarDuration.Long)
-                    if (result == androidx.compose.material3.SnackbarResult.ActionPerformed) vm.undoRemove() else vm.clearRemoved()
-                } finally {
-                    // Leaving the page cancels this; the message must not come back stale (a newer removal stays).
-                    if (vm.removedFind === removed) vm.clearRemoved()
-                }
-            }
+        Page.SOURCES -> {
+            val (cc, rc) = (sourcesKey ?: "|").split("|")
+            val c = vm.countries.firstOrNull { it.code == cc }
+            val r = c?.regions?.firstOrNull { it.code == rc }
+            if (c != null && r != null) SourcesPage(vm, c, r, ::back) { open(Page.LICENCES) }
         }
+        Page.STATE -> { val c = vm.selected; val k = stateKey; if (c != null && k != null) StatePage(vm, c, k, ::back, snackbar) }
+        null -> {
         // The bar stays in place on every screen, so the title and the settings are always where they were.
-        val wide = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 600
+        val wide = with(androidx.compose.ui.platform.LocalDensity.current) { androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.width.toDp() } >= WideWidth
+        var typing by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+        var barPx by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
+        val imeOpen = androidx.compose.foundation.layout.WindowInsets.isImeVisible
         Scaffold(
-            snackbarHost = { androidx.compose.material3.SnackbarHost(snackbar) },
+            // Above the keyboard when it is open: the host sits above the (covered) bar, so the bar's height is taken back.
+            snackbarHost = {
+                androidx.compose.material3.SnackbarHost(snackbar, Modifier.imePadding().offset { androidx.compose.ui.unit.IntOffset(0, if (imeOpen) barPx else 0) })
+            },
             topBar = {
-                CenterAlignedTopAppBar(
+                Reveal(!typing) { CenterAlignedTopAppBar(
                     title = { Text(stringResource(if (tab == Tab.CAPTURE) R.string.app_name else tab.label)) },
                     actions = {
-                        IconButton({ open(Page.SETTINGS) }) { SymbolIcon(R.drawable.ic_cog, stringResource(R.string.settings)) }
+                        ToolButton(R.drawable.ic_cog, stringResource(R.string.settings), { open(Page.SETTINGS) }, Modifier.padding(end = Spacing.small))
                     },
-                )
+                ) }
             },
             bottomBar = {
-                if (!wide) NavigationBar {
+                Reveal(!wide && !typing) { NavigationBar(Modifier.onSizeChanged { barPx = it.height }) {
                     Tab.entries.forEach { t ->
                         NavigationBarItem(
                             selected = tab == t,
                             onClick = { tab = t },
                             icon = { SymbolIcon(t.icon, null) },
-                            label = { Text(stringResource(t.label)) },
+                            // One line always: with a large font the label shrinks a little instead of splitting a word ("Collec-tion").
+                            label = {
+                                Text(
+                                    stringResource(t.label), maxLines = 1, softWrap = false,
+                                    autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = MaterialTheme.typography.labelSmall.fontSize, maxFontSize = MaterialTheme.typography.labelMedium.fontSize),
+                                )
+                            },
                         )
                     }
-                }
+                } }
             },
         ) { padding ->
             val screen: @Composable (Modifier) -> Unit = { modifier ->
                 androidx.compose.animation.AnimatedContent(tab, transitionSpec = slideTransition(motion) { t: Tab -> t.ordinal }, label = "tab") { shown ->
                     when (shown) {
-                        Tab.CAPTURE -> CaptureScreen(vm, { open(Page.VOICE) }, { open(Page.GUIDE) }, modifier)
-                        Tab.COLLECTION -> CollectionScreen(vm, modifier)
+                        Tab.CAPTURE -> CaptureScreen(vm, { open(Page.GUIDE) }, modifier, onTyping = { typing = it })
+                        Tab.COLLECTION -> CollectionScreen(vm, { stateKey = it; open(Page.STATE) }, modifier)
                         Tab.PROGRESS -> ProgressScreen(vm, { vm.select(it); tab = Tab.COLLECTION }, { open(it.page()) }, modifier)
                     }
                 }
@@ -148,7 +200,13 @@ fun PlateQuestApp(vm: AtlasViewModel) {
                             selected = tab == t,
                             onClick = { tab = t },
                             icon = { SymbolIcon(t.icon, null) },
-                            label = { Text(stringResource(t.label)) },
+                            // One line always: with a large font the label shrinks a little instead of splitting a word ("Collec-tion").
+                            label = {
+                                Text(
+                                    stringResource(t.label), maxLines = 1, softWrap = false,
+                                    autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = MaterialTheme.typography.labelSmall.fontSize, maxFontSize = MaterialTheme.typography.labelMedium.fontSize),
+                                )
+                            },
                         )
                     }
                 }
@@ -166,5 +224,6 @@ fun PlateQuestApp(vm: AtlasViewModel) {
     Confetti(vm.smallCelebrations, vm.smallCelebrated, sound = false, enabled = vm.confetti, small = true) { vm.smallCelebrated = it }
     Rides(vm.rides, vm.ridePlayed, { id -> vm.rideRequests[id]?.let { it.vehicle to (it.sound && vm.vehicleSound) } ?: (null to vm.vehicleSound) }) { vm.ridePlayed = it }
     ReachedDialog(vm)
+    }
     }
 }

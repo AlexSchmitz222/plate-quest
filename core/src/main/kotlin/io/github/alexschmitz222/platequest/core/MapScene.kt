@@ -142,6 +142,19 @@ object MapScenes {
     }
 
     /**
+     * Only the shapes of several plate codes together (all regular codes of one state), filling the frame;
+     * null if none of the codes has a shape.
+     */
+    fun outline(geo: GeoPack, codes: Set<String>, aspect: Double = 1.0): MapScene? {
+        val own = codes.flatMap { geo.districtsOf(it) }.distinctBy { it.id }
+        if (own.isEmpty()) return null
+        val bounds = own.map { it.bounds }.reduce(Bounds::union)
+        val projection = EquirectangularProjection((bounds.minLat + bounds.maxLat) / 2)
+        val view = view(bounds, projection, aspect, margin = 0.06, minSpan = 0.0)
+        return MapScene(view.aspect.toFloat(), own.map { SceneShape(it.id, ShapeRole.HIGHLIGHT, view.rings(it, projection)) }, null)
+    }
+
+    /**
      * The whole country. A district is found when all its plate codes are collected, partial when only
      * some are. Only [countedCodes] count (the regular codes; special and retired ones never make a
      * district incomplete), all codes if null; a district with none of them uses all its codes.
@@ -151,18 +164,17 @@ object MapScenes {
         countedCodes: Set<String>? = null, focusCodes: Set<String>? = null,
     ): MapScene {
         val all = geo.districts.values
-        // With [focusCodes] (the codes of one state) the view fits that state and its districts that still miss
-        // something are drawn hatched; everything else stays as it is.
+        // With [focusCodes] (the codes of one state) the map shows only that state's districts, fitted to the view; they
+        // are drawn by the usual rule (outline: nothing found, hatched: some, filled: all).
         val focus = focusCodes?.flatMap { c -> geo.districtsOf(c).map { it.id } }?.toSet()?.takeIf { it.isNotEmpty() }
         val bounds = all.filter { focus == null || it.id in focus }.map { it.bounds }.reduce(Bounds::union)
         val projection: MapProjection = if (mercator) WebMercatorProjection else EquirectangularProjection((bounds.minLat + bounds.maxLat) / 2)
-        val view = view(bounds, projection, aspect, margin = if (focus == null) 0.02 else 0.08)
-        val shapes = all.map {
+        val view = view(bounds, projection, aspect, margin = if (focus == null) 0.02 else 0.08, minSpan = 0.0)
+        val shapes = all.filter { focus == null || it.id in focus }.map {
             val all = geo.codesOf(it.id)
             val counted = all.filter { c -> countedCodes == null || c in countedCodes }.ifEmpty { all }
             val have = counted.count { c -> c in foundCodes }
             val role = when {
-                focus != null && it.id in focus && have < counted.size -> ShapeRole.PARTIAL
                 have == 0 -> ShapeRole.CONTEXT
                 have == counted.size -> ShapeRole.FOUND
                 else -> ShapeRole.PARTIAL

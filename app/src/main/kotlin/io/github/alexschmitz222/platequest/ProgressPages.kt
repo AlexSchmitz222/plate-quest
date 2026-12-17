@@ -74,20 +74,21 @@ enum class ProgressPage(@StringRes val title: Int) {
 }
 
 @Composable
-internal fun ProgressLink(icon: Int, title: String, value: String, onClick: () -> Unit) = ListItem(
-    headlineContent = { Text(title) },
-    supportingContent = { Text(value) },
-    leadingContent = { SymbolIcon(icon, null) },
-    trailingContent = { SymbolIcon(R.drawable.ic_chevron_right, null) },
-    colors = rowColors(),
-    modifier = Modifier.clickable(onClick = onClick),
-)
+internal fun ProgressLink(icon: Int, title: String, value: String, onClick: () -> Unit) = FilledRow(Modifier.clickable(onClick = onClick)) {
+    ListItem(
+        headlineContent = { Text(title) },
+        supportingContent = { Text(value) },
+        leadingContent = { SymbolIcon(icon, null) },
+        trailingContent = { SymbolIcon(R.drawable.ic_chevron_right, null) },
+        colors = rowColors(),
+    )
+}
 
 @Composable
 internal fun CountryCard(country: Country, p: io.github.alexschmitz222.platequest.core.Progress, onOpen: (Country) -> Unit) {
     AppCard(Modifier.fillMaxWidth().softSize(), onClick = { onOpen(country) }) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
                 Text(flag(country.code), style = MaterialTheme.typography.headlineMedium)
                 Text(country.name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                 if (p.total > 0 && p.found >= p.total) Seal(country)
@@ -95,41 +96,8 @@ internal fun CountryCard(country: Country, p: io.github.alexschmitz222.plateques
             }
             ProgressBar(p.fraction.toFloat(), Modifier.fillMaxWidth())
             if (p.bonus > 0) {
-                var explain by rememberSaveable { mutableStateOf(false) }
-                androidx.compose.material3.SuggestionChip(onClick = { explain = true }, label = { Text(stringResource(R.string.bonus_format, p.bonus)) })
-                if (explain) androidx.compose.material3.AlertDialog(
-                    onDismissRequest = { explain = false },
-                    title = { Text(stringResource(R.string.bonus_title)) },
-                    text = { Text(stringResource(R.string.bonus_explain)) },
-                    confirmButton = { androidx.compose.material3.TextButton({ explain = false }) { Text(stringResource(R.string.close)) } },
-                )
+                InfoChip(stringResource(R.string.bonus_format, p.bonus), stringResource(R.string.bonus_title), stringResource(R.string.bonus_explain))
             }
-        }
-    }
-}
-
-@Composable
-private fun GoalRow(g: CollectionGoal) {
-    val context = LocalContext.current
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (g.complete) SymbolIcon(R.drawable.ic_check_circle, null, tint = MaterialTheme.colorScheme.primary)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Row {
-                Text(goalTitle(context, g.kind, g.state, g.country.code), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                if (!g.complete) Text("${g.found}/${g.total}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            if (!g.complete) ProgressBar(g.fraction, Modifier.fillMaxWidth())
-        }
-    }
-}
-
-/** The goals of the selected country that are under way (the overview shows only a few). */
-@Composable
-internal fun CountryGoalsCard(goals: List<CollectionGoal>) {
-    AppCard(Modifier.fillMaxWidth().softSize()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(stringResource(R.string.badges_next), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
-            goals.forEach { GoalRow(it) }
         }
     }
 }
@@ -246,36 +214,11 @@ private fun stickerKey(vm: AtlasViewModel, id: String): String? {
     }
 }
 
-/** The last three things reached, newest first; the whole card opens the sticker book. */
-@Composable
-internal fun LatestStickers(vm: AtlasViewModel, onAll: () -> Unit) {
-    val latest = vm.reachedLog.reversed().mapNotNull { parseReached(it) }.take(3)
-    AppCard(Modifier.fillMaxWidth().softSize(), onClick = onAll, onClickLabel = stringResource(R.string.badges_all)) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.badges_latest), Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
-                SymbolIcon(R.drawable.ic_chevron_right, null)
-            }
-            if (latest.isEmpty()) Text(stringResource(R.string.badges_none), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            latest.forEach { r ->
-                val (emoji, name) = reachedLabel(vm, r)
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(emoji, style = MaterialTheme.typography.headlineSmall)
-                    Column {
-                        Text(name, style = MaterialTheme.typography.bodyLarge)
-                        reachedWhen(vm, r.key())?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                    }
-                }
-            }
-        }
-    }
-}
-
 @Composable
 fun AllCountriesPage(vm: AtlasViewModel, onOpen: (Country) -> Unit, onBack: () -> Unit) {
     val progress = vm.mainCountries.associateWith { vm.progressWithExtras(it) }
     Page(ProgressPage.COUNTRIES.title, onBack) { padding ->
-        LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
             items(vm.mainCountries, key = { it.code }) { c -> CountryCard(c, progress.getValue(c), onOpen) }
         }
     }
@@ -290,8 +233,8 @@ fun BadgesPage(vm: AtlasViewModel, onBack: () -> Unit) {
     var showOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     Page(ProgressPage.BADGES.title, onBack) { padding ->
         LazyVerticalGrid(
-            GridCells.Adaptive(104.dp), Modifier.padding(padding), contentPadding = PaddingValues(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
+            GridCells.Adaptive(104.dp), Modifier.padding(padding), contentPadding = PaddingValues(Spacing.medium),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium),
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -306,7 +249,7 @@ fun BadgesPage(vm: AtlasViewModel, onBack: () -> Unit) {
                 val list = if (showOpen) all else all.filter { it.earned }
                 if (list.isEmpty()) return@forEach
                 item(key = "t-$title", span = { GridItemSpan(maxLineSpan) }) {
-                    Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.padding(top = Spacing.small), verticalAlignment = Alignment.CenterVertically) {
                         Text(stringResource(title), Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                         Text(stringResource(R.string.progress_format, all.count { it.earned }, all.size), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -341,7 +284,7 @@ private fun StickerTile(s: Sticker, reachedMillis: Long?, onClick: () -> Unit) {
     val gold = s.gold && s.earned
     val ring = if (gold) androidx.compose.ui.graphics.Color(0xFFE0A800) else if (s.earned) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
     val face = if (gold) androidx.compose.ui.graphics.Color(0xFF5A4300) else if (s.earned) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.surfaceVariant
-    Column(Modifier.fillMaxWidth().clickable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(Modifier.fillMaxWidth().clickable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
         Box(Modifier.size(88.dp), contentAlignment = Alignment.Center) {
             androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().fillMaxHeight()) {
                 val c = center
@@ -407,14 +350,9 @@ fun RanksPage(vm: AtlasViewModel, onBack: () -> Unit) {
     val blink = infinite.animateFloat(0f, 10f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(10000, easing = androidx.compose.animation.core.LinearEasing)), label = "blink")
     val shift = remember { object : androidx.compose.runtime.State<Float> { override val value: Float get() = if (motion) drive.value else 0f } }
     val roadColour = MaterialTheme.colorScheme.onSurface.copy(alpha = if (MaterialTheme.colorScheme.background.luminance() < 0.5f) 0.26f else 0.16f)
-    Page(ProgressPage.RANKS.title, onBack) { padding ->
-        LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(16.dp)) {
-            item {
-                Column(Modifier.padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(R.string.ranks_hint), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    if (vm.rankIcon) Text(stringResource(R.string.ranks_icon_hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
+    val rankHint = stringResource(formRes(R.string.ranks_hint, R.string.ranks_hint_f)) + if (vm.rankIcon) "\n\n" + stringResource(R.string.ranks_icon_hint) else ""
+    Page(ProgressPage.RANKS.title, onBack, info = { InfoButton(stringResource(ProgressPage.RANKS.title), rankHint) }) { padding ->
+        LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(Spacing.medium)) {
             items(Ranks.thresholds.indices.toList(), key = { it }) { i ->
                 val reached = i <= current
                 val here = i == current
@@ -451,11 +389,11 @@ fun RanksPage(vm: AtlasViewModel, onBack: () -> Unit) {
                             // One line through the dot: up to the stop before, down to the next one (the road replaces it next to the current rank).
                             if (i > 0 && i - 1 != current) Box(Modifier.align(Alignment.TopCenter).width(4.dp).height(18.dp).background(if (i <= current) done else open))
                             if (!last && i + 1 != current) Box(Modifier.align(Alignment.TopCenter).padding(top = 17.dp).width(4.dp).fillMaxHeight().background(if (i < current) done else open))
-                            Box(Modifier.align(Alignment.TopCenter).padding(top = 8.dp).size(18.dp).background(if (reached) done else open, CircleShape))
+                            Box(Modifier.align(Alignment.TopCenter).padding(top = Spacing.small).size(18.dp).background(if (reached) done else open, CircleShape))
                         }
                     }
-                    Column(Modifier.weight(1f).padding(start = 8.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(Modifier.weight(1f).padding(start = Spacing.small, bottom = Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.tiny)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.small)) {
                             // The colour the app icon has at this rank (when the rank icon is on).
                             if (vm.rankIcon) Box(Modifier.size(12.dp).background(androidx.compose.ui.res.colorResource(rankIconColour(i)), CircleShape))
                             Text(
@@ -465,12 +403,12 @@ fun RanksPage(vm: AtlasViewModel, onBack: () -> Unit) {
                             )
                         }
                         Text(
-                            stringResource(R.string.rank_from, Ranks.thresholds[i]) + if (here) " · " + stringResource(R.string.rank_here) else "",
+                            androidx.compose.ui.res.pluralStringResource(R.plurals.rank_from, Ranks.thresholds[i], Ranks.thresholds[i]) + if (here) " · " + stringResource(R.string.rank_here) else "",
                             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         if (here) Ranks.missing(found)?.let { missing ->
                             val span = Ranks.thresholds[i + 1] - Ranks.thresholds[i]
-                            ProgressBar((span - missing).toFloat() / span, Modifier.fillMaxWidth().padding(top = 4.dp))
+                            ProgressBar((span - missing).toFloat() / span, Modifier.fillMaxWidth().padding(top = Spacing.tiny))
                             Text(stringResource(R.string.rank_missing, missing), style = MaterialTheme.typography.labelMedium)
                         }
                     }
@@ -531,19 +469,18 @@ private fun symbolSpots(count: Int): List<Pair<Float, Float>> = when (count) {
 @Composable
 fun PassportPage(vm: AtlasViewModel, onBack: () -> Unit) {
     val country = vm.selected
-    Page(ProgressPage.PASSPORT.title, onBack) { padding ->
+    Page(ProgressPage.PASSPORT.title, onBack, info = { InfoButton(stringResource(ProgressPage.PASSPORT.title), stringResource(R.string.passport_hint)) }) { padding ->
         if (country == null) return@Page
         val regions = remember(country) { country.regions.filter { !it.bonus } }
         val found = regions.count { vm.atlas.isFound(country.code, it.code) }
         LazyVerticalGrid(
-            GridCells.Adaptive(72.dp), Modifier.padding(padding), contentPadding = PaddingValues(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(14.dp),
+            GridCells.Adaptive(72.dp), Modifier.padding(padding), contentPadding = PaddingValues(Spacing.medium),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.small), verticalArrangement = Arrangement.spacedBy(Spacing.medium),
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Column {
                     Text(country.name, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                     Text(stringResource(R.string.progress_format, found, regions.size), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(stringResource(R.string.passport_hint), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             items(regions, key = { it.code }) { r -> Stamp(r.code, vm.atlas.isFound(country.code, r.code)) }

@@ -16,7 +16,7 @@ features are an optional map and an optional update notice, both off until you t
 - **Countries**: Germany, Austria, Switzerland, France, Czechia, Romania, Bulgaria and Ireland by
   region; twelve more European countries as a whole.
 - *Reset app* (Settings, with confirmation) deletes all finds, places and settings on the device.
-- Optional update notice (off by default): a card with a link when GitHub has a newer release, plus a button to look by hand and a link to the project.
+- Update notice (on by default, can be switched off): a card with a link when GitHub has a newer release, plus a button to look by hand and a link to the project.
 - Confetti shot up from three horns with a short party-horn sound (switchable) and a dialog that says what it is for.
 - Optional online maps (VersaTiles, based on OpenStreetMap, off by default): the district on a base map; a saved place is only drawn when asked for.
 - Optional places: remember roughly where a plate was spotted (off by default, see Data and privacy).
@@ -57,7 +57,7 @@ platform-independent core is in `core/`, the Android app in `app/`.
 
 ## Voice input
 
-Say or type any of these; the page Settings, Android Auto, Voice input (and “What can I say?” on the capture page) lists them, lets you try a sentence and shows what was heard last, also from the car:
+Say or type any of these; the page Settings, Voice input, What you can say lists them, lets you try a sentence and shows what was heard last, also from the car:
 
 - the code, spelled: “M AB 123”, or with the spelling alphabet: “Martha Anton Berta 123”;
 - a place: “Munich”, “Miesbach” (small mishearings are forgiven);
@@ -98,7 +98,7 @@ In the car, reply to the notification with the same sentences.
 Everything stays on the device; there is no account and no analytics. The app declares the
 internet permission for two optional features only. *Online maps* (Settings, off by default) shows
 a VersaTiles base map (OpenStreetMap data) under the district shapes. While it is on, the tile server sees which
-area is shown and the device's IP address. *Check for new versions* (Settings, off by default) asks GitHub's public release API at every start whether a newer release exists (or on the button *Check for updates now*, which works with the switch off) and shows a card with a link; GitHub sees the IP address, and nothing is downloaded or installed. With both off, the app makes no network request. *Report a problem or suggest something* (Settings) only opens the project's GitHub issue page in the browser with the app and Android version filled in; the app sends nothing itself.
+area is shown and the device's IP address. *Check for new versions* (Settings, on by default since 0.10.0; the first request comes only after the introduction) asks GitHub's public release API at every start whether a newer release exists (or on the button *Check for updates now*, which works with the switch off) and shows a card with a link; GitHub sees the IP address, and nothing is downloaded or installed. With both off, the app makes no network request. *Report a problem or suggest something* (Settings) only opens the project's GitHub issue page in the browser with the app and Android version filled in; the app sends nothing itself.
 The only optional sensitive feature is *Remember where I spot plates* (Settings, off by default):
 once turned on, the app asks for the approximate location permission and stores, with a new find,
 the last position the system already knows, rounded to about 1 km. It never starts location

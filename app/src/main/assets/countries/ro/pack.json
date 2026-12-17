@@ -45,6 +45,29 @@
    }
   ]
  },
+ "plateKinds": [
+  {
+   "id": "temporary-short-term",
+   "background": "#FFFFFF",
+   "ink": "#C62828",
+   "sample": "CJ 012345"
+  },
+  {
+   "id": "temporary-long-term",
+   "sample": "CJ 123456"
+  },
+  {
+   "id": "zero-emission",
+   "background": "#FFFFFF",
+   "ink": "#2E7D32"
+  },
+  {
+   "id": "diplomatic",
+   "ink": "#1565C0",
+   "sample": "CD 205 113",
+   "prefix": "CD"
+  }
+ ],
  "regions": [
   {
    "code": "AB",

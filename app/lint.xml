@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- Warnings that are decided on purpose; every entry says why. Everything else lint finds is fixed. -->
+<lint>
+    <!-- "Tage in Folge" is correct German; lint only knows "infolge". -->
+    <issue id="Typos"><ignore regexp="in Folge" /></issue>
+    <!-- targetSdk stays 36 until the behaviour changes of the newer level were tested (see CLAUDE.md). -->
+    <issue id="OldTargetApi" severity="ignore" />
+    <!-- Release builds are arm64 only (about 17 MB); the emulator runs the debug build. -->
+    <issue id="ChromeOsAbiSupport" severity="ignore" />
+    <!-- The app is not distributed as an App Bundle, so there is no Play Core language split to wait for. -->
+    <issue id="AppBundleLocaleChanges" severity="ignore" />
+    <!-- Android Auto and Android itself bind these components; they must be exported. The car receiver asks Android Auto itself. -->
+    <issue id="ExportedService" severity="ignore" />
+    <issue id="ExportedReceiver" severity="ignore" />
+    <!-- The sample allow list of the car library is what its own documentation tells to use for own builds. -->
+    <issue id="PrivateResource" severity="ignore" />
+    <!-- The attributes are read by Android 12 / 13 and simply ignored below; minSdk is 29. -->
+    <issue id="UnusedAttribute" severity="ignore" />
+    <issue id="DataExtractionRules" severity="ignore" />
+    <!-- Resource shrinking is not enabled: it could drop resources that are only reached by name (widget, icons per rank). -->
+    <issue id="NotShrinkingResources" severity="ignore" />
+    <!-- The widget paints its own rounded background; there is nothing behind it to overdraw. -->
+    <issue id="Overdraw" severity="ignore" />
+    <!-- The words after the number do not change with the number (+1 bonus, of 5 found, 3 more). -->
+    <issue id="PluralsCandidate"><ignore regexp="bonus|found|more" /></issue>
+</lint>

@@ -34,14 +34,14 @@ import io.github.alexschmitz222.platequest.core.Country
 @Composable
 fun PlateGuide(country: Country, onBack: () -> Unit) {
     Page(R.string.plate_info_title, onBack) { padding ->
-        Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
             Text(country.name, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
             val plate = country.plate
             if (plate != null) AppCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
                     PlatePreview(country, Modifier.fillMaxWidth(), numbered = true)
                     plateElements(plate).forEachIndexed { i, element ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.medium), verticalAlignment = Alignment.CenterVertically) {
                             Box(Modifier.size(24.dp).background(Color(0xFFFFB300), CircleShape), contentAlignment = Alignment.Center) {
                                 Text((i + 1).toString(), color = Color(0xFF1B1B1B), fontSize = 13.sp, fontWeight = FontWeight.Bold)
                             }
@@ -54,7 +54,7 @@ fun PlateGuide(country: Country, onBack: () -> Unit) {
                 Text(stringResource(R.string.plate_types_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                 country.plateTypes.forEach { type ->
                     AppCard(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(16.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Column(Modifier.padding(Spacing.medium).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.small), horizontalAlignment = Alignment.CenterHorizontally) {
                             PlatePreview(country, Modifier, compact = true, background = type.background, ink = type.ink, stripe = type.stripe, suffix = type.suffix, sample = type.sample, noEu = type.noEu)
                             Column(Modifier.fillMaxWidth()) {
                                 Text(type.title, style = MaterialTheme.typography.titleSmall)

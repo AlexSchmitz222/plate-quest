@@ -27,7 +27,7 @@ fun TripCard(vm: AtlasViewModel) {
     if (!vm.tripMode) return
     val running = vm.tripStart != null
     AppCard(Modifier.fillMaxWidth()) {
-        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.padding(Spacing.medium), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.trip_title), style = MaterialTheme.typography.titleMedium)
                 Text(
@@ -46,21 +46,23 @@ fun TripCard(vm: AtlasViewModel) {
             pluralStringResource(R.plurals.trip_new_countries, s.newCountries, s.newCountries)
         AlertDialog(
             onDismissRequest = { vm.dismissTripResult() },
-            title = { Text(stringResource(R.string.trip_done)) },
+            title = {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.trip_done), Modifier.weight(1f))
+                    ToolButton(R.drawable.ic_share_variant_outline, stringResource(R.string.share_progress), {
+                        val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, "$text – $appName") }
+                        context.startActivity(Intent.createChooser(send, null))
+                    })
+                }
+            },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.tiny)) {
                     Text(pluralStringResource(R.plurals.trip_new_plates, s.newOrigins, s.newOrigins))
                     Text(pluralStringResource(R.plurals.trip_new_countries, s.newCountries, s.newCountries))
                     Text(pluralStringResource(R.plurals.trip_seen_again, s.seenAgain, s.seenAgain))
                 }
             },
             confirmButton = { TextButton({ vm.dismissTripResult() }) { Text(stringResource(R.string.close)) } },
-            dismissButton = {
-                TextButton({
-                    val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, "$text – $appName") }
-                    context.startActivity(Intent.createChooser(send, null))
-                }) { Text(stringResource(R.string.share_progress)) }
-            },
         )
     }
 }

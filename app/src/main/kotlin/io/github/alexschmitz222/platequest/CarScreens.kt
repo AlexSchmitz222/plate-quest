@@ -150,7 +150,7 @@ private class RecentScreen(context: CarContext) : RefreshingScreen(context) {
             if (recent.isEmpty()) addItem(row(d.ctx.getString(R.string.car_nothing)))
             val rows = recent.map { (country, region, _) ->
                 if (region == null) row(country.name)
-                else row("${region.code}  ${region.name}", listOfNotNull(region.stateLabel, country.name).joinToString(" · "))
+                else row("${region.code}  ${region.title}", listOfNotNull(region.stateLabel, country.name).joinToString(" · "))
             }
             addPaged(d, rows, limit)
         }
@@ -212,7 +212,7 @@ private class StateScreen(
             val bonus = entries.filter { it.region.bonus }.sortedWith { a, b -> byCode.compare(a.region.code, b.region.code) }
             if (missing.isEmpty() && bonus.isEmpty()) addItem(row(d.ctx.getString(R.string.car_all_found)))
             // "Diplomaten: USA" in the group "Diplomaten" is just "USA".
-            fun title(e: Entry) = "${e.region.code}  ${e.region.name.removePrefix("${e.region.states.firstOrNull()}: ")}"
+            fun title(e: Entry) = "${e.region.code}  ${e.region.title}"
             val rows = missing.map { row(title(it), it.region.origin) } + bonus.map { e ->
                 val kind = d.ctx.getString(if (e.region.special) R.string.car_special else R.string.car_retired)
                 val text = listOfNotNull(kind, e.region.origin, if (e.found) d.ctx.getString(R.string.car_collected) else null).joinToString(" · ")

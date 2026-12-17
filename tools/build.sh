@@ -11,7 +11,8 @@ fi
 [ -d "$HOME/Android/Sdk" ] && export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
 
 case "${1:-test}" in
-    test) ./gradlew test --console=plain ;;
+    test) python3 tools/check_ui.py
+          ./gradlew test --console=plain ;;
     debug) ./gradlew test :app:assembleDebug --console=plain
            echo "APK: app/build/outputs/apk/debug/app-debug.apk" ;;
     release) ./gradlew test :app:assembleRelease --console=plain

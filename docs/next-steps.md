@@ -3,6 +3,13 @@
 
 State at the end of the session of 2026-12-14: release 0.3.1 is on GitHub (signed, arm64 only).
 
+## Open after 0.10.0 (2026-12-17)
+
+- Bug: the share picture (`ShareImage.kt`) still prints the English outline attribution (`geo.attribution`); use the translated `country.outline`.
+- Not checked yet (the emulator budget ran out): TalkBack itself; system settings "Bold text", "High contrast text" and "Remove animations"; the car screens in the DHU after `androidx.car.app` 1.8.0 and the `CarScreens.kt` changes; `FindRow` stacking in the light theme and other fonts; the release APK on a real arm64 device (the emulator runs the debug build only).
+- Lint: `app/lint.xml` documents the ignored items on purpose (targetSdk 36 while 37 exists, resource shrinking). Look at them again at the next dependency update.
+- Back up `~/.android/platequest-release.jks`.
+
 ## 0. Findings from trying the 0.3.1 APK on the phone (do these first, they are small)
 
 - DONE: Collection map: at higher zoom levels the found (active) districts cannot be tapped (tap hit-testing in

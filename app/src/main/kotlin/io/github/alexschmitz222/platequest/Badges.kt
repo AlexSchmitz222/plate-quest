@@ -48,12 +48,12 @@ import io.github.alexschmitz222.platequest.core.Quips
 fun QuipCard(vm: AtlasViewModel, text: String) {
     val index = Quips.keyFor(text, vm.selected?.code)
     // Keep the last joke while the card folds away.
-    var last by remember { androidx.compose.runtime.mutableStateOf(0) }
+    var last by remember { androidx.compose.runtime.mutableIntStateOf(0) }
     if (index != null) last = index
     LaunchedEffect(index) { if (index != null && Quips.isOdd(index)) vm.earn(Badge.POET) }
     Reveal(index != null) {
-        AppCard {
-            Text(stringResource(quipRes(last)), Modifier.padding(16.dp), style = MaterialTheme.typography.bodyLarge)
+        AppCard(Modifier.padding(top = Spacing.small)) {
+            Text(stringResource(quipRes(last)), Modifier.padding(Spacing.medium), style = MaterialTheme.typography.bodyLarge)
         }
     }
 }

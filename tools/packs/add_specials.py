@@ -49,7 +49,7 @@ FR_URL = "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Frankreich)"
 # What a country calls "all over the country" in its pack language
 NATIONWIDE = {"de": "Bundesweit", "at": "Bundesweit", "ch": "Schweizweit", "fr": "National"}
 
-# Where the descriptions of plate varieties (assets/i18n, "types") come from; they are texts, not regions.
+# Where the descriptions of plate varieties (assets/texts, "plateKinds") come from; they are texts, not regions.
 PLATE_TYPE_SOURCES = {
     "de": dict(id="plate-types", name="Wikipedia: Vehicle registration plates of Germany (plate varieties)", license="CC BY-SA 4.0",
                covers="Electric, historic, seasonal, green, red and short-term plates", url="https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Germany"),
@@ -226,7 +226,7 @@ def main() -> int:
                 extra += [(f"BD {n}", f"Bundesorgane ({name})") for n, name in sorted(bodies.items(), key=lambda kv: int(kv[0]))
                           if f"BD {n}" not in have]
                 confirmed = set(leaders_listed) & {c for c, _ in STATE_LEADERS + [("1-1", "")]}
-                en_path = common.I18N / "en.json"
+                en_path = common.TEXTS / "en.json"
                 en_all = json.loads(en_path.read_text(encoding="utf-8"))
                 body_codes, body_english, _ = state_bodies.entries(pack["states"], en_all["countries"]["DE"]["states"])
                 extra += body_codes
@@ -264,13 +264,13 @@ def main() -> int:
                 common.tag(r, spec["source"]["id"])
         common.keyify_states(pack)
         # English is the fallback of every language: it has to name every special plate and its state (by key)
-        en = json.loads((common.I18N / "en.json").read_text(encoding="utf-8"))["countries"].get(country.upper(), {})
+        en = json.loads((common.TEXTS / "en.json").read_text(encoding="utf-8"))["countries"].get(country.upper(), {})
         for r in pack["regions"]:
             if r.get("special") and r["code"] not in en.get("names", {}):
-                problems.append(f"{country}: no English name for {r['code']} in assets/i18n/en.json")
+                problems.append(f"{country}: no English name for {r['code']} in assets/texts/en.json")
         for state in {s for r in pack["regions"] if r.get("special") for s in (r.get("states") or [r.get("state")]) if s}:
             if state not in en.get("states", {}):
-                problems.append(f"{country}: no English name for the state key {state} in assets/i18n/en.json")
+                problems.append(f"{country}: no English name for the state key {state} in assets/texts/en.json")
         common.set_source(pack, **spec["source"])
         if country in PLATE_TYPE_SOURCES:
             common.set_source(pack, **PLATE_TYPE_SOURCES[country])

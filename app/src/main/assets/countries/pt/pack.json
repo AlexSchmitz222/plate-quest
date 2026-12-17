@@ -22,5 +22,13 @@
    }
   ]
  },
+ "plateKinds": [
+  {
+   "id": "diplomatic",
+   "ink": "#C62828",
+   "noEu": true,
+   "sample": "123-CD456"
+  }
+ ],
  "regions": []
 }
