@@ -22,6 +22,7 @@ import io.github.alexschmitz222.platequest.core.CollectionGoals
 import io.github.alexschmitz222.platequest.core.Atlas
 import io.github.alexschmitz222.platequest.core.AtlasExport
 import io.github.alexschmitz222.platequest.core.AtlasImport
+import io.github.alexschmitz222.platequest.core.ImportResult
 import io.github.alexschmitz222.platequest.core.Country
 import io.github.alexschmitz222.platequest.core.FormatSearch
 import io.github.alexschmitz222.platequest.core.extrasOf
@@ -801,10 +802,15 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         }.fold({ r ->
             Notice(
                 R.plurals.import_count, r.imported, count = r.imported,
-                then = r.skipped.takeIf { it.isNotEmpty() }?.let { s -> Notice(R.plurals.import_skipped, s.size, s.take(6).joinToString(", "), count = s.size) },
+                then = r.skipped.takeIf { it.isNotEmpty() }?.let { s ->
+                    Notice(R.plurals.import_skipped, s.size, s.take(6).joinToString(", "), count = s.size, then = countryOnlyNotice(r))
+                } ?: countryOnlyNotice(r),
             )
         }, { Notice(R.string.import_failed) })
     }
+
+    private fun countryOnlyNotice(r: ImportResult): Notice? =
+        r.countryOnly.takeIf { it.isNotEmpty() }?.let { Notice(R.string.import_country_only, it.joinToString(", ")) }
 
     fun chooseTheme(mode: ThemeMode) { themeMode = mode; store.themeMode = mode.key }
 

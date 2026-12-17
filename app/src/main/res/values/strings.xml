@@ -83,7 +83,7 @@
     <string name="export_title">Export</string>
     <string name="export_text">Save your collection as a file.</string>
     <string name="import_title">Import</string>
-    <string name="import_text">Merge a backup of this app or an export of the “License Plate Collection” app. Nothing gets lost.</string>
+    <string name="import_text">Merge a backup of this app or an export (JSON or CSV) of the apps “License Plate Collection”, “Kennzeichen” or “Kennzeichenrallye”. Nothing gets lost.</string>
     <string name="overall">of %1$d found</string>
     <string name="seen_again">Seen again</string>
     <plurals name="seen_times">
@@ -137,6 +137,7 @@
         <item quantity="one">%1$d could not be matched: %2$s</item>
         <item quantity="other">%1$d could not be matched: %2$s</item>
     </plurals>
+    <string name="import_country_only">Only ticked as a whole country, so nothing to add (it counts through its codes): %1$s.</string>
     <plurals name="import_count">
         <item quantity="one">Imported %1$d find.</item>
         <item quantity="other">Imported %1$d finds.</item>
@@ -207,7 +208,7 @@
     <string name="car_more">More: %1$d</string>
     <string name="plate_info_title">How plates are built</string>
     <string name="plate_preview_marked">Underlined: %1$s is what you collect</string>
-    <string name="goal_state">%1$s (%2$s) completed</string>
+    <string name="goal_state">All codes in %1$s (%2$s)</string>
     <string name="goal_short_codes">All one-letter codes (%1$s)</string>
     <string name="welcome_title">Welcome to Plate Quest</string>
     <string name="welcome_text">Collect where the plates around you come from: every new place of origin you spot fills your atlas and its map.</string>

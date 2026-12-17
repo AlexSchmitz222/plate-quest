@@ -15,7 +15,7 @@ What: a plaque shows with which plate and when it was reached ("Reached with M o
 - UI: the plaque dialog gets one more line; "Latest plaques" on the progress page shows the date.
 - Tests: replay reproduces the live log for a seeded atlas; export/import round trip; migration of a 0.7.x file.
 
-## 2. Imports: other apps, unknown plates (L, parked: no app with a known export format; the generic CSV and unknown-plate handling remain)
+## 2. Imports: other apps, unknown plates (L; done for "License Plate Collection", "Kennzeichen" (JSON, CSV) and "Kennzeichenrallye" (CSV) in `AtlasImport`; the generic CSV is the same reader, the "Unrecognised" list with mapping remains)
 
 What: take data from more apps, offer it in the introduction, and cope with plates the app does not know.
 

@@ -26,7 +26,7 @@ features are an optional map and an optional update notice, both off until you t
 - Assistants: an app shortcut “Say a plate”, text shared to the app fills the capture field, and on
   Android 16 and later an AppFunction `collectPlate` that an assistant such as Gemini may call (Gemini
   only offers it to apps in Google's Connected Apps programme, which needs a Play release).
-- Import of collections from the “License Plate Collection” app, next to the app's own backup.
+- Import of collections from the apps “License Plate Collection” (JSON), “Kennzeichen” (JSON or CSV) and “Kennzeichenrallye” (CSV), next to the app's own backup.
 - A short introduction on the first start: one decision per page (home country, places, online maps,
   Android Auto voice input, appearance), each with what it means; everything optional stays off until chosen.
 - Light, dark and dynamic colours; German and English; JSON backup that merges when imported.

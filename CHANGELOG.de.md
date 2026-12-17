@@ -3,6 +3,16 @@
 
 Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Version nur, was man als Nutzer merkt.
 
+## [0.11.1] - 2026-12-17
+
+### Neu
+
+- Import aus zwei weiteren Apps: „Kennzeichen“ (JSON-Backup oder CSV) und „Kennzeichenrallye“ (CSV), neben „License Plate Collection“. Die Dateiauswahl bietet CSV-Dateien an; was die App nicht kennt, wird aufgelistet, nicht geraten. Ein in „Kennzeichen“ abgehaktes Land zählt bei Ländern ohne Regionen; bei Deutschland und ähnlichen sagt die Meldung, dass es über seine Kürzel zählt.
+
+### Behoben
+
+- Das Ziel „Kärnten (AT) abgeschlossen“ las sich, als wäre es schon erreicht, obwohl Kürzel fehlen: Es heißt jetzt „Alle Kürzel in Kärnten (AT)“. Die Überschrift der Einführung wird nicht mehr getrennt („Kennzeichenat-las“).
+
 ## [0.11.0] - 2026-12-17
 
 ### Neu

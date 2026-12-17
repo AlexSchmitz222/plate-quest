@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.1] - 2026-12-17
+
+### Added
+
+- Import from two more apps: “Kennzeichen” (JSON backup or CSV) and “Kennzeichenrallye” (CSV), next to “License Plate Collection”. The file chooser offers CSV files; what the app does not know is listed, not guessed. A country ticked in “Kennzeichen” counts for countries without regions; for Germany and the like the message says that it counts through its codes.
+
+### Fixed
+
+- The goal “Carinthia (AT) completed” read as if it were done while codes were missing: it is now “All codes in Carinthia (AT)”. The introduction headline is no longer hyphenated (“Kennzeichenat-las”).
+
 ## [0.11.0] - 2026-12-17
 
 ### Added

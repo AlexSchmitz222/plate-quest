@@ -324,7 +324,7 @@ fun BackupPage(vm: AtlasViewModel, onBack: () -> Unit) {
                         Text(stringResource(R.string.import_title), style = MaterialTheme.typography.titleMedium)
                     }
                     Text(stringResource(R.string.import_text), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    PillButton(stringResource(R.string.import_button), { import.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) })
+                    PillButton(stringResource(R.string.import_button), { import.launch(arrayOf("application/json", "text/plain", "text/csv", "text/comma-separated-values", "application/csv", "application/octet-stream")) })
                     ImportDetails(vm)
                 }
             }

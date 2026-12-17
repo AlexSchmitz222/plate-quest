@@ -148,7 +148,8 @@ private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, onJump: (Ste
         StepIcon(step)
         if (tour && step != Step.UPDATED) Text(stringResource(R.string.onboarding_new), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         val stepTitle = if (step == Step.UPDATED) stringResource(R.string.onboarding_update_title, vm.version) else stringResource(step.title)
-        Text(stepTitle, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
+        // A headline wraps between words; "Kennzeichenat-las" looks wrong in it.
+        Text(stepTitle, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall.copy(hyphens = androidx.compose.ui.text.style.Hyphens.None))
         when (step) {
             Step.UPDATED -> {
                 Body(R.string.onboarding_update_text)
@@ -165,7 +166,7 @@ private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, onJump: (Ste
                 Details(stepTitle, R.string.onboarding_import_details)
                 val import = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::importFrom) }
                 androidx.compose.material3.FilledTonalButton(
-                    { import.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
+                    { import.launch(arrayOf("application/json", "text/plain", "text/csv", "text/comma-separated-values", "application/csv", "application/octet-stream")) },
                     Modifier.fillMaxWidth().heightIn(min = 56.dp),
                 ) {
                     SymbolIcon(R.drawable.ic_import, null, size = 20.dp)
