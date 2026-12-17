@@ -252,6 +252,13 @@ private fun CountryStatus(vm: AtlasViewModel, country: Country) {
                 }
                 if (first != null) SymbolIcon(R.drawable.ic_check_circle, stringResource(R.string.filter_found), tint = MaterialTheme.colorScheme.primary)
             }
+            // A mistaken find (a wrong tap in the search by format) can be taken back here, with Undo in the message.
+            if (first != null) {
+                PillButton(
+                    stringResource(R.string.remove_seen), { vm.removeCountry(c) }, kind = PillKind.Danger, icon = R.drawable.ic_delete_outline,
+                    modifier = Modifier.fillMaxWidth().padding(start = Spacing.medium, end = Spacing.medium, bottom = Spacing.medium),
+                )
+            }
         }
     }
 }
@@ -424,7 +431,7 @@ private fun RegionList(vm: AtlasViewModel, tools: ListTools, listState: androidx
             if (flat || g === loose) {
                 items(entries, key = { "${g.state}-${it.region.code}" }) { e -> EntryRow(e, geo, country, Modifier.animateItem()) { sheet = e.region } }
             } else item(key = "tile-${g.state}") {
-                StateTile(g.state ?: stringResource(R.string.other), g.progress, g.entries.size, Modifier.animateItem()) { onOpenState(g.state.orEmpty()) }
+                StateTile(g.state ?: stringResource(R.string.other), g.progress, g.entries.size, Modifier.animateItem().padding(horizontal = Spacing.medium)) { onOpenState(g.state.orEmpty()) }
             }
         }
     }
@@ -450,16 +457,17 @@ private fun EntryRow(e: io.github.alexschmitz222.platequest.core.Entry, geo: Geo
     )
 
 /**
- * One state of the collection: a ring with its progress, the name and "7 of 64"; a tap opens the state page.
+ * One state of the collection: a ring with its progress, the name and "7 of 64"; a tap opens the state page. The margin
+ * to the screen edge comes from the caller, like a [FindRow]'s.
  * The numbers are text next to the ring, because inside it they would not fit with a large font.
  */
 @Composable
-private fun StateTile(name: String, p: io.github.alexschmitz222.platequest.core.Progress, entries: Int, modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun StateTile(name: String, p: io.github.alexschmitz222.platequest.core.Progress, entries: Int, modifier: Modifier = Modifier, onClick: () -> Unit) {
     // A group of bonus codes only ("Bundesweit") counts its bonus finds instead.
     val found = if (p.total > 0) p.found else p.bonus
     val total = if (p.total > 0) p.total else entries
     androidx.compose.material3.Card(
-        onClick, modifier.fillMaxWidth().padding(horizontal = Spacing.medium, vertical = Spacing.tiny),
+        onClick, modifier.fillMaxWidth().padding(vertical = Spacing.tiny),
         shape = MaterialTheme.shapes.extraLarge,
         colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
     ) {

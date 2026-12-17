@@ -163,7 +163,7 @@ fun CodeBadge(code: String, found: Boolean, modifier: Modifier = Modifier, large
             contentColor = if (found) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
             border = if (found) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
         ) {
-            Box(Modifier.padding(horizontal = 10.dp, vertical = if (large) 14.dp else 8.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.padding(horizontal = BadgeInset.horizontal, vertical = if (large) BadgeInset.verticalLarge else BadgeInset.vertical), contentAlignment = Alignment.Center) {
                 Text(
                     code,
                     style = if (large) MaterialTheme.typography.titleLarge else MaterialTheme.typography.labelLarge,
@@ -256,7 +256,7 @@ fun RegionMap(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (online) MapAttribution(Modifier.padding(start = Spacing.tiny))
+        if (online) MapAttribution(Modifier.padding(top = Spacing.tiny))
     }
 }
 

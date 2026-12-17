@@ -6,7 +6,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -126,27 +128,33 @@ fun ProgressScreen(vm: AtlasViewModel, onOpen: (Country) -> Unit, onPage: (Progr
 
 @Composable
 private fun StatsRow(stats: Stats, streak: Int) {
-    // The numbers in one card, not boxes; the streak is the fourth column once it is running.
-    AppCard(Modifier.fillMaxWidth()) {
-        val tiles = buildList<@Composable (Modifier) -> Unit> {
-            add { m -> StatTile(stats.countries.toString(), androidx.compose.ui.res.pluralStringResource(R.plurals.stat_countries, stats.countries), m) }
-            add { m -> StatTile(stats.sightings.toString(), stringResource(R.string.stat_sightings), m) }
-            add { m -> StatTile(stats.lastWeek.toString(), stringResource(R.string.stat_week), m) }
-            if (streak >= 2) add { m ->
-                val spoken = androidx.compose.ui.res.pluralStringResource(R.plurals.goal_streak, streak, streak)
-                StatTile("🔥 $streak", stringResource(R.string.stat_streak), m.clearAndSetSemantics { contentDescription = spoken })
+    // Three numbers in one card; the streak (once it is running) is its own narrow card beside it, so nothing is squeezed.
+    val largeFont = androidx.compose.ui.platform.LocalDensity.current.fontScale > MAX_THUMB_FONT_SCALE
+    val numbers: @Composable (Modifier) -> Unit = { m ->
+        AppCard(m) {
+            // With a large font three columns split words ("Coun-tries"): then one per row.
+            val tiles = listOf<@Composable (Modifier) -> Unit>(
+                { t -> StatTile(stats.countries.toString(), androidx.compose.ui.res.pluralStringResource(R.plurals.stat_countries, stats.countries), t) },
+                { t -> StatTile(stats.sightings.toString(), stringResource(R.string.stat_sightings), t) },
+                { t -> StatTile(stats.lastWeek.toString(), stringResource(R.string.stat_week), t) },
+            )
+            Column(Modifier.fillMaxWidth().padding(vertical = Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
+                tiles.chunked(if (largeFont) 1 else 3).forEach { row -> Row(Modifier.fillMaxWidth()) { row.forEach { it(Modifier.weight(1f)) } } }
             }
         }
-        // With a large font four columns split words ("Coun-tries"): then two per row.
-        val perRow = if (androidx.compose.ui.platform.LocalDensity.current.fontScale > MAX_THUMB_FONT_SCALE) 2 else tiles.size
-        Column(Modifier.fillMaxWidth().padding(vertical = Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
-            tiles.chunked(perRow).forEach { row ->
-                Row(Modifier.fillMaxWidth()) {
-                    row.forEach { it(Modifier.weight(1f)) }
-                    repeat(perRow - row.size) { Spacer(Modifier.weight(1f)) }
-                }
+    }
+    val streakCard: @Composable (Modifier) -> Unit = { m ->
+        AppCard(m) {
+            val spoken = androidx.compose.ui.res.pluralStringResource(R.plurals.goal_streak, streak, streak)
+            Box(Modifier.fillMaxWidth().padding(vertical = Spacing.medium), contentAlignment = Alignment.Center) {
+                StatTile("🔥 $streak", stringResource(R.string.stat_streak), Modifier.clearAndSetSemantics { contentDescription = spoken })
             }
         }
+    }
+    if (streak < 2) numbers(Modifier.fillMaxWidth())
+    else if (largeFont) Column(verticalArrangement = Arrangement.spacedBy(Spacing.medium)) { numbers(Modifier.fillMaxWidth()); streakCard(Modifier.fillMaxWidth()) }
+    else Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
+        numbers(Modifier.weight(3f).fillMaxHeight()); streakCard(Modifier.weight(1f).fillMaxHeight())
     }
 }
 

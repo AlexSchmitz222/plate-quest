@@ -23,6 +23,7 @@ import io.github.alexschmitz222.platequest.core.Atlas
 import io.github.alexschmitz222.platequest.core.AtlasExport
 import io.github.alexschmitz222.platequest.core.AtlasImport
 import io.github.alexschmitz222.platequest.core.Country
+import io.github.alexschmitz222.platequest.core.FormatSearch
 import io.github.alexschmitz222.platequest.core.extrasOf
 import io.github.alexschmitz222.platequest.core.main
 import io.github.alexschmitz222.platequest.core.startCountry
@@ -75,6 +76,9 @@ sealed interface Outcome {
     data class Added(val region: Region, val isNew: Boolean = true) : Outcome
     data class Choose(val options: List<Region>) : Outcome
     data class Missing(val input: String) : Outcome
+
+    /** A whole plate written the way several countries write theirs: the user picks the country. */
+    data class ChooseCountry(val countries: List<Country>) : Outcome
 }
 
 class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
@@ -202,6 +206,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
      * starts with the text) of the others, the home country first. Collisions show up with their flags.
      */
     fun suggestAll(text: String): List<Hit> {
+        // The selected country comes first and is never filtered by format.
         val own = selected?.let { sel -> parsers.getValue(sel.code).suggest(text).map { Hit(sel, it) } }.orEmpty()
         if (text.isBlank()) return own
         // A sentence that names a country or carries filler words ("Kennzeichen Luxemburg AB 1234") is read like a spoken one.
@@ -216,10 +221,44 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     }
 
     private fun suggestAllPlain(text: String, own: List<Hit>): List<Hit> {
-        val others = countries.filter { it.hasRegions && it.code != selected?.code }.flatMap { c ->
+        val others = countries.filter { it.hasRegions && it.code != selected?.code && fitsWholePlate(it, text) }.flatMap { c ->
             parsers.getValue(c.code).suggestRanked(text, 3).filter { it.second <= 1 }.map { (r, rank) -> Triple(c, r, rank) }
         }.sortedWith(compareBy({ it.third }, { if (it.first.code == defaultCode) 0 else 1 }, { it.first.name }))
         return (own.take(if (others.isEmpty()) 6 else 5) + others.map { Hit(it.first, it.second) }).take(8)
+    }
+
+    /**
+     * The countries whose plates are written like [text] ("1-ABC-123": Belgium), without those [hits] already name
+     * a code of: the selected country first, then the home country, then by name.
+     */
+    fun formatCountries(text: String, hits: List<Hit> = emptyList()): List<Country> =
+        FormatSearch.countries(text, countries, selected?.code, defaultCode, hits.map { it.country.code }.toSet())
+
+    private fun fitsWholePlate(country: Country, text: String): Boolean = FormatSearch.mayRead(country, text, countries)
+
+    /**
+     * Takes a country of [formatCountries]: one without regions is counted as a find at once (the selected country
+     * stays, so the next plate can be typed); for one with regions it becomes the selected country, whose code is typed next.
+     */
+    fun chooseFormatCountry(country: Country) {
+        outcome = null
+        if (country.hasRegions) { select(country); return }
+        val before = atlas.sighting(country.code, null)
+        markCountry(country)
+        countryFound = CountryFound(country, before)
+    }
+
+    /** A country just counted through its plate format, with its find as it was before ([before], null if new). */
+    data class CountryFound(val country: Country, val before: io.github.alexschmitz222.platequest.core.Sighting?)
+
+    /** The last [CountryFound], for the snackbar with Undo (one tap counts it, so a wrong tap must be easy to take back). */
+    var countryFound: CountryFound? by mutableStateOf(null); private set
+    fun clearCountryFound() { countryFound = null }
+    fun undoCountryFound() {
+        val found = countryFound ?: return
+        countryFound = null
+        atlas = store.update { a -> found.before?.let { a.restore(it) } ?: a.unmark(found.country.code, null) }
+        forgetReachedBy(found.country.code, null)
     }
 
     /** Takes a hit of [suggestAll]: switches to its country, then adds it. */
@@ -241,30 +280,39 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         logVoice(source, heard, resolution)
         val chosen = resolution.chosen
         val countryOf = { code: String -> countries.first { it.code == code } }
+        // The sentence without its filler words is what is looked up, and what a message names.
+        val readings = resolution.attempts.map { it.reading.text }.filter { it.isNotBlank() }.distinct().ifEmpty { heard }
+        // A whole plate written unlike any plate of another country a code was read for is not one of its; the selected
+        // country always has precedence.
+        val fits = { code: String -> code == current.code || readings.any { fitsWholePlate(countryOf(code), it) } }
         outcome = when {
             chosen?.wholeCountry == true -> { select(countryOf(chosen.countryCode)); markCountry(); null }
-            resolution.match != null -> {
+            resolution.match != null && fits(chosen!!.countryCode) -> {
                 val country = countryOf(chosen!!.countryCode)
                 if (country.code != current.code) select(country)
                 added(country, resolution.match!!)
             }
-            resolution.ambiguous != null -> {
+            resolution.ambiguous != null && fits(resolution.ambiguous!!.countryCode) -> {
                 val a = resolution.ambiguous!!
                 if (a.countryCode != current.code) select(countryOf(a.countryCode))
                 Outcome.Choose((a.result as ParseResult.Ambiguous).candidates)
             }
             else -> {
                 // Not a plate of the selected country: when exactly one other country knows it, it is that one.
-                // The sentence without its filler words is what is looked up, and what the message names.
-                val readings = resolution.attempts.map { it.reading.text }.filter { it.isNotBlank() }.distinct()
-                val text = readings.firstOrNull() ?: heard.firstOrNull().orEmpty()
+                val text = readings.firstOrNull().orEmpty()
                 val others = countries.filter { it.hasRegions && it.code != current.code }.mapNotNull { c ->
-                    readings.firstNotNullOfOrNull { r -> (parsers.getValue(c.code).parse(r) as? ParseResult.Match)?.let { c to it.region } }
+                    readings.firstNotNullOfOrNull { r ->
+                        (parsers.getValue(c.code).parse(r) as? ParseResult.Match)?.takeIf { fitsWholePlate(c, r) }?.let { c to it.region }
+                    }
                 }
-                if (others.size == 1) {
-                    val (c, region) = others.single()
-                    select(c); added(c, region)
-                } else Outcome.Missing(text)
+                // Otherwise a whole plate may be written the way only one country writes its plates (Belgium: "1-ABC-123").
+                val formats = readings.flatMap { r -> formatCountries(r) }.distinct()
+                when {
+                    others.size == 1 -> { val (c, region) = others.single(); select(c); added(c, region) }
+                    others.isEmpty() && formats.size == 1 && !formats.single().hasRegions -> { chooseFormatCountry(formats.single()); null }
+                    others.isEmpty() && formats.isNotEmpty() -> Outcome.ChooseCountry(formats)
+                    else -> Outcome.Missing(text)
+                }
             }
         }
     }
@@ -297,13 +345,50 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     fun requestDetail(notice: FoundNotice) { detailRequest = notice }
     fun clearDetailRequest() { detailRequest = null }
 
-    /** The find that was just removed (with its code for the message), until the Undo snackbar is gone. */
-    var removedFind: Pair<io.github.alexschmitz222.platequest.core.Sighting, String>? by mutableStateOf(null); private set
+    /**
+     * A find that was just removed, until the Undo snackbar is gone: [label] names it in the message (the code, or the
+     * country), [forgotten] are the log entries it had reached, which Undo puts back.
+     */
+    data class RemovedFind(val sighting: io.github.alexschmitz222.platequest.core.Sighting, val label: String, val forgotten: Map<String, ReachedInfo>)
+    var removedFind: RemovedFind? by mutableStateOf(null); private set
     fun clearRemoved() { removedFind = null }
     fun undoRemove() {
-        val (sighting, _) = removedFind ?: return
+        val removed = removedFind ?: return
         removedFind = null
-        atlas = store.update { it.restore(sighting) }
+        atlas = store.update { it.restore(removed.sighting) }
+        relog(removed.forgotten)
+    }
+
+    /** Removes the find of a whole country (or an extra such as Åland), with Undo. */
+    fun removeCountry(country: Country) {
+        val gone = atlas.sighting(country.code, null) ?: return
+        atlas = store.update { it.unmark(country.code, null) }
+        removedFind = RemovedFind(gone, flag(country.code) + " " + country.name, forgetReachedBy(country.code, null))
+    }
+
+    /**
+     * Drops from the log what the find [countryCode]/[regionCode] had reached and is no longer reached after it went
+     * away: reached again later, it is celebrated and dated anew instead of keeping the time of a mistaken entry.
+     * Returns the dropped entries, for an Undo.
+     */
+    private fun forgetReachedBy(countryCode: String, regionCode: String?): Map<String, ReachedInfo> {
+        val still = reachedNow().map { it.key() }.toSet()
+        val lost = reachedDetail.filter { (key, info) -> info.countryCode == countryCode && info.regionCode == regionCode && key !in still }
+        if (lost.isEmpty()) return lost
+        reachedLog = reachedLog - lost.keys
+        store.reachedLog = reachedLog
+        reachedDetail = reachedDetail - lost.keys
+        store.reachedDetail = reachedDetail
+        return lost
+    }
+
+    /** Puts entries [forgetReachedBy] dropped back into the log, as they were. */
+    private fun relog(entries: Map<String, ReachedInfo>) {
+        if (entries.isEmpty()) return
+        reachedLog = reachedLog + entries.keys.filter { it !in reachedLog }
+        store.reachedLog = reachedLog
+        reachedDetail = reachedDetail + entries
+        store.reachedDetail = reachedDetail
     }
 
     /**
@@ -315,7 +400,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         if (atlas.isFound(country.code, region.code)) {
             val gone = atlas.sighting(country.code, region.code)
             atlas = store.update { it.unmark(country.code, region.code) }
-            if (gone != null) removedFind = gone to region.code
+            if (gone != null) removedFind = RemovedFind(gone, region.code, forgetReachedBy(country.code, region.code))
             if ((outcome as? Outcome.Added)?.region == region) outcome = null
         } else mark(country, region)
     }
@@ -659,10 +744,8 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
 
     fun chooseOnlineMaps(on: Boolean) { onlineMaps = on; store.onlineMaps = on }
 
-    var carVoice by mutableStateOf(store.carVoice); private set
-
-    /** Shows the voice message now, by hand. */
-    fun showCarMessage() = CarVoice.enable(app)
+    /** On only while the notifications are allowed too: Android takes the permission away from apps unused for months. */
+    var carVoice by mutableStateOf(store.carVoice && CarVoice.canNotify(app)); private set
 
     fun chooseCarVoice(on: Boolean) {
         carVoice = on; store.carVoice = on
@@ -670,7 +753,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     }
 
     /** Picks up finds that were added while the app was not in front (voice replies from the car). */
-    fun reload() { atlas = store.load(); carVoice = store.carVoice }
+    fun reload() { atlas = store.load(); carVoice = store.carVoice && CarVoice.canNotify(app) }
 
     var rememberLocation by mutableStateOf(store.rememberLocation); private set
 

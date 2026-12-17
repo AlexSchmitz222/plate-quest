@@ -100,7 +100,7 @@ object ShareImage {
             .forEach { canvas.drawText(fit(it, info, WIDTH - 2 * MARGIN), MARGIN, y, info); y += 66f }
 
         geo?.takeIf { scene != null }?.let {
-            canvas.drawText(fit(it.attribution, paint(MUTED, 28f), WIDTH - 2 * MARGIN), MARGIN, HEIGHT - 50f, paint(MUTED, 28f))
+            canvas.drawText(fit(country.outline ?: it.attribution, paint(MUTED, 28f), WIDTH - 2 * MARGIN), MARGIN, HEIGHT - 50f, paint(MUTED, 28f))
         }
         return bitmap
     }
@@ -155,7 +155,7 @@ object ShareImage {
         drawBar(canvas, y, progress.fraction.toFloat())
         y += 110f
         y = drawGoals(canvas, goals, y)
-        canvas.drawText(fit(geo.attribution, paint(MUTED, 28f), WIDTH - 2 * MARGIN), MARGIN, 1700 - 50f, paint(MUTED, 28f))
+        canvas.drawText(fit(country.outline ?: geo.attribution, paint(MUTED, 28f), WIDTH - 2 * MARGIN), MARGIN, 1700 - 50f, paint(MUTED, 28f))
         return bitmap
     }
 

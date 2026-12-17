@@ -143,13 +143,6 @@
             </intent-filter>
         </receiver>
 
-        <!-- Android Auto announces that it connected or left; the receiver asks Android Auto itself, so a forged broadcast changes nothing. -->
-        <receiver android:name=".CarConnectionReceiver" android:exported="true">
-            <intent-filter>
-                <action android:name="androidx.car.app.connection.action.CAR_CONNECTION_UPDATED" />
-            </intent-filter>
-        </receiver>
-
         <receiver android:name=".PlateWidget" android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />

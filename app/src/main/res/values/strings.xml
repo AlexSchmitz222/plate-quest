@@ -177,7 +177,8 @@
     <string name="changelog_note">What changed in each version. The list is written in English.</string>
     <string name="car_tile">Car voice input</string>
     <string name="car_voice">Android Auto voice input</string>
-    <string name="car_voice_hint">Shows a message you can answer by voice, in the car or on the phone: say a plate to collect it. It should appear by itself when Android Auto connects; the button below and a quick settings tile show it right away.</string>
+    <string name="car_voice_hint">Shows a message you can answer by voice, in the car or on the phone: say a plate to collect it. In the car it appears when you open Plate Quest there, and “Say plate” on its screen shows it again; the button below and a quick settings tile show it right away.</string>
+    <string name="car_notifications_off">Notifications for Plate Quest are off on the phone. Turn them on in the app.</string>
     <string name="car_channel">Voice input</string>
     <string name="car_you">You</string>
     <string name="car_prompt">Say a plate, for example “M AB 123”, “Martha Anton Berta”, a place, or with a country: “Luxembourg AB 1234”.</string>
@@ -225,7 +226,7 @@
     <string name="onboarding_maps_details">The map comes from VersaTiles, with data from OpenStreetMap. Their server then sees your IP address and which area you look at.</string>
     <string name="onboarding_car_title">Collect while driving?</string>
     <string name="onboarding_car_text">With Android Auto, the car reads out a message from Plate Quest. Answer it by voice, for example “M” or “Munich”, and the plate is collected; the app then tells you what it was.</string>
-    <string name="onboarding_car_details">This needs permission to show notifications, which Android asks for when you turn it on. The message works on the phone too. Android Auto only shows apps from outside the Play Store when “Unknown sources” is on in its developer settings. The car screens with your progress are there without this switch.</string>
+    <string name="onboarding_car_details">This needs permission to show notifications, which Android asks for when you turn it on. In the car the message appears when you open Plate Quest there. It works on the phone too. Android Auto only shows apps from outside the Play Store when “Unknown sources” is on in its developer settings. The car screens with your progress are there without this switch.</string>
     <string name="onboarding_look_title">How it looks</string>
     <string name="onboarding_look_text">Light, dark or like the system, and if you like, with the colours of your wallpaper (Android 12 and newer).</string>
     <string name="onboarding_done_title">All set</string>
@@ -459,7 +460,7 @@
     <string name="more_about">More about %1$s</string>
     <string name="state_found">found</string>
     <string name="state_missing">not found yet</string>
-    <string name="design_gallery">Design gallery (debug)</string>
+    <string name="design_gallery">Design gallery</string>
     <string name="country_names_short">Names or codes on the chips</string>
     <string name="remember_location_short">A rough place with new finds</string>
     <string name="online_maps_short">Detailed map under the areas</string>
@@ -488,4 +489,8 @@
     <string name="details">Details</string>
     <string name="search_open">Search</string>
     <string name="filter_open">Filter</string>
+    <string name="pick_country">Which country?</string>
+    <string name="format_whole">Whole country: one find</string>
+    <string name="format_regional">Choose it, then type the code</string>
+    <string name="country_found">%1$s found</string>
 </resources>

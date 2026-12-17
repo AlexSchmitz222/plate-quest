@@ -9,7 +9,8 @@ features are an optional map and an optional update notice, both off until you t
 
 ## Features
 
-- **Capture**: type or say a plate, a code or a place name and see where it comes from, with a map.
+- **Capture**: type or say a plate, a code or a place name and see where it comes from, with a map. A whole plate
+  of a country without regions (“1-ABC-123”) is recognised by its format.
 - **Collection**: all codes by state, as a list or as a tappable map; a date, a counter and a note
   per find; share a find as a picture.
 - **Progress**: per country, statistics and achievements.

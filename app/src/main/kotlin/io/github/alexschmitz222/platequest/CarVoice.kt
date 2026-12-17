@@ -105,32 +105,35 @@ object CarVoice {
         return PendingIntent.getBroadcast(context, action.hashCode(), intent, flags)
     }
 
+    /**
+     * The car app was opened in Android Auto: post the message again, because Android Auto only offers messages that
+     * arrive during the drive. This replaces waiting for Android Auto's connection broadcast, which Android does not
+     * deliver to a receiver in the manifest ("Background execution not allowed", seen with the DHU on 2026-12-17).
+     */
+    fun carOpened(context: Context) {
+        val store = AtlasStore(context)
+        if (!store.carVoice) { logCar(store, "car app opened, car voice input is off"); return }
+        if (!canNotify(context)) { logCar(store, "car app opened, but notifications are not allowed"); return }
+        // Only mark it as automatic if it was not already there by hand.
+        val shownByHand = !store.carAutoShown && NotificationManagerCompat.from(context).activeNotifications.any { it.id == NOTIFICATION_ID }
+        post(context, null)
+        if (!shownByHand) store.carAutoShown = true
+        logCar(store, "car app opened, message shown")
+    }
+
+    /** The car app ended (Android Auto left): take away what opening it put there, keep what the user turned on. */
+    fun carClosed(context: Context) {
+        val store = AtlasStore(context)
+        if (!store.carAutoShown) return
+        disable(context)
+        logCar(store, "car app closed, message removed")
+    }
+
+    private fun logCar(store: AtlasStore, result: String) =
+        store.logVoice(VoiceLogEntry(System.currentTimeMillis(), "connection", emptyList(), result))
+
     /** Parses a spoken or typed plate for the start country, stores a find and says what happened. */
     fun answer(context: Context, text: String): String = PlateEntry.message(localized(context), PlateEntry.enter(context, text))
-}
-
-/** Android Auto connected or left: show the voice message while it is connected, remove it afterwards. */
-class CarConnectionReceiver : BroadcastReceiver() {
-    override fun onReceive(context: Context, intent: Intent) {
-        val store = AtlasStore(context)
-        val projecting = CarVoice.projectionActive(context)
-        fun log(result: String) {
-            store.logVoice(VoiceLogEntry(System.currentTimeMillis(), "connection", listOf(intent.action.orEmpty().substringAfterLast('.')), result))
-        }
-        if (!store.carVoice) { log("ignored: car voice input is off"); return }
-        if (projecting) {
-            if (!CarVoice.canNotify(context)) { log("projection on, but notifications are not allowed"); return }
-            // Only mark it as automatic if it was not already there by hand.
-            val shownByHand = NotificationManagerCompat.from(context).activeNotifications.any { it.id == CarVoice.NOTIFICATION_ID }
-            CarVoice.post(context, null)
-            if (!shownByHand) store.carAutoShown = true
-            log(if (shownByHand) "projection on, message was already shown" else "projection on, message shown")
-        } else if (store.carAutoShown) {
-            // Android Auto left: take away what the connection put there, keep what the user turned on.
-            CarVoice.disable(context)
-            log("projection off, message removed")
-        } else log("projection off, nothing to remove")
-    }
 }
 
 /** Receives the voice reply from the car (or the notification shade). */

@@ -24,7 +24,8 @@ import androidx.compose.ui.semantics.semantics
 
 /**
  * Every building block of the app on one page, in the current theme, language and font size: the place to see whether
- * things that should look alike do. Debug build only; not translated.
+ * things that should look alike do. A tool for checking the design on a phone: the debug build lists it in the settings,
+ * any build opens it by typing "#galerie" or "#gallery" into the capture field. Not translated on purpose.
  */
 @Composable
 internal fun DesignGallery(onBack: () -> Unit) {
@@ -37,6 +38,19 @@ internal fun DesignGallery(onBack: () -> Unit) {
                 PillButton("Primary", {}, kind = PillKind.Primary, icon = R.drawable.ic_check)
                 PillButton("Tonal", {}, icon = R.drawable.ic_share_variant_outline)
                 PillButton("Danger", {}, kind = PillKind.Danger, icon = R.drawable.ic_delete_outline)
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.small)) {
+                    ToolButton(R.drawable.ic_magnify, "Search", {})
+                    ToolButton(R.drawable.ic_filter_variant, "Filter (active)", {}, active = true)
+                    ToolButton(R.drawable.ic_share_variant_outline, "Share", {})
+                    InfoButton("Info", "The (i) button stays a plain icon and opens this sheet everywhere.")
+                }
+            }
+            Section("Navigation and switch rows") {
+                LinkRow(R.drawable.ic_scale_balance, R.string.licences) {}
+                var on by remember { mutableStateOf(true) }
+                SettingToggle(R.drawable.ic_vibrate, R.string.haptics, on, { on = it }, short = R.string.haptics_short, more = R.string.haptics_hint)
+                StateTile("Bayern", io.github.alexschmitz222.platequest.core.Progress(8, 151), 151) {}
+                StateTile("Bremen", io.github.alexschmitz222.platequest.core.Progress(2, 2), 2) {}
             }
             Section("Choice groups") {
                 var a by remember { mutableStateOf("list") }
@@ -63,6 +77,11 @@ internal fun DesignGallery(onBack: () -> Unit) {
                 // With a small map: a long name stacks under the badge, and above a font scale of 1.15 the map is left out.
                 FindRow("M", "München", true, {}, supporting = { Text("Stadt München") }, thumb = { FlagThumb("DE") })
                 FindRow("NRW 5", "Innenministerium (mit Katastrophenschutz)", true, {}, supporting = { Text("vor 5 Minuten") }, thumb = { FlagThumb("DE") })
+                // Fits next to the badge in two lines; a word that would be split stacks the name under badge and map.
+                FindRow("MÜ", "Mühldorf am Inn / Rosenheim", false, {}, supporting = { Text("Bayern") }, thumb = { FlagThumb("DE") })
+                FindRow("TÖL", "Bad Tölz-Wolfratshausen (Wolfratshausen, Bad Tölz)", false, {}, supporting = { Text("Bayern") }, thumb = { FlagThumb("DE") })
+                // A country found by the format of a typed plate ("1-ABC-123").
+                FindRow("BE", "Belgien", false, {}, supporting = { Text("Ganzes Land: ein Fund") }, thumb = { FlagThumb("BE") })
             }
             Section("Progress") {
                 ProgressBar(0f); ProgressBar(0.35f); ProgressBar(1f)

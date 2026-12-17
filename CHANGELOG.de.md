@@ -3,7 +3,27 @@
 
 Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Version nur, was man als Nutzer merkt.
 
-## [Unreleased]
+## [0.11.0] - 2026-12-17
+
+### Neu
+
+- Suche nach Format: Ein ganzes Kennzeichen im Erfassen-Feld, das zu keinem Kürzel passt („1-ABC-123“), schlägt die Länder vor, deren Kennzeichen so aussehen, mit Flagge. Ein Land ohne Regionen (Belgien) wird mit einem Tippen gezählt (die Meldung bietet „Rückgängig“), mit „Fertig“ sofort, wenn nur es passt; Kürzel des gewählten Landes stehen immer zuerst; ein Land mit Regionen (Frankreich) wird gewählt, dann tippst du sein Kürzel. Die Formate stammen aus Wikipedia und stehen unter Lizenzen.
+- Ein Land ohne Regionen (Belgien, Luxemburg …) lässt sich wieder aus der Sammlung entfernen: „Aus der Sammlung entfernen“ auf seiner Karte in der Sammlung, mit „Rückgängig“.
+- Die Design-Galerie lässt sich in jeder Version öffnen: „#galerie“ oder „#gallery“ ins Erfassen-Feld tippen. Sie zeigt jetzt auch die runden Werkzeugknöpfe, Navigations- und Schalterzeilen, die Bundesland-Kacheln und lange Namen neben einer kleinen Karte.
+- Die Screenshots in der README zeigen das aktuelle Design (deutsch und englisch, dazu die Android-Auto-Bildschirme).
+
+### Behoben
+
+- Die Fortschrittsseite: Die Serie steht in einer eigenen schmalen Karte neben den Zahlen (Länder, Gesehen, Diese Woche), sodass die vier nicht mehr in eine Zeile gequetscht werden.
+- Android-Auto-Spracheingabe: Die Nachricht erschien im Auto nie von selbst, weil Android die Verbindungsmeldung von Android Auto nicht an eine App weitergibt, die gerade nicht läuft. Jetzt erscheint sie, wenn du den Kennzeichenatlas im Auto öffnest, und „Kennzeichen sagen“ auf seinem Auto-Bildschirm zeigt sie erneut (Android Auto bietet nur Nachrichten an, die während der Fahrt ankommen). Sie verschwindet, wenn Android Auto sich trennt.
+- „Nachricht jetzt anzeigen“ fragt nach der Erlaubnis für Benachrichtigungen, wenn Android sie entzogen hat (der Knopf tat dann nichts), und der Schalter der Android-Auto-Spracheingabe zeigt ohne sie „aus“.
+- Die OpenStreetMap-Quelle unter Online-Karten ist ein gefüllter Knopf wie alles, was man antippen kann.
+- Die Meldung zu einem Fund steht beim Tippen über der Tastatur (sie lag darunter verborgen).
+- Vorschläge zeigen immer den Namen in der App-Sprache; passte die Suche auf den englischen Namen („Ministry of Finance“), stand bisher dieser auch in der deutschen App.
+- Eine Plakette, die ein Fund erreicht hat, gilt nicht mehr als erreicht, wenn der Fund entfernt oder rückgängig gemacht wird und sie damit verloren geht: Später wieder erreicht, wird sie erneut gefeiert und zeigt das richtige Datum. „Rückgängig“ beim Entfernen stellt sie wieder her.
+- Ein österreichisches Kennzeichen wird nicht mehr wie ein deutsches zerlegt: „AB-123-CD“ ist kein Kürzel „A“ (Bundesorgane), weil kein österreichisches Kennzeichen nach dem Kürzel Buchstaben, Ziffern und Buchstaben hat.
+- Ein belgisches Kennzeichen wie „1-ABC-123“ wird nicht mehr als tschechisches gelesen (Prag, „A“): Ein tschechisches hat nach der ersten Ziffer ein oder zwei Buchstaben.
+- Das geteilte Bild nennt die Quelle der Umrisse in der App-Sprache (sie war immer englisch).
 
 ## [0.10.0] - 2026-12-17
 

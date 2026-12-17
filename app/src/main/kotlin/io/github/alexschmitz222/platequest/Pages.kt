@@ -109,7 +109,7 @@ private fun SectionTitle(@StringRes text: Int) =
     )
 
 @Composable
-private fun LinkRow(@DrawableRes icon: Int, @StringRes title: Int, onClick: () -> Unit) = FilledRow(Modifier.clickable(onClick = onClick)) {
+internal fun LinkRow(@DrawableRes icon: Int, @StringRes title: Int, onClick: () -> Unit) = FilledRow(Modifier.clickable(onClick = onClick)) {
     ListItem(
         headlineContent = { Text(stringResource(title)) },
         leadingContent = { SymbolIcon(icon, null) },
@@ -654,9 +654,11 @@ private fun rememberCarConnected(): Boolean {
 @Composable
 internal fun ShowCarMessageButton(vm: AtlasViewModel, modifier: Modifier = Modifier, always: Boolean = false) {
     val connected = rememberCarConnected()
+    // Turning it on again posts the message, and asks for the notification permission if Android took it away.
+    val show = rememberCarVoiceSwitch(vm)
     Reveal(vm.carVoice && (always || connected), modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            PillButton(stringResource(R.string.car_show_now), { vm.showCarMessage() }, Modifier.weight(1f), icon = R.drawable.ic_message_text_outline)
+            PillButton(stringResource(R.string.car_show_now), { show(true) }, Modifier.weight(1f), icon = R.drawable.ic_message_text_outline)
             if (!connected) InfoButton(stringResource(R.string.car_show_now), stringResource(R.string.car_show_now_hint))
         }
     }

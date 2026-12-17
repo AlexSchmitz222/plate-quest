@@ -4,7 +4,27 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.11.0] - 2026-12-17
+
+### Added
+
+- Search by format: a whole plate typed in the capture field that fits no code (“1-ABC-123”) offers the countries that write their plates that way, with their flag. A country without regions (Belgium) is counted with one tap (with Undo in the message), or at once with Done when it is the only one; codes of the selected country always come first; a country with regions (France) is chosen, and you type its code next. The formats come from Wikipedia and are listed under Licences.
+- A country without regions (Belgium, Luxembourg …) can be removed from the collection again: “Remove from collection” on its card in the collection, with Undo.
+- The design gallery can be opened in every build: type “#galerie” or “#gallery” into the capture field. It now also shows the round tool buttons, navigation and switch rows, the state tiles and long names next to a small map.
+- The screenshots in the README show the current design (German and English, and the Android Auto screens).
+
+### Fixed
+
+- The progress page: the streak is its own narrow card beside the numbers (countries, seen, this week), so the four no longer squeeze into one row.
+- Android Auto voice input: the message never appeared in the car by itself, because Android does not pass Android Auto's connection notice on to an app that is not running. Now it appears when you open Plate Quest in the car, and “Say plate” on its car screen shows it again (Android Auto only offers messages that arrive during the drive). It goes away when Android Auto leaves.
+- “Show the message now” asks for the notification permission when Android has taken it away (it did nothing then), and the Android Auto voice input switch shows “off” without it.
+- The OpenStreetMap credit under online maps is a filled button like everything else you can tap.
+- The message about a new find shows above the keyboard while you type (it was hidden under it).
+- Suggestions always show the name in the app language; a search that matched the English name (“Ministry of Finance”) showed that one in German too.
+- A sticker that a find reached is no longer kept as reached when the find is removed or undone and the sticker is lost with it: reached again later, it is celebrated again and shows the right date. Undoing the removal puts it back.
+- An Austrian plate is no longer split like a German one: “AB-123-CD” is no code “A” (federal bodies), because no Austrian plate has letters, digits and letters after its code.
+- A Belgian plate such as “1-ABC-123” is no longer read as a Czech one (Prague, “A”): a Czech plate has one or two letters after its first digit.
+- The shared picture shows the outline source in the app language (it was always English).
 
 ## [0.10.0] - 2026-12-17
 

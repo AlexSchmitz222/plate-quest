@@ -42,7 +42,17 @@ sealed interface ParseResult {
  * [Region] of the given set. A code may be listed more than once with names in several languages:
  * all names are searched, the first region with a code is the one returned. Only the origin code is looked at, the rest of a plate is dropped.
  */
-class PlateParser(regions: Collection<Region>, private val layout: PlateLayout = PlateLayout.START) {
+class PlateParser(
+    regions: Collection<Region>,
+    private val layout: PlateLayout = PlateLayout.START,
+    /**
+     * How whole plates of the country are written. Letters run together ("MAB 123") are split into a code and series
+     * letters only where the split plate ("M AB 123") is written like one of them: in Austria "AB-123-CD" is no code
+     * "A" with the letters "B", because no Austrian plate has letters, digits and letters after its code. Without
+     * formats every split is tried.
+     */
+    private val formats: List<PlateFormat> = emptyList(),
+) {
     private val byCode: Map<String, Region> = regions.distinctBy { it.code.uppercase(Locale.ROOT) }.associateBy { it.code.uppercase(Locale.ROOT) }
     private val foldedNames: List<Pair<Region, String>> = regions.map { it to foldName(it.name) }
 
@@ -50,7 +60,17 @@ class PlateParser(regions: Collection<Region>, private val layout: PlateLayout =
      * [fuzzy] also forgives a place a speech recogniser heard slightly wrong; that never gives a [ParseResult.Match]
      * (the nearest places are only offered), and it is off for typed text and the live search.
      */
-    fun parse(input: String, fuzzy: Boolean = false): ParseResult {
+    fun parse(input: String, fuzzy: Boolean = false): ParseResult = when (val r = parseAny(input, fuzzy)) {
+        is ParseResult.Match -> ParseResult.Match(primary(r.region))
+        // Still a choice with one left: a place heard slightly wrong is only ever offered.
+        is ParseResult.Ambiguous -> ParseResult.Ambiguous(r.candidates.map(::primary).distinctBy { it.code })
+        is ParseResult.NotFound -> r
+    }
+
+    /** The first region listed with the code of [region]: the one in the app language, also when another name matched. */
+    private fun primary(region: Region): Region = byCode[region.code.uppercase(Locale.ROOT)] ?: region
+
+    private fun parseAny(input: String, fuzzy: Boolean): ParseResult {
         val tokens = TOKEN_SPLIT.split(input.trim()).filter { it.isNotEmpty() }
         if (tokens.isEmpty()) return ParseResult.NotFound(input)
 
@@ -156,7 +176,7 @@ class PlateParser(regions: Collection<Region>, private val layout: PlateLayout =
         }.sortedWith(compareBy({ it.first.first }, { it.first.second }, { it.second })).map { it.first.third to it.first.first }
         // Matches inside a word ("Altmarkkreis" for "kre") only when nothing starts with the text.
         val ranked = rank(false).ifEmpty { rank(true) }
-        return ranked.distinctBy { it.first.code }.take(limit).ifEmpty { fromParse(input).map { it to 0 } }
+        return ranked.map { primary(it.first) to it.second }.distinctBy { it.first.code }.take(limit).ifEmpty { fromParse(input).map { it to 0 } }
     }
 
     private fun fromParse(input: String): List<Region> = when (val r = parse(input)) {
@@ -182,10 +202,14 @@ class PlateParser(regions: Collection<Region>, private val layout: PlateLayout =
         }
         // Countries whose code is not at the start of the plate.
         if (letters.isEmpty() && layout == PlateLayout.SECOND_CHARACTER) {
-            // "1A2 3456", run together "1A23456", or as a speech recogniser splits it: "1 A 2 3456".
+            // "1A2 3456", run together "1A23456", or as a speech recogniser splits it: "1 A 2 3456". The first group is a
+            // digit, one or two letters and digits ("1AB 1234"), so "1-ABC-123" (Belgian) is no Czech plate.
+            fun czechLetters(group: String) = group.takeWhile { it.isLetter() }.takeIf { l ->
+                l.length in 1..2 && group.drop(l.length).all { it.isDigit() }
+            }
             val code = when {
-                first.length >= 2 && first[0].isDigit() && first[1].isLetter() -> first[1]
-                first.length == 1 && first[0].isDigit() && tokens.size > 1 && tokens[1].first().isLetter() -> tokens[1].first()
+                first.length >= 2 && first[0].isDigit() && first[1].isLetter() -> czechLetters(first.drop(1))?.first()
+                first.length == 1 && first[0].isDigit() && tokens.size > 1 && tokens[1].first().isLetter() -> czechLetters(tokens[1])?.first()
                 else -> null
             }
             code?.let { byCode[it.uppercaseChar().toString()] }?.let { return ParseResult.Match(it) }
@@ -205,8 +229,10 @@ class PlateParser(regions: Collection<Region>, private val layout: PlateLayout =
         if (separated) return ParseResult.NotFound(input)
 
         // Run together ("MAB123"): the code is a 1-3 letter prefix, 1-2 letters may follow.
+        val rest = (listOf(first.drop(letters.length)) + tokens.drop(1)).filter { it.isNotEmpty() }.joinToString(" ")
         val candidates = (1..minOf(MAX_CODE, letters.length - 1))
             .filter { letters.length - it in 1..MAX_SERIES }
+            .filter { n -> formats.isEmpty() || formats.any { it.matches("${letters.take(n)} ${letters.drop(n)} $rest") } }
             .mapNotNull { byCode[letters.take(it)] }
         return when (candidates.size) {
             0 -> ParseResult.NotFound(input)

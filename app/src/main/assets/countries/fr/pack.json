@@ -25,6 +25,13 @@
    "license": "Licence Ouverte 2.0 (Etalab), CC BY-SA 4.0",
    "covers": "Temporary and garage plates (pink since 2026), collection and diplomatic plates",
    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F20319?lang=en"
+  },
+  {
+   "id": "plate-formats",
+   "name": "Wikipedia: Vehicle registration plates of France (plate formats)",
+   "license": "CC BY-SA 4.0",
+   "covers": "How a whole plate is written, for the search by format",
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_France"
   }
  ],
  "plate": {
@@ -57,6 +64,17 @@
    "ink": "#FFFFFF"
   }
  ],
+ "formats": {
+  "patterns": [
+   "@@-###-@@",
+   "#{1,4} @{1,3} ##",
+   "#{1,4} @{1,3} 2@",
+   "#{1,4} @{1,3} 97#"
+  ],
+  "src": [
+   "plate-formats"
+  ]
+ },
  "states": {
   "auvergne-rhone-alpes": "Auvergne-Rhône-Alpes",
   "bourgogne-franche-comte": "Bourgogne-Franche-Comté",

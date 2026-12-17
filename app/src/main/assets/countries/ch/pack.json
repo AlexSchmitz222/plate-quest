@@ -26,6 +26,13 @@
    "license": "CC BY-SA 4.0",
    "covers": "Colours of the standard, moped and farm plates",
    "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland"
+  },
+  {
+   "id": "plate-formats",
+   "name": "Wikipedia: Vehicle registration plates of Switzerland (plate formats)",
+   "license": "CC BY-SA 4.0",
+   "covers": "How a whole plate is written, for the search by format",
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland"
   }
  ],
  "plate": {
@@ -59,6 +66,14 @@
    "ink": "#1B1B1B"
   }
  ],
+ "formats": {
+  "patterns": [
+   "@@ #{1,6}"
+  ],
+  "src": [
+   "plate-formats"
+  ]
+ },
  "states": {
   "nationwide": "Schweizweit"
  },

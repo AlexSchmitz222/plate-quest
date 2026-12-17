@@ -177,7 +177,8 @@
     <string name="changelog_note">Was sich in jeder Version geändert hat. Eine Kurzfassung auf Deutsch; die vollständige Liste gibt es auf Englisch.</string>
     <string name="car_tile">Spracheingabe im Auto</string>
     <string name="car_voice">Android-Auto-Spracheingabe</string>
-    <string name="car_voice_hint">Zeigt eine Nachricht, die du per Sprache beantworten kannst, im Auto oder am Handy: Kennzeichen sagen, um es zu sammeln. Sie sollte von selbst erscheinen, wenn Android Auto sich verbindet; der Knopf darunter und eine Kachel in den Schnellen Einstellungen zeigen sie sofort.</string>
+    <string name="car_voice_hint">Zeigt eine Nachricht, die du per Sprache beantworten kannst, im Auto oder am Handy: Kennzeichen sagen, um es zu sammeln. Im Auto erscheint sie, wenn du dort den Kennzeichenatlas öffnest, und „Kennzeichen sagen“ auf seinem Bildschirm zeigt sie erneut; der Knopf darunter und eine Kachel in den Schnellen Einstellungen zeigen sie sofort.</string>
+    <string name="car_notifications_off">Benachrichtigungen für den Kennzeichenatlas sind am Handy aus. Schalte sie in der App ein.</string>
     <string name="car_channel">Spracheingabe</string>
     <string name="car_you">Du</string>
     <string name="car_prompt">Sag ein Kennzeichen, zum Beispiel „M AB 123“, „Martha Anton Berta“, einen Ort oder mit Land: „Luxemburg AB 1234“.</string>
@@ -225,7 +226,7 @@
     <string name="onboarding_maps_details">Die Karte kommt von VersaTiles, mit Daten von OpenStreetMap. Deren Server sieht dann deine IP-Adresse und welche Gegend du ansiehst.</string>
     <string name="onboarding_car_title">Beim Fahren sammeln?</string>
     <string name="onboarding_car_text">Mit Android Auto liest das Auto eine Nachricht vom Kennzeichenatlas vor. Antworte per Sprache, zum Beispiel „M“ oder „München“, und das Kennzeichen ist gesammelt; die App sagt dir dann, was es war.</string>
-    <string name="onboarding_car_details">Dafür braucht die App die Berechtigung für Benachrichtigungen; Android fragt beim Einschalten danach. Die Nachricht funktioniert auch am Handy. Apps von außerhalb des Play Store zeigt Android Auto nur, wenn in seinen Entwicklereinstellungen „Unbekannte Quellen“ an ist. Die Auto-Bildschirme mit deinem Fortschritt gibt es auch ohne diesen Schalter.</string>
+    <string name="onboarding_car_details">Dafür braucht die App die Berechtigung für Benachrichtigungen; Android fragt beim Einschalten danach. Im Auto erscheint die Nachricht, wenn du dort den Kennzeichenatlas öffnest. Sie funktioniert auch am Handy. Apps von außerhalb des Play Store zeigt Android Auto nur, wenn in seinen Entwicklereinstellungen „Unbekannte Quellen“ an ist. Die Auto-Bildschirme mit deinem Fortschritt gibt es auch ohne diesen Schalter.</string>
     <string name="onboarding_look_title">Aussehen</string>
     <string name="onboarding_look_text">Hell, dunkel oder wie das System, und auf Wunsch mit den Farben deines Hintergrundbilds (ab Android 12).</string>
     <string name="onboarding_done_title">Alles bereit</string>
@@ -459,7 +460,7 @@
     <string name="more_about">Mehr dazu: %1$s</string>
     <string name="state_found">gefunden</string>
     <string name="state_missing">fehlt noch</string>
-    <string name="design_gallery">Bausteinseite (Debug)</string>
+    <string name="design_gallery">Design-Galerie</string>
     <string name="country_names_short">Namen oder Kürzel auf den Chips</string>
     <string name="remember_location_short">Grober Ort zu neuen Funden</string>
     <string name="online_maps_short">Genaue Karte unter den Gebieten</string>
@@ -488,4 +489,8 @@
     <string name="details">Details</string>
     <string name="search_open">Suchen</string>
     <string name="filter_open">Filtern</string>
+    <string name="pick_country">Welches Land?</string>
+    <string name="format_whole">Ganzes Land: ein Fund</string>
+    <string name="format_regional">Wählen, dann das Kürzel eingeben</string>
+    <string name="country_found">%1$s gefunden</string>
 </resources>

@@ -24,6 +24,10 @@
     "plate-types": {
      "covers": "Elektro-, Wunsch- und Wechselkennzeichen",
      "license": "Amtliches Werk, urheberrechtsfrei (§ 7 UrhG)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: Vehicle registration plates of Austria (Kennzeichenformate)"
     }
    },
    "outline": "© Statistik Austria, CC BY 4.0; vereinfacht"
@@ -53,6 +57,10 @@
     "plate-types": {
      "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
      "name": "Wikipedia: Vehicle registration plates of Belgium (Kennzeichenarten)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: Vehicle registration plates of Belgium (Kennzeichenformate)"
     }
    }
   },
@@ -113,6 +121,10 @@
     "plate-types": {
      "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
      "name": "Wikipedia: Vehicle registration plates of Bulgaria (Kennzeichenarten)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: European vehicle registration plate (Kennzeichenformate)"
     }
    },
    "outline": "Natural Earth (gemeinfrei); vereinfacht"
@@ -146,6 +158,10 @@
     "plate-types": {
      "covers": "Farben der Standard-, Mofa- und Landwirtschaftskennzeichen",
      "name": "Wikipedia: Vehicle registration plates of Switzerland (Kennzeichenfarben)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: Vehicle registration plates of Switzerland (Kennzeichenformate)"
     }
    },
    "outline": "© swisstopo (swissBOUNDARIES3D); vereinfacht"
@@ -175,6 +191,10 @@
     "plate-types": {
      "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
      "name": "Wikipedia: Vehicle registration plates of the Czech Republic (Kennzeichenarten)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: Vehicle registration plates of the Czech Republic (Kennzeichenformate)"
     }
    },
    "outline": "Natural Earth (gemeinfrei); vereinfacht"
@@ -245,6 +265,10 @@
     "plate-types": {
      "covers": "Elektro-, Oldtimer-, Saison-, grüne, rote und Kurzzeitkennzeichen",
      "name": "Wikipedia: Vehicle registration plates of Germany (Kennzeichenarten)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: Vehicle registration plates of Germany (Kennzeichenformate)"
     }
    },
    "outline": "© BKG (VG250), dl-de/by-2-0; vereinfacht"
@@ -266,6 +290,10 @@
     "plate-types": {
      "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
      "name": "Wikipedia: Vehicle registration plates of Denmark (Kennzeichenarten)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: European vehicle registration plate (Kennzeichenformate)"
     }
    }
   },
@@ -282,6 +310,10 @@
     "plate-types": {
      "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
      "name": "Wikipedia: Vehicle registration plates of Estonia (Kennzeichenarten)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: European vehicle registration plate (Kennzeichenformate)"
     }
    }
   },
@@ -314,6 +346,10 @@
     "plate-types": {
      "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe) (Farben und Formate geprüft an der DGT-Seite „Matrículas de todos los colores“, 2021)",
      "name": "Wikipedia: Vehicle registration plates of Spain (Kennzeichenarten)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: Vehicle registration plates of Spain (Kennzeichenformate)"
     }
    }
   },
@@ -338,6 +374,10 @@
     "plate-types": {
      "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe) (Diplomatenkennzeichen geprüft an Traficom, „Registration plates used in Finland“)",
      "name": "Wikipedia: Vehicle registration plates of Finland (Kennzeichenarten)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: Vehicle registration plates of Finland (Kennzeichenformate)"
     }
    }
   },
@@ -375,7 +415,11 @@
      "covers": "Besondere Kennzeichenserien (Händler, vorläufige, Diplomaten und Konsulate)",
      "version": "Version 273007176"
     },
-    "plate-types": "Vorläufige und Händlerkennzeichen (seit 2026 rosa), Oldtimer- und Diplomatenkennzeichen"
+    "plate-types": "Vorläufige und Händlerkennzeichen (seit 2026 rosa), Oldtimer- und Diplomatenkennzeichen",
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: Vehicle registration plates of France (Kennzeichenformate)"
+    }
    },
    "outline": "© IGN (ADMIN EXPRESS), Licence Ouverte 2.0; vereinfacht"
   },
@@ -400,6 +444,10 @@
     "plate-types": {
      "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
      "name": "Wikipedia: Vehicle registration plates of Hungary (Kennzeichenarten)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: European vehicle registration plate (Kennzeichenformate)"
     }
    }
   },
@@ -432,6 +480,10 @@
     "plate-types": {
      "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe) (Beispiele für ZV und ZZ von der Revenue-Seite zu ZZ-Zulassungen und ZV-Kennzeichen)",
      "name": "Wikipedia: Vehicle registration plates of Ireland (Kennzeichenarten)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: Vehicle registration plates of the Republic of Ireland (Kennzeichenformate)"
     }
    },
    "outline": "Natural Earth (gemeinfrei); vereinfacht"
@@ -453,6 +505,10 @@
     "plate-types": {
      "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
      "name": "Wikipedia: Vehicle registration plates of Italy (Kennzeichenarten)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: European vehicle registration plate (Kennzeichenformate)"
     }
    }
   },
@@ -477,6 +533,10 @@
     "plate-types": {
      "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
      "name": "Wikipedia: Vehicle registration plates of Lithuania (Kennzeichenarten)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: European vehicle registration plate (Kennzeichenformate)"
     }
    }
   },
@@ -501,6 +561,10 @@
     "plate-types": {
      "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
      "name": "Wikipedia: Vehicle registration plates of Luxembourg (Kennzeichenarten)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: European vehicle registration plate (Kennzeichenformate)"
     }
    }
   },
@@ -529,6 +593,10 @@
     "plate-types": {
      "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
      "name": "Wikipedia: Vehicle registration plates of the Netherlands (Kennzeichenarten)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: Vehicle registration plates of the Netherlands (Kennzeichenformate)"
     }
    }
   },
@@ -545,6 +613,10 @@
     "plate-types": {
      "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
      "name": "Wikipedia: Vehicle registration plates of Portugal (Kennzeichenarten)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: Vehicle registration plates of Portugal (Kennzeichenformate)"
     }
    }
   },
@@ -584,6 +656,10 @@
     "plate-types": {
      "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
      "name": "Wikipedia: Vehicle registration plates of Romania (Kennzeichenarten)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: Vehicle registration plates of Romania (Kennzeichenformate)"
     }
    },
    "outline": "Natural Earth (gemeinfrei); vereinfacht"
@@ -609,6 +685,10 @@
     "plate-types": {
      "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",
      "name": "Wikipedia: Vehicle registration plates of Sweden (Kennzeichenarten)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: Vehicle registration plates of Sweden (Kennzeichenformate)"
     }
    }
   },
@@ -619,6 +699,10 @@
     "wikipedia": {
      "covers": "Das Präfix ÅL und der internationale Code AX (seit 2025); die Zahl der Ziffern unterscheidet sich je nach Quelle, das Beispiel ist daher nur ein Beispiel",
      "name": "Wikipedia: Vehicle registration plates of Finland (Abschnitt Åland)"
+    },
+    "plate-formats": {
+     "covers": "Wie ein ganzes Kennzeichen geschrieben wird, für die Suche nach Format",
+     "name": "Wikipedia: Vehicle registration plates of Finland, Åland (Kennzeichenformate)"
     }
    }
   }

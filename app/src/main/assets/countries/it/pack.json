@@ -10,6 +10,13 @@
    "license": "CC BY-SA 4.0",
    "covers": "Descriptions of special plate kinds (colours, prefixes)",
    "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Italy"
+  },
+  {
+   "id": "plate-formats",
+   "name": "Wikipedia: European vehicle registration plate (plate formats)",
+   "license": "CC BY-SA 4.0",
+   "covers": "How a whole plate is written, for the search by format",
+   "url": "https://en.wikipedia.org/wiki/European_vehicle_registration_plate"
   }
  ],
  "plate": {
@@ -34,5 +41,13 @@
    "prefix": "EE"
   }
  ],
+ "formats": {
+  "patterns": [
+   "@@ ### @@"
+  ],
+  "src": [
+   "plate-formats"
+  ]
+ },
  "regions": []
 }

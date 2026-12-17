@@ -13,7 +13,9 @@ package io.github.alexschmitz222.platequest.core
  * referred to by a stable key (`bayern`, `nationwide`); [stateNames] gives each key its name in the
  * pack's language, and the language files translate by the same key. [plate] is the sample plate
  * ([PlateSample]); [plateKinds] are the kinds of plates of the country with their look, by a stable id (the language
- * files hold their texts by the same id). [regions] may be empty (NL, BE).
+ * files hold their texts by the same id). [regions] may be empty (NL, BE). [formats] are the ways a whole plate
+ * is written (`"formats": {"patterns": ["#-@@@-###"], "src": ["plate-formats"]}`, see [PlateFormat]), for the search
+ * by format; their sources are named like a region's.
  */
 data class CountryPack(
     val code: String,
@@ -29,9 +31,12 @@ data class CountryPack(
     /** The country this one is shown with and counted under (`"partOf"` in the pack; Åland: FI). */
     val partOf: String? = null,
     val plateKinds: List<PlateKind> = emptyList(),
+    val formats: List<PlateFormat> = emptyList(),
+    val formatSources: List<String> = emptyList(),
 ) {
     /** A parser for this country's plates over [searchRegions]. */
-    fun parser(language: String, texts: Map<String, LanguageTexts>): PlateParser = PlateParser(searchRegions(language, texts), layout)
+    fun parser(language: String, texts: Map<String, LanguageTexts>): PlateParser =
+        PlateParser(searchRegions(language, texts), layout, formats)
 
     /**
      * The regions a parser should search: the names in [language] first (what the app shows), then
@@ -64,7 +69,7 @@ data class CountryPack(
                 license = part { it.license } ?: s.license, version = part { it.version } ?: s.version,
             )
         }
-        return Country(code, first { it.name } ?: name, translated, first { it.description }, plate, shown, plateTypes(chain), partOf, first { it.outline })
+        return Country(code, first { it.name } ?: name, translated, first { it.description }, plate, shown, plateTypes(chain), partOf, first { it.outline }, formats)
     }
 
     /** The kinds of plates with the first text found for each: the app language, then English. */
@@ -106,7 +111,10 @@ data class CountryPack(
                 .associate { (k, v) -> k as String to (v as? String ?: throw JsonException("invalid state name")) }
             val unknown = regions.flatMap { it.states }.toSet() - stateNames.keys
             if (unknown.isNotEmpty()) throw JsonException("states without a name: ${unknown.joinToString()}")
-            val unknownSources = (regions.flatMap { it.sources } + defaultSources).toSet() - sources.map { it.id }.toSet()
+            val formats = root["formats"]?.let { it as? Map<*, *> ?: throw JsonException("formats must be an object") }
+            val formatSources = strings(formats?.get("src"), "format sources")
+            if (formats != null && formatSources.isEmpty()) throw JsonException("formats need their sources (\"src\")")
+            val unknownSources = (regions.flatMap { it.sources } + defaultSources + formatSources).toSet() - sources.map { it.id }.toSet()
             if (unknownSources.isNotEmpty()) throw JsonException("unknown sources: ${unknownSources.joinToString()}")
             if (sources.isEmpty() && regions.isNotEmpty()) throw JsonException("a pack with regions needs sources")
             val dup = regions.groupBy { it.code }.filterValues { it.size > 1 }.keys
@@ -119,6 +127,7 @@ data class CountryPack(
                 (root["plateKinds"] as? List<*> ?: emptyList<Any?>()).map(::plateKind).also { kinds ->
                     if (kinds.map { it.id }.toSet().size != kinds.size) throw JsonException("duplicate plate kind ids")
                 },
+                strings(formats?.get("patterns"), "formats").map(::PlateFormat), formatSources,
             )
         }
 

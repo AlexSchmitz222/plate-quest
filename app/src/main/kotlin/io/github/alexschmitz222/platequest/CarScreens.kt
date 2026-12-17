@@ -6,16 +6,20 @@ import android.content.res.Configuration
 import androidx.activity.OnBackPressedCallback
 import androidx.car.app.CarAppService
 import androidx.car.app.CarContext
+import androidx.car.app.CarToast
 import androidx.car.app.Screen
 import androidx.car.app.ScreenManager
 import androidx.car.app.Session
 import androidx.car.app.constraints.ConstraintManager
 import androidx.car.app.model.Action
+import androidx.car.app.model.ActionStrip
+import androidx.car.app.model.CarIcon
 import androidx.car.app.model.ItemList
 import androidx.car.app.model.ListTemplate
 import androidx.car.app.model.Row
 import androidx.car.app.model.Template
 import androidx.car.app.validation.HostValidator
+import androidx.core.graphics.drawable.IconCompat
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import io.github.alexschmitz222.platequest.core.Atlas
@@ -32,7 +36,17 @@ class PlateQuestCarService : CarAppService() {
         HostValidator.Builder(applicationContext).addAllowedHosts(androidx.car.app.R.array.hosts_allowlist_sample).build()
 
     override fun onCreateSession(): Session = object : Session() {
-        override fun onCreateScreen(intent: Intent): Screen = HomeScreen(carContext)
+        init {
+            // The session lives while the app is open in the car and ends when Android Auto leaves.
+            lifecycle.addObserver(object : DefaultLifecycleObserver {
+                override fun onDestroy(owner: LifecycleOwner) = CarVoice.carClosed(applicationContext)
+            })
+        }
+
+        override fun onCreateScreen(intent: Intent): Screen {
+            CarVoice.carOpened(applicationContext)
+            return HomeScreen(carContext)
+        }
     }
 }
 
@@ -132,8 +146,19 @@ private class HomeScreen(context: CarContext) : RefreshingScreen(context) {
         }
         items.addPaged(d, rows, d.limit(carContext))
         return ListTemplate.Builder().setSingleList(items.build())
-            .setTitle(d.ctx.getString(R.string.app_name)).setHeaderAction(Action.APP_ICON).build()
+            .setTitle(d.ctx.getString(R.string.app_name)).setHeaderAction(Action.APP_ICON)
+            .apply { if (AtlasStore(carContext).carVoice) setActionStrip(ActionStrip.Builder().addAction(sayPlate(d)).build()) }
+            .build()
     }
+
+    /** Puts the voice message up again (Android Auto shows a new message, which the driver can answer). */
+    private fun sayPlate(d: CarData): Action = Action.Builder()
+        .setTitle(d.ctx.getString(R.string.car_reply))
+        .setIcon(CarIcon.Builder(IconCompat.createWithResource(carContext, R.drawable.ic_microphone)).build())
+        .setOnClickListener {
+            if (CarVoice.canNotify(carContext)) CarVoice.post(carContext, null)
+            else CarToast.makeText(carContext, d.ctx.getString(R.string.car_notifications_off), CarToast.LENGTH_LONG).show()
+        }.build()
 
     private fun push(screen: Screen) = carContext.getCarService(ScreenManager::class.java).push(screen)
 }

@@ -49,20 +49,24 @@ fun rememberBaseStyle(): BaseStyle.Json {
     }
 }
 
-/** The attribution the data licence of OpenStreetMap asks for, linking to its copyright page. */
+/**
+ * The attribution the data licence of OpenStreetMap asks for, linking to its copyright page. It opens something, so it
+ * is a filled surface like every tappable thing (Surface keeps the 48 dp touch target around the small label).
+ */
 @Composable
 fun MapAttribution(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    Text(
-        stringResource(R.string.map_attribution),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = modifier
-            .clickable(role = androidx.compose.ui.semantics.Role.Button) { context.startActivity(Intent(Intent.ACTION_VIEW, OSM_COPYRIGHT.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-            .heightIn(min = 48.dp)
-            .wrapContentHeight(androidx.compose.ui.Alignment.CenterVertically)
-            .padding(horizontal = 4.dp, vertical = 2.dp),
-    )
+    androidx.compose.material3.Surface(
+        { context.startActivity(Intent(Intent.ACTION_VIEW, OSM_COPYRIGHT.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) },
+        modifier, shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.surfaceContainer,
+    ) {
+        Text(
+            stringResource(R.string.map_attribution),
+            Modifier.padding(horizontal = Spacing.small, vertical = Spacing.tiny),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
 }
 
 /**

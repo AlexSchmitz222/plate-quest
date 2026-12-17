@@ -21,7 +21,12 @@ data class Country(
     val partOf: String? = null,
     /** Where the map shapes come from, in the app language; null keeps the shapes file's own attribution. */
     val outline: String? = null,
+    /** How a whole plate is written (see [PlateFormat]); empty where the pack names none. */
+    val formats: List<PlateFormat> = emptyList(),
 ) {
+    /** Whether [text] is written like a whole plate of this country. */
+    fun matchesFormat(text: String): Boolean = formats.any { it.matches(text) }
+
     val hasRegions: Boolean get() = regions.isNotEmpty()
     val isExtra: Boolean get() = partOf != null
 

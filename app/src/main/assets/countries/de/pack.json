@@ -79,6 +79,13 @@
    "license": "CC BY-SA 4.0",
    "covers": "Electric, historic, seasonal, green, red and short-term plates",
    "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Germany"
+  },
+  {
+   "id": "plate-formats",
+   "name": "Wikipedia: Vehicle registration plates of Germany (plate formats)",
+   "license": "CC BY-SA 4.0",
+   "covers": "How a whole plate is written, for the search by format",
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Germany"
   }
  ],
  "defaultSources": [
@@ -132,6 +139,15 @@
    "stripe": "#F7C600"
   }
  ],
+ "formats": {
+  "patterns": [
+   "@{1,3} @{1,2} #{1,4}",
+   "@{1,3} @{1,2} #{1,4}@"
+  ],
+  "src": [
+   "plate-formats"
+  ]
+ },
  "states": {
   "baden-wuerttemberg": "Baden-Württemberg",
   "bayern": "Bayern",

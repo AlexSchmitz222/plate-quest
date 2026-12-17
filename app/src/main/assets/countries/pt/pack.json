@@ -10,6 +10,13 @@
    "license": "CC BY-SA 4.0",
    "covers": "Descriptions of special plate kinds (colours, prefixes)",
    "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Portugal"
+  },
+  {
+   "id": "plate-formats",
+   "name": "Wikipedia: Vehicle registration plates of Portugal (plate formats)",
+   "license": "CC BY-SA 4.0",
+   "covers": "How a whole plate is written, for the search by format",
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Portugal"
   }
  ],
  "plate": {
@@ -30,5 +37,16 @@
    "sample": "123-CD456"
   }
  ],
+ "formats": {
+  "patterns": [
+   "@@ ## @@",
+   "##-@@-##",
+   "##-##-@@",
+   "@@-##-##"
+  ],
+  "src": [
+   "plate-formats"
+  ]
+ },
  "regions": []
 }

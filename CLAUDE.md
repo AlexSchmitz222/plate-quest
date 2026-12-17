@@ -79,8 +79,16 @@ translated on purpose, unlike the extensions). Application ID
   no page builds its own row. Names may use three lines and are never hyphenated by hand. A name that would be split mid-word or need more than three lines next to them stacks under the
   badge and the map; above a font scale of 1.15 the map is left out of lists (the detail shows it). Search results
   have no map. Show every variant in the design gallery.
-- Design gallery: the debug build has "Design gallery" at the end of Settings, Data and info (`DesignGallery.kt` in
-  `src/debug`); every new building block gets a place there.
+- Design gallery (`DesignGallery.kt`, in every build): the debug build lists it at the end of Settings, Data and info;
+  any build opens it when "#galerie" or "#gallery" is typed into the capture field (to check the design on a phone with
+  the release APK). Its texts are English on purpose (a tool, not a page of the app). Every new building block gets a
+  place there.
+- Search by format: a pack's `formats` say how a whole plate is written (`@` letter, `#` digit, see `PlateFormat`);
+  a typed plate that fits no code but a format offers those countries (one without regions is counted at once, one
+  with regions is chosen to type its code). Formats and their source are kept in `tools/packs/common.py`
+  (`PLATE_FORMATS`); every pack's sample plate must fit one of its formats (test). The parser also uses them: letters
+  run together ("MAB 123") are split into code and series only where the split plate fits a format of the country.
+  The selected country's codes always come first.
 - Terms: rewards are called Plakette in German and sticker in English, nothing else (Stempel/stamp only in the
   passport; the plate guide's real-world "Siegel"/"seal" of a registration office is not a reward). Only displayed
   texts follow this; stored keys stay.
@@ -183,7 +191,10 @@ the extension `build.sh`) does not apply here.
   code in every state. `name` of a shared code is still one joined text ("Börde / Rems-Murr-Kreis /
   ..."), nothing needs the single districts.
 - Data must be right: every pack states its source, cross-checked where a second source exists.
-- Android Auto: voice reply notification plus read-only car screens are built. All car screens
+- Android Auto: voice reply notification plus read-only car screens are built. The message is posted when the car app
+  session starts (`CarVoice.carOpened`) and by the "Say plate" action of the car home screen, and removed when the session
+  ends: Android Auto offers only messages that arrive during the drive, and its `CAR_CONNECTION_UPDATED` broadcast never
+  reaches a manifest receiver (implicit broadcast), so do not rely on it. All car screens
   (home, latest finds, country, state, paging) were checked with the Desktop Head Unit (DHU)
   against Android Auto 18.3 on the `pq_test` emulator (Developer settings: Unknown sources on,
   head unit server, `adb forward tcp:5277 tcp:5277`; the DHU needs `LD_LIBRARY_PATH` with a

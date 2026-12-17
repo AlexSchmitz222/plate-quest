@@ -24,6 +24,13 @@
    "license": "Official work, free of copyright (§ 7 UrhG)",
    "covers": "Electric, personalised and interchangeable plates",
    "url": "https://www.oesterreich.gv.at/themen/mobilitaet/kfz/5/Seite.060600.html"
+  },
+  {
+   "id": "plate-formats",
+   "name": "Wikipedia: Vehicle registration plates of Austria (plate formats)",
+   "license": "CC BY-SA 4.0",
+   "covers": "How a whole plate is written, for the search by format",
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Austria"
   }
  ],
  "plate": {
@@ -56,6 +63,15 @@
    "id": "interchangeable"
   }
  ],
+ "formats": {
+  "patterns": [
+   "@{1,2} #{1,5} @{1,3}",
+   "@{1,2} @{1,5} #{1,5}"
+  ],
+  "src": [
+   "plate-formats"
+  ]
+ },
  "states": {
   "burgenland": "Burgenland",
   "kaernten": "Kärnten",

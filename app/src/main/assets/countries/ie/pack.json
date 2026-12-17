@@ -25,6 +25,13 @@
    "license": "CC BY-SA 4.0",
    "covers": "Descriptions of special plate kinds (colours, prefixes) (ZV and ZZ examples from the Revenue page on ZZ registrations and ZV plates)",
    "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ireland"
+  },
+  {
+   "id": "plate-formats",
+   "name": "Wikipedia: Vehicle registration plates of the Republic of Ireland (plate formats)",
+   "license": "CC BY-SA 4.0",
+   "covers": "How a whole plate is written, for the search by format",
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Republic_of_Ireland"
   }
  ],
  "defaultSources": [
@@ -66,6 +73,15 @@
    "sample": "*ZZ 12345"
   }
  ],
+ "formats": {
+  "patterns": [
+   "##-@{1,2}-#{1,6}",
+   "###-@{1,2}-#{1,6}"
+  ],
+  "src": [
+   "plate-formats"
+  ]
+ },
  "regions": [
   {
    "code": "C",

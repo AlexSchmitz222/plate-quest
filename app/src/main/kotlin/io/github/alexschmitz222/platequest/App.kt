@@ -87,7 +87,7 @@ fun PlateQuestApp(vm: AtlasViewModel) {
     // One snackbar for the main screens and the pages that offer Undo (the state page).
     val snackbar = androidx.compose.runtime.remember { androidx.compose.material3.SnackbarHostState() }
     val removed = vm.removedFind
-    val message = removed?.let { stringResource(R.string.find_removed, it.second) }
+    val message = removed?.let { stringResource(R.string.find_removed, it.label) }
     val undoLabel = stringResource(R.string.undo)
     androidx.compose.runtime.LaunchedEffect(removed) {
         if (message != null) {
@@ -109,6 +109,18 @@ fun PlateQuestApp(vm: AtlasViewModel) {
                 if (result == androidx.compose.material3.SnackbarResult.ActionPerformed) { tab = Tab.CAPTURE; vm.requestDetail(found) }
             } finally {
                 if (vm.foundNotice === found) vm.clearFoundNotice()
+            }
+        }
+    }
+    val counted = vm.countryFound
+    val countedText = counted?.let { stringResource(if (it.before == null) R.string.country_found else R.string.found_again, flag(it.country.code) + " " + it.country.name) }
+    androidx.compose.runtime.LaunchedEffect(counted) {
+        if (countedText != null) {
+            try {
+                val result = snackbar.showSnackbar(countedText, undoLabel, withDismissAction = true, duration = androidx.compose.material3.SnackbarDuration.Long)
+                if (result == androidx.compose.material3.SnackbarResult.ActionPerformed) vm.undoCountryFound()
+            } finally {
+                if (vm.countryFound === counted) vm.clearCountryFound()
             }
         }
     }
@@ -154,7 +166,9 @@ fun PlateQuestApp(vm: AtlasViewModel) {
         Scaffold(
             // Above the keyboard when it is open: the host sits above the (covered) bar, so the bar's height is taken back.
             snackbarHost = {
-                androidx.compose.material3.SnackbarHost(snackbar, Modifier.imePadding().offset { androidx.compose.ui.unit.IntOffset(0, if (imeOpen) barPx else 0) })
+                // Above the keyboard; the navigation bar it normally sits on is behind the keyboard then (and gone while typing,
+                // when it has no height to make up for, or the message would sit under the keyboard).
+                androidx.compose.material3.SnackbarHost(snackbar, Modifier.imePadding().offset { androidx.compose.ui.unit.IntOffset(0, if (imeOpen && !typing && !wide) barPx else 0) })
             },
             topBar = {
                 Reveal(!typing) { CenterAlignedTopAppBar(
@@ -186,7 +200,7 @@ fun PlateQuestApp(vm: AtlasViewModel) {
             val screen: @Composable (Modifier) -> Unit = { modifier ->
                 androidx.compose.animation.AnimatedContent(tab, transitionSpec = slideTransition(motion) { t: Tab -> t.ordinal }, label = "tab") { shown ->
                     when (shown) {
-                        Tab.CAPTURE -> CaptureScreen(vm, { open(Page.GUIDE) }, modifier, onTyping = { typing = it })
+                        Tab.CAPTURE -> CaptureScreen(vm, { open(Page.GUIDE) }, modifier, onTyping = { typing = it }, onGallery = { open(Page.GALLERY) })
                         Tab.COLLECTION -> CollectionScreen(vm, { stateKey = it; open(Page.STATE) }, modifier)
                         Tab.PROGRESS -> ProgressScreen(vm, { vm.select(it); tab = Tab.COLLECTION }, { open(it.page()) }, modifier)
                     }

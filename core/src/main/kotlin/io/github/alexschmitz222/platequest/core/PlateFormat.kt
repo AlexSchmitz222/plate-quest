@@ -1,0 +1,75 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+package io.github.alexschmitz222.platequest.core
+
+/**
+ * How a whole plate of a country is written, as a pattern from the pack's `"formats"`: `@` is a letter, `#` a digit,
+ * `{m,n}` after one of them repeats it m to n times, a space, `-` or `.` is a separator, anything else stands for
+ * itself ("ÅL #####"). Any separator stands for any other ("1 ABC 123", "1.ABC.123" for the Belgian "1-ABC-123"), and a
+ * plate typed without any ("1ABC123") is compared without them. Separators typed only in some places must sit where
+ * the format has them all: otherwise "AB 1234" would also fit the Dutch "AB-12-34".
+ */
+class PlateFormat(val pattern: String) {
+    private val separated: Regex = Regex(toRegex(pattern, " "))
+    private val compact: Regex = Regex(toRegex(pattern, ""))
+
+    fun matches(input: String): Boolean = normalise(input).let { if (' ' in it) separated.matches(it) else compact.matches(it) }
+
+    override fun toString() = pattern
+
+    companion object {
+        private const val SEPARATORS = " -.·"
+
+        /** Upper case, one space for any run of separators, none at the ends. */
+        fun normalise(input: String): String =
+            input.uppercase().map { if (it in SEPARATORS || it.isWhitespace()) ' ' else it }.joinToString("")
+                .trim().replace(Regex(" +"), " ")
+
+        private fun toRegex(pattern: String, separator: String): String {
+            val out = StringBuilder()
+            var i = 0
+            while (i < pattern.length) {
+                val c = pattern[i]
+                when {
+                    c == '@' || c == '#' -> {
+                        out.append(if (c == '@') "\\p{Lu}" else "[0-9]")
+                        if (pattern.getOrNull(i + 1) == '{') {
+                            val end = pattern.indexOf('}', i)
+                            if (end < 0) throw JsonException("unclosed count in plate format \"$pattern\"")
+                            val count = pattern.substring(i + 2, end)
+                            if (!Regex("\\d+(,\\d+)?").matches(count)) throw JsonException("invalid count in plate format \"$pattern\"")
+                            out.append("{$count}")
+                            i = end
+                        }
+                    }
+                    c in SEPARATORS -> out.append(separator)
+                    c == '{' || c == '}' -> throw JsonException("a count must follow @ or # in plate format \"$pattern\"")
+                    else -> out.append(Regex.escape(c.uppercaseChar().toString()))
+                }
+                i++
+            }
+            if (!pattern.any { it == '@' || it == '#' }) throw JsonException("plate format \"$pattern\" has no letters or digits")
+            return out.toString()
+        }
+    }
+}
+
+/** The search by format over a list of countries (the capture field). */
+object FormatSearch {
+    /**
+     * Whether codes of [country] may be read from [text]: always, unless the text is written like a whole plate of one
+     * of [countries] and not like one of [country]; otherwise the Czech reading (second character "A") would take the
+     * Belgian "1-ABC-123" for Prague.
+     */
+    fun mayRead(country: Country, text: String, countries: List<Country>): Boolean =
+        country.matchesFormat(text) || countries.none { it.matchesFormat(text) }
+
+    /**
+     * The countries whose plates are written like [text], without those in [except] (a code of theirs is already
+     * offered): [selected] first, then [home] (and its extras), then by name.
+     */
+    fun countries(text: String, countries: List<Country>, selected: String?, home: String?, except: Set<String> = emptySet()): List<Country> {
+        if (text.isBlank()) return emptyList()
+        return countries.filter { it.code !in except && it.matchesFormat(text) }
+            .sortedWith(compareBy({ if (it.code == selected) 0 else 1 }, { if (it.code == home || it.partOf == home) 0 else 1 }, { it.name }))
+    }
+}

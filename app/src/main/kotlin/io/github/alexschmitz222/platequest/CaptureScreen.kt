@@ -54,7 +54,7 @@ import io.github.alexschmitz222.platequest.core.byState
 
 /** "Erfassen": type or say a plate, see where it comes from. */
 @Composable
-fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, modifier: Modifier = Modifier, onTyping: (Boolean) -> Unit = {}) {
+fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, modifier: Modifier = Modifier, onTyping: (Boolean) -> Unit = {}, onGallery: () -> Unit = {}) {
     var text by rememberSaveable { mutableStateOf("") }
     // While the field has the focus the page is only the field and its suggestions; the bars (App.kt) leave as well.
     var typing by remember { mutableStateOf(false) }
@@ -77,7 +77,8 @@ fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, modifier: Modifier = 
             if (!country.hasRegions) {
                 CountryOnly(vm)
             } else {
-                val submit = { vm.enter(text); text = "" }
+                // A hidden code opens the design gallery, also in the release build.
+                val submit = { if (isGalleryCode(text)) onGallery() else vm.enter(text); text = "" }
                 val context = LocalContext.current
                 val speakPrompt = stringResource(R.string.speak_prompt)
                 val speech = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -129,7 +130,7 @@ fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, modifier: Modifier = 
                 }
                 // What may appear under the field (preview, joke, result) has its gap inside, so hidden parts leave none.
                 Column(Modifier.fillMaxWidth()) {
-                Reveal(text.isNotBlank() && vm.outcome == null) { Box(Modifier.padding(top = Spacing.small)) { LivePreview(vm, text) { vm.chooseHit(it); text = "" } } }
+                Reveal(text.isNotBlank() && vm.outcome == null) { Box(Modifier.padding(top = Spacing.small)) { LivePreview(vm, text, { vm.chooseHit(it); text = "" }) { vm.chooseFormatCountry(it); text = "" } } }
             QuipCard(vm, text)
                 // A find is announced in a snackbar (App.kt), new or repeated, and the keyboard stays for the next one.
                 val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
@@ -167,6 +168,10 @@ fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, modifier: Modifier = 
                             )
                         }
                     }
+                    is Outcome.ChooseCountry -> Column {
+                        Text(stringResource(R.string.pick_country), Modifier.padding(bottom = Spacing.small).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                        FormatCountries(vm, o.countries) { vm.chooseFormatCountry(it) }
+                    }
                     null -> {}
                 } } }
                 }
@@ -188,12 +193,13 @@ fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, modifier: Modifier = 
 
 /** What the text typed so far would add, with the district map; nothing is stored until it is confirmed. */
 @Composable
-private fun LivePreview(vm: AtlasViewModel, text: String, onPick: (Hit) -> Unit) {
+private fun LivePreview(vm: AtlasViewModel, text: String, onPick: (Hit) -> Unit, onCountry: (Country) -> Unit) {
     val hits = vm.suggestAll(text)
-    if (hits.isEmpty()) return
+    val formats = vm.formatCountries(text, hits)
+    if (hits.isEmpty() && formats.isEmpty()) return
     // The flag only where more than one country is in the list.
-    val several = hits.any { it.country.code != vm.selected?.code }
-    // The rows are buttons of their own, so they stand on the page, not in a card.
+    val several = hits.any { it.country.code != vm.selected?.code } || (hits.isNotEmpty() && formats.isNotEmpty())
+    // The rows are buttons of their own, so they stand on the page, not in a card (their gap is their own padding).
     Column {
         hits.forEach { (country, r) ->
             FindRow(
@@ -202,6 +208,22 @@ private fun LivePreview(vm: AtlasViewModel, text: String, onPick: (Hit) -> Unit)
                 supporting = placeLine(r), subtitle = r.abbreviation,
             )
         }
+        FormatCountries(vm, formats, onCountry)
+    }
+}
+
+/**
+ * Countries whose plates are written like the text ("1-ABC-123": Belgium): one without regions is counted with a tap,
+ * one with regions is chosen so its code can be typed.
+ */
+@Composable
+private fun FormatCountries(vm: AtlasViewModel, countries: List<Country>, onPick: (Country) -> Unit) {
+    countries.forEach { c ->
+        FindRow(
+            c.code, c.name, !c.hasRegions && vm.atlas.isFound(c.code, null), { onPick(c) },
+            supporting = { Text(stringResource(if (c.hasRegions) R.string.format_regional else R.string.format_whole)) },
+            thumb = { FlagThumb(c.code) },
+        )
     }
 }
 
@@ -280,3 +302,6 @@ private fun since(millis: Long): String = when (val age = io.github.alexschmitz2
     is io.github.alexschmitz222.platequest.core.Dates.Age.Hours -> pluralStringResource(R.plurals.ago_hours, age.count, age.count)
     null -> formatDate(millis)
 }
+
+/** The hidden code that opens the design gallery from the capture field ("#galerie" or "#gallery"). */
+internal fun isGalleryCode(text: String): Boolean = text.trim().lowercase() in setOf("#galerie", "#gallery")

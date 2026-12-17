@@ -146,6 +146,51 @@ def wiki_types(country: str, article: str, checked: str = "") -> dict:
                 covers="Descriptions of special plate kinds (colours, prefixes)" + checked, url=f"https://en.wikipedia.org/wiki/{article}")
 
 
+def wiki_formats(article: str, title: str) -> dict:
+    return dict(id="plate-formats", name=f"Wikipedia: {title} (plate formats)", license="CC BY-SA 4.0",
+                covers="How a whole plate is written, for the search by format", url=f"https://en.wikipedia.org/wiki/{article}")
+
+
+EUROPE_FORMATS = ("European_vehicle_registration_plate", "European vehicle registration plate")
+
+# How whole plates are written (see core/PlateFormat.kt: @ letter, # digit, {m,n} repeats, separators are loose).
+# Checked on 2026-12-17 against the article named in each source; current formats plus older ones still on the road.
+PLATE_FORMATS = {
+    "de": (["@{1,3} @{1,2} #{1,4}", "@{1,3} @{1,2} #{1,4}@"], ("Vehicle_registration_plates_of_Germany", "Vehicle registration plates of Germany")),
+    "at": (["@{1,2} #{1,5} @{1,3}", "@{1,2} @{1,5} #{1,5}"], ("Vehicle_registration_plates_of_Austria", "Vehicle registration plates of Austria")),
+    "ch": (["@@ #{1,6}"], ("Vehicle_registration_plates_of_Switzerland", "Vehicle registration plates of Switzerland")),
+    "fr": (["@@-###-@@", "#{1,4} @{1,3} ##", "#{1,4} @{1,3} 2@", "#{1,4} @{1,3} 97#"], ("Vehicle_registration_plates_of_France", "Vehicle registration plates of France")),
+    "cz": (["#@# ####", "#@@ ####", "@{2,3} ##-##"], ("Vehicle_registration_plates_of_the_Czech_Republic", "Vehicle registration plates of the Czech Republic")),
+    "ro": (["@@ ## @@@", "@ ## @@@", "@ ### @@@"], ("Vehicle_registration_plates_of_Romania", "Vehicle registration plates of Romania")),
+    "bg": (["@{1,2} #### @@"], EUROPE_FORMATS),
+    "ie": (["##-@{1,2}-#{1,6}", "###-@{1,2}-#{1,6}"], ("Vehicle_registration_plates_of_the_Republic_of_Ireland", "Vehicle registration plates of the Republic of Ireland")),
+    "nl": (["@@-##-##", "##-##-@@", "##-@@-##", "@@-##-@@", "@@-@@-##", "##-@@-@@", "##-@@@-#", "#-@@@-##", "@@-###-@", "@-###-@@", "@@@-##-@"],
+           ("Vehicle_registration_plates_of_the_Netherlands", "Vehicle registration plates of the Netherlands")),
+    "be": (["#-@@@-###", "@@@-###", "###-@@@"], ("Vehicle_registration_plates_of_Belgium", "Vehicle registration plates of Belgium")),
+    "it": (["@@ ### @@"], EUROPE_FORMATS),
+    "es": (["#### @@@", "@{1,3} #### @{1,2}"], ("Vehicle_registration_plates_of_Spain", "Vehicle registration plates of Spain")),
+    "pt": (["@@ ## @@", "##-@@-##", "##-##-@@", "@@-##-##"], ("Vehicle_registration_plates_of_Portugal", "Vehicle registration plates of Portugal")),
+    "hu": (["@@ @@-###", "@@@-###"], EUROPE_FORMATS),
+    "dk": (["@@ ## ###"], EUROPE_FORMATS),
+    "se": (["@@@ ###", "@@@ ##@"], ("Vehicle_registration_plates_of_Sweden", "Vehicle registration plates of Sweden")),
+    "fi": (["@{2,3}-#{1,3}"], ("Vehicle_registration_plates_of_Finland", "Vehicle registration plates of Finland")),
+    "ax": (["ÅL #####"], ("Vehicle_registration_plates_of_Finland", "Vehicle registration plates of Finland, Åland")),
+    "lu": (["@@ ####", "#{4,5}", "@@ ###", "@ ####"], EUROPE_FORMATS),
+    "lt": (["@@@ ###"], EUROPE_FORMATS),
+    "ee": (["### @@@"], EUROPE_FORMATS),
+}
+
+
+def set_formats(pack: dict) -> None:
+    """Writes the pack's plate formats and their source (see PLATE_FORMATS)."""
+    entry = PLATE_FORMATS.get(pack.get("code", "").lower())
+    if entry is None:
+        return
+    patterns, (article, title) = entry
+    set_source(pack, **wiki_formats(article, title))
+    pack["formats"] = {"patterns": patterns, "src": ["plate-formats"]}
+
+
 # Where the descriptions of plate varieties (assets/texts, "plateKinds") come from; they are texts, not regions.
 PLATE_TYPE_SOURCES = {
     "cz": wiki_types("the Czech Republic", "Vehicle_registration_plates_of_the_Czech_Republic"),
@@ -167,7 +212,7 @@ PLATE_TYPE_SOURCES = {
 }
 
 
-PACK_KEYS = ("code", "language", "name", "partOf", "license", "sources", "defaultSources", "layout", "plate", "plateKinds", "states", "regions")
+PACK_KEYS = ("code", "language", "name", "partOf", "license", "sources", "defaultSources", "layout", "plate", "plateKinds", "formats", "states", "regions")
 
 
 def normalise_sources(pack: dict) -> None:
@@ -192,6 +237,7 @@ def normalise_sources(pack: dict) -> None:
 def dump_pack(path: Path, pack: dict) -> None:
     if pack.get("code", "").lower() in PLATE_TYPE_SOURCES and pack["code"].lower() not in ("de", "at", "ch", "fr"):
         set_source(pack, **PLATE_TYPE_SOURCES[pack["code"].lower()])
+    set_formats(pack)
     keyify_states(pack)
     normalise_sources(pack)
     path.write_text(json.dumps(pack, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

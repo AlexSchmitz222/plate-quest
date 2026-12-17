@@ -106,6 +106,13 @@ val WideWidth = 600.dp
 val ExpandedWidth = 840.dp
 
 /** The small map at the end of a list row, and the room the code badge on its left takes at most. */
+/** The inside of a code badge: a little wider than high, like the letters stamped on a plate. */
+object BadgeInset {
+    val horizontal = 10.dp
+    val vertical = 8.dp
+    val verticalLarge = 14.dp
+}
+
 val ThumbSize = 56.dp
 val BadgeRoom = 64.dp
 

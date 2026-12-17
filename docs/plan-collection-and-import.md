@@ -4,7 +4,7 @@
 Ideas from the phone test of 0.7.3 that are bigger than a fix. Order = suggested order; each part ships on its own.
 Sizes: S = a few hours, M = a day, L = several days.
 
-## 1. Plaques remember how they were earned (M)
+## 1. Plaques remember how they were earned (M) — done (`reachedLog` holds time, country, region and key)
 
 What: a plaque shows with which plate and when it was reached ("Reached with M on 3 Nov 2026"). Today `reachedLog` only holds keys.
 
@@ -35,7 +35,7 @@ What: type a plate once, whatever the country; no switching of the country chip 
 - Practicality check before the UI: run all codes of all countries through the new ranking in a unit test and list the collisions (how many codes exist in two or more countries).
 - Open: do you want to keep the chips on the capture page at all?
 
-## 4. States in the list and the map (L)
+## 4. States in the list and the map (L) — done differently in 0.10.0 (state tiles with a page per state, a state filter sheet on the map)
 
 What: see per state what is still missing.
 
@@ -55,11 +55,11 @@ What: see per state what is still missing.
 Goal: every European country. The survey with sources and licences is `docs/europe-roadmap.md`; the open list there is the work list.
 
 - Order: countries with a plate region and usable open data first (Poland, Slovenia, Croatia, Norway, Greece, Slovakia, Serbia, Latvia, UK), then the small states and the rest as whole countries (Austria-style sources first, otherwise `build_whole.py`).
-- Each country: a build script, a source statement, a sample plate, English and German texts, and the plate kinds list (`types` in `assets/i18n`, sources in `common.PLATE_TYPE_SOURCES`).
+- Each country: a build script, a source statement, a sample plate, English and German texts, and the plate kinds list (`types` in `assets/texts` and `plateKinds` in the packs, sources in `common.PLATE_TYPE_SOURCES`).
 - Decision needed at about 30 countries: delivery (all in the APK vs. downloadable packs, which touches the offline rule), grouping in the country chips, the car screens and the multi-country search (part 3).
 - Whole-country packs (no region on the plate) take about an hour each; countries with regions need codes plus geometry and take a day or more.
 
-## 7. "How plates are built" on its own page, more graphic (M) — done (0.9.1: parts are numbered from the sample plate, kinds carry colours in `assets/i18n`)
+## 7. "How plates are built" on its own page, more graphic (M) — done (0.9.1: parts are numbered from the sample plate, kinds carry colours in `assets/texts` and `plateKinds` in the packs)
 
 Why: the folded card holds a long text plus the list of plate kinds; it is too much text for a card.
 
@@ -73,9 +73,9 @@ Why: the folded card holds a long text plus the list of plate kinds; it is too m
 
 - (Checked 2026-12-16, see below.) Go through every kind of plate of every country and check that its drawing is correct (colours, the characters after the serial such as E, H or the stacked months of a German seasonal plate, stripes, the EU strip). Only the German kinds E, H and seasonal got a `sfx` (suffix) so far; other countries may need it too, and kinds without a drawing of their own look like the standard plate.
 
-Result of the check: kinds now may change the sample text (`sample`) or drop the EU strip (`noeu`) in `assets/i18n`: BG electric (EA), ES historic (H), FR temporary (WW), HU diplomatic (CD-123456), LT electric and historic, NL diplomatic (CD-12-34), SE diplomatic (AB 123 C), LU historic (no strip). Still drawn like the standard plate because the packs state no format that could be drawn without guessing: BE W and CD, ES diplomatic and temporary (CD, CC, OI), FI historic (M) and CD, IE ZV and ZZ, IT CD and EE, PT CD/CC/FM, RO temporary and CD/TC, HU OT, BG diplomatic (C, CC, CT), DK commercial; research the formats before drawing them.
+Result of the check: kinds now may change the sample text (`sample`) or drop the EU strip (`noeu`) in `assets/texts` and `plateKinds` in the packs: BG electric (EA), ES historic (H), FR temporary (WW), HU diplomatic (CD-123456), LT electric and historic, NL diplomatic (CD-12-34), SE diplomatic (AB 123 C), LU historic (no strip). Still drawn like the standard plate because the packs state no format that could be drawn without guessing: BE W and CD, ES diplomatic and temporary (CD, CC, OI), FI historic (M) and CD, IE ZV and ZZ, IT CD and EE, PT CD/CC/FM, RO temporary and CD/TC, HU OT, BG diplomatic (C, CC, CT), DK commercial; research the formats before drawing them.
 
-## 8. Findings from use (2026-12-16)
+## 8. Findings from use (2026-12-16) — done (0.9.2 / 0.10.0: voice input, gamification switch, feminine forms); open: the automatic Android Auto message
 
 - (Voice recognition made robust in 0.9.2: filler words, country in the sentence, fuzzy places, check page. Open: the automatic notification at Android Auto connect.) Voice input works only when the notification is started by hand (check: is the car voice message not shown or not reacting otherwise?).
 - Voice input hears "M E" instead of "ME" and then picks München: join single letters (and spelled-out letters) before the search; test with "M E", "M U", "B A".

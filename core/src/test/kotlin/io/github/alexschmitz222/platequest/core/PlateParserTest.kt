@@ -129,6 +129,10 @@ class PlateParserNumericTest {
         assertEquals("A", (p.parse("1A23456") as ParseResult.Match).region.code) // run together
         assertEquals("B", (p.parse("5 b 7 1234") as ParseResult.Match).region.code) // as speech splits it
         assertEquals("B", (p.parse("B") as ParseResult.Match).region.code)
+        assertEquals("A", (p.parse("1AB 1234") as ParseResult.Match).region.code) // two letters since 2009
+        // A Belgian plate is no Czech one: three letters after the digit.
+        assertTrue(p.parse("1-ABC-123") is ParseResult.NotFound)
+        assertTrue(p.parse("1ABC123") is ParseResult.NotFound)
         // the same input in a country with the code at the start finds nothing
         assertTrue(PlateParser(listOf(Region("A", "Augsburg"))).parse("1A2 3456") is ParseResult.NotFound)
     }
@@ -154,5 +158,13 @@ class PlateParserNumericTest {
         assertEquals("KÖ", parser.suggest("koethen").first().code)
         assertEquals("SO", parser.suggest("soest").first().code)
         assertEquals("M", parser.suggest("münch").first().code)
+    }
+
+    @Test fun `a hit shows the name in the app language, whichever name matched`() {
+        // The app language comes first in the list, then English (CountryPack.searchRegions).
+        val p = PlateParser(listOf(Region("BYL 6", "Staatsministerium der Finanzen"), Region("BYL 6", "Ministry of Finance")))
+        assertEquals(listOf("Staatsministerium der Finanzen"), p.suggest("by").map { it.name })
+        assertEquals(listOf("Staatsministerium der Finanzen"), p.suggest("ministry").map { it.name })
+        assertEquals("Staatsministerium der Finanzen", (p.parse("Ministry of Finance") as ParseResult.Match).region.name)
     }
 }

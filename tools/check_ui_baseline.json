@@ -1,7 +1,7 @@
 {
  "App.kt": 1,
  "CollectionScreen.kt": 2,
- "Components.kt": 5,
+ "Components.kt": 4,
  "Confetti.kt": 1,
  "Controls.kt": 2,
  "MapCanvas.kt": 6,
@@ -10,6 +10,5 @@
  "PlatePreview.kt": 24,
  "ProgressPages.kt": 23,
  "ProgressScreen.kt": 1,
- "Ride.kt": 43,
- "VersaMap.kt": 1
+ "Ride.kt": 43
 }
