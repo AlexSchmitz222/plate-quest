@@ -30,10 +30,7 @@ class PlateWidget : AppWidgetProvider() {
         /** The widget and the launcher icon from the stored finds, in the app language (also used when a find comes in while the app is closed). */
         fun refresh(context: Context, atlas: io.github.alexschmitz222.platequest.core.Atlas, countries: List<io.github.alexschmitz222.platequest.core.Country>) {
             val store = AtlasStore(context)
-            val localized = store.language?.let { tag ->
-                val config = android.content.res.Configuration(context.resources.configuration).apply { setLocale(java.util.Locale.forLanguageTag(tag)) }
-                context.createConfigurationContext(config)
-            } ?: context
+            val localized = context.inAppLanguage()
             Forms.feminine = store.feminine
             val found = countries.filter { it.partOf == null }.sumOf { atlas.progress(it).found }
             val rank = io.github.alexschmitz222.platequest.core.Ranks.of(found)

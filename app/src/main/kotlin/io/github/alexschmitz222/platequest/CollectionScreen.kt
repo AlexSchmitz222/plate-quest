@@ -77,10 +77,10 @@ private enum class Filter { ALL, FOUND, MISSING }
 
 /** Search text, filter and whether the search field is open: the tools of a list of codes (collection and state page). */
 @Stable
-private class ListTools {
-    var query by mutableStateOf("")
-    var filter by mutableStateOf(Filter.ALL)
-    var searching by mutableStateOf(false)
+private class ListTools(query: String = "", filter: Filter = Filter.ALL, searching: Boolean = false) {
+    var query by mutableStateOf(query)
+    var filter by mutableStateOf(filter)
+    var searching by mutableStateOf(searching)
     /** A flat list of matches replaces the state tiles. */
     val active get() = query.isNotBlank() || filter != Filter.ALL
 
@@ -92,6 +92,14 @@ private class ListTools {
             (query.isBlank() || e.region.code.contains(query.trim(), true) ||
                 folded.isNotEmpty() && fold(e.region.name).contains(folded) ||
                 folded.isNotEmpty() && e.region.origin?.let { fold(it).contains(folded) } == true)
+    }
+
+    companion object {
+        /** Keeps the tools when the screen is turned and while another page lies on top. */
+        val Saver = androidx.compose.runtime.saveable.listSaver<ListTools, String>(
+            { listOf(it.query, it.filter.name, it.searching.toString()) },
+            { (query, filter, searching) -> ListTools(query, Filter.valueOf(filter), searching.toBoolean()) },
+        )
     }
 }
 
@@ -136,7 +144,8 @@ private fun ListToolButtons(tools: ListTools) {
 private fun ListSearchField(tools: ListTools, modifier: Modifier = Modifier) {
     Reveal(tools.searching, modifier) {
         val focus = remember { androidx.compose.ui.focus.FocusRequester() }
-        androidx.compose.runtime.LaunchedEffect(Unit) { focus.requestFocus() }
+        // A search that is still there from before (the screen was turned) does not open the keyboard over its matches.
+        androidx.compose.runtime.LaunchedEffect(Unit) { if (tools.query.isEmpty()) focus.requestFocus() }
         OutlinedTextField(
             tools.query, { tools.query = it }, Modifier.fillMaxWidth().padding(start = Spacing.medium, end = Spacing.medium, bottom = Spacing.small).androidx_focus(focus),
             placeholder = { Text(stringResource(R.string.search_regions)) },
@@ -158,10 +167,10 @@ fun CollectionScreen(vm: AtlasViewModel, onOpenState: (String) -> Unit, modifier
     // The state chosen in the chips of the map (null: all). Forgotten with the country.
     var stateFilter by rememberSaveable(vm.selected?.code) { mutableStateOf<String?>(null) }
     val country = vm.selected
-    val tools = remember(country?.code) { ListTools() }
+    val tools = rememberSaveable(country?.code, saver = ListTools.Saver) { ListTools() }
     // Country chips, the list/map switch and, in the list, search and filter; the list scrolls them away, which gives it more room.
     // A country without regions has neither list nor map, only its status card, so it gets no switch.
-    var stateSheet by remember { mutableStateOf(false) }
+    var stateSheet by rememberSaveable { mutableStateOf(false) }
     val hasStates = remember(vm.atlas, country) { country != null && filterableStates(vm).size >= 2 }
     if (stateSheet) StateFilterSheet(vm, stateFilter, { stateFilter = it }) { stateSheet = false }
     val header: @Composable () -> Unit = {
@@ -241,19 +250,23 @@ private fun CountryStatus(vm: AtlasViewModel, country: Country) {
     AppCard(Modifier.fillMaxWidth().padding(horizontal = Spacing.medium)) {
         // The country, then its extras (Åland with Finland), each with whether and when it was seen.
         (listOf(country) + vm.extrasOf(country)).forEach { c ->
-            val first = vm.atlas.sighting(c.code, null)?.firstSeenMillis
-            val text = if (first == null) stringResource(R.string.country_not_seen)
-            else stringResource(R.string.country_seen_on, formatDate(first))
+            val sighting = vm.atlas.sighting(c.code, null)
+            val first = sighting?.firstSeen
+            val text = when {
+                sighting == null -> stringResource(R.string.country_not_seen)
+                first == null -> stringResource(R.string.country_seen_undated)
+                else -> stringResource(R.string.country_seen_on, formatDate(first))
+            }
             Row(Modifier.padding(Spacing.medium), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
                 Text(flag(c.code), style = MaterialTheme.typography.headlineMedium)
                 Column(Modifier.weight(1f)) {
                     Text(c.name, style = MaterialTheme.typography.titleMedium)
                     Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                if (first != null) SymbolIcon(R.drawable.ic_check_circle, stringResource(R.string.filter_found), tint = MaterialTheme.colorScheme.primary)
+                if (sighting != null) SymbolIcon(R.drawable.ic_check_circle, stringResource(R.string.filter_found), tint = MaterialTheme.colorScheme.primary)
             }
             // A mistaken find (a wrong tap in the search by format) can be taken back here, with Undo in the message.
-            if (first != null) {
+            if (sighting != null) {
                 PillButton(
                     stringResource(R.string.remove_seen), { vm.removeCountry(c) }, kind = PillKind.Danger, icon = R.drawable.ic_delete_outline,
                     modifier = Modifier.fillMaxWidth().padding(start = Spacing.medium, end = Spacing.medium, bottom = Spacing.medium),
@@ -286,7 +299,7 @@ private fun filterableStates(vm: AtlasViewModel) =
 private fun StateFilterSheet(vm: AtlasViewModel, selected: String?, onSelect: (String?) -> Unit, onDismiss: () -> Unit) {
     val states = remember(vm.atlas, vm.selected) { filterableStates(vm) }
     val all = stringResource(R.string.state_filter_all)
-    androidx.compose.material3.ModalBottomSheet(onDismiss) {
+    androidx.compose.material3.ModalBottomSheet(onDismiss, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = Spacing.large), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
             Text(stringResource(R.string.state_filter_title), Modifier.padding(horizontal = Spacing.medium).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
             StateFilterRow(all, null, selected == null) { onSelect(null); onDismiss() }
@@ -336,20 +349,23 @@ private fun AtlasMap(vm: AtlasViewModel, stateFilter: String?, onStateFilter: (S
         stateFilter?.let { st -> vm.atlas.byState(country).firstOrNull { it.state == st }?.entries?.filter { !it.region.bonus }?.map { it.region.code }?.toSet() }
     }
     val p = vm.atlas.progress(country)
-    var sheet: Region? by remember { mutableStateOf(null) }
-    // A district with several plate codes: pick which one to open.
-    var choices: List<Region> by remember { mutableStateOf(emptyList()) }
+    val sheet = rememberOpenFind(country.code)
+    // A district with several plate codes: pick which one to open. Kept as the id of its shape.
+    var choosing by rememberSaveable(country.code) { mutableStateOf<String?>(null) }
+    // Regular codes come before special ones that share the district.
+    fun regionsAt(shape: String) = geo.codesOf(shape).mapNotNull { c -> country.regions.firstOrNull { it.code == c } }.sortedBy { it.bonus }
+    val choices = choosing?.let { id -> regionsAt(id).filter { !it.bonus } }.orEmpty()
     if (choices.isNotEmpty()) androidx.compose.material3.AlertDialog(
-        onDismissRequest = { choices = emptyList() },
+        onDismissRequest = { choosing = null },
         title = { Text(stringResource(R.string.pick_code)) },
         text = {
             Column {
                 choices.forEach { r ->
-                    FindRow(r.code, r.title, found.contains(r.code), { sheet = r; choices = emptyList() }, subtitle = r.abbreviation)
+                    FindRow(r.code, r.title, found.contains(r.code), { sheet.open(country.code, r); choosing = null }, subtitle = r.abbreviation)
                 }
             }
         },
-        confirmButton = { androidx.compose.material3.TextButton({ choices = emptyList() }) { Text(stringResource(R.string.close)) } },
+        confirmButton = { androidx.compose.material3.TextButton({ choosing = null }) { Text(stringResource(R.string.close)) } },
     )
     val context = LocalContext.current
     val shareTitle = stringResource(R.string.share_progress)
@@ -365,7 +381,7 @@ private fun AtlasMap(vm: AtlasViewModel, stateFilter: String?, onStateFilter: (S
             )
             InfoButton(stringResource(R.string.map_view), mapHint)
             ToolButton(R.drawable.ic_share_variant_outline, shareTitle, {
-                val goals = reachedTitles(context, vm.goals(vm.stats()))
+                val goals = if (vm.gamification) reachedTitles(context, vm.goals(vm.stats())) else emptyList()
                 ShareImage.shareProgress(context, ShareImage.renderProgress(country, geo, found, p, goals), "plate-quest-${country.code.lowercase()}", shareTitle)
             })
         }
@@ -376,13 +392,13 @@ private fun AtlasMap(vm: AtlasViewModel, stateFilter: String?, onStateFilter: (S
                 io.github.alexschmitz222.platequest.core.MapScenes.atlas(geo, found, aspect = aspect, mercator = online, countedCodes = counted, focusCodes = focus)
             }
             val onTap = { shape: io.github.alexschmitz222.platequest.core.SceneShape ->
-                // Prefer regular codes over special ones that share the district; several regular ones are offered.
-                val all = geo.codesOf(shape.id).mapNotNull { c -> country.regions.firstOrNull { it.code == c } }.sortedBy { it.bonus }
-                val regular = all.filter { !it.bonus }
-                if (regular.size > 1) choices = regular else sheet = all.firstOrNull()
+                // Several regular codes are offered; otherwise the first one opens.
+                val all = regionsAt(shape.id)
+                if (all.count { !it.bonus } > 1) choosing = shape.id
+                else if (all.isNotEmpty()) sheet.open(country.code, all.first())
             }
             val description = stringResource(R.string.map_of, country.name)
-            ZoomableMap(scene, if (online) scene.camera else null, description, Modifier.clip(MaterialTheme.shapes.large), onTap = onTap) { zoom ->
+            ZoomableMap(scene, if (online) scene.camera else null, description, Modifier.clip(MaterialTheme.shapes.large), viewKey = country.code to stateFilter, onTap = onTap) { zoom ->
                 Column(Modifier.align(Alignment.TopEnd).padding(Spacing.small), verticalArrangement = Arrangement.spacedBy(Spacing.tiny)) {
                     ZoomButtons(zoom)
                     if (vm.onlineMaps) ToolButton(R.drawable.ic_map, stringResource(R.string.basemap), { basemap = !basemap }, active = basemap)
@@ -391,13 +407,13 @@ private fun AtlasMap(vm: AtlasViewModel, stateFilter: String?, onStateFilter: (S
         }
         Reveal(online) { MapAttribution(Modifier.padding(horizontal = Spacing.medium)) }
     }
-    sheet?.let { RegionSheet(vm, country, it) { sheet = null } }
+    RegionSheet(vm, sheet)
 }
 
 @Composable
 private fun RegionList(vm: AtlasViewModel, tools: ListTools, listState: androidx.compose.foundation.lazy.LazyListState, onOpenState: (String) -> Unit, modifier: Modifier = Modifier) {
     val country = vm.selected ?: return
-    var sheet: Region? by remember(country.code) { mutableStateOf(null) }
+    val sheet = rememberOpenFind(country.code)
     // A country without states (CZ, CH, IE) has its regular codes in one group without a state, next to
     // groups of bonus codes only (CH: special plates). That group is listed first, flat and without a tile.
     val (groups, loose) = remember(vm.atlas, country) {
@@ -429,22 +445,22 @@ private fun RegionList(vm: AtlasViewModel, tools: ListTools, listState: androidx
         groups.forEach { g ->
             val entries = shown.getValue(g)
             if (flat || g === loose) {
-                items(entries, key = { "${g.state}-${it.region.code}" }) { e -> EntryRow(e, geo, country, Modifier.animateItem()) { sheet = e.region } }
+                items(entries, key = { "${g.state}-${it.region.code}" }) { e -> EntryRow(e, geo, country, Modifier.animateItem()) { sheet.open(country.code, e.region) } }
             } else item(key = "tile-${g.state}") {
                 StateTile(g.state ?: stringResource(R.string.other), g.progress, g.entries.size, Modifier.animateItem().padding(horizontal = Spacing.medium)) { onOpenState(g.state.orEmpty()) }
             }
         }
     }
     }
-    val open = sheet
+    val open = sheet.find(vm.countries)?.second
     if (wide && open != null) androidx.compose.material3.Surface(Modifier.weight(1f).fillMaxHeight(), color = MaterialTheme.colorScheme.surfaceContainerLow) {
         Column {
-            androidx.compose.material3.IconButton({ sheet = null }, Modifier.align(Alignment.End)) { SymbolIcon(R.drawable.ic_close, stringResource(R.string.close)) }
-            RegionDetail(vm, country, open, { sheet = null })
+            androidx.compose.material3.IconButton(sheet::close, Modifier.align(Alignment.End)) { SymbolIcon(R.drawable.ic_close, stringResource(R.string.close)) }
+            RegionDetail(vm, country, open, sheet)
         }
     }
     }
-    if (!wide) sheet?.let { RegionSheet(vm, country, it) { sheet = null } }
+    if (!wide) RegionSheet(vm, sheet)
 }
 
 @Composable
@@ -496,8 +512,8 @@ internal fun StateTile(name: String, p: io.github.alexschmitz222.platequest.core
 /** The codes of one state on a page of its own, with the same search and filter as the collection. */
 @Composable
 fun StatePage(vm: AtlasViewModel, country: Country, stateKey: String, onBack: () -> Unit, snackbar: androidx.compose.material3.SnackbarHostState? = null) {
-    val tools = remember(country.code, stateKey) { ListTools() }
-    var sheet: Region? by remember { mutableStateOf(null) }
+    val tools = rememberSaveable(country.code, stateKey, saver = ListTools.Saver) { ListTools() }
+    val sheet = rememberOpenFind(country.code, stateKey)
     val group = remember(vm.atlas, country, stateKey) { vm.atlas.byState(country).firstOrNull { it.state.orEmpty() == stateKey } }
     val geo = vm.geo(country)
     val name = stateKey.ifEmpty { stringResource(R.string.other) }
@@ -524,11 +540,11 @@ fun StatePage(vm: AtlasViewModel, country: Country, stateKey: String, onBack: ()
                         },
                     )
                 }
-                items(entries, key = { it.region.code }) { e -> EntryRow(e, geo, country) { sheet = e.region } }
+                items(entries, key = { it.region.code }) { e -> EntryRow(e, geo, country) { sheet.open(country.code, e.region) } }
             }
         }
     }
-    sheet?.let { RegionSheet(vm, country, it) { sheet = null } }
+    RegionSheet(vm, sheet)
 }
 
 /**

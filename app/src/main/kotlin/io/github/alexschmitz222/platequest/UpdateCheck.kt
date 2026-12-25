@@ -6,8 +6,8 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /**
- * The optional update notice: one request to GitHub's public release API, at most at every start (when turned on) and only when the
- * user turned it on. It sends nothing but the request itself (GitHub sees the IP address); nothing is downloaded
+ * The optional update notice: one request to GitHub's public release API at every start (on by default, can be turned
+ * off; never before the introduction was seen) and when the user asks for it with the button. It sends nothing but the request itself (GitHub sees the IP address); nothing is downloaded
  * or installed, the banner only links to the release page.
  */
 object UpdateCheck {

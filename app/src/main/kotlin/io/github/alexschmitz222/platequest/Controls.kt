@@ -32,7 +32,7 @@ import androidx.compose.material3.ToggleButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -137,7 +137,7 @@ fun <T> ChoiceGroup(options: List<Choice<T>>, selected: T, onSelect: (T) -> Unit
  */
 @Composable
 fun InfoButton(title: String, text: String, modifier: Modifier = Modifier) {
-    var open by remember { mutableStateOf(false) }
+    var open by rememberSaveable { mutableStateOf(false) }
     IconButton({ open = true }, modifier) { SymbolIcon(R.drawable.ic_information_outline, stringResource(R.string.more_about, title)) }
     if (open) InfoSheet(title, text) { open = false }
 }
@@ -149,7 +149,7 @@ fun InfoLink(title: String, text: String, modifier: Modifier = Modifier) = InfoC
 /** A fact as a chip ("+2 bonus") whose tap opens the explanation sheet; for a value that needs a word of explanation. */
 @Composable
 fun InfoChip(label: String, title: String, text: String, modifier: Modifier = Modifier) {
-    var open by remember { mutableStateOf(false) }
+    var open by rememberSaveable { mutableStateOf(false) }
     androidx.compose.material3.AssistChip(
         { open = true }, { Text(label) }, modifier,
         trailingIcon = { SymbolIcon(R.drawable.ic_information_outline, null, size = SmallIcon) },
@@ -159,7 +159,8 @@ fun InfoChip(label: String, title: String, text: String, modifier: Modifier = Mo
 
 @Composable
 private fun InfoSheet(title: String, text: String, onDismiss: () -> Unit) {
-    ModalBottomSheet(onDismiss) {
+    // Opens fully like the details; with a stop halfway "back" would only lower it after the phone was turned.
+    ModalBottomSheet(onDismiss, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(
             Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.medium).padding(bottom = Spacing.large),
             verticalArrangement = Arrangement.spacedBy(Spacing.medium),

@@ -241,7 +241,6 @@
     <string name="tip_backup">Es gibt keine Cloud: Sichere deine Sammlung ab und zu unter Einstellungen, Daten und Info, Import &amp; Export.</string>
     <string name="tip_settings">Alles aus diesen Schritten lässt sich in den Einstellungen ändern; dort kannst du sie auch noch einmal ansehen.</string>
     <string name="repeat_welcome">Einführung erneut zeigen</string>
-    <string name="open_big_map">Karte vergrößern</string>
     <string name="reached_ok">Super</string>
     <string name="celebration_sound">Ton beim Konfetti</string>
     <string name="celebration_sound_hint">Ein kurzer Tröten-Ton, wenn du eine Plakette erreichst. Bleibt still, wenn das Handy lautlos oder auf Vibration steht.</string>
@@ -449,7 +448,7 @@
     <string name="onboarding_update_text">Das hat sich geändert, seit du die App zuletzt geöffnet hast.</string>
     <string name="onboarding_import_title">Bring deine Funde mit</string>
     <string name="onboarding_import_text">Hast du schon ein Backup vom Kennzeichenatlas oder eine Liste aus einer anderen Quelle? Importiere sie jetzt, dann beginnt deine Sammlung gefüllt.</string>
-    <string name="onboarding_import_details">Wähle eine JSON-Datei. Beim erneuten Import geht nichts verloren: Funde werden zusammengeführt. Das geht auch jederzeit unter Einstellungen, Daten und Info, Import &amp; Export.</string>
+    <string name="onboarding_import_details">Wähle die Datei (JSON oder CSV). Beim erneuten Import geht nichts verloren: Funde werden zusammengeführt. Das geht auch jederzeit unter Einstellungen, Daten und Info, Import &amp; Export.</string>
     <string name="onboarding_new">Neu in dieser Version</string>
     <string name="hint_seen_times">So oft hast du dieses Kürzel eingetragen (ein Import zählt einmal).</string>
     <string name="hint_first_seen">Das Datum, an dem du es zum ersten Mal gesehen hast.</string>
@@ -498,4 +497,17 @@
     <string name="format_whole">Ganzes Land: ein Fund</string>
     <string name="format_regional">Wählen, dann das Kürzel eingeben</string>
     <string name="country_found">%1$s gefunden</string>
+    <string name="country_seen_undated">Gesehen, Datum unbekannt</string>
+    <string name="seen_last">Zuletzt %1$s</string>
+    <string name="voice_log_whole">%1$s (ganzes Land)</string>
+    <string name="car_event_service">Android Auto hat den Dienst der Auto-App gestartet</string>
+    <string name="car_event_host">Android Auto wird geprüft</string>
+    <string name="car_event_session">Android Auto hat die Auto-App angefordert</string>
+    <string name="car_event_opened">Auto-App geöffnet, Nachricht angezeigt</string>
+    <string name="car_event_opened_off">Auto-App geöffnet, Spracheingabe im Auto ist aus</string>
+    <string name="car_event_opened_blocked">Auto-App geöffnet, aber Benachrichtigungen sind nicht erlaubt</string>
+    <string name="car_event_closed">Auto-App geschlossen, Nachricht entfernt</string>
+    <string name="recovery_title">Die Datei mit deinen Funden war beschädigt</string>
+    <string name="recovery_backup">Deine Sammlung ist wieder so, wie sie vor der letzten Änderung war. Der neueste Fund kann fehlen.</string>
+    <string name="recovery_empty">Auch ein früherer Stand war nicht lesbar, deshalb beginnt die Sammlung leer. Falls du ein Backup hast, importiere es unter Einstellungen, Daten und Info, Import &amp; Export.</string>
 </resources>

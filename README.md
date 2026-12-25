@@ -5,7 +5,7 @@
 *German name: Kennzeichenatlas.* Collect the origin codes of licence plates you spot on the
 road, track your progress per country and region, and enter finds by voice through Android
 Auto while driving. Offline by default: no account, no backend, no analytics; the only network
-features are an optional map and an optional update notice, both off until you turn them on.
+features are an optional map (off until you turn it on) and an update notice (on, can be switched off).
 
 ## Features
 
@@ -14,8 +14,9 @@ features are an optional map and an optional update notice, both off until you t
 - **Collection**: all codes by state, as a list or as a tappable map; a date, a counter and a note
   per find; share a find as a picture.
 - **Progress**: per country, statistics and achievements.
-- **Countries**: Germany, Austria, Switzerland, France, Czechia, Romania, Bulgaria and Ireland by
-  region; twelve more European countries as a whole.
+- **Countries**: Germany, Austria, Switzerland, France, Czechia, Romania, Bulgaria, Ireland, Poland and
+  Slovenia by region; fourteen more European countries as a whole (Åland counts with Finland). Countries you
+  do not collect can be switched off.
 - *Reset app* (Settings, with confirmation) deletes all finds, places and settings on the device.
 - Update notice (on by default, can be switched off): a card with a link when GitHub has a newer release, plus a button to look by hand and a link to the project.
 - Confetti shot up from three horns with a short party-horn sound (switchable) and a dialog that says what it is for.

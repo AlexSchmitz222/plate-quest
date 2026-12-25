@@ -3,6 +3,36 @@
 
 Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Version nur, was man als Nutzer merkt.
 
+## [0.13.1] - 2026-12-25
+
+### Behoben
+
+- Die Lizenzen-Seite stürzt nicht mehr ab, wenn ein Land ausgeschaltet ist.
+- Kürzel, die auch gewöhnliche Wörter sind (OF, SAW, SEE, WAR, EIN, AN, DE, FOR, IS), fielen beim Tippen und Sprechen weg: „OF AB 123“ wurde als AB gespeichert. Sie bleiben jetzt stehen, wenn ein Kennzeichen folgt, auch wenn das Land genannt wird („OF AB 123 aus Deutschland“).
+- „Åland 12345“ zählt für Åland statt für Finnland, und ein über seinen Namen gezähltes Land wird jetzt mit „Rückgängig“ gemeldet.
+- Ein Import von Funden ohne Datum ersetzt das echte Datum eines Funds nicht mehr durch den 1. Januar 1970; ein solcher Fund zeigt „Datum unbekannt“. Mehr Schreibweisen werden gelesen („2025-03-01“, „01.03.2025“, mit Uhrzeit oder Zeitzone). Hat ein früherer Import deine Daten beschädigt, importiere ein älteres Backup noch einmal: Das echte Datum gewinnt.
+- Funde eines ausgeschalteten Landes zählen nicht mehr in Statistik, Erfolgen, Tagesserie und Reise-Zusammenfassung. Åland zählt nicht mehr als Ausland, wenn Finnland dein Heimatland ist.
+- Nach der Einführung stand „Noch keine Länderpakete installiert.“ da, wenn dein Heimatland ausgeschaltet war.
+- „Einstellungen zurücksetzen“ wirkt sofort, ohne Neustart: Ausgeschaltete Länder sind wieder da, die Sprache wechselt, die zuletzt gehörten Sätze sind weg, und die Suche nach Updates ist wieder an, wie es Standard ist.
+- Beim Teilen der Karte stehen keine Erfolge mehr dabei, wenn Ränge und Plaketten ausgeschaltet sind.
+- Die Karte zeigt wieder das ganze Gebiet, wenn du ein anderes Bundesland oder Land wählst, statt vergrößert zu bleiben.
+- Die Liste „Zuletzt gehört“ ist übersetzt.
+- Bei einer Systemsprache, in die die App nicht übersetzt ist (zum Beispiel Französisch), standen Ländernamen und Datumsangaben in dieser Sprache, der Rest auf Englisch, und bei manchen Ländern fehlte der Text zu ihren Kennzeichen. Jetzt ist alles in einer Sprache: der ersten deiner Systemsprachen, die die App kann, sonst Englisch.
+- Beim Drehen des Handys bleiben Suchtext und Filter der Sammlung, die Wahl zwischen Liste und Karte und der Text auf der Erfassen-Seite erhalten.
+- Beim Drehen bleibt auch offen, was offen war: die Details eines Funds (als Blatt oder neben der Liste) und die Notiz, die du gerade schreibst, Erklärungen, die Auswahl von Bundesland oder Kürzel auf der Karte, eine Plakette, die Details eines Imports und das Ergebnis unter „Satz ausprobieren“.
+- Beim Öffnen einer Notiz steht der Cursor am Ende statt am Anfang.
+- Uhr und Symbole der Statusleiste sind lesbar, wenn die App auf Dunkel steht und das System auf Hell, und umgekehrt.
+- „Autriche“ wird wie die anderen französischen Ländernamen erkannt.
+- Ein Wechsel der Systemsprache bei geöffneter App kommt auch bei den Ländernamen an.
+
+### Geändert
+
+- Die Karte in den Details eines Funds lässt sich direkt dort vergrößern und verschieben (zwei Finger oder die Knöpfe); das Fenster mit der großen Karte gibt es nicht mehr.
+- Die Datei mit deinen Funden wird sicherer geschrieben, und der Stand vor der letzten Änderung bleibt erhalten. Ist die Datei einmal beschädigt, startet die App mit diesem Stand und sagt es dir, statt gar nicht zu starten.
+- Reisepass: Noch nicht gesehene Kürzel sind besser lesbar, und Screenreader sagen an, ob ein Kürzel gefunden ist.
+- Eine Notiz wird nach einer kurzen Tipppause und beim Schließen gespeichert, nicht mehr nach jedem Buchstaben.
+- Die Seiten im Auto bauen sich schneller auf.
+
 ## [0.13.0] - 2026-12-25
 
 ### Neu

@@ -69,6 +69,12 @@
   },
   "SI": {
    "name": "Slovénie"
+  },
+  "AT": {
+   "name": "Autriche"
+  },
+  "DE": {
+   "name": "Allemagne"
   }
  }
 }

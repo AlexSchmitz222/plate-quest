@@ -192,6 +192,8 @@ class PacksTest {
         assertTrue("FI" !in withoutFi && "AX" !in withoutFi && "DE" in withoutFi)
         // A damaged setting that switches everything off must not leave the app empty.
         assertEquals(all.size, all.enabled(all.map { it.code }.toSet()).size)
+        // The car filters the countries it already read instead of the packs, with the same result.
+        assertEquals(withoutFi, all.map { it.toCountry("en", emptyMap()) }.enabled(setOf("FI")).map { it.code })
     }
 
     @Test fun `codes overlap between countries, so parsers are per country`() {

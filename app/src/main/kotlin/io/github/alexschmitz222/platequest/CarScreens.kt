@@ -2,7 +2,7 @@
 package io.github.alexschmitz222.platequest
 
 import android.content.Intent
-import android.content.res.Configuration
+import android.content.Context
 import androidx.activity.OnBackPressedCallback
 import androidx.car.app.CarAppService
 import androidx.car.app.CarContext
@@ -26,6 +26,7 @@ import io.github.alexschmitz222.platequest.core.Atlas
 import io.github.alexschmitz222.platequest.core.Country
 import io.github.alexschmitz222.platequest.core.Entry
 import io.github.alexschmitz222.platequest.core.byState
+import io.github.alexschmitz222.platequest.core.enabled
 import java.text.Collator
 import java.util.Locale
 
@@ -35,17 +36,17 @@ class PlateQuestCarService : CarAppService() {
     // the first screen was built. A missing line is where it stopped.
     override fun onCreate() {
         super.onCreate()
-        CarVoice.logConnection(applicationContext, "car service started by Android Auto")
+        CarVoice.logConnection(applicationContext, CarEvent.SERVICE)
     }
 
     // Only Android Auto (and the Desktop Head Unit) may bind, so no other app can read the collection.
     override fun createHostValidator(): HostValidator {
-        CarVoice.logConnection(applicationContext, "car host is being checked")
+        CarVoice.logConnection(applicationContext, CarEvent.HOST)
         return HostValidator.Builder(applicationContext).addAllowedHosts(androidx.car.app.R.array.hosts_allowlist_sample).build()
     }
 
     override fun onCreateSession(): Session {
-        CarVoice.logConnection(applicationContext, "car session requested")
+        CarVoice.logConnection(applicationContext, CarEvent.SESSION)
         return PlateQuestSession()
     }
 
@@ -68,21 +69,15 @@ private val cache = HashMap<String, List<Country>>()
 
 /** What the screens show, read fresh from disk so finds made by voice show up at once. */
 private class CarData(context: CarContext) {
-    val ctx = run {
-        val store = AtlasStore(context)
-        val chosen = store.language
-        if (chosen == null) context else context.createConfigurationContext(
-            Configuration(context.resources.configuration).apply { setLocale(Locale.forLanguageTag(chosen)) },
-        )
-    }
+    val ctx: Context = context.inAppLanguage()
     private val store = AtlasStore(context)
-    val language = store.language ?: Locale.getDefault().language
+    val locale: Locale = appLocale(store.language)
+    val language: String = locale.language
     val atlas: Atlas = store.load()
     // The packs are big and never change while the app runs: parse them once per language.
     val countries: List<Country> = synchronized(cache) {
         cache.getOrPut(language) { val texts = store.loadTexts(); store.loadAllPacks().map { it.toCountry(language, texts) } }
-    }.let { all -> store.loadPacks().map { it.code }.toSet().let { on -> all.filter { it.code in on } } }
-    val locale: Locale = Locale.forLanguageTag(language)
+    }.enabled(store.disabledCountries)
     val homeCode: String? = store.defaultCountry
     fun country(code: String): Country? = countries.firstOrNull { it.code == code }
 

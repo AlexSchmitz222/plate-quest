@@ -28,7 +28,7 @@ object PlateEntry {
      */
     fun enter(context: Context, text: String, countryCode: String? = null, source: String = "car"): Result {
         val store = AtlasStore(context)
-        val language = store.language ?: systemLocale().language
+        val language = appLocale(store.language).language
         val packs = store.loadPacks()
         if (packs.isEmpty()) return Result.NoPacks
         val wanted = countryCode?.trim()?.uppercase()?.takeIf { it.isNotEmpty() }

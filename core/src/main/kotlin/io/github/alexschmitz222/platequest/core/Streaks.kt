@@ -8,7 +8,7 @@ import java.time.ZoneId
 object Streaks {
     /** The days (as epoch days in [zone]) on which something was found or seen again. */
     fun days(sightings: List<Sighting>, zone: ZoneId): Set<Long> =
-        sightings.flatMap { listOf(it.firstSeenMillis, it.lastSeenMillis) }
+        sightings.flatMap { listOfNotNull(it.firstSeen, it.lastSeen) }
             .map { Instant.ofEpochMilli(it).atZone(zone).toLocalDate().toEpochDay() }.toSet()
 
     /** The longest run of consecutive days. */
@@ -40,13 +40,15 @@ object Streaks {
 data class TripSummary(val newOrigins: Int, val newCountries: Int, val seenAgain: Int)
 
 object Trips {
-    fun summary(atlas: Atlas, startMillis: Long): TripSummary {
-        val all = atlas.all
-        val before = all.filter { it.firstSeenMillis < startMillis }.map { it.countryCode }.toSet()
+    /** Only the finds in [countries] count; an extra (Åland) is no country of its own, it stands for its parent. */
+    fun summary(atlas: Atlas, countries: List<Country>, startMillis: Long): TripSummary {
+        val countryOf = countries.associate { it.code to (it.partOf ?: it.code) }
+        val all = atlas.within(countries)
+        val before = all.filter { it.firstSeenMillis < startMillis }.map { countryOf[it.countryCode] }.toSet()
         val during = all.filter { it.firstSeenMillis >= startMillis }
         return TripSummary(
             newOrigins = during.size,
-            newCountries = during.map { it.countryCode }.toSet().count { it !in before },
+            newCountries = during.map { countryOf[it.countryCode] }.toSet().count { it !in before },
             seenAgain = all.count { it.firstSeenMillis < startMillis && it.lastSeenMillis >= startMillis },
         )
     }

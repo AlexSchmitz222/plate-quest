@@ -58,8 +58,8 @@ fun ProgressScreen(vm: AtlasViewModel, onOpen: (Country) -> Unit, onPage: (Progr
     val total = progress.values.sumOf { it.total }
     val stats = remember(vm.atlas, vm.countries, vm.defaultCode) { vm.stats() }
     val goals = remember(stats) { vm.goals(stats) }
-    val streak = if (vm.chillMode || !vm.gamification) 0 else remember(vm.atlas) {
-        val days = io.github.alexschmitz222.platequest.core.Streaks.days(vm.atlas.all, java.time.ZoneId.systemDefault())
+    val streak = if (vm.chillMode || !vm.gamification) 0 else remember(vm.atlas, vm.countries) {
+        val days = io.github.alexschmitz222.platequest.core.Streaks.days(vm.atlas.within(vm.countries), java.time.ZoneId.systemDefault())
         io.github.alexschmitz222.platequest.core.Streaks.current(days, java.time.LocalDate.now().toEpochDay())
     }
     val nextGoal = if (vm.gamification) remember(vm.atlas, vm.countries) {

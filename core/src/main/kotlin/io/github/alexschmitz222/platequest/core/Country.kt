@@ -62,4 +62,11 @@ fun List<Country>.startCountry(homeCode: String?, byName: Comparator<String>): C
  * Finland). Never empty: if everything was turned off (a damaged setting), all packs stay on.
  */
 fun List<CountryPack>.enabled(disabled: Set<String>): List<CountryPack> =
-    filter { it.code !in disabled && (it.partOf == null || it.partOf !in disabled) }.ifEmpty { this }
+    filter { isOn(it.code, it.partOf, disabled) }.ifEmpty { this }
+
+/** The same for countries already read from their packs. */
+@JvmName("enabledCountries")
+fun List<Country>.enabled(disabled: Set<String>): List<Country> =
+    filter { isOn(it.code, it.partOf, disabled) }.ifEmpty { this }
+
+private fun isOn(code: String, partOf: String?, disabled: Set<String>) = code !in disabled && (partOf == null || partOf !in disabled)

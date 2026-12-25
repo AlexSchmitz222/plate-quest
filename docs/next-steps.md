@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 # Next steps
 
-State at the end of the session of 2026-12-17: release 0.10.0 is on GitHub (signed, arm64 only). Sections 0 to 4 below are older notes; what is done is marked DONE.
+State on 2026-12-25: release 0.13.0 is on GitHub (signed, arm64 only), 0.13.1 (fixes from an audit of the whole app) is prepared. Sections 0 to 4 below are older notes; what is done is marked DONE.
 
-## 0.12.0 work (2026-12-17, not released yet)
+## 0.12.0 and 0.13.0 work (released 2026-12-17 and 2026-12-25)
 
 - DONE: countries can be switched off (Settings, Collecting, "Countries to collect"; `AtlasStore.disabledCountries`, `enabled()` in `core`). Finds of a switched-off country stay stored; import keeps all packs. Checked on the emulator (update path, existing install): switch off DE and FI, start country falls back, progress shows 2 of 18. Not checked: a fresh install with the new intro line only through "repeat introduction"; the car screens and the widget with a country off (code path is the same `loadPacks()`).
 - DONE: Norway and Slovakia as whole countries with their plate kinds (Wikipedia, CC BY-SA).

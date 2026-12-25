@@ -43,10 +43,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -184,13 +186,13 @@ internal fun reachedWhen(vm: AtlasViewModel, key: String): String? {
 
 /**
  * When an earned sticker was reached, or null if that is not known: from the log of what was reached, and for a country
- * seal from the find that completed the country (the latest first sighting among its entries).
+ * seal from the find that completed the country (the latest first sighting among its entries, all of which need a date).
  */
 internal fun stickerMillis(vm: AtlasViewModel, s: Sticker): Long? {
     if (s.key.startsWith("c-")) {
         val country = vm.countries.firstOrNull { "c-${it.code}" == s.key } ?: return null
         val entries = country.regions.filter { !it.bonus }.map { it.code }.ifEmpty { listOf(null) }
-        return entries.map { code -> vm.atlas.sighting(country.code, code)?.firstSeenMillis ?: return null }.maxOrNull()
+        return entries.map { code -> vm.atlas.sighting(country.code, code)?.firstSeen ?: return null }.maxOrNull()
     }
     return stickerKey(vm, s.key)?.let { vm.reachedDetail[it]?.millis }
 }
@@ -228,7 +230,8 @@ fun AllCountriesPage(vm: AtlasViewModel, onOpen: (Country) -> Unit, onBack: () -
 @Composable
 fun BadgesPage(vm: AtlasViewModel, onBack: () -> Unit) {
     val stickers = rememberStickers(vm)
-    var open: Sticker? by remember { mutableStateOf(null) }
+    // The key of the sticker whose dialog is open.
+    var open by rememberSaveable { mutableStateOf<String?>(null) }
     // Only what has been reached, unless the open ones are asked for.
     var showOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     Page(ProgressPage.BADGES.title, onBack) { padding ->
@@ -254,11 +257,11 @@ fun BadgesPage(vm: AtlasViewModel, onBack: () -> Unit) {
                         Text(stringResource(R.string.progress_format, all.count { it.earned }, all.size), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
-                items(list, key = { it.key }) { StickerTile(it, stickerMillis(vm, it)) { open = it } }
+                items(list, key = { it.key }) { StickerTile(it, stickerMillis(vm, it)) { open = it.key } }
             }
         }
     }
-    open?.let { s ->
+    stickers.all.firstOrNull { it.key == open }?.let { s ->
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { open = null },
             icon = { Text(s.emoji.repeat(s.count), style = MaterialTheme.typography.headlineLarge) },
@@ -488,10 +491,11 @@ fun PassportPage(vm: AtlasViewModel, onBack: () -> Unit) {
     }
 }
 
-/** A rubber stamp with the plate code, tilted a little (always the same for a code). */
+/** A rubber stamp with the plate code, tilted a little (always the same for a code); a faint outline until it is found. */
 @Composable
 private fun Stamp(code: String, found: Boolean) {
-    val ink = if (found) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+    val ink = if (found) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+    val state = stringResource(if (found) R.string.state_found else R.string.state_missing)
     val tilt = ((code.hashCode() % 9) - 4).toFloat()
     androidx.compose.foundation.layout.Box(
         Modifier.size(72.dp).graphicsLayer { rotationZ = tilt }
@@ -503,10 +507,10 @@ private fun Stamp(code: String, found: Boolean) {
                         pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(10f, 6f)),
                     ),
                 )
-            }.semantics { contentDescription = code },
+            }.clearAndSetSemantics { contentDescription = code; stateDescription = state },
         contentAlignment = Alignment.Center,
     ) {
-        Text(code, style = MaterialTheme.typography.titleMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = ink)
+        Text(code, style = MaterialTheme.typography.titleMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = if (found) ink else MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

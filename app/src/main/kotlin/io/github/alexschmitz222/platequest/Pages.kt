@@ -167,13 +167,20 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onCountries: () -> Unit
             item { PillButton(stringResource(R.string.repeat_welcome), { vm.repeatOnboarding() }, Modifier.fillMaxWidth().padding(vertical = Spacing.small), icon = R.drawable.ic_play_circle_outline) }
             item { SectionTitle(R.string.reset_section) }
             item {
+                val activity = androidx.activity.compose.LocalActivity.current
                 var confirm by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
                 PillButton(stringResource(R.string.reset_settings), { confirm = true }, Modifier.fillMaxWidth().padding(vertical = Spacing.small), icon = R.drawable.ic_cog_refresh_outline)
                 if (confirm) androidx.compose.material3.AlertDialog(
                     onDismissRequest = { confirm = false },
                     title = { Text(stringResource(R.string.reset_settings_title)) },
                     text = { Text(stringResource(R.string.reset_settings_text)) },
-                    confirmButton = { androidx.compose.material3.TextButton({ confirm = false; vm.resetSettings() }) { Text(stringResource(R.string.reset_settings_confirm)) } },
+                    confirmButton = { androidx.compose.material3.TextButton({
+                        confirm = false
+                        val chosenLanguage = vm.language
+                        vm.resetSettings()
+                        // Back to the system language: every text has to follow, as in LanguageChoice.
+                        if (chosenLanguage != null) activity?.recreate()
+                    }) { Text(stringResource(R.string.reset_settings_confirm)) } },
                     dismissButton = { androidx.compose.material3.TextButton({ confirm = false }) { Text(stringResource(R.string.reset_cancel)) } },
                 )
             }
@@ -278,7 +285,7 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onCountries: () -> Unit
 @Composable
 fun ImportDetails(vm: AtlasViewModel) {
     val report = vm.importReport ?: return
-    var open by remember(report) { mutableStateOf(false) }
+    var open by androidx.compose.runtime.saveable.rememberSaveable(report) { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
         PillButton(stringResource(if (open) R.string.import_details_hide else R.string.import_details_show), { open = !open })
         if (open) {
@@ -447,7 +454,7 @@ fun LicencesPage(vm: AtlasViewModel, onBack: () -> Unit) {
                 AppCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
                     (listOf(main) + vm.packs.filter { it.partOf == main.code }).forEach { pack ->
-                        val country = vm.countries.first { it.code == pack.code }
+                        val country = vm.everyCountry.first { it.code == pack.code }
                         Text(flag(pack.code) + "  " + country.name, style = if (pack === main) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleSmall)
                         // The country's sources, not the pack's: they carry what they are used for in the app language.
                         if (country.sources.isEmpty()) {

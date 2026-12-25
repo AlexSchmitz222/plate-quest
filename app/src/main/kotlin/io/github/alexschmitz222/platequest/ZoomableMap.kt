@@ -48,17 +48,21 @@ private const val MAX_ZOOM = 32f
  * A [MapScene] that can be zoomed and moved, with a VersaTiles base map below it when [camera] is
  * given (the scene is then in web mercator). Two fingers zoom, a finger moves once zoomed in; a
  * single finger on the unzoomed map still scrolls the page. The buttons do the same without
- * gestures. The base map follows the very same view, so shapes and map stay on top of each other.
+ * gestures. [viewKey] names what is shown (a country, a state): when it changes, the whole map is shown again. The base map follows the very same view, so shapes and map stay on top of each other.
+ * The base map is only used when the user turned on online maps: the tile server then learns which area is looked at (and the
+ * device's address).
  */
 @Composable
 fun ZoomableMap(
     scene: MapScene, camera: SceneCamera?, description: String, modifier: Modifier = Modifier,
-    onTap: ((SceneShape) -> Unit)? = null,
+    viewKey: Any? = null, onTap: ((SceneShape) -> Unit)? = null,
     controls: @Composable androidx.compose.foundation.layout.BoxScope.(ZoomControls) -> Unit = {},
 ) {
     var zoom by remember { mutableFloatStateOf(1f) }
     var pan by remember { mutableStateOf(Offset.Zero) }
     var width by remember { mutableFloatStateOf(1f) }
+    // Another picture starts unzoomed. The states are kept and set back: the gesture handler holds on to the first ones.
+    LaunchedEffect(viewKey) { zoom = 1f; pan = Offset.Zero }
     val aspect by rememberUpdatedState(scene.aspect)
     val height = width * scene.aspect
     // Zooms by [factor] around [focus] and moves by [shift] (pixels); the map never leaves the frame.

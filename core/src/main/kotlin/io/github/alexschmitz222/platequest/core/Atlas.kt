@@ -3,7 +3,8 @@ package io.github.alexschmitz222.platequest.core
 
 /**
  * One spotted origin. [regionCode] is `null` for a country without regions. [note] is free text of
- * the user (e.g. where the plate was seen); empty if there is none.
+ * the user (e.g. where the plate was seen); empty if there is none. [firstSeenMillis] is 0 when the date is
+ * unknown (an import that names none); [lastSeenMillis] may still be known then, from a later sighting.
  */
 data class Sighting(
     val countryCode: String,
@@ -17,6 +18,15 @@ data class Sighting(
     val longitude: Double? = null,
 ) {
     val hasLocation: Boolean get() = latitude != null && longitude != null
+
+    /** When it was first and last seen, or null if that is unknown. */
+    val firstSeen: Long? get() = firstSeenMillis.takeIf { it > 0 }
+    val lastSeen: Long? get() = lastSeenMillis.takeIf { it > 0 }
+
+    companion object {
+        /** The earlier of two first-seen dates; an unknown one (0) never beats a known one. */
+        fun earliest(a: Long, b: Long): Long = if (a <= 0) b else if (b <= 0) a else minOf(a, b)
+    }
 }
 
 /**
@@ -33,6 +43,12 @@ class Atlas private constructor(private val sightings: Map<Pair<String, String?>
     constructor() : this(emptyMap())
 
     val all: List<Sighting> get() = sightings.values.sortedBy { it.firstSeenMillis }
+
+    /** The sightings in [countries], oldest first: those of a country that is switched off are left out. */
+    fun within(countries: List<Country>): List<Sighting> {
+        val codes = countries.map { it.code }.toSet()
+        return all.filter { it.countryCode in codes }
+    }
 
     /** Records a sighting of [region]; a repeat only raises the count and keeps the first date. */
     fun mark(country: Country, region: Region, nowMillis: Long): Atlas {
@@ -96,7 +112,7 @@ class Atlas private constructor(private val sightings: Map<Pair<String, String?>
         for ((key, theirs) in other.sightings) {
             val mine = result[key]
             result[key] = if (mine == null) theirs else mine.copy(
-                firstSeenMillis = minOf(mine.firstSeenMillis, theirs.firstSeenMillis),
+                firstSeenMillis = Sighting.earliest(mine.firstSeenMillis, theirs.firstSeenMillis),
                 count = maxOf(mine.count, theirs.count),
                 lastSeenMillis = maxOf(mine.lastSeenMillis, theirs.lastSeenMillis),
                 note = mine.note.ifBlank { theirs.note },

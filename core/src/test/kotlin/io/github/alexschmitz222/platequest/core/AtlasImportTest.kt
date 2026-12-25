@@ -86,4 +86,40 @@ class AtlasImportTest {
     @Test fun `text that is neither JSON nor a plate list is rejected`() {
         assertFailsWith<JsonException> { AtlasImport.read("hello\nworld", listOf(de)) }
     }
+
+    private fun firstSeen(date: String) =
+        AtlasImport.read("country,code,first_seen\nDE,B,$date\n", listOf(de)).atlas.sighting("DE", "B")!!.firstSeen
+
+    @Test fun `dates in other forms are understood`() {
+        val zone = java.time.ZoneId.systemDefault()
+        val day = java.time.LocalDate.of(2025, 3, 1).atStartOfDay(zone).toInstant().toEpochMilli()
+        val minute = java.time.LocalDateTime.of(2025, 3, 1, 14, 5, 6).atZone(zone).toInstant().toEpochMilli()
+        val instant = Instant.parse("2025-03-01T12:00:00Z").toEpochMilli()
+        assertEquals(day, firstSeen("2025-03-01"))
+        assertEquals(day, firstSeen("01.03.2025"))
+        assertEquals(day, firstSeen("1.3.2025"))
+        assertEquals(minute, firstSeen("2025-03-01 14:05:06"))
+        assertEquals(minute, firstSeen("2025-03-01T14:05:06"))
+        assertEquals(instant, firstSeen("2025-03-01T14:00:00+02:00"))
+        assertEquals(instant, firstSeen("$instant"))
+        assertEquals(instant, firstSeen("${instant / 1000}"))
+    }
+
+    @Test fun `a date that is missing or makes no sense is unknown, not 1970`() {
+        for (date in listOf("", "gestern", "2025", "0", "-5", "1970-01-01T00:00:00Z")) assertEquals(null, firstSeen(date), date)
+    }
+
+    @Test fun `an import without a date keeps the real one`() {
+        val mine = Atlas().mark(de, de.regions[1], 1_700_000_000_000)
+        val undated = AtlasImport.read("country,code\nDE,B\n", listOf(de)).atlas
+        assertEquals(1_700_000_000_000, mine.merge(undated).sighting("DE", "B")!!.firstSeenMillis)
+        assertEquals(1_700_000_000_000, undated.merge(mine).sighting("DE", "B")!!.firstSeenMillis)
+    }
+
+    @Test fun `the same code twice keeps the known date`() {
+        val r = AtlasImport.read("country,code,first_seen\nDE,B,\nDE,B,2025-03-01T12:00:00Z\n", listOf(de))
+        val b = r.atlas.sighting("DE", "B")!!
+        assertEquals(Instant.parse("2025-03-01T12:00:00Z").toEpochMilli(), b.firstSeenMillis)
+        assertEquals(2, b.count)
+    }
 }

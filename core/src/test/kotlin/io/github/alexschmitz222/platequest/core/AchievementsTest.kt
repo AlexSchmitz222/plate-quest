@@ -96,4 +96,16 @@ class AchievementsTest {
         assertTrue(goals.single { it.kind == AchievementKind.SIGHTINGS && it.target == 5 }.unlocked)
         assertFalse(goals.single { it.kind == AchievementKind.FOUND && it.target == 5 }.unlocked) // only 3 origins
     }
+
+    @Test fun `finds of a hidden country count nowhere`() {
+        val atlas = Atlas().markCountry(nl, 100 * day).markCountry(nl, 101 * day).setLocation("NL", null, 52.0, 5.0)
+        val stats = Achievements.stats(atlas, listOf(de), 101 * day, "DE")
+        assertEquals(Achievements.stats(Atlas(), listOf(de), 101 * day, "DE"), stats)
+    }
+
+    @Test fun `Aland is not abroad for Finland`() {
+        val atlas = Atlas().markCountry(ax, 1).markCountry(nl, 2)
+        assertEquals(1, Achievements.stats(atlas, listOf(fi, ax, nl), 3, "FI").abroad)
+        assertEquals(2, Achievements.stats(atlas, listOf(de, fi, ax, nl), 3, "DE").abroad)
+    }
 }

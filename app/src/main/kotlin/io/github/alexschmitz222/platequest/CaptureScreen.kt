@@ -61,11 +61,11 @@ fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, modifier: Modifier = 
     val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
     androidx.compose.runtime.DisposableEffect(typing) { onTyping(typing); onDispose { onTyping(false) } }
     androidx.activity.compose.BackHandler(typing) { focusManager.clearFocus() }
-    var sheet: Pair<Region, String>? by remember { mutableStateOf(null) }
+    val sheet = rememberOpenFind()
     val country = vm.selected
     // The snackbar of a new find offers its detail.
     LaunchedEffect(vm.detailRequest) {
-        vm.detailRequest?.let { sheet = it.region to it.countryCode; vm.clearDetailRequest() }
+        vm.detailRequest?.let { sheet.open(it.countryCode, it.region); vm.clearDetailRequest() }
     }
     Column(modifier.softSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
         if (!typing) {
@@ -182,13 +182,11 @@ fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, modifier: Modifier = 
                 PlateInfo(country, onGuide)
                 // Easy to find without opening the settings: the voice message for the car.
                 ShowCarMessageButton(vm)
-                RecentFinds(vm) { region, code -> sheet = region to code }
+                RecentFinds(vm) { region, code -> sheet.open(code, region) }
             }
         }
     }
-    sheet?.let { (region, code) ->
-        vm.countries.firstOrNull { it.code == code }?.let { c -> RegionSheet(vm, c, region) { sheet = null } }
-    }
+    RegionSheet(vm, sheet)
 }
 
 /** What the text typed so far would add, with the district map; nothing is stored until it is confirmed. */
@@ -281,7 +279,7 @@ private fun RecentFinds(vm: AtlasViewModel, onOpen: (Region, String) -> Unit) {
                 supporting = {
                     Column {
                         if (region?.origin != null) OriginLabel(region)
-                        Text(since(find.millis))
+                        Text(find.millis?.let { since(it) } ?: stringResource(R.string.reached_undated))
                     }
                 },
                 thumb = if (geo != null && region != null) { { RegionThumb(geo, region, find.country.codesOfStateOf(region), country = find.country.code) } } else { { FlagThumb(find.country.code) } },

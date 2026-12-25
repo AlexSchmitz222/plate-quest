@@ -2,6 +2,11 @@
 package io.github.alexschmitz222.platequest.core
 
 import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.OffsetDateTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
 /** What an import found: the sightings [atlas] it could map, and what it had to leave out. */
 /** [countryOnly] names countries with regions that the file only ticked as a whole: they count through their codes, so there is nothing to import. */
@@ -73,7 +78,7 @@ object AtlasImport {
             if (status["isSeen"] != true) return@mapNotNull null
             val parts = (status["plateId"] as? String)?.split('_') ?: return@mapNotNull null
             if (parts.size < 2) return@mapNotNull null
-            kennzeichen(parts[0], parts[1], (status["seenDate"] as? Double)?.toLong())
+            kennzeichen(parts[0], parts[1], (status["seenDate"] as? Double)?.toLong()?.takeIf { it > 0 })
         }
 
     /** A find of the "Kennzeichen" app; `int` is the country list (a sign such as D), anything else a code of that country. */
@@ -138,17 +143,18 @@ object AtlasImport {
             val known = country != null && if (f.regionCode == null) !country.hasRegions else region != null
             if (country != null && f.regionCode == null && country.hasRegions) { if (country.name !in countryOnly) countryOnly += country.name; continue }
             if (!known) { skipped += f.label; continue }
+            // 0 is "date unknown" (see Sighting): the find counts, no date is made up for it.
             val first = f.first ?: f.last ?: 0L
             val last = f.last ?: first
             // The place is rounded like the app's own.
             val lat = f.latitude?.let { Math.round(it * 100) / 100.0 }
             val lon = f.longitude?.let { Math.round(it * 100) / 100.0 }
-            sightings += Sighting(country!!.code, region?.code, first, f.count.coerceAtLeast(1), maxOf(first, last), latitude = lat, longitude = lon)
+            sightings += Sighting(country.code, region?.code, first, f.count.coerceAtLeast(1), maxOf(first, last), latitude = lat, longitude = lon)
         }
         // The same code twice in one file keeps the sum of the counts and the widest dates.
         val merged = sightings.groupBy { it.countryCode to it.regionCode }.values.map { group ->
             group.reduce { a, b ->
-                Sighting(a.countryCode, a.regionCode, minOf(a.firstSeenMillis, b.firstSeenMillis), a.count + b.count,
+                Sighting(a.countryCode, a.regionCode, Sighting.earliest(a.firstSeenMillis, b.firstSeenMillis), a.count + b.count,
                     maxOf(a.lastSeenMillis, b.lastSeenMillis),
                     latitude = a.latitude ?: b.latitude, longitude = if (a.latitude != null) a.longitude else b.longitude)
             }
@@ -156,5 +162,24 @@ object AtlasImport {
         return ImportResult(Atlas.of(merged), merged.size, skipped, countryOnly)
     }
 
-    private fun instant(value: Any?): Long? = (value as? String)?.let { runCatching { Instant.parse(it).toEpochMilli() }.getOrNull() }
+    /**
+     * A date as other apps write it, in milliseconds: with a time zone, without one (then the device's), a day alone
+     * ("2025-03-01", "01.03.2025") or a number of seconds or milliseconds. Null if it is none of these or not after 1970.
+     */
+    private fun instant(value: Any?): Long? {
+        val text = (value as? String)?.trim()?.ifEmpty { null } ?: return null
+        val zone = ZoneId.systemDefault()
+        val iso = text.replaceFirst(' ', 'T')
+        val readers = listOf<() -> Instant>(
+            { Instant.parse(iso) },
+            { OffsetDateTime.parse(iso).toInstant() },
+            { LocalDateTime.parse(iso).atZone(zone).toInstant() },
+            { LocalDate.parse(text).atStartOfDay(zone).toInstant() },
+            { LocalDate.parse(text, GERMAN_DAY).atStartOfDay(zone).toInstant() },
+            { text.toLong().let { n -> if (text.length > 10) Instant.ofEpochMilli(n) else Instant.ofEpochSecond(n) }.also { require(text.length >= 9) } },
+        )
+        return readers.firstNotNullOfOrNull { runCatching { it().toEpochMilli() }.getOrNull() }?.takeIf { it > 0 }
+    }
+
+    private val GERMAN_DAY = DateTimeFormatter.ofPattern("d.M.yyyy")
 }

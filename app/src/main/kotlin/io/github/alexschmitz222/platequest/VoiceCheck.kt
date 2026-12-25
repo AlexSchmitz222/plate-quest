@@ -74,7 +74,7 @@ fun VoiceCheck(vm: AtlasViewModel, onBack: () -> Unit) {
                     Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.tiny)) {
                         Text(io.github.alexschmitz222.platequest.core.Dates.dateTime(entry.millis, locale) + " · " + sourceLabel(entry.source), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         entry.heard.forEachIndexed { i, h -> Text("${if (i == 0) "“" else "   “"}$h”", style = MaterialTheme.typography.bodyMedium) }
-                        Text("→ " + entry.result, style = MaterialTheme.typography.titleSmall, color = if (entry.result == "not found") MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
+                        Text("→ " + resultLabel(entry.result), style = MaterialTheme.typography.titleSmall, color = if (entry.result == VoiceLogEntry.NOT_FOUND) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
                     }
                 }
             }
@@ -94,11 +94,19 @@ private fun sourceLabel(source: String) = stringResource(when (source) {
     else -> R.string.voice_source_typed
 })
 
+/** A stored result in the app language; what is no fixed phrase (codes and places) stays as it is. */
+@Composable
+private fun resultLabel(result: String): String = when {
+    result == VoiceLogEntry.NOT_FOUND -> stringResource(R.string.voice_none)
+    result.endsWith(VoiceLogEntry.WHOLE_COUNTRY) -> stringResource(R.string.voice_log_whole, result.removeSuffix(VoiceLogEntry.WHOLE_COUNTRY))
+    else -> CarEvent.entries.firstOrNull { it.stored == result }?.let { stringResource(it.label) } ?: result
+}
+
 /** A field that reads a sentence without storing a find, and the steps of the reading. */
 @Composable
 private fun Tryout(vm: AtlasViewModel) {
     var text by rememberSaveable { mutableStateOf("") }
-    var heard by remember { mutableStateOf<List<String>>(emptyList()) }
+    var heard by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
     val context = LocalContext.current
     val speakPrompt = stringResource(R.string.speak_prompt)
     val speech = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -136,7 +144,7 @@ private fun Reading(resolution: Resolution, vm: AtlasViewModel) {
         colors = CardDefaults.cardColors(containerColor = if (ok) MaterialTheme.colorScheme.primaryContainer else if (resolution.ambiguous != null) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.errorContainer),
     ) {
         Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.tiny)) {
-            Text(VoiceLogEntry.describe(resolution), style = MaterialTheme.typography.titleMedium)
+            Text(resultLabel(VoiceLogEntry.describe(resolution)), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.voice_attempts), style = MaterialTheme.typography.labelMedium)
             resolution.attempts.forEach { AttemptRow(it, vm, picked = it === chosen) }
         }

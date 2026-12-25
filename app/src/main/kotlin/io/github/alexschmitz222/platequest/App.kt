@@ -207,9 +207,11 @@ fun PlateQuestApp(vm: AtlasViewModel) {
                     }
                 }
             }
-            if (!wide) screen(Modifier.padding(padding)) else androidx.compose.foundation.layout.Row(Modifier.padding(padding)) {
+            // One place for the screen in both layouts: what it remembers (typed text, search, list or map) is kept by place, and
+            // with a branch of its own for wide windows it was gone after turning the phone.
+            androidx.compose.foundation.layout.Row(Modifier.padding(padding)) {
                 // Material 3: from 600 dp wide the bottom bar becomes a navigation rail.
-                androidx.compose.material3.NavigationRail {
+                if (wide) androidx.compose.material3.NavigationRail {
                     Tab.entries.forEach { t ->
                         androidx.compose.material3.NavigationRailItem(
                             selected = tab == t,
@@ -227,7 +229,7 @@ fun PlateQuestApp(vm: AtlasViewModel) {
                 }
                 // Capture and progress are narrow columns and stay readable; the collection list uses the width for list and detail.
                 androidx.compose.foundation.layout.Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.TopCenter) {
-                    screen(if (tab == Tab.COLLECTION) Modifier else Modifier.widthIn(max = 720.dp))
+                    screen(if (!wide || tab == Tab.COLLECTION) Modifier else Modifier.widthIn(max = 720.dp))
                 }
             }
         }
@@ -239,6 +241,7 @@ fun PlateQuestApp(vm: AtlasViewModel) {
     Confetti(vm.smallCelebrations, vm.smallCelebrated, sound = false, enabled = vm.confetti, small = true) { vm.smallCelebrated = it }
     Rides(vm.rides, vm.ridePlayed, { id -> vm.rideRequests[id]?.let { it.vehicle to (it.sound && vm.vehicleSound) } ?: (null to vm.vehicleSound) }) { vm.ridePlayed = it }
     ReachedDialog(vm)
+    RecoveryDialog(vm)
     }
     }
 }

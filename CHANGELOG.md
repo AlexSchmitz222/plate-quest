@@ -4,6 +4,36 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.1] - 2026-12-25
+
+### Fixed
+
+- The Licences page no longer crashes while a country is switched off.
+- Codes that are also everyday words (OF, SAW, SEE, WAR, EIN, AN, DE, FOR, IS) were dropped from a typed or spoken plate: “OF AB 123” was stored as AB. They now stay when a plate follows them, also when the country is named (“OF AB 123 aus Deutschland”).
+- “Åland 12345” counts for Åland instead of Finland, and a country counted by its name is now announced with Undo.
+- Importing finds without a date no longer replaces the real date of a find with 1 January 1970; such a find shows “Date unknown”. More date formats are read (“2025-03-01”, “01.03.2025”, with a time or a time zone). If an earlier import damaged your dates, import an older backup again: the real date wins.
+- Finds of a switched-off country no longer count in the statistics, achievements, day streak and trip summary. Åland no longer counts as abroad when Finland is your home country.
+- After the introduction the app showed “No country packs installed yet.” when your home country was switched off.
+- “Reset settings” takes effect at once, without a restart: switched-off countries are back, the language changes, the last heard sentences are gone, and the update check is on again as by default.
+- Sharing the map no longer lists achievements when ranks and stickers are switched off.
+- The map shows the whole area again when you choose another state or country, instead of staying zoomed in.
+- The “Last heard” list is translated.
+- With a system language the app is not translated into (French, for example), country names and dates were in that language while the rest was English, and for some countries the text about their plates was missing. Everything is now in one language: the first of your system languages that the app has, otherwise English.
+- Turning the phone no longer loses the search text and filter of the collection, the choice of list or map, and the text typed on the capture page.
+- Turning the phone also keeps what is open: the details of a find (as a sheet or next to the list) and the note you are typing, explanations, the choice of a state or code on the map, a sticker, the details of an import, and the result under “Try a sentence”.
+- The cursor stands at the end when you open a note, not at the start.
+- The clock and the symbols of the status bar are readable when the app is set to dark while the system is light, and the other way round.
+- “Autriche” is recognised as Austria, like the other French country names.
+- A change of the system language while the app is open also reaches the country names.
+
+### Changed
+
+- The map in the details of a find can be zoomed and moved right there (two fingers or the buttons); the window with the big map is gone.
+- The file with your finds is written more safely, and the state before the last change is kept. If the file is ever damaged, the app starts with that state and tells you, instead of not starting at all.
+- Passport: codes you have not seen yet are easier to read, and screen readers say whether a code was found.
+- A note is saved after a short pause in typing and when it is closed, no longer after every letter.
+- The car screens build faster.
+
 ## [0.13.0] - 2026-12-25
 
 ### Added

@@ -79,6 +79,15 @@ fun PlateQuestTheme(mode: ThemeMode, dynamic: Boolean, content: @Composable () -
         dark -> DarkColors
         else -> LightColors
     }
+    // enableEdgeToEdge() goes by the system's theme; the clock must be readable on the theme chosen in the app.
+    val view = androidx.compose.ui.platform.LocalView.current
+    val window = androidx.activity.compose.LocalActivity.current?.window
+    if (window != null) androidx.compose.runtime.SideEffect {
+        androidx.core.view.WindowCompat.getInsetsController(window, view).run {
+            isAppearanceLightStatusBars = !dark
+            isAppearanceLightNavigationBars = !dark
+        }
+    }
     MaterialTheme(colorScheme = colors, shapes = RoundedShapes, typography = HyphenatedTypography, content = content)
 }
 

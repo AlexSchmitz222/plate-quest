@@ -67,4 +67,46 @@ class SpokenInputShippedTest {
         assertEquals("DE" to "ME", resolve("M E", "DE").let { it.chosen?.countryCode to it.match?.code })
         assertEquals("DE" to "M", resolve("Martha 12", "DE").let { it.chosen?.countryCode to it.match?.code })
     }
+
+    private fun german(text: String, selected: String = "DE") = resolve(text, selected).let { it.chosen?.countryCode to it.match?.code }
+
+    @Test fun `a filler word that is a code stays when a plate follows`() {
+        for (code in listOf("DE", "AN", "EIN", "FOR", "IS", "OF", "SAW", "SEE", "WAR")) for (said in listOf(
+            "$code AB 123", "$code-AB 123", "$code AB123", "$code A B 1 23", "$code A 1", "Kennzeichen $code AB 123", "$code AB 123 bitte", "das ist $code AB 123",
+        )) assertEquals("DE" to code, german(said), said)
+    }
+    @Test fun `such a code also stays when the country is named`() {
+        for (said in listOf("OF AB 123 Deutschland", "OF AB 123 aus Deutschland", "Deutschland OF AB 123", "Kennzeichen OF AB 123 from Germany", "Germany Kennzeichen OF AB 123"))
+            assertEquals("DE" to "OF", german(said, "AT"), said)
+        for (said in listOf("IS 12 ABC", "IS 12 CAR")) {
+            assertEquals("RO" to "IS", german(said, "RO"), said)
+            assertEquals("RO" to "IS", german("$said Rumänien"), said)
+        }
+    }
+    @Test fun `filler words in front of a plate still go`() {
+        for (said in listOf("of M AB 123", "saw M AB 123", "the plate is M AB 123", "das war ein M AB 123", "M AB 123 aus Deutschland")) assertEquals("DE" to "M", german(said), said)
+    }
+    @Test fun `every regular German code is read as itself`() {
+        val wrong = packs.first { it.code == "DE" }.regions.filter { !it.bonus }.map { it.code }.filter { german("$it AB 123") != "DE" to it }
+        assertEquals(emptyList(), wrong)
+    }
+    @Test fun `such a plate is never cut down to one of the selected country`() {
+        // With Austria selected "SAW AB 12" was read as "AB 12", which is an A plate there.
+        for (country in packs.filter { it.code != "DE" && it.regions.isNotEmpty() }) for (code in listOf("DE", "AN", "EIN", "FOR", "IS", "OF", "SAW", "SEE", "WAR")) {
+            val r = resolve("$code AB 123", country.code)
+            assertTrue(r.match == null || r.match?.code == code, "${country.code}: $code AB 123 gave ${r.match?.code}")
+        }
+    }
+    @Test fun `French country names are recognised`() {
+        assertEquals("AT" to "W", german("Autriche W 1234"))
+        assertEquals("DE" to "M", german("Allemagne M AB 123", "AT"))
+    }
+    @Test fun `DE is Germany in front of a plate and Dessau as part of one`() {
+        assertEquals("DE" to "M", german("DE M AB 123", "AT"))
+        assertEquals("DE" to "DE", german("DE AB 123", "AT"))
+    }
+    @Test fun `Aland is read as itself, not as Finland`() {
+        val r = resolve("Åland 12345", "DE")
+        assertEquals("AX", r.chosen?.countryCode); assertTrue(r.chosen?.wholeCountry == true)
+    }
 }

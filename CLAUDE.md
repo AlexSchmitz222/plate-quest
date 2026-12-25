@@ -127,6 +127,23 @@ translated on purpose, unlike the extensions). Application ID
 - Åland is an extra of Finland (`"partOf": "FI"` in its pack, `Country.partOf`): no chip, no country card, its finds
   stay stored under AX and count as bonus of Finland; it makes Finland a visited country. Use `vm.mainCountries` (or
   `countries.main()`) for anything that lists or totals countries.
+- App language: only `AppLanguages.locale` (core) decides it, reached through `appLocale()` and `Context.inAppLanguage()`; never use the system
+  locale or `Locale.getDefault()` for shown texts. There is no French translation: `assets/texts/fr.json` only has country names, so that
+  a spoken or typed French name is recognised. A new language needs `values-<language>`, a complete `assets/texts` file, `AppLanguages.SHIPPED`,
+  the choice in `LanguageChoice` and the map style.
+- Unknown dates: `Sighting.firstSeenMillis` 0 means "date unknown" (an import that names none). Read dates through `firstSeen` /
+  `lastSeen` (null when unknown), never show or compare the raw 0; `Sighting.earliest` lets a known date win.
+- Numbers about finds (statistics, streak, trips) go through `Atlas.within(countries)`, so that a switched-off country counts nowhere;
+  an extra stands for its parent (Åland is not abroad for home Finland).
+- The finds file goes through `core/AtlasFile`: atomic write, `atlas.backup.json` holds the state before the last change, a damaged
+  file is kept as `atlas.damaged.json` and replaced by the backup (else empty); `AtlasStore.recovery` shows the message once.
+- `SpokenInput` filler words that are codes too (OF, SAW, WAR, ...) stay when a whole plate of the country follows
+  (`PlateParser.isWholePlate`, needs the pack's `formats`); a test reads every regular German code.
+- The voice log stores fixed English phrases (`VoiceLogEntry`, `CarEvent.stored`) as keys, never change them; `resultLabel` translates.
+- Turning the phone must not close or empty anything: what is open or typed is `rememberSaveable` (a stable key, never an object), an open
+  find is an `OpenFind` (`rememberOpenFind`, held by the page, because wide windows show a pane instead of the sheet). Plain `remember` only
+  for what may be lost (menus, animations).
+- The map in the details (`RegionMap`) is the interactive `ZoomableMap` itself, no pop-up; its height is limited so that the page still scrolls next to it.
 - Dates: `core/Dates` (medium date in the app language; relative only up to hours), `formatDate()` in the app.
 - Search folds ae/oe/ue like ä/ö/ü (`PlateParser.foldName`), in the capture field and the collection search.
 
@@ -156,7 +173,7 @@ the extension `build.sh`) does not apply here.
 
 - AGP 9.5.3, Kotlin 2.5.0 (plugin versions are declared in the root `build.gradle.kts`),
   Compose BOM 2026.12.00. The current AndroidX libraries need `compileSdk` 37.2 (platform
-  installed via `sdkmanager "platforms;android-37.2"`); `targetSdk` stays 36.
+  installed via `sdkmanager "platforms;android-37.2"`); `targetSdk` is 37.
 - All raw data of a country lives in one folder `app/src/main/assets/countries/<code>/`: `pack.json`
   (format `CountryPack`: places and special plates in the country's own language, sources, the
   sample plate `plate`, the plate kinds `plateKinds` with their look) and `shapes.json` (offline map, format `GeoPack`). Texts for the app languages
@@ -205,7 +222,7 @@ the extension `build.sh`) does not apply here.
   head unit server, `adb forward tcp:5277 tcp:5277`; the DHU needs `LD_LIBRARY_PATH` with a
   `libc++.so.1`, e.g. from `~/Android/Sdk/emulator/lib64`); the voice reply in the car is still
   unchecked. Lists longer than the car's row limit continue on a "More" page. The emulator needs
-  `-gpu swiftshader_indirect`; the DHU console only understands `screenshot <file>`.
+  `-gpu swiftshader_indirect`; the DHU console understands `screenshot <file>` and `tap <x> <y>`.
 - Origin towns: BMVI leaflet (2017) checked against BKG VG250-EW, Wikidata seats of dissolved
   districts and the German Wikipedia list of plate codes (`add_origins_wikipedia.py`, CC BY-SA). A
   code that simply stands for its district (A = Augsburg) has no separate origin by design, which

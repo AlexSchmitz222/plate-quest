@@ -91,7 +91,9 @@ object Achievements {
         val progress = countries.main().map { atlas.progress(it) }
         val extras = countries.filter { it.isExtra }.associateWith { atlas.progress(it) }
         val visited = countries.filter { c -> atlas.progress(c).let { it.found > 0 || it.bonus > 0 } }.map { it.partOf ?: it.code }.toSet()
-        val all = atlas.all
+        // Finds of a country that is switched off are hidden everywhere, so they count nowhere.
+        val all = atlas.within(countries)
+        val parents = countries.associate { it.code to (it.partOf ?: it.code) }
         return Stats(
             found = progress.sumOf { it.found },
             total = progress.sumOf { it.total },
@@ -104,7 +106,7 @@ object Achievements {
             },
             mostSeen = all.filter { it.count > 1 }.maxByOrNull { it.count },
             lastWeek = all.count { nowMillis - it.firstSeenMillis in 0..WEEK },
-            abroad = if (homeCode == null) 0 else all.count { it.countryCode != homeCode },
+            abroad = if (homeCode == null) 0 else all.count { parents[it.countryCode] != homeCode },
             places = all.count { it.hasLocation },
             repeated = all.count { it.count > 1 },
             streak = maxOf(bestStreak, Streaks.longest(Streaks.days(all, zone))),

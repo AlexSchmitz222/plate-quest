@@ -70,6 +70,24 @@ class PlateParser(
     /** The first region listed with the code of [region]: the one in the app language, also when another name matched. */
     private fun primary(region: Region): Region = byCode[region.code.uppercase(Locale.ROOT)] ?: region
 
+    /**
+     * Whether [tokens] are a whole plate that starts with one of the codes ("OF", "AB", "123"), written like one of
+     * the country's [formats]. A speech recogniser may say digits and series letters in pieces ("OF A B 1 23").
+     */
+    fun isWholePlate(tokens: List<String>): Boolean {
+        val code = tokens.firstOrNull() ?: return false
+        if (byCode[code.uppercase(Locale.ROOT)] == null) return false
+        val groups = mutableListOf<String>()
+        for (piece in tokens.drop(1).flatMap { t -> RUNS.findAll(t).map { it.value } }) {
+            val last = groups.lastOrNull()
+            val joins = last != null && last.last().isDigit() == piece[0].isDigit() && (piece[0].isDigit() || piece.length == 1)
+            if (joins) groups[groups.lastIndex] = last + piece else groups += piece
+        }
+        val asSaid = tokens.joinToString(" ")
+        val joined = (listOf(code) + groups).joinToString(" ")
+        return formats.any { it.matches(asSaid) || it.matches(joined) }
+    }
+
     private fun parseAny(input: String, fuzzy: Boolean): ParseResult {
         val tokens = TOKEN_SPLIT.split(input.trim()).filter { it.isNotEmpty() }
         if (tokens.isEmpty()) return ParseResult.NotFound(input)
@@ -276,6 +294,7 @@ class PlateParser(
         const val MAX_CODE = 3
         const val MAX_SERIES = 2
         val TOKEN_SPLIT = Regex("[^\\p{L}\\p{N}]+")
+        private val RUNS = Regex("\\p{N}+|\\p{L}+")
         val NAME_NOISE = setOf("kreis", "landkreis", "stadtkreis", "stadt", "lk", "sk", "der", "die", "das")
 
         /**

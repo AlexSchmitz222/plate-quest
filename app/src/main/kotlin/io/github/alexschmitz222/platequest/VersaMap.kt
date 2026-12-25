@@ -3,19 +3,10 @@ package io.github.alexschmitz222.platequest
 
 import androidx.core.net.toUri
 import android.content.Intent
-import android.net.Uri
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.luminance
@@ -23,17 +14,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import io.github.alexschmitz222.platequest.core.MapScene
-import io.github.alexschmitz222.platequest.core.SceneCamera
-import io.github.alexschmitz222.platequest.core.SceneShape
-import kotlin.math.log2
-import org.maplibre.compose.camera.CameraPosition
-import org.maplibre.compose.interaction.MapInteractions
-import org.maplibre.compose.map.MapUiOptions
-import org.maplibre.compose.map.MaplibreMap
-import org.maplibre.compose.map.rememberMapState
 import org.maplibre.compose.style.BaseStyle
-import org.maplibre.spatialk.geojson.Position
 
 private const val OSM_COPYRIGHT = "https://www.openstreetmap.org/copyright"
 
@@ -66,32 +47,5 @@ fun MapAttribution(modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-    }
-}
-
-/**
- * A still VersaTiles map under a [MapScene] drawn in web mercator, so the districts sit exactly on
- * the map. Only used when the user turned on online maps: the tile server then learns which area is
- * looked at (and the device's address). The map is a picture for screen readers; the facts are in
- * the text around it.
- */
-@Composable
-fun SceneOnBasemap(
-    scene: MapScene, camera: SceneCamera, description: String, modifier: Modifier = Modifier,
-    onTap: ((SceneShape) -> Unit)? = null,
-) {
-    val style = rememberBaseStyle()
-    val state = rememberMapState(
-        baseStyle = style,
-        initialCameraPosition = CameraPosition(center = Position(camera.centerLon, camera.centerLat), zoom = 8.0),
-    )
-    BoxWithConstraints(modifier.fillMaxWidth().aspectRatio(1f / scene.aspect)) {
-        // MapLibre draws the world 512 dp wide at zoom 0 and doubles it per zoom level.
-        val zoom = log2(maxWidth.value / (512.0 * camera.worldWidth))
-        LaunchedEffect(camera, zoom) {
-            state.setCameraPosition(CameraPosition(center = Position(camera.centerLon, camera.centerLat), zoom = zoom))
-        }
-        MaplibreMap(Modifier.fillMaxSize(), state, interactions = MapInteractions.None, uiOptions = MapUiOptions.None) {}
-        MapCanvas(scene, description, Modifier.fillMaxSize(), overBasemap = true, onTap = onTap)
     }
 }

@@ -12,6 +12,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -46,6 +47,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -54,6 +56,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.material3.OutlinedTextField
 import io.github.alexschmitz222.platequest.core.Sighting
@@ -216,55 +219,70 @@ fun OriginLabel(region: Region, modifier: Modifier = Modifier, style: TextStyle 
     }, modifier.semantics { contentDescription = spoken }, style = style)
 }
 
+/** How much of the window's height the map in the details may take, so that the page can still be scrolled next to it. */
+private const val DETAIL_MAP_HEIGHT = 0.6
+
 /**
- * Map of a region (district polygon and origin marker) in a rounded frame, if the country has maps.
- * With [online] the district is drawn on a base map, and [place] (longitude, latitude) is marked.
+ * The map of one region in its details: zoomed with two fingers or the buttons, moved with one finger once zoomed in.
+ * [place] is the saved place of the find, drawn instead of the region's own point.
  */
 @Composable
-fun RegionMap(
-    region: Region, geo: GeoPack?, modifier: Modifier = Modifier, online: Boolean = false, place: Pair<Double, Double>? = null,
-    showAttribution: Boolean = true, aspect: Double = 3.0 / 4.0,
-) {
-    val scene = remember(geo, region.code, online, place, aspect) { geo?.let { MapScenes.forRegion(it, region.code, aspect = aspect, mercator = online, place = place) } } ?: return
-    val description = stringResource(R.string.map_of, region.name)
-    var big by remember { mutableStateOf(false) }
-    if (big) {
-        androidx.compose.ui.window.Dialog({ big = false }, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
-            Surface(Modifier.fillMaxWidth().padding(Spacing.small), shape = MaterialTheme.shapes.extraLarge) {
-                Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(region.title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-                        androidx.compose.material3.IconButton({ big = false }) { SymbolIcon(R.drawable.ic_close, stringResource(R.string.close)) }
-                    }
-                    ZoomableMap(scene, if (online) scene.camera else null, description, Modifier.clip(MaterialTheme.shapes.large)) { zoom -> ZoomButtons(zoom, Modifier.align(Alignment.BottomEnd).padding(Spacing.small)) }
-                    if (online) MapAttribution()
-                }
-            }
-        }
-    }
+fun RegionMap(region: Region, geo: GeoPack?, modifier: Modifier = Modifier, online: Boolean = false, place: Pair<Double, Double>? = null) {
+    if (geo == null || geo.districtsOf(region.code).isEmpty()) return
+    val windowHeight = androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.height
     Column(modifier) {
-        val camera = scene.camera
-        val open = Modifier.clip(MaterialTheme.shapes.large).clickable(onClickLabel = stringResource(R.string.open_big_map)) { big = true }
-        if (online && camera != null) SceneOnBasemap(scene, camera, description, open)
-        else MapCanvas(scene, description, open)
-        // [showAttribution] false: the geometry credit moves to the sources at the bottom of the detail; the map credit stays here.
-        if (showAttribution) {
-            Text(
-                geo!!.attribution,
-                Modifier.padding(start = Spacing.small, top = Spacing.tiny),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+        BoxWithConstraints {
+            val aspect = minOf(3.0 / 4.0, windowHeight * DETAIL_MAP_HEIGHT / constraints.maxWidth)
+            val scene = remember(geo, region.code, online, place, aspect) { MapScenes.forRegion(geo, region.code, aspect = aspect, mercator = online, place = place) } ?: return@BoxWithConstraints
+            ZoomableMap(
+                scene, if (online) scene.camera else null, stringResource(R.string.map_of, region.name),
+                Modifier.clip(MaterialTheme.shapes.large), viewKey = region.code,
+            ) { zoom -> ZoomButtons(zoom, Modifier.align(Alignment.TopEnd).padding(Spacing.small)) }
         }
         if (online) MapAttribution(Modifier.padding(top = Spacing.tiny))
     }
 }
 
-/** Details of one region with the action to mark or remove it. */
+/**
+ * The find whose details are open, if any, and what is unfolded in them. It is held by the page and not by the details:
+ * turning the phone may show them in a pane instead of a sheet, and what is remembered inside would be gone.
+ */
+@Stable
+class OpenFind(country: String = "", code: String = "", showPlace: Boolean = false, editingNote: Boolean = false) {
+    private var country by mutableStateOf(country)
+    private var code by mutableStateOf(code)
+    /** The place of a find is only drawn on the map when the user asks for it. */
+    var showPlace by mutableStateOf(showPlace)
+    var editingNote by mutableStateOf(editingNote)
+
+    fun open(country: String, region: Region) { close(); this.country = country; code = region.code }
+    fun close() { country = ""; code = ""; showPlace = false; editingNote = false }
+
+    /** The open find with its country, or null if none is open or [countries] do not have it. */
+    fun find(countries: List<Country>): Pair<Country, Region>? {
+        val c = countries.firstOrNull { it.code == country } ?: return null
+        return c.regions.firstOrNull { it.code == code }?.let { c to it }
+    }
+
+    companion object {
+        val Saver = androidx.compose.runtime.saveable.listSaver<OpenFind, Any>(
+            { listOf(it.country, it.code, it.showPlace, it.editingNote) },
+            { OpenFind(it[0] as String, it[1] as String, it[2] as Boolean, it[3] as Boolean) },
+        )
+    }
+}
+
+/** An [OpenFind] that survives turning the phone; other [inputs] (another country) close it. */
 @Composable
-fun RegionSheet(vm: AtlasViewModel, country: Country, region: Region, onClose: () -> Unit) =
+fun rememberOpenFind(vararg inputs: Any?): OpenFind = rememberSaveable(*inputs, saver = OpenFind.Saver) { OpenFind() }
+
+/** The details of the open find as a sheet, with the action to mark or remove it; nothing while none is open. */
+@Composable
+fun RegionSheet(vm: AtlasViewModel, open: OpenFind) {
+    val (country, region) = open.find(vm.countries) ?: return
     // Opens fully, so that the name of the region is always in view and not only the map.
-    ModalBottomSheet(onDismissRequest = onClose, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)) { RegionDetail(vm, country, region, onClose) }
+    ModalBottomSheet(onDismissRequest = open::close, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)) { RegionDetail(vm, country, region, open) }
+}
 
 /** Opens the licences page from inside a sheet; provided by the app. */
 val LocalOpenSources = androidx.compose.runtime.compositionLocalOf<(Country, Region) -> Unit> { { _, _ -> } }
@@ -274,7 +292,7 @@ val LocalOpenSources = androidx.compose.runtime.compositionLocalOf<(Country, Reg
  * Order: name, map, facts (one dense list), note, buttons, and at the bottom the sources and licences.
  */
 @Composable
-fun RegionDetail(vm: AtlasViewModel, country: Country, region: Region, onClose: () -> Unit, modifier: Modifier = Modifier) {
+fun RegionDetail(vm: AtlasViewModel, country: Country, region: Region, open: OpenFind, modifier: Modifier = Modifier) {
     val found = vm.atlas.isFound(country.code, region.code)
     val sighting = vm.atlas.sighting(country.code, region.code)
     val context = LocalContext.current
@@ -284,9 +302,7 @@ fun RegionDetail(vm: AtlasViewModel, country: Country, region: Region, onClose: 
         modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.medium).padding(bottom = Spacing.large),
         verticalArrangement = Arrangement.spacedBy(Spacing.medium),
     ) {
-        // The place of a find is only drawn on the map when the user asks for it.
-        var showPlace by remember(country.code, region.code) { mutableStateOf(false) }
-        val place = sighting?.takeIf { showPlace && it.hasLocation }?.let { it.longitude!! to it.latitude!! }
+        val place = sighting?.takeIf { open.showPlace && it.hasLocation }?.let { it.longitude!! to it.latitude!! }
         // The badge above the name: a long name gets the whole width and is never cut.
         // Share is always the last tool button at the top right of what it shares.
         Row(verticalAlignment = Alignment.Top) {
@@ -303,18 +319,17 @@ fun RegionDetail(vm: AtlasViewModel, country: Country, region: Region, onClose: 
                 ToolButton(R.drawable.ic_share_variant_outline, title, { shareFind(context, vm, country, region, title) }, Modifier.padding(start = Spacing.small))
             }
         }
-        RegionMap(region, geo, online = vm.onlineMaps, place = place, showAttribution = false)
+        RegionMap(region, geo, online = vm.onlineMaps, place = place)
         Column {
             region.stateLabel?.let { InfoRow(R.drawable.ic_map_marker_outline, it) }
             OriginText(region)
-            if (sighting != null) SightingFacts(sighting, region.code, showPlace, vm.onlineMaps, { showPlace = it }, { vm.clearLocation(country, region) })
+            if (sighting != null) SightingFacts(sighting, region.code, open.showPlace, vm.onlineMaps, { open.showPlace = it }, { vm.clearLocation(country, region) })
         }
-        var editingNote by remember(country.code, region.code) { mutableStateOf(false) }
-        if (sighting != null && (editingNote || sighting.note.isNotBlank())) NoteRow(sighting.note, editingNote, { editingNote = it }) { vm.setNote(country, region, it) }
+        if (sighting != null && (open.editingNote || sighting.note.isNotBlank())) NoteRow(sighting.note, open.editingNote, { open.editingNote = it }) { vm.setNote(country, region, it) }
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
             if (sighting != null) {
-                if (sighting.note.isBlank() && !editingNote) {
-                    PillButton(stringResource(R.string.note_add), { editingNote = true }, icon = R.drawable.ic_pencil_outline)
+                if (sighting.note.isBlank() && !open.editingNote) {
+                    PillButton(stringResource(R.string.note_add), { open.editingNote = true }, icon = R.drawable.ic_pencil_outline)
                 }
                 if (!sighting.hasLocation && vm.rememberLocation) {
                     val none = stringResource(R.string.place_unknown)
@@ -322,13 +337,13 @@ fun RegionDetail(vm: AtlasViewModel, country: Country, region: Region, onClose: 
                         if (!vm.saveLocationHere(country, region)) android.widget.Toast.makeText(context, none, android.widget.Toast.LENGTH_SHORT).show()
                     }, icon = R.drawable.ic_map_marker_outline)
                 }
-                PillButton(stringResource(R.string.remove_seen), { vm.toggle(region, country); onClose() }, kind = PillKind.Danger, icon = R.drawable.ic_delete_outline)
+                PillButton(stringResource(R.string.remove_seen), { vm.toggle(region, country); open.close() }, kind = PillKind.Danger, icon = R.drawable.ic_delete_outline)
             } else {
                 PillButton(stringResource(R.string.mark_seen), { vm.toggle(region, country) }, kind = PillKind.Primary, icon = R.drawable.ic_check)
             }
         }
         InfoRow(
-            R.drawable.ic_scale_balance, stringResource(R.string.sources_title), onClick = { onClose(); openSources(country, region) },
+            R.drawable.ic_scale_balance, stringResource(R.string.sources_title), onClick = { open.close(); openSources(country, region) },
             trailing = { SymbolIcon(R.drawable.ic_chevron_right, null) },
         )
     }
@@ -341,15 +356,20 @@ private fun SightingFacts(
     onShowPlace: (Boolean) -> Unit, onClearPlace: () -> Unit,
 ) {
     val context = LocalContext.current
-    val first = formatDate(sighting.firstSeenMillis)
-    val last = formatDate(sighting.lastSeenMillis)
+    val first = sighting.firstSeen?.let { formatDate(it) }
+    val last = sighting.lastSeen?.let { formatDate(it) }
     InfoRow(
         R.drawable.ic_check_circle, pluralStringResource(R.plurals.seen_times, sighting.count, sighting.count),
         trailing = { InfoButton(stringResource(R.string.seen_info_title), stringResource(R.string.hint_seen_times) + "\n\n" + stringResource(R.string.hint_first_seen)) },
     )
     InfoRow(
         R.drawable.ic_calendar_outline,
-        if (sighting.count > 1 && last != first) stringResource(R.string.seen_first_last, first, last) else stringResource(R.string.seen_first, first),
+        when {
+            first == null && last == null -> stringResource(R.string.reached_undated)
+            first == null -> stringResource(R.string.seen_last, last!!)
+            sighting.count > 1 && last != null && last != first -> stringResource(R.string.seen_first_last, first, last)
+            else -> stringResource(R.string.seen_first, first)
+        },
     )
     if (sighting.hasLocation) {
         // With online maps a tap shows or hides the place on the map; without, it opens a map app.
@@ -370,30 +390,48 @@ private fun SightingFacts(
     }
 }
 
-/** The note: its text as a row (tap to change) or, while it is edited, the field; it closes when it loses the focus. */
+/** How long typing has to rest before a note is saved. */
+private const val NOTE_PAUSE_MS = 600L
+
+/**
+ * The note: its text as a row (tap to change) or, while it is edited, the field; it closes when it loses the focus.
+ * Saving writes the whole collection, so it waits for a pause in typing, and is made up for when the field closes or
+ * the app leaves the screen.
+ */
 @Composable
 private fun NoteRow(note: String, editing: Boolean, onEditing: (Boolean) -> Unit, onNote: (String) -> Unit) {
     if (!editing) {
         InfoRow(R.drawable.ic_file_document_outline, note, onClick = { onEditing(true) })
         return
     }
-    var text by remember { mutableStateOf(note) }
+    // The cursor starts at the end, so that typing goes on where the note stops.
+    var field by remember { mutableStateOf(androidx.compose.ui.text.input.TextFieldValue(note, androidx.compose.ui.text.TextRange(note.length))) }
+    val text = field.text
     val focus = remember { androidx.compose.ui.focus.FocusRequester() }
     var focused by remember { mutableStateOf(false) }
-    androidx.compose.runtime.LaunchedEffect(Unit) { focus.requestFocus() }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    // Turning the phone takes the focus too, when the old screen goes away; only a loss while the app is in use closes the field.
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    var saved by remember { mutableStateOf(note) }
+    // Keeps the first [onNote], the one of the find this field was opened for: another find may already be shown when it closes.
+    val save = remember { { if (field.text != saved) { saved = field.text; onNote(saved) } } }
+    val close = { save(); onEditing(false) }
+    androidx.compose.runtime.LaunchedEffect(text) { kotlinx.coroutines.delay(NOTE_PAUSE_MS); save() }
+    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_STOP) { save() }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { save() } }
     OutlinedTextField(
-        text, { text = it; onNote(it) },
-        Modifier.fillMaxWidth().focusRequester(focus).onFocusChanged { if (focused && !it.isFocused) onEditing(false); focused = it.isFocused },
+        field, { field = it },
+        Modifier.fillMaxWidth().focusRequester(focus).onFocusChanged { if (focused && !it.isFocused && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) close(); focused = it.isFocused },
         label = { Text(stringResource(R.string.note)) },
         leadingIcon = { SymbolIcon(R.drawable.ic_file_document_outline, null) },
         shape = MaterialTheme.shapes.large,
         keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Done),
-        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { onEditing(false) }),
+        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { close() }),
     )
 }
 
 private fun shareFind(context: android.content.Context, vm: AtlasViewModel, country: Country, region: Region, title: String) {
-    val first = vm.atlas.sighting(country.code, region.code)?.firstSeenMillis
+    val first = vm.atlas.sighting(country.code, region.code)?.firstSeen
     val date = first?.let { io.github.alexschmitz222.platequest.core.Dates.date(it, context.resources.configuration.locales[0]) }
     ShareImage.share(context, country, region, vm.geo(country), date, title)
 }
@@ -600,3 +638,18 @@ fun UpdateBanner(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     } }
 }
 
+/** Tells once that the file with the finds was damaged and what the app did about it. */
+@Composable
+fun RecoveryDialog(vm: AtlasViewModel) {
+    val recovery = vm.recovery ?: return
+    val text = when (recovery) {
+        io.github.alexschmitz222.platequest.core.AtlasFile.Recovery.BACKUP -> R.string.recovery_backup
+        io.github.alexschmitz222.platequest.core.AtlasFile.Recovery.EMPTY -> R.string.recovery_empty
+    }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = vm::dismissRecovery,
+        title = { Text(stringResource(R.string.recovery_title)) },
+        text = { Text(stringResource(text)) },
+        confirmButton = { androidx.compose.material3.TextButton(vm::dismissRecovery) { Text(stringResource(R.string.close)) } },
+    )
+}

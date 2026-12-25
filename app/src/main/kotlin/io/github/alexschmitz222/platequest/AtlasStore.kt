@@ -4,13 +4,12 @@ package io.github.alexschmitz222.platequest
 import android.content.Context
 import androidx.core.content.edit
 import io.github.alexschmitz222.platequest.core.Atlas
-import io.github.alexschmitz222.platequest.core.AtlasExport
+import io.github.alexschmitz222.platequest.core.AtlasFile
 import io.github.alexschmitz222.platequest.core.CountryPack
 import io.github.alexschmitz222.platequest.core.enabled
 import io.github.alexschmitz222.platequest.core.LanguageTexts
 import io.github.alexschmitz222.platequest.core.GeoPack
 import kotlinx.coroutines.flow.MutableStateFlow
-import java.io.File
 
 /** Android side of persistence: the atlas lives as its own JSON export in app-private storage. */
 class AtlasStore(private val context: Context) {
@@ -21,9 +20,15 @@ class AtlasStore(private val context: Context) {
         val revision = MutableStateFlow(0)
     }
 
-    private val file get() = File(context.filesDir, "atlas.json")
+    private val file = AtlasFile(context.filesDir)
 
-    fun load(): Atlas = synchronized(lock) { if (file.exists()) AtlasExport.import(file.readText()) else Atlas() }
+    /** The stored finds; a damaged file is replaced by the state before it, which [recovery] remembers for a message. */
+    fun load(): Atlas = synchronized(lock) { file.load { recovery = it } }
+
+    /** What became of a damaged file, until the user has seen the message about it. */
+    var recovery: AtlasFile.Recovery?
+        get() = preferences.getString("atlas_recovery", null)?.let { name -> AtlasFile.Recovery.entries.firstOrNull { it.name == name } }
+        set(value) = preferences.edit { putString("atlas_recovery", value?.name) }
 
     /**
      * Reads the stored atlas, changes it and writes it back as one step. The app, the car's voice reply and
@@ -31,13 +36,7 @@ class AtlasStore(private val context: Context) {
      */
     fun update(change: (Atlas) -> Atlas): Atlas = synchronized(lock) {
         val atlas = change(load())
-        val tmp = File.createTempFile("atlas", ".tmp", context.filesDir)
-        try {
-            tmp.writeText(AtlasExport.export(atlas))
-            check(tmp.renameTo(file)) { "could not replace atlas.json" }
-        } finally {
-            tmp.delete()
-        }
+        file.save(atlas)
         revision.value++
         atlas
     }
@@ -72,7 +71,7 @@ class AtlasStore(private val context: Context) {
         get() = preferences.getString("default_country", null)
         set(value) = preferences.edit { putString("default_country", value) }
 
-    /** Fallback for a reset the system refused: removes the find file and the settings by hand. */
+    /** Fallback for a reset the system refused: removes the find files and the settings by hand. */
     fun resetFiles() = synchronized(lock) {
         file.delete()
         preferences.edit(commit = true) { clear() }
@@ -232,7 +231,7 @@ class AtlasStore(private val context: Context) {
     var reachedDetail: Map<String, ReachedInfo>?
         get() = preferences.getString("reached_detail", null)?.split('\n')?.filter { it.isNotEmpty() }?.mapNotNull { line ->
             val p = line.split('\t', limit = 4)
-            if (p.size < 4) null else p[3] to ReachedInfo(p[0].toLongOrNull(), p[1].ifEmpty { null }, p[2].ifEmpty { null })
+            if (p.size < 4) null else p[3] to ReachedInfo(p[0].toLongOrNull()?.takeIf { it > 0 }, p[1].ifEmpty { null }, p[2].ifEmpty { null })
         }?.toMap()
         set(value) = preferences.edit { putString("reached_detail", value?.entries?.joinToString("\n") { (k, v) -> "${v.millis ?: ""}\t${v.countryCode.orEmpty()}\t${v.regionCode.orEmpty()}\t$k" }) }
 

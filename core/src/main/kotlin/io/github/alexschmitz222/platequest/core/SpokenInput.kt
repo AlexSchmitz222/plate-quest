@@ -73,17 +73,21 @@ object SpokenInput {
         return plain.split(TOKEN_SPLIT).filter { it.isNotEmpty() }.joinToString(" ")
     }
 
-    /** The readings of [input], best first: with a country named in it, without one, as it was said. */
-    fun interpret(input: String, aliases: CountryAliases): List<Spoken> {
+    /**
+     * The readings of [input], best first: with a country named in it, without one, as it was said.
+     * [isPlate] says whether words are a whole plate of a country (null: of any) that starts with one of its
+     * codes. Some codes are filler words too (OF, SAW, EIN, WAR): they stay when what follows makes them a plate.
+     */
+    fun interpret(input: String, aliases: CountryAliases, isPlate: (String?, List<String>) -> Boolean = { _, _ -> false }): List<Spoken> {
         val original = input.trim()
         val tokens = original.split(TOKEN_SPLIT).filter { it.isNotEmpty() }
         if (tokens.isEmpty()) return listOf(Spoken(null, original))
         val readings = mutableListOf<Spoken>()
-        val trimmed = trimFiller(tokens)
+        val trimmed = trimFiller(tokens) { isPlate(null, it) }
         val body = trimmed.ifEmpty { tokens }
         // A country named in full comes first; one named only by its code ("B", "L", "DE") comes after the plain reading,
         // because "B AB 1234" is a plate of Berlin before it is a Belgian one.
-        val withCountry = withCountry(body, aliases)
+        val withCountry = withCountry(body, tokens.subList(0, endOfPlate(tokens)).ifEmpty { tokens }, aliases, isPlate)
         readings += withCountry.filterNot { it.byCode }
         if (trimmed.isNotEmpty() && trimmed.size < tokens.size) readings += Spoken(null, trimmed.joinToString(" "))
         readings += Spoken(null, original)
@@ -91,35 +95,53 @@ object SpokenInput {
         return readings.distinct()
     }
 
-    private fun trimFiller(tokens: List<String>): List<String> {
+    /** Where the filler words at the end begin. */
+    private fun endOfPlate(tokens: List<String>): Int = tokens.indexOfLast { fold(it) !in FILLER } + 1
+
+    /** Without the filler words at both ends; the ones in front go only as long as they do not start a plate. */
+    private fun trimFiller(tokens: List<String>, isPlate: (List<String>) -> Boolean): List<String> {
+        val to = endOfPlate(tokens)
         var from = 0
-        var to = tokens.size
-        while (from < to && fold(tokens[from]) in FILLER) from++
-        while (to > from && fold(tokens[to - 1]) in FILLER) to--
+        // Checked with the end too: the last letters of a Romanian plate may be a filler word ("IS 12 CAR").
+        while (from < to && fold(tokens[from]) in FILLER) {
+            if (isPlate(tokens.drop(from))) return tokens.drop(from)
+            if (isPlate(tokens.subList(from, to))) break
+            from++
+        }
         return tokens.subList(from, to)
     }
 
-    private fun withCountry(tokens: List<String>, aliases: CountryAliases): List<Spoken> {
+    /** [tokens] are the words without filler, [untrimmed] still has the ones in front: they may be a code of the country named at the end. */
+    private fun withCountry(
+        tokens: List<String>, untrimmed: List<String>, aliases: CountryAliases, isPlate: (String?, List<String>) -> Boolean,
+    ): List<Spoken> {
         val found = mutableListOf<Spoken>()
+        fun trimFor(code: String, words: List<String>) = trimFiller(words) { isPlate(code, it) }.joinToString(" ")
         val folded = tokens.map { fold(it) }
         // A name at the start (after "in"/"from") or at the end; longest first.
         for (skip in listOf(0, 1)) {
             if (skip == 1 && (tokens.size < 3 || folded[0] !in BEFORE_COUNTRY)) continue
             for (n in minOf(3, tokens.size - skip - 1) downTo 1) {
                 val codes = aliases.byName(folded.subList(skip, skip + n).joinToString(" "))
-                if (codes.size == 1) found += Spoken(codes.single(), trimFiller(tokens.drop(skip + n)).joinToString(" "))
+                if (codes.size == 1) found += Spoken(codes.single(), trimFor(codes.single(), tokens.drop(skip + n)))
             }
         }
         for (n in minOf(3, tokens.size - 1) downTo 1) {
             val codes = aliases.byName(folded.takeLast(n).joinToString(" "))
-            if (codes.size == 1) found += Spoken(codes.single(), trimFiller(tokens.dropLast(n)).joinToString(" "))
+            if (codes.size != 1) continue
+            // "OF AB 123 aus Deutschland": the word in front of the country is no part of the plate either.
+            val words = untrimmed.dropLast(n)
+            found += Spoken(codes.single(), trimFor(codes.single(), if (words.size > 1 && fold(words.last()) in BEFORE_COUNTRY) words.dropLast(1) else words))
         }
         // A code ("DE", "L") only counts in front of something that has digits, so that spelled letters stay letters.
         val rest = tokens.drop(1)
-        if (rest.any { t -> t.any { it.isDigit() } }) aliases.byCode(folded[0]).singleOrNull()?.let { found += Spoken(it, rest.joinToString(" "), byCode = true) }
+        if (rest.any { t -> t.any { it.isDigit() } }) aliases.byCode(folded[0]).singleOrNull()?.let {
+            // "DE M AB 123" names Germany, but "DE AB 123" is a plate of Dessau.
+            found += Spoken(it, (if (isPlate(it, tokens)) tokens else rest).joinToString(" "), byCode = true)
+        }
         val restEnd = tokens.dropLast(1)
         if (restEnd.any { t -> t.any { it.isDigit() } } && tokens.size > 1 && tokens.last().all { it.isLetter() }) {
-            aliases.byCode(folded.last()).singleOrNull()?.let { found += Spoken(it, restEnd.joinToString(" "), byCode = true) }
+            aliases.byCode(folded.last()).singleOrNull()?.let { found += Spoken(it, trimFor(it, untrimmed.dropLast(1)), byCode = true) }
         }
         return found.filter { it.text.isNotBlank() }
     }
@@ -146,7 +168,11 @@ object SpokenResolver {
         parsers: Map<String, PlateParser>, fuzzy: Boolean = true, hasRegions: (String) -> Boolean,
     ): Resolution {
         val attempts = mutableListOf<Attempt>()
-        for (heard in alternatives.filter { it.isNotBlank() }) for (reading in SpokenInput.interpret(heard, aliases)) {
+        // Without a named country a plate of any country keeps its first word: cut down, "SAW AB 12" would be an Austrian "A".
+        val isPlate = { code: String?, words: List<String> ->
+            if (code != null) parsers[code]?.isWholePlate(words) == true else parsers.values.any { it.isWholePlate(words) }
+        }
+        for (heard in alternatives.filter { it.isNotBlank() }) for (reading in SpokenInput.interpret(heard, aliases, isPlate)) {
             val code = reading.countryCode ?: selected
             val parser = parsers[code] ?: continue
             if (reading.countryCode != null && !hasRegions(code)) { attempts += Attempt(heard, reading, code, null, wholeCountry = true); continue }

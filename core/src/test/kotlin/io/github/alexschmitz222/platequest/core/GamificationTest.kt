@@ -57,7 +57,23 @@ class GamificationTest {
         val atlas = Atlas.of(listOf(
             Sighting("DE", "A", 100), Sighting("DE", "B", 5000), Sighting("AT", "W", 6000), Sighting("DE", "C", 10, lastSeenMillis = 5500),
         ))
-        val s = Trips.summary(atlas, 1000)
+        val s = Trips.summary(atlas, listOf(Country("DE", "Germany", listOf(Region("A", "Augsburg"))), Country("AT", "Austria", listOf(Region("W", "Wien")))), 1000)
         assertEquals(TripSummary(newOrigins = 2, newCountries = 1, seenAgain = 1), s)
+    }
+
+    private val m = Region("M", "München")
+    private val de = Country("DE", "Germany", listOf(m))
+    private val fi = Country("FI", "Finland", emptyList())
+    private val ax = Country("AX", "Åland", emptyList(), partOf = "FI")
+
+    @Test fun `a trip leaves out hidden countries and counts Aland as Finland`() {
+        val atlas = Atlas.of(listOf(Sighting("DE", "M", 100), Sighting("FI", null, 200), Sighting("AX", null, 5000), Sighting("NL", null, 6000)))
+        assertEquals(TripSummary(newOrigins = 1, newCountries = 0, seenAgain = 0), Trips.summary(atlas, listOf(de, fi, ax), 1000))
+    }
+
+    @Test fun `an unknown date is no day of a streak`() {
+        val day = 24L * 60 * 60 * 1000
+        val days = Streaks.days(listOf(Sighting("DE", "M", 0), Sighting("DE", "B", 0, lastSeenMillis = 100 * day)), java.time.ZoneOffset.UTC)
+        assertEquals(setOf(100L), days)
     }
 }

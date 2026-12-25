@@ -10,14 +10,12 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.content.res.Configuration
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.Person
 import androidx.core.app.RemoteInput
 import androidx.core.content.ContextCompat
-import java.util.Locale
 
 /**
  * Voice input for the car: Android Auto shows messaging style notifications and lets the driver
@@ -37,12 +35,8 @@ object CarVoice {
         Build.VERSION.SDK_INT < 33 ||
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
-    /** Context with the language the user chose in the app, as the notification texts need it. */
-    internal fun localized(context: Context): Context {
-        val chosen = AtlasStore(context).language ?: return context
-        val config = Configuration(context.resources.configuration).apply { setLocale(Locale.forLanguageTag(chosen)) }
-        return context.createConfigurationContext(config)
-    }
+    /** Context with the app language, as the notification texts need it. */
+    internal fun localized(context: Context): Context = context.inAppLanguage()
 
     /** True while Android Auto projects to a car, as Android Auto itself reports it (the query the car app library uses). */
     fun projectionActive(context: Context): Boolean = runCatching {
@@ -112,13 +106,13 @@ object CarVoice {
      */
     fun carOpened(context: Context) {
         val store = AtlasStore(context)
-        if (!store.carVoice) { logCar(store, "car app opened, car voice input is off"); return }
-        if (!canNotify(context)) { logCar(store, "car app opened, but notifications are not allowed"); return }
+        if (!store.carVoice) { logCar(store, CarEvent.OPENED_OFF); return }
+        if (!canNotify(context)) { logCar(store, CarEvent.OPENED_BLOCKED); return }
         // Only mark it as automatic if it was not already there by hand.
         val shownByHand = !store.carAutoShown && NotificationManagerCompat.from(context).activeNotifications.any { it.id == NOTIFICATION_ID }
         post(context, null)
         if (!shownByHand) store.carAutoShown = true
-        logCar(store, "car app opened, message shown")
+        logCar(store, CarEvent.OPENED)
     }
 
     /** The car app ended (Android Auto left): take away what opening it put there, keep what the user turned on. */
@@ -126,17 +120,28 @@ object CarVoice {
         val store = AtlasStore(context)
         if (!store.carAutoShown) return
         disable(context)
-        logCar(store, "car app closed, message removed")
+        logCar(store, CarEvent.CLOSED)
     }
 
     /** One line in the voice log about the car connection, so that a start that goes wrong half way shows where it stopped. */
-    fun logConnection(context: Context, result: String) = logCar(AtlasStore(context), result)
+    fun logConnection(context: Context, event: CarEvent) = logCar(AtlasStore(context), event)
 
-    private fun logCar(store: AtlasStore, result: String) =
-        store.logVoice(VoiceLogEntry(System.currentTimeMillis(), "connection", emptyList(), result))
+    private fun logCar(store: AtlasStore, event: CarEvent) =
+        store.logVoice(VoiceLogEntry(System.currentTimeMillis(), "connection", emptyList(), event.stored))
 
     /** Parses a spoken or typed plate for the start country, stores a find and says what happened. */
     fun answer(context: Context, text: String): String = PlateEntry.message(localized(context), PlateEntry.enter(context, text))
+}
+
+/** How far the connection to the car got. [stored] is what the log keeps (never change it, old logs hold it), [label] what is shown. */
+enum class CarEvent(val stored: String, val label: Int) {
+    SERVICE("car service started by Android Auto", R.string.car_event_service),
+    HOST("car host is being checked", R.string.car_event_host),
+    SESSION("car session requested", R.string.car_event_session),
+    OPENED("car app opened, message shown", R.string.car_event_opened),
+    OPENED_OFF("car app opened, car voice input is off", R.string.car_event_opened_off),
+    OPENED_BLOCKED("car app opened, but notifications are not allowed", R.string.car_event_opened_blocked),
+    CLOSED("car app closed, message removed", R.string.car_event_closed),
 }
 
 /** Receives the voice reply from the car (or the notification shade). */
