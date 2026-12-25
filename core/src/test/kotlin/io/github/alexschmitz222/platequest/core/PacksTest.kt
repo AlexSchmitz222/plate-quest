@@ -76,6 +76,28 @@ class PacksTest {
         assertEquals("241-D-12345", ie.plate!!.text)
     }
 
+    @Test fun `poland has a code for every powiat and its own shape`() {
+        val pl = load("pl")
+        assertEquals(setOf("NOG"), pl.regions.filter { it.retired }.map { it.code }.toSet())
+        assertEquals(16, pl.regions.mapNotNull { it.states.firstOrNull() }.toSet().size)
+        val geo = GeoPack.parse(File("../app/src/main/assets/countries/pl/shapes.json").readText())
+        assertEquals(380, geo.districts.size)  // every powiat of the State Register of Borders
+        for (region in pl.regions) assertTrue(geo.codes.getValue(region.code).isNotEmpty(), region.code)
+        assertEquals(setOf("DW", "DX", "VW"), pl.regions.filter { it.name == "Wrocław" }.map { it.code }.toSet())
+        assertEquals("WI", (pl.parser("en", ShippedAssets.texts).parse("WI 255RY") as ParseResult.Match).region.code)
+        assertEquals("Wałbrzych County", pl.toCountry("en", ShippedAssets.texts).regions.single { it.code == "DBA" }.name)
+    }
+
+    @Test fun `slovenia has 11 areas that are made of the 58 administrative units`() {
+        val si = load("si")
+        assertEquals(11, si.regions.size)
+        val geo = GeoPack.parse(File("../app/src/main/assets/countries/si/shapes.json").readText())
+        assertEquals(58, geo.districts.size)
+        assertEquals(58, geo.codes.values.flatten().toSet().size)  // every unit belongs to exactly one area
+        assertEquals(13, geo.codes.getValue("LJ").size)
+        assertEquals("LJ", (si.parser("en", ShippedAssets.texts).parse("LJ 898-KP") as ParseResult.Match).region.code)
+    }
+
     @Test fun `netherlands and belgium are collected as a whole`() {
         for (name in listOf("nl", "be", "it", "es", "pt", "hu", "dk", "se", "fi", "ax", "lu", "lt", "ee", "no", "sk")) {
             val country = load(name).toCountry("de")
@@ -123,7 +145,7 @@ class PacksTest {
     @Test fun `a plate kind with a prefix shows it in its sample and names it in the text`() {
         for ((name, pack) in ShippedAssets.packs) for (kind in pack.plateKinds) {
             val prefix = kind.prefix ?: continue
-            assertTrue(kind.sample?.startsWith(prefix) == true, "$name ${kind.id}: the sample must start with $prefix")
+            assertTrue(kind.sample?.removePrefix("*")?.startsWith(prefix) == true, "$name ${kind.id}: the sample must start with $prefix")
             val text = ShippedAssets.texts.getValue("en").countries.getValue(name.uppercase()).kinds.getValue(kind.id).text
             assertTrue(text.contains(prefix), "$name ${kind.id}: the text must name $prefix")
         }
@@ -180,7 +202,7 @@ class PacksTest {
 
     @Test fun `every country has a sample plate and a description and name in every shipped language`() {
         assertEquals(
-            listOf("at", "ax", "be", "bg", "ch", "cz", "de", "dk", "ee", "es", "fi", "fr", "hu", "ie", "it", "lt", "lu", "nl", "no", "pt", "ro", "se", "sk"),
+            listOf("at", "ax", "be", "bg", "ch", "cz", "de", "dk", "ee", "es", "fi", "fr", "hu", "ie", "it", "lt", "lu", "nl", "no", "pl", "pt", "ro", "se", "si", "sk"),
             ShippedAssets.countryCodes,
         )
         for ((name, pack) in ShippedAssets.packs) {

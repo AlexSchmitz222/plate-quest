@@ -49,9 +49,9 @@ labels of the ISO 3166-2 subdivisions (CC0).
 | Bulgaria | yes, province, Cyrillic look-alikes (CA 1234 AB) | en Wikipedia, Wikidata P395 | Natural Earth (data.egov.bg not reachable) | built |
 | Ireland | yes, county after the year (241-D-12345); LK, TN, TS, WD until 2014 | en Wikipedia, Wikidata P395 | Natural Earth (Tailte Éireann county data: "No licence specified") | built |
 | Italy, Spain, Portugal, Hungary, Denmark, Sweden, Finland, Luxembourg, Lithuania, Estonia, Norway, Slovakia | no (Slovakia: district codes only until 2022; Norway: letter series by registration area, not listed) | none needed | none | built as whole countries (`build_whole.py`, 2026-12-17) |
-| Poland | yes, powiat (2-3 letters, ~400 codes) | official regulation (ISAP behind a CAPTCHA; Polish legal texts are not copyrighted) | needs powiat shapes: GUGiK PRG, licence page not reached | open |
-| Croatia | yes, town codes (ZG, ST, ...), NN 130/2017 annex lists towns per code | official regulation | no matching boundaries found (codes are groups of towns) | open |
-| Slovenia | yes, region codes (LJ, MB, ...) | en Wikipedia (official PDF unread) | GURS not reachable | open |
+| Poland | yes, powiat (2-3 letters, ~410 codes) | en Wikipedia "District indicators" (CC BY-SA), powiat of each code through Wikidata TERYT; 23 codes are not in Wikidata P395 | GUGiK PRG powiats via WFS (page states: free of charge and for any use) | built (`build_pl.py`, 2026-12-25) |
+| Croatia | yes, town codes (ZG, ST, ...), NN 130/2017 annex lists towns per code | official regulation | no matching boundaries found (codes are groups of towns); DGU's reuse rule asks to publish data in its original form with credit, the licence of the boundary layers is unclear; GISCO (LAU) has a non-commercial clause and cannot be used | open |
+| Slovenia | yes, 11 area codes (LJ, MB, ...) made of administrative units | en Wikipedia (table of units per code); equal to Wikidata P395 | GURS Register of Spatial Units, administrative units (OGC API at ipi.eprostor.gov.si; CC BY 4.0) | built (`build_si.py`, 2026-12-25) |
 | Greece, Serbia, Ukraine, United Kingdom | yes (UK: memory tag = region of the former DVLA office) | to check | to check (UK areas match no administrative unit) | open |
 | Latvia | unclear | | | open |
 

@@ -39,7 +39,7 @@ The kinds of plates of the country as the plate guide draws them. The order is t
 | `id` | stable key (kebab-case, unique within the country); the language files use it for the texts |
 | `background`, `ink`, `stripe` | colours as `#RRGGBB`; absent where the plate looks like the standard one |
 | `suffix` | characters after the serial (E, H, the months of a seasonal plate); a leading space leaves a gap |
-| `sample` | the text of the sample plate where this kind looks different (`CD-12-34`) |
+| `sample` | the text of the sample plate where this kind looks different (`CD-12-34`); a leading `*` (`*ZV 4723`) replaces the whole text of a plate that has several text parts (code and serial) |
 | `noEu` | `true` where there is no blue European strip |
 | `prefix` | letters every plate of this kind starts with; `sample` must start with them (a test checks it) |
 

@@ -21,7 +21,7 @@ object AtlasImport {
     private val SIGNS = mapOf(
         "D" to "DE", "A" to "AT", "CH" to "CH", "F" to "FR", "CZ" to "CZ", "RO" to "RO", "BG" to "BG", "IRL" to "IE",
         "NL" to "NL", "B" to "BE", "I" to "IT", "E" to "ES", "P" to "PT", "H" to "HU", "DK" to "DK", "S" to "SE",
-        "FIN" to "FI", "L" to "LU", "LT" to "LT", "EST" to "EE", "N" to "NO", "SK" to "SK",
+        "FIN" to "FI", "L" to "LU", "LT" to "LT", "EST" to "EE", "N" to "NO", "SK" to "SK", "PL" to "PL", "SLO" to "SI",
     )
 
     /** Detects the format; throws [JsonException] if the text is none of the known ones. */

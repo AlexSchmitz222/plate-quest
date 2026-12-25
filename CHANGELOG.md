@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.0] - 2026-12-25
+
+### Added
+
+- Poland, with a code for every powiat (county) and city with county rights (410 codes; Warsaw has one for most of its districts) and the former code NOG as a bonus, on a map of the 380 powiats. The codes come from the English Wikipedia (CC BY-SA 4.0, checked against Wikidata), the powiat of each code from Wikidata (TERYT codes), the boundaries from the State Register of Borders (GUGiK PRG, free for any use). Plate kinds: electric, classic, temporary and export, testing, dealer, personalised, diplomatic, service and military.
+- Slovenia, with its 11 registration areas (LJ, MB, KP …) on a map of the 58 administrative units they are made of (GURS, CC BY 4.0). Plate kinds: export, diplomatic, police.
+
+### Changed
+
+- The app targets Android 17 (API 37) and release builds shrink unused resources.
+- Android Auto: the “Last heard” list under “What you can say” now records how far the car connection got (service started, host checked, session requested), to find out why the car app start is not always detected.
+
 ## [0.12.0] - 2026-12-17
 
 ### Added

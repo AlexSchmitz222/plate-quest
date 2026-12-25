@@ -91,6 +91,10 @@ In the car, reply to the notification with the same sentences.
 - Czechia, Romania, Bulgaria, Ireland: the codes from the English Wikipedia articles *Vehicle
   registration plates of …* (CC BY-SA 4.0, revision in the pack), checked against Wikidata; region
   names from Wikidata (CC0); maps from Natural Earth (public domain).
+- Poland: the codes from the English Wikipedia (CC BY-SA 4.0, revision in the pack), the powiat of each
+  code from Wikidata (TERYT, CC0), boundaries from the State Register of Borders (GUGiK PRG, free for any
+  use). Slovenia: the codes and the administrative units of each area from the English Wikipedia, the
+  boundaries of the 58 units from GURS (Register of Spatial Units, CC BY 4.0).
 - Italy, Spain, Portugal, Hungary, Denmark, Sweden, Finland, Luxembourg, Lithuania, Estonia, Norway, Slovakia (and the
   Netherlands and Belgium): their plates show no region, so each counts as one entry; no external data.
 

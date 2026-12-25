@@ -15,9 +15,9 @@ android {
     defaultConfig {
         applicationId = "io.github.alexschmitz222.platequest"
         minSdk = 29
-        targetSdk = 36
-        versionCode = 22
-        versionName = "0.12.0"
+        targetSdk = 37
+        versionCode = 23
+        versionName = "0.13.0"
     }
 
     // The changelog is shown in the app: it is copied into the assets at build time, so there is one source.
@@ -42,6 +42,8 @@ android {
             ndk { abiFilters += listOf("arm64-v8a") }
             if (signing != null) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
+            // Everything is reached through R (no getIdentifier), so unused resources can go.
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
     }

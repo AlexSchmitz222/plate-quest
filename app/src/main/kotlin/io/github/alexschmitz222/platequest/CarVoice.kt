@@ -129,6 +129,9 @@ object CarVoice {
         logCar(store, "car app closed, message removed")
     }
 
+    /** One line in the voice log about the car connection, so that a start that goes wrong half way shows where it stopped. */
+    fun logConnection(context: Context, result: String) = logCar(AtlasStore(context), result)
+
     private fun logCar(store: AtlasStore, result: String) =
         store.logVoice(VoiceLogEntry(System.currentTimeMillis(), "connection", emptyList(), result))
 

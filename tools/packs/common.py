@@ -180,6 +180,11 @@ PLATE_FORMATS = {
     "ee": (["### @@@"], EUROPE_FORMATS),
     "no": (["@@ #{4,5}"], ("Vehicle_registration_plates_of_Norway", "Vehicle registration plates of Norway")),
     "sk": (["@@ ### @@"], ("Vehicle_registration_plates_of_Slovakia", "Vehicle registration plates of Slovakia")),
+    "si": (["@@ ###-@@", "@@ @@-###"], ("Vehicle_registration_plates_of_Slovenia", "Vehicle registration plates of Slovenia")),
+    # cars, trucks and buses: two or three letters, then four or five digits and letters (B, D, I, O, Z are left out of the series)
+    "pl": (["@@ #####", "@@ ####@", "@@ ###@@", "@@ #@###", "@@ #@@##",
+            "@@@ @###", "@@@ ##@@", "@@@ #@##", "@@@ #@@#", "@@@ @@##", "@@@ #####", "@@@ ####@", "@@@ ###@@"],
+           ("Vehicle_registration_plates_of_Poland", "Vehicle registration plates of Poland")),
 }
 
 
@@ -213,6 +218,8 @@ PLATE_TYPE_SOURCES = {
     "ee": wiki_types("Estonia", "Vehicle_registration_plates_of_Estonia"),
     "no": wiki_types("Norway", "Vehicle_registration_plates_of_Norway"),
     "sk": wiki_types("Slovakia", "Vehicle_registration_plates_of_Slovakia"),
+    "pl": wiki_types("Poland", "Vehicle_registration_plates_of_Poland"),
+    "si": wiki_types("Slovenia", "Vehicle_registration_plates_of_Slovenia"),
 }
 
 

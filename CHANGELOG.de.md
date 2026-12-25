@@ -3,6 +3,18 @@
 
 Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Version nur, was man als Nutzer merkt.
 
+## [0.13.0] - 2026-12-25
+
+### Neu
+
+- Polen, mit einem Kürzel für jeden Powiat (Kreis) und jede kreisfreie Stadt (410 Kürzel; Warschau hat für fast jeden Stadtbezirk eines) und dem früheren Kürzel NOG als Bonus, auf einer Karte der 380 Powiats. Kürzel aus der englischen Wikipedia (CC BY-SA 4.0, mit Wikidata geprüft), Zuordnung zum Powiat über Wikidata (TERYT-Codes), Grenzen aus dem staatlichen Grenzregister (GUGiK PRG, frei verwendbar). Kennzeichenarten: Elektro, Oldtimer, Kurz- und Ausfuhr, Erprobung, Händler, Wunschkennzeichen, Diplomatisch, Dienst und Militär.
+- Slowenien, mit seinen 11 Zulassungsgebieten (LJ, MB, KP …) auf einer Karte der 58 Verwaltungseinheiten, aus denen sie bestehen (GURS, CC BY 4.0). Kennzeichenarten: Ausfuhr, Diplomatisch, Polizei.
+
+### Geändert
+
+- Die App zielt auf Android 17 (API 37); Release-Builds entfernen ungenutzte Ressourcen.
+- Android Auto: Die Liste „Zuletzt gehört“ unter „Was du sagen kannst“ zeigt jetzt, wie weit die Verbindung zum Auto kam (Dienst gestartet, Host geprüft, Sitzung angefragt), um herauszufinden, warum der Start der Auto-App nicht immer erkannt wird.
+
 ## [0.12.0] - 2026-12-17
 
 ### Neu

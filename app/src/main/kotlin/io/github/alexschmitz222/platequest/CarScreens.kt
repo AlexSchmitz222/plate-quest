@@ -31,11 +31,25 @@ import java.util.Locale
 
 /** Read-only screens for the car: progress per country, states, what is still missing and the latest finds. */
 class PlateQuestCarService : CarAppService() {
-    // Only Android Auto (and the Desktop Head Unit) may bind, so no other app can read the collection.
-    override fun createHostValidator(): HostValidator =
-        HostValidator.Builder(applicationContext).addAllowedHosts(androidx.car.app.R.array.hosts_allowlist_sample).build()
+    // The log lines say how far Android Auto got: asked for the service, the host was checked, a session was made,
+    // the first screen was built. A missing line is where it stopped.
+    override fun onCreate() {
+        super.onCreate()
+        CarVoice.logConnection(applicationContext, "car service started by Android Auto")
+    }
 
-    override fun onCreateSession(): Session = object : Session() {
+    // Only Android Auto (and the Desktop Head Unit) may bind, so no other app can read the collection.
+    override fun createHostValidator(): HostValidator {
+        CarVoice.logConnection(applicationContext, "car host is being checked")
+        return HostValidator.Builder(applicationContext).addAllowedHosts(androidx.car.app.R.array.hosts_allowlist_sample).build()
+    }
+
+    override fun onCreateSession(): Session {
+        CarVoice.logConnection(applicationContext, "car session requested")
+        return PlateQuestSession()
+    }
+
+    private inner class PlateQuestSession : Session() {
         init {
             // The session lives while the app is open in the car and ends when Android Auto leaves.
             lifecycle.addObserver(object : DefaultLifecycleObserver {

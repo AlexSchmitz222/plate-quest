@@ -1,0 +1,2211 @@
+{
+ "code": "PL",
+ "language": "pl",
+ "name": "Polska",
+ "license": "CC-BY-SA-4.0",
+ "sources": [
+  {
+   "id": "wikipedia",
+   "name": "Wikipedia: Vehicle registration plates of Poland",
+   "license": "CC BY-SA 4.0",
+   "covers": "Plate codes and the powiats they stand for",
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Poland",
+   "version": "revision 1390442833"
+  },
+  {
+   "id": "wikidata",
+   "name": "Wikidata: TERYT codes of the powiats (P1653)",
+   "license": "CC0 1.0",
+   "covers": "Which boundary a Wikipedia article's powiat is",
+   "url": "https://www.wikidata.org"
+  },
+  {
+   "id": "prg",
+   "name": "GUGiK: Państwowy Rejestr Granic (names of the powiats)",
+   "license": "free of charge and for any use (GUGiK)",
+   "covers": "Names of the powiats, in Polish",
+   "url": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/"
+  },
+  {
+   "id": "plate-types",
+   "name": "Wikipedia: Vehicle registration plates of Poland (plate varieties)",
+   "license": "CC BY-SA 4.0",
+   "covers": "Descriptions of special plate kinds (colours, prefixes)",
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Poland"
+  },
+  {
+   "id": "plate-formats",
+   "name": "Wikipedia: Vehicle registration plates of Poland (plate formats)",
+   "license": "CC BY-SA 4.0",
+   "covers": "How a whole plate is written, for the search by format",
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Poland"
+  }
+ ],
+ "defaultSources": [
+  "wikipedia",
+  "wikidata",
+  "prg"
+ ],
+ "plate": {
+  "background": "#FFFFFF",
+  "ink": "#1B1B1B",
+  "eu": "PL",
+  "parts": [
+   {
+    "text": "WI",
+    "collected": true
+   },
+   {
+    "text": "255RY"
+   }
+  ]
+ },
+ "plateKinds": [
+  {
+   "id": "electric",
+   "background": "#A5E5A0",
+   "sample": "*DWR 7545G"
+  },
+  {
+   "id": "classic",
+   "background": "#F9B233",
+   "sample": "*CBR 7C"
+  },
+  {
+   "id": "temporary",
+   "ink": "#D32F2F",
+   "sample": "*D6 5889"
+  },
+  {
+   "id": "testing",
+   "ink": "#D32F2F",
+   "sample": "*S1 355B"
+  },
+  {
+   "id": "professional",
+   "ink": "#2E7D32",
+   "sample": "*P35 01P07"
+  },
+  {
+   "id": "custom",
+   "sample": "*K1 PLATE"
+  },
+  {
+   "id": "diplomatic",
+   "background": "#1E50C8",
+   "ink": "#FFFFFF",
+   "sample": "*W 005761",
+   "prefix": "W",
+   "noEu": true
+  },
+  {
+   "id": "service",
+   "sample": "*HPPE 057",
+   "prefix": "H"
+  },
+  {
+   "id": "military",
+   "sample": "*UA 03271",
+   "prefix": "U"
+  }
+ ],
+ "formats": {
+  "patterns": [
+   "@@ #####",
+   "@@ ####@",
+   "@@ ###@@",
+   "@@ #@###",
+   "@@ #@@##",
+   "@@@ @###",
+   "@@@ ##@@",
+   "@@@ #@##",
+   "@@@ #@@#",
+   "@@@ @@##",
+   "@@@ #####",
+   "@@@ ####@",
+   "@@@ ###@@"
+  ],
+  "src": [
+   "plate-formats"
+  ]
+ },
+ "states": {
+  "dolnoslaskie": "Dolnośląskie",
+  "kujawsko-pomorskie": "Kujawsko-Pomorskie",
+  "lodzkie": "Łódzkie",
+  "lubelskie": "Lubelskie",
+  "lubuskie": "Lubuskie",
+  "malopolskie": "Małopolskie",
+  "mazowieckie": "Mazowieckie",
+  "opolskie": "Opolskie",
+  "podkarpackie": "Podkarpackie",
+  "podlaskie": "Podlaskie",
+  "pomorskie": "Pomorskie",
+  "slaskie": "Śląskie",
+  "swietokrzyskie": "Świętokrzyskie",
+  "warminsko-mazurskie": "Warmińsko-Mazurskie",
+  "wielkopolskie": "Wielkopolskie",
+  "zachodniopomorskie": "Zachodniopomorskie"
+ },
+ "regions": [
+  {
+   "code": "AE",
+   "name": "Warszawa – Mokotów",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "BAU",
+   "name": "Powiat augustowski",
+   "state": "podlaskie"
+  },
+  {
+   "code": "BBI",
+   "name": "Powiat bielski",
+   "state": "podlaskie"
+  },
+  {
+   "code": "BGR",
+   "name": "Powiat grajewski",
+   "state": "podlaskie"
+  },
+  {
+   "code": "BHA",
+   "name": "Powiat hajnowski",
+   "state": "podlaskie"
+  },
+  {
+   "code": "BI",
+   "name": "Białystok",
+   "state": "podlaskie"
+  },
+  {
+   "code": "BIA",
+   "name": "Powiat białostocki",
+   "state": "podlaskie"
+  },
+  {
+   "code": "BKL",
+   "name": "Powiat kolneński",
+   "state": "podlaskie"
+  },
+  {
+   "code": "BL",
+   "name": "Łomża",
+   "state": "podlaskie"
+  },
+  {
+   "code": "BLM",
+   "name": "Powiat łomżyński",
+   "state": "podlaskie"
+  },
+  {
+   "code": "BMN",
+   "name": "Powiat moniecki",
+   "state": "podlaskie"
+  },
+  {
+   "code": "BS",
+   "name": "Suwałki",
+   "state": "podlaskie"
+  },
+  {
+   "code": "BSE",
+   "name": "Powiat sejneński",
+   "state": "podlaskie"
+  },
+  {
+   "code": "BSI",
+   "name": "Powiat siemiatycki",
+   "state": "podlaskie"
+  },
+  {
+   "code": "BSK",
+   "name": "Powiat sokólski",
+   "state": "podlaskie"
+  },
+  {
+   "code": "BSU",
+   "name": "Powiat suwalski",
+   "state": "podlaskie"
+  },
+  {
+   "code": "BWM",
+   "name": "Powiat wysokomazowiecki",
+   "state": "podlaskie"
+  },
+  {
+   "code": "BZA",
+   "name": "Powiat zambrowski",
+   "state": "podlaskie"
+  },
+  {
+   "code": "CAL",
+   "name": "Powiat aleksandrowski",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CB",
+   "name": "Bydgoszcz",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CBR",
+   "name": "Powiat brodnicki",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CBY",
+   "name": "Powiat bydgoski",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CCH",
+   "name": "Powiat chełmiński",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CG",
+   "name": "Grudziądz",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CGD",
+   "name": "Powiat golubsko-dobrzyński",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CGR",
+   "name": "Powiat grudziądzki",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CIN",
+   "name": "Powiat inowrocławski",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CLI",
+   "name": "Powiat lipnowski",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CMG",
+   "name": "Powiat mogileński",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CNA",
+   "name": "Powiat nakielski",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CRA",
+   "name": "Powiat radziejowski",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CRY",
+   "name": "Powiat rypiński",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CSE",
+   "name": "Powiat sępoleński",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CSW",
+   "name": "Powiat świecki",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CT",
+   "name": "Toruń",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CTR",
+   "name": "Powiat toruński",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CTU",
+   "name": "Powiat tucholski",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CW",
+   "name": "Włocławek",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CWA",
+   "name": "Powiat wąbrzeski",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CWL",
+   "name": "Powiat włocławski",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "CZN",
+   "name": "Powiat żniński",
+   "state": "kujawsko-pomorskie"
+  },
+  {
+   "code": "DB",
+   "name": "Wałbrzych",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DBA",
+   "name": "Powiat wałbrzyski",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DBL",
+   "name": "Powiat bolesławiecki",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DDZ",
+   "name": "Powiat dzierżoniowski",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DGL",
+   "name": "Powiat głogowski",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DGR",
+   "name": "Powiat górowski",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DJ",
+   "name": "Jelenia Góra",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DJA",
+   "name": "Powiat jaworski",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DJE",
+   "name": "Powiat karkonoski",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DKA",
+   "name": "Powiat kamiennogórski",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DKL",
+   "name": "Powiat kłodzki",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DL",
+   "name": "Legnica",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DLB",
+   "name": "Powiat lubański",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DLE",
+   "name": "Powiat legnicki",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DLU",
+   "name": "Powiat lubiński",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DLW",
+   "name": "Powiat lwówecki",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DMI",
+   "name": "Powiat milicki",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DOA",
+   "name": "Powiat oławski",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DOL",
+   "name": "Powiat oleśnicki",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DPL",
+   "name": "Powiat polkowicki",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DSR",
+   "name": "Powiat średzki",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DST",
+   "name": "Powiat strzeliński",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DSW",
+   "name": "Powiat świdnicki",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DTR",
+   "name": "Powiat trzebnicki",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DW",
+   "name": "Wrocław",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DWL",
+   "name": "Powiat wołowski",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DWR",
+   "name": "Powiat wrocławski",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DX",
+   "name": "Wrocław",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DZA",
+   "name": "Powiat ząbkowicki",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DZG",
+   "name": "Powiat zgorzelecki",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "DZL",
+   "name": "Powiat złotoryjski",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "EBE",
+   "name": "Powiat bełchatowski",
+   "state": "lodzkie"
+  },
+  {
+   "code": "EBR",
+   "name": "Powiat brzeziński",
+   "state": "lodzkie"
+  },
+  {
+   "code": "ED",
+   "name": "Łódź",
+   "state": "lodzkie"
+  },
+  {
+   "code": "EKU",
+   "name": "Powiat kutnowski",
+   "state": "lodzkie"
+  },
+  {
+   "code": "EL",
+   "name": "Łódź",
+   "state": "lodzkie"
+  },
+  {
+   "code": "ELA",
+   "name": "Powiat łaski",
+   "state": "lodzkie"
+  },
+  {
+   "code": "ELC",
+   "name": "Powiat łowicki",
+   "state": "lodzkie"
+  },
+  {
+   "code": "ELE",
+   "name": "Powiat łęczycki",
+   "state": "lodzkie"
+  },
+  {
+   "code": "ELW",
+   "name": "Powiat łódzki wschodni",
+   "state": "lodzkie"
+  },
+  {
+   "code": "EOP",
+   "name": "Powiat opoczyński",
+   "state": "lodzkie"
+  },
+  {
+   "code": "EP",
+   "name": "Piotrków Trybunalski",
+   "state": "lodzkie"
+  },
+  {
+   "code": "EPA",
+   "name": "Powiat pabianicki",
+   "state": "lodzkie"
+  },
+  {
+   "code": "EPD",
+   "name": "Powiat poddębicki",
+   "state": "lodzkie"
+  },
+  {
+   "code": "EPI",
+   "name": "Powiat piotrkowski",
+   "state": "lodzkie"
+  },
+  {
+   "code": "EPJ",
+   "name": "Powiat pajęczański",
+   "state": "lodzkie"
+  },
+  {
+   "code": "ERA",
+   "name": "Powiat radomszczański",
+   "state": "lodzkie"
+  },
+  {
+   "code": "ERW",
+   "name": "Powiat rawski",
+   "state": "lodzkie"
+  },
+  {
+   "code": "ES",
+   "name": "Skierniewice",
+   "state": "lodzkie"
+  },
+  {
+   "code": "ESI",
+   "name": "Powiat sieradzki",
+   "state": "lodzkie"
+  },
+  {
+   "code": "ESK",
+   "name": "Powiat skierniewicki",
+   "state": "lodzkie"
+  },
+  {
+   "code": "ETM",
+   "name": "Powiat tomaszowski",
+   "state": "lodzkie"
+  },
+  {
+   "code": "EWE",
+   "name": "Powiat wieruszowski",
+   "state": "lodzkie"
+  },
+  {
+   "code": "EWI",
+   "name": "Powiat wieluński",
+   "state": "lodzkie"
+  },
+  {
+   "code": "EZD",
+   "name": "Powiat zduńskowolski",
+   "state": "lodzkie"
+  },
+  {
+   "code": "EZG",
+   "name": "Powiat zgierski",
+   "state": "lodzkie"
+  },
+  {
+   "code": "FG",
+   "name": "Gorzów Wielkopolski",
+   "state": "lubuskie"
+  },
+  {
+   "code": "FGW",
+   "name": "Powiat gorzowski",
+   "state": "lubuskie"
+  },
+  {
+   "code": "FKR",
+   "name": "Powiat krośnieński",
+   "state": "lubuskie"
+  },
+  {
+   "code": "FMI",
+   "name": "Powiat międzyrzecki",
+   "state": "lubuskie"
+  },
+  {
+   "code": "FNW",
+   "name": "Powiat nowosolski",
+   "state": "lubuskie"
+  },
+  {
+   "code": "FSD",
+   "name": "Powiat strzelecko-drezdenecki",
+   "state": "lubuskie"
+  },
+  {
+   "code": "FSL",
+   "name": "Powiat słubicki",
+   "state": "lubuskie"
+  },
+  {
+   "code": "FSU",
+   "name": "Powiat sulęciński",
+   "state": "lubuskie"
+  },
+  {
+   "code": "FSW",
+   "name": "Powiat świebodziński",
+   "state": "lubuskie"
+  },
+  {
+   "code": "FWS",
+   "name": "Powiat wschowski",
+   "state": "lubuskie"
+  },
+  {
+   "code": "FZ",
+   "name": "Zielona Góra",
+   "state": "lubuskie"
+  },
+  {
+   "code": "FZA",
+   "name": "Powiat żarski",
+   "state": "lubuskie"
+  },
+  {
+   "code": "FZG",
+   "name": "Powiat żagański",
+   "state": "lubuskie"
+  },
+  {
+   "code": "FZI",
+   "name": "Powiat zielonogórski",
+   "state": "lubuskie"
+  },
+  {
+   "code": "GA",
+   "name": "Gdynia",
+   "state": "pomorskie"
+  },
+  {
+   "code": "GBY",
+   "name": "Powiat bytowski",
+   "state": "pomorskie"
+  },
+  {
+   "code": "GCH",
+   "name": "Powiat chojnicki",
+   "state": "pomorskie"
+  },
+  {
+   "code": "GCZ",
+   "name": "Powiat człuchowski",
+   "state": "pomorskie"
+  },
+  {
+   "code": "GD",
+   "name": "Gdańsk",
+   "state": "pomorskie"
+  },
+  {
+   "code": "GDA",
+   "name": "Powiat gdański",
+   "state": "pomorskie"
+  },
+  {
+   "code": "GKA",
+   "name": "Powiat kartuski",
+   "state": "pomorskie"
+  },
+  {
+   "code": "GKS",
+   "name": "Powiat kościerski",
+   "state": "pomorskie"
+  },
+  {
+   "code": "GKW",
+   "name": "Powiat kwidzyński",
+   "state": "pomorskie"
+  },
+  {
+   "code": "GLE",
+   "name": "Powiat lęborski",
+   "state": "pomorskie"
+  },
+  {
+   "code": "GMB",
+   "name": "Powiat malborski",
+   "state": "pomorskie"
+  },
+  {
+   "code": "GND",
+   "name": "Powiat nowodworski",
+   "state": "pomorskie"
+  },
+  {
+   "code": "GPU",
+   "name": "Powiat pucki",
+   "state": "pomorskie"
+  },
+  {
+   "code": "GS",
+   "name": "Słupsk",
+   "state": "pomorskie"
+  },
+  {
+   "code": "GSL",
+   "name": "Powiat słupski",
+   "state": "pomorskie"
+  },
+  {
+   "code": "GSP",
+   "name": "Sopot",
+   "state": "pomorskie"
+  },
+  {
+   "code": "GST",
+   "name": "Powiat starogardzki",
+   "state": "pomorskie"
+  },
+  {
+   "code": "GSZ",
+   "name": "Powiat sztumski",
+   "state": "pomorskie"
+  },
+  {
+   "code": "GTC",
+   "name": "Powiat tczewski",
+   "state": "pomorskie"
+  },
+  {
+   "code": "GWE",
+   "name": "Powiat wejherowski",
+   "state": "pomorskie"
+  },
+  {
+   "code": "IK",
+   "name": "Katowice",
+   "state": "slaskie"
+  },
+  {
+   "code": "JR",
+   "name": "Kraków",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KBC",
+   "name": "Powiat bocheński",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KBR",
+   "name": "Powiat brzeski",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KCH",
+   "name": "Powiat chrzanowski",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KDA",
+   "name": "Powiat dąbrowski",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KGR",
+   "name": "Powiat gorlicki",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KK",
+   "name": "Kraków",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KLI",
+   "name": "Powiat limanowski",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KMI",
+   "name": "Powiat miechowski",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KMY",
+   "name": "Powiat myślenicki",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KN",
+   "name": "Nowy Sącz",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KNS",
+   "name": "Powiat nowosądecki",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KNT",
+   "name": "Powiat nowotarski",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KOL",
+   "name": "Powiat olkuski",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KOS",
+   "name": "Powiat oświęcimski",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KPR",
+   "name": "Powiat proszowicki",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KR",
+   "name": "Kraków",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KRA",
+   "name": "Powiat krakowski",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KSU",
+   "name": "Powiat suski",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KT",
+   "name": "Tarnów",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KTA",
+   "name": "Powiat tarnowski",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KTT",
+   "name": "Powiat tatrzański",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KWA",
+   "name": "Powiat wadowicki",
+   "state": "malopolskie"
+  },
+  {
+   "code": "KWI",
+   "name": "Powiat wielicki",
+   "state": "malopolskie"
+  },
+  {
+   "code": "LB",
+   "name": "Biała Podlaska",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LBI",
+   "name": "Powiat bialski",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LBL",
+   "name": "Powiat biłgorajski",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LC",
+   "name": "Chełm",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LCH",
+   "name": "Powiat chełmski",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LHR",
+   "name": "Powiat hrubieszowski",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LJA",
+   "name": "Powiat janowski",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LKR",
+   "name": "Powiat kraśnicki",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LKS",
+   "name": "Powiat krasnostawski",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LLB",
+   "name": "Powiat lubartowski",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LLE",
+   "name": "Powiat łęczyński",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LLU",
+   "name": "Powiat łukowski",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LOP",
+   "name": "Powiat opolski",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LPA",
+   "name": "Powiat parczewski",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LPU",
+   "name": "Powiat puławski",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LRA",
+   "name": "Powiat radzyński",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LRY",
+   "name": "Powiat rycki",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LSW",
+   "name": "Powiat świdnicki",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LTM",
+   "name": "Powiat tomaszowski",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LU",
+   "name": "Lublin",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LUB",
+   "name": "Powiat lubelski",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LWL",
+   "name": "Powiat włodawski",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LZ",
+   "name": "Zamość",
+   "state": "lubelskie"
+  },
+  {
+   "code": "LZA",
+   "name": "Powiat zamojski",
+   "state": "lubelskie"
+  },
+  {
+   "code": "MO",
+   "name": "Poznań",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "NBA",
+   "name": "Powiat bartoszycki",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "NBR",
+   "name": "Powiat braniewski",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "NDZ",
+   "name": "Powiat działdowski",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "NE",
+   "name": "Elbląg",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "NEB",
+   "name": "Powiat elbląski",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "NEL",
+   "name": "Powiat ełcki",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "NGI",
+   "name": "Powiat giżycki",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "NGO",
+   "name": "Powiat gołdapski",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "NIL",
+   "name": "Powiat iławski",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "NKE",
+   "name": "Powiat kętrzyński",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "NLI",
+   "name": "Powiat lidzbarski",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "NMR",
+   "name": "Powiat mrągowski",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "NNI",
+   "name": "Powiat nidzicki",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "NNM",
+   "name": "Powiat nowomiejski",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "NO",
+   "name": "Olsztyn",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "NOE",
+   "name": "Powiat olecki",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "NOL",
+   "name": "Powiat olsztyński",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "NOS",
+   "name": "Powiat ostródzki",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "NPI",
+   "name": "Powiat piski",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "NSZ",
+   "name": "Powiat szczycieński",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "NWE",
+   "name": "Powiat węgorzewski",
+   "state": "warminsko-mazurskie"
+  },
+  {
+   "code": "OB",
+   "name": "Powiat brzeski",
+   "state": "opolskie"
+  },
+  {
+   "code": "OGL",
+   "name": "Powiat głubczycki",
+   "state": "opolskie"
+  },
+  {
+   "code": "OK",
+   "name": "Powiat kędzierzyńsko-kozielski",
+   "state": "opolskie"
+  },
+  {
+   "code": "OKL",
+   "name": "Powiat kluczborski",
+   "state": "opolskie"
+  },
+  {
+   "code": "OKR",
+   "name": "Powiat krapkowicki",
+   "state": "opolskie"
+  },
+  {
+   "code": "ONA",
+   "name": "Powiat namysłowski",
+   "state": "opolskie"
+  },
+  {
+   "code": "ONY",
+   "name": "Powiat nyski",
+   "state": "opolskie"
+  },
+  {
+   "code": "OOL",
+   "name": "Powiat oleski",
+   "state": "opolskie"
+  },
+  {
+   "code": "OP",
+   "name": "Opole",
+   "state": "opolskie"
+  },
+  {
+   "code": "OPO",
+   "name": "Powiat opolski",
+   "state": "opolskie"
+  },
+  {
+   "code": "OPR",
+   "name": "Powiat prudnicki",
+   "state": "opolskie"
+  },
+  {
+   "code": "OST",
+   "name": "Powiat strzelecki",
+   "state": "opolskie"
+  },
+  {
+   "code": "PCH",
+   "name": "Powiat chodzieski",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PCT",
+   "name": "Powiat czarnkowsko-trzcianecki",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PGN",
+   "name": "Powiat gnieźnieński",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PGO",
+   "name": "Powiat grodziski",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PGS",
+   "name": "Powiat gostyński",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PJA",
+   "name": "Powiat jarociński",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PK",
+   "name": "Kalisz",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PKA",
+   "name": "Powiat kaliski",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PKE",
+   "name": "Powiat kępiński",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PKL",
+   "name": "Powiat kolski",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PKN",
+   "name": "Powiat koniński",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PKO",
+   "name": "Konin",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PKR",
+   "name": "Powiat krotoszyński",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PKS",
+   "name": "Powiat kościański",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PL",
+   "name": "Leszno",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PLE",
+   "name": "Powiat leszczyński",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PMI",
+   "name": "Powiat międzychodzki",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PN",
+   "name": "Konin",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PNT",
+   "name": "Powiat nowotomyski",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PO",
+   "name": "Poznań",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "POB",
+   "name": "Powiat obornicki",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "POS",
+   "name": "Powiat ostrowski",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "POT",
+   "name": "Powiat ostrzeszowski",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "POZ",
+   "name": "Powiat poznański",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PP",
+   "name": "Powiat pilski",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PPL",
+   "name": "Powiat pleszewski",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PRA",
+   "name": "Powiat rawicki",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PSE",
+   "name": "Powiat śremski",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PSL",
+   "name": "Powiat słupecki",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PSR",
+   "name": "Powiat średzki",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PSZ",
+   "name": "Powiat szamotulski",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PTU",
+   "name": "Powiat turecki",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PWA",
+   "name": "Powiat wągrowiecki",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PWL",
+   "name": "Powiat wolsztyński",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PWR",
+   "name": "Powiat wrzesiński",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PY",
+   "name": "Poznań",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PZ",
+   "name": "Powiat poznański",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "PZL",
+   "name": "Powiat złotowski",
+   "state": "wielkopolskie"
+  },
+  {
+   "code": "RBI",
+   "name": "Powiat bieszczadzki",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RBR",
+   "name": "Powiat brzozowski",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RDE",
+   "name": "Powiat dębicki",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RJA",
+   "name": "Powiat jarosławski",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RJS",
+   "name": "Powiat jasielski",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RK",
+   "name": "Krosno",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RKL",
+   "name": "Powiat kolbuszowski",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RKR",
+   "name": "Powiat krośnieński",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RLA",
+   "name": "Powiat łańcucki",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RLE",
+   "name": "Powiat leżajski",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RLS",
+   "name": "Powiat leski",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RLU",
+   "name": "Powiat lubaczowski",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RMI",
+   "name": "Powiat mielecki",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RNI",
+   "name": "Powiat niżański",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RP",
+   "name": "Przemyśl",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RPR",
+   "name": "Powiat przemyski",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RPZ",
+   "name": "Powiat przeworski",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RRS",
+   "name": "Powiat ropczycko-sędziszowski",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RSA",
+   "name": "Powiat sanocki",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RSR",
+   "name": "Powiat strzyżowski",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RST",
+   "name": "Powiat stalowowolski",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RT",
+   "name": "Tarnobrzeg",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RTA",
+   "name": "Powiat tarnobrzeski",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RZ",
+   "name": "Rzeszów",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "RZE",
+   "name": "Powiat rzeszowski",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "SB",
+   "name": "Bielsko-Biała",
+   "state": "slaskie"
+  },
+  {
+   "code": "SBE",
+   "name": "Powiat będziński",
+   "state": "slaskie"
+  },
+  {
+   "code": "SBI",
+   "name": "Powiat bielski",
+   "state": "slaskie"
+  },
+  {
+   "code": "SBL",
+   "name": "Powiat bieruńsko-lędziński",
+   "state": "slaskie"
+  },
+  {
+   "code": "SC",
+   "name": "Częstochowa",
+   "state": "slaskie"
+  },
+  {
+   "code": "SCI",
+   "name": "Powiat cieszyński",
+   "state": "slaskie"
+  },
+  {
+   "code": "SCZ",
+   "name": "Powiat częstochowski",
+   "state": "slaskie"
+  },
+  {
+   "code": "SD",
+   "name": "Dąbrowa Górnicza",
+   "state": "slaskie"
+  },
+  {
+   "code": "SG",
+   "name": "Gliwice",
+   "state": "slaskie"
+  },
+  {
+   "code": "SGL",
+   "name": "Powiat gliwicki",
+   "state": "slaskie"
+  },
+  {
+   "code": "SH",
+   "name": "Chorzów",
+   "state": "slaskie"
+  },
+  {
+   "code": "SI",
+   "name": "Siemianowice Śląskie",
+   "state": "slaskie"
+  },
+  {
+   "code": "SJ",
+   "name": "Jaworzno",
+   "state": "slaskie"
+  },
+  {
+   "code": "SJZ",
+   "name": "Jastrzębie-Zdrój",
+   "state": "slaskie"
+  },
+  {
+   "code": "SK",
+   "name": "Katowice",
+   "state": "slaskie"
+  },
+  {
+   "code": "SKL",
+   "name": "Powiat kłobucki",
+   "state": "slaskie"
+  },
+  {
+   "code": "SL",
+   "name": "Ruda Śląska",
+   "state": "slaskie"
+  },
+  {
+   "code": "SLU",
+   "name": "Powiat lubliniecki",
+   "state": "slaskie"
+  },
+  {
+   "code": "SM",
+   "name": "Mysłowice",
+   "state": "slaskie"
+  },
+  {
+   "code": "SMI",
+   "name": "Powiat mikołowski",
+   "state": "slaskie"
+  },
+  {
+   "code": "SMY",
+   "name": "Powiat myszkowski",
+   "state": "slaskie"
+  },
+  {
+   "code": "SO",
+   "name": "Sosnowiec",
+   "state": "slaskie"
+  },
+  {
+   "code": "SPI",
+   "name": "Piekary Śląskie",
+   "state": "slaskie"
+  },
+  {
+   "code": "SPS",
+   "name": "Powiat pszczyński",
+   "state": "slaskie"
+  },
+  {
+   "code": "SR",
+   "name": "Rybnik",
+   "state": "slaskie"
+  },
+  {
+   "code": "SRB",
+   "name": "Powiat rybnicki",
+   "state": "slaskie"
+  },
+  {
+   "code": "SRC",
+   "name": "Powiat raciborski",
+   "state": "slaskie"
+  },
+  {
+   "code": "SRS",
+   "name": "Ruda Śląska",
+   "state": "slaskie"
+  },
+  {
+   "code": "ST",
+   "name": "Tychy",
+   "state": "slaskie"
+  },
+  {
+   "code": "STA",
+   "name": "Powiat tarnogórski",
+   "state": "slaskie"
+  },
+  {
+   "code": "STY",
+   "name": "Powiat bieruńsko-lędziński",
+   "state": "slaskie"
+  },
+  {
+   "code": "SW",
+   "name": "Świętochłowice",
+   "state": "slaskie"
+  },
+  {
+   "code": "SWD",
+   "name": "Powiat wodzisławski",
+   "state": "slaskie"
+  },
+  {
+   "code": "SY",
+   "name": "Bytom",
+   "state": "slaskie"
+  },
+  {
+   "code": "SZ",
+   "name": "Zabrze",
+   "state": "slaskie"
+  },
+  {
+   "code": "SZA",
+   "name": "Powiat zawierciański",
+   "state": "slaskie"
+  },
+  {
+   "code": "SZO",
+   "name": "Żory",
+   "state": "slaskie"
+  },
+  {
+   "code": "SZY",
+   "name": "Powiat żywiecki",
+   "state": "slaskie"
+  },
+  {
+   "code": "TBU",
+   "name": "Powiat buski",
+   "state": "swietokrzyskie"
+  },
+  {
+   "code": "TJE",
+   "name": "Powiat jędrzejowski",
+   "state": "swietokrzyskie"
+  },
+  {
+   "code": "TK",
+   "name": "Kielce",
+   "state": "swietokrzyskie"
+  },
+  {
+   "code": "TKA",
+   "name": "Powiat kazimierski",
+   "state": "swietokrzyskie"
+  },
+  {
+   "code": "TKI",
+   "name": "Powiat kielecki",
+   "state": "swietokrzyskie"
+  },
+  {
+   "code": "TKN",
+   "name": "Powiat konecki",
+   "state": "swietokrzyskie"
+  },
+  {
+   "code": "TLW",
+   "name": "Powiat włoszczowski",
+   "state": "swietokrzyskie"
+  },
+  {
+   "code": "TOP",
+   "name": "Powiat opatowski",
+   "state": "swietokrzyskie"
+  },
+  {
+   "code": "TOS",
+   "name": "Powiat ostrowiecki",
+   "state": "swietokrzyskie"
+  },
+  {
+   "code": "TPI",
+   "name": "Powiat pińczowski",
+   "state": "swietokrzyskie"
+  },
+  {
+   "code": "TSA",
+   "name": "Powiat sandomierski",
+   "state": "swietokrzyskie"
+  },
+  {
+   "code": "TSK",
+   "name": "Powiat skarżyski",
+   "state": "swietokrzyskie"
+  },
+  {
+   "code": "TST",
+   "name": "Powiat starachowicki",
+   "state": "swietokrzyskie"
+  },
+  {
+   "code": "TSZ",
+   "name": "Powiat staszowski",
+   "state": "swietokrzyskie"
+  },
+  {
+   "code": "VW",
+   "name": "Wrocław",
+   "state": "dolnoslaskie"
+  },
+  {
+   "code": "WA",
+   "name": "Warszawa – Białołęka",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WB",
+   "name": "Warszawa – Bemowo",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WBR",
+   "name": "Powiat białobrzeski",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WCI",
+   "name": "Powiat ciechanowski",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WD",
+   "name": "Warszawa – Bielany",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WE",
+   "name": "Warszawa – Mokotów",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WF",
+   "name": "Warszawa – Praga-Południe",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WG",
+   "name": "Powiat garwoliński",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WGM",
+   "name": "Powiat grodziski",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WGR",
+   "name": "Powiat grójecki",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WGS",
+   "name": "Powiat gostyniński",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WH",
+   "name": "Warszawa – Praga-Północ",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WI",
+   "name": "Warszawa – Śródmieście",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WJ",
+   "name": "Warszawa – Targówek",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WK",
+   "name": "Warszawa – Ursus",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WKZ",
+   "name": "Powiat kozienicki",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WL",
+   "name": "Powiat legionowski",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WLI",
+   "name": "Powiat lipski",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WLS",
+   "name": "Powiat łosicki",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WM",
+   "name": "Powiat miński",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WMA",
+   "name": "Powiat makowski",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WML",
+   "name": "Powiat mławski",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WN",
+   "name": "Warszawa – Ursynów",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WND",
+   "name": "Powiat nowodworski",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WO",
+   "name": "Ostrołęka",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WOR",
+   "name": "Powiat ostrowski",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WOS",
+   "name": "Powiat ostrołęcki",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WOT",
+   "name": "Powiat otwocki",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WP",
+   "name": "Płock",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WPI",
+   "name": "Powiat piaseczyński",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WPL",
+   "name": "Powiat płocki",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WPN",
+   "name": "Powiat płoński",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WPR",
+   "name": "Powiat pruszkowski",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WPU",
+   "name": "Powiat pułtuski",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WPY",
+   "name": "Powiat przysuski",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WPZ",
+   "name": "Powiat przasnyski",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WR",
+   "name": "Radom",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WRA",
+   "name": "Powiat radomski",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WS",
+   "name": "Siedlce",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WSC",
+   "name": "Powiat sochaczewski",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WSE",
+   "name": "Powiat sierpecki",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WSI",
+   "name": "Powiat siedlecki",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WSK",
+   "name": "Powiat sokołowski",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WSZ",
+   "name": "Powiat szydłowiecki",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WT",
+   "name": "Warszawa – Wawer",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WU",
+   "name": "Warszawa – Ochota",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WV",
+   "name": "Powiat wołomiński",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WW",
+   "name": "Warszawa – Rembertów / Wilanów / Włochy",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WWE",
+   "name": "Powiat węgrowski",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WWL",
+   "name": "Powiat wołomiński",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WWY",
+   "name": "Powiat wyszkowski",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WX",
+   "name": "Warszawa – Wesoła / Żoliborz",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WY",
+   "name": "Warszawa – Wola",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WZ",
+   "name": "Powiat warszawski zachodni",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WZU",
+   "name": "Powiat żuromiński",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WZW",
+   "name": "Powiat zwoleński",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "WZY",
+   "name": "Powiat żyrardowski",
+   "state": "mazowieckie"
+  },
+  {
+   "code": "XD",
+   "name": "Gdańsk",
+   "state": "pomorskie"
+  },
+  {
+   "code": "YZ",
+   "name": "Rzeszów",
+   "state": "podkarpackie"
+  },
+  {
+   "code": "ZBI",
+   "name": "Powiat białogardzki",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "ZCH",
+   "name": "Powiat choszczeński",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "ZDR",
+   "name": "Powiat drawski",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "ZGL",
+   "name": "Powiat goleniowski",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "ZGR",
+   "name": "Powiat gryfiński",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "ZGY",
+   "name": "Powiat gryficki",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "ZK",
+   "name": "Koszalin",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "ZKA",
+   "name": "Powiat kamieński",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "ZKL",
+   "name": "Powiat kołobrzeski",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "ZKO",
+   "name": "Powiat koszaliński",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "ZLO",
+   "name": "Powiat łobeski",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "ZMY",
+   "name": "Powiat myśliborski",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "ZPL",
+   "name": "Powiat policki",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "ZPY",
+   "name": "Powiat pyrzycki",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "ZS",
+   "name": "Szczecin",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "ZSD",
+   "name": "Powiat świdwiński",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "ZSL",
+   "name": "Powiat sławieński",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "ZST",
+   "name": "Powiat stargardzki",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "ZSW",
+   "name": "Świnoujście",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "ZSZ",
+   "name": "Powiat szczecinecki",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "ZWA",
+   "name": "Powiat wałecki",
+   "state": "zachodniopomorskie"
+  },
+  {
+   "code": "NOG",
+   "name": "powiat olecko-gołdapski (do 2002)",
+   "state": "warminsko-mazurskie",
+   "retired": true,
+   "src": [
+    "wikipedia"
+   ]
+  }
+ ]
+}
