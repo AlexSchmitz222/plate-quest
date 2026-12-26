@@ -135,6 +135,8 @@ translated on purpose, unlike the extensions). Application ID
   `lastSeen` (null when unknown), never show or compare the raw 0; `Sighting.earliest` lets a known date win.
 - Numbers about finds (statistics, streak, trips) go through `Atlas.within(countries)`, so that a switched-off country counts nowhere;
   an extra stands for its parent (Åland is not abroad for home Finland).
+- `docs/import-format.md` is published for people who let an AI write their import file: keep it in step with `AtlasImport` (which reads own files
+  forgivingly and reports what it cannot match; the stored collection is read strictly by `AtlasExport`) and when a country is added.
 - The finds file goes through `core/AtlasFile`: atomic write, `atlas.backup.json` holds the state before the last change, a damaged
   file is kept as `atlas.damaged.json` and replaced by the backup (else empty); `AtlasStore.recovery` shows the message once.
 - Spelling: `SpellingAlphabet` lists the alphabets and common first names, compared by sound (`key`) and, from 6 letters, one letter

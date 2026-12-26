@@ -13,6 +13,8 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -315,7 +317,7 @@ fun BackupPage(vm: AtlasViewModel, onBack: () -> Unit) {
         notice?.let { snackbar.showSnackbar(it); vm.dismissNotice() }
     }
     Page(R.string.import_export, onBack, snackbar) { padding ->
-        Column(Modifier.padding(padding).padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
+        Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
             AppCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
                     Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {

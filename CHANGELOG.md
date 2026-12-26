@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.15.1] - 2026-12-26
+
+### Added
+
+- You can write your own import file, or let an AI assistant do it from your list: [the format is described here](docs/import-format.md). Dates may be written like `2025-03-01`, everything but the code may be left out.
+
+### Changed
+
+- Importing a Plate Quest file now lists the entries it cannot match instead of storing unknown codes unseen.
+
+### Fixed
+
+- “Import & export” can be scrolled, so the details of a large import are reachable.
+
 ## [0.15.0] - 2026-12-26
 
 ### Added

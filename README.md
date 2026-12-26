@@ -30,7 +30,7 @@ features are an optional map (off until you turn it on) and an update notice (on
 - Import of collections from the apps “License Plate Collection” (JSON), “Kennzeichen” (JSON or CSV) and “Kennzeichenrallye” (CSV), next to the app's own backup.
 - A short introduction on the first start: one decision per page (home country, places, online maps,
   Android Auto voice input, appearance), each with what it means; everything optional stays off until chosen.
-- Light, dark and dynamic colours; German and English; JSON backup that merges when imported.
+- Light, dark and dynamic colours; German and English; JSON backup that merges when imported; you can also [write such a file yourself](docs/import-format.md), for example with an AI assistant.
 
 Screenshots (sample collection; German versions in `docs/screenshots/de/`):
 

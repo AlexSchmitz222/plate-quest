@@ -3,6 +3,20 @@
 
 Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Version nur, was man als Nutzer merkt.
 
+## [0.15.1] - 2026-12-26
+
+### Neu
+
+- Eine Importdatei kann man selbst schreiben oder von einem KI-Assistenten aus der eigenen Liste erstellen lassen (Beschreibung: `docs/import-format.md`). Daten dürfen wie `2025-03-01` geschrieben werden, außer dem Kürzel darf alles fehlen.
+
+### Geändert
+
+- Beim Import einer Plate-Quest-Datei werden unbekannte Einträge aufgelistet, statt unsichtbar gespeichert zu werden.
+
+### Behoben
+
+- „Import & Export“ lässt sich scrollen, die Details eines großen Imports sind jetzt ganz zu sehen.
+
 ## [0.15.0] - 2026-12-26
 
 ### Neu

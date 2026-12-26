@@ -43,6 +43,60 @@ class AtlasImportTest {
         assertEquals(1, AtlasImport.read(own, listOf(de)).imported)
     }
 
+    private fun own(vararg entries: String) =
+        AtlasImport.read("""{"format":"plate-quest-atlas","version":1,"sightings":[${entries.joinToString(",")}]}""", listOf(de, nl))
+
+    @Test fun `an own backup comes back unchanged`() {
+        val atlas = Atlas.of(listOf(
+            Sighting("DE", "M", 5, 3, 9, "A8", 48.14, 11.58),
+            Sighting("DE", "B", 0, 1, 7),
+            Sighting("NL", null, 0),
+        ))
+        assertEquals(atlas.all, AtlasImport.read(AtlasExport.export(atlas), listOf(de, nl)).atlas.all)
+    }
+
+    @Test fun `a hand written file may leave things out and write dates`() {
+        val r = own(
+            """{"country":"DE","region":"gö","firstSeen":"2025-03-01T12:00:00Z"}""",
+            """{"country":"NL"}""",
+        )
+        assertEquals(emptyList(), r.skipped)
+        val g = r.atlas.sighting("DE", "GÖ")!!
+        assertEquals(1, g.count)
+        assertEquals(Instant.parse("2025-03-01T12:00:00Z").toEpochMilli(), g.firstSeenMillis)
+        assertEquals(g.firstSeenMillis, g.lastSeenMillis)
+        assertEquals(null, r.atlas.sighting("NL", null)!!.firstSeen)
+    }
+
+    @Test fun `the same code twice adds up`() {
+        val m = own(
+            """{"country":"DE","region":"M","firstSeen":"2025-03-01T12:00:00Z","count":2}""",
+            """{"country":"DE","region":"M","firstSeen":"2025-01-01T12:00:00Z","note":"A8"}""",
+        ).atlas.sighting("DE", "M")!!
+        assertEquals(3, m.count)
+        assertEquals("A8", m.note)
+        assertEquals(Instant.parse("2025-01-01T12:00:00Z").toEpochMilli(), m.firstSeenMillis)
+        assertEquals(Instant.parse("2025-03-01T12:00:00Z").toEpochMilli(), m.lastSeenMillis)
+    }
+
+    @Test fun `reports what it cannot take from an own file and keeps the rest`() {
+        val r = own(
+            """{"country":"DE","region":"M"}""",
+            """{"country":"DE","region":"QQ"}""",
+            """{"country":"DE","region":"B","firstSeen":"last summer"}""",
+            """{"country":"DE","region":"B","count":0}""",
+            """{"region":"B"}""",
+            """{"country":"DE"}""",
+        )
+        assertEquals(1, r.imported)
+        assertEquals(listOf("DE B (last summer)", "DE B (×0)", "? B", "DE QQ"), r.skipped)
+        assertEquals(listOf("Germany"), r.countryOnly)
+    }
+
+    @Test fun `a newer format version is rejected`() {
+        assertFailsWith<JsonException> { AtlasImport.read("""{"format":"plate-quest-atlas","version":2,"sightings":[]}""", listOf(de)) }
+    }
+
     @Test fun `unknown formats are rejected`() {
         assertFailsWith<JsonException> { AtlasImport.read("""{"format":"x"}""", listOf(de)) }
     }

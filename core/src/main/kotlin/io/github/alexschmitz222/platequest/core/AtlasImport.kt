@@ -15,7 +15,7 @@ data class ImportResult(val atlas: Atlas, val imported: Int, val skipped: List<S
 /** One find as another app wrote it, before it is matched to a code of this app. */
 private class Found(
     val countryCode: String?, val regionCode: String?, val first: Long?, val last: Long? = null,
-    val count: Int = 1, val latitude: Double? = null, val longitude: Double? = null, val label: String,
+    val count: Int = 1, val latitude: Double? = null, val longitude: Double? = null, val label: String, val note: String = "",
 )
 
 /** Reads a backup of this app or an export of another plate collecting app. */
@@ -35,12 +35,49 @@ object AtlasImport {
         if (!body.startsWith("{")) return resolve(fromCsv(body), countries)
         val root = Json.parse(body) as? Map<*, *> ?: throw JsonException("export must be an object")
         return when {
-            root["format"] == AtlasExport.FORMAT -> AtlasExport.import(body).let { ImportResult(it, it.all.size, emptyList()) }
+            root["format"] == AtlasExport.FORMAT -> fromOwn(root).let { (found, broken) ->
+                resolve(found, countries).let { it.copy(skipped = broken + it.skipped) }
+            }
             root["format"] == LEIFHACKS -> resolve(fromLeifhacks(root), countries)
             root["statuses"] is List<*> -> resolve(fromKennzeichenJson(root), countries)
             else -> throw JsonException("unknown backup format")
         }
     }
+
+    /**
+     * This app's format ([AtlasExport]), read more forgivingly than the stored collection, because people also write such
+     * files themselves (`docs/import-format.md`): dates may be written like "2025-03-01", `count` and the dates may be
+     * left out. Returns the finds and the labels of the entries that cannot be read.
+     */
+    private fun fromOwn(root: Map<*, *>): Pair<List<Found>, List<String>> {
+        val version = (root["version"] as? Double)?.toInt() ?: throw JsonException("missing version")
+        if (version > AtlasExport.VERSION) throw JsonException("export version $version is newer than this app understands")
+        val list = root["sightings"] as? List<*> ?: throw JsonException("missing sightings")
+        val found = mutableListOf<Found>()
+        val broken = mutableListOf<String>()
+        for (raw in list) {
+            val entry = raw as? Map<*, *>
+            val country = entry?.get("country") as? String
+            if (entry == null || country == null) { broken += "? ${entry?.get("region") ?: raw}"; continue }
+            val region = (entry["region"] as? String)?.trim()?.ifEmpty { null }
+            val label = if (region == null) country else "$country $region"
+            val count = entry["count"] ?: 1.0
+            val dates = listOf(entry["firstSeen"], entry["lastSeen"])
+            val bad = dates.firstOrNull { it != null && it != "" && date(it) == null }
+            if (bad != null) { broken += "$label ($bad)"; continue }
+            if (count !is Double || count < 1) { broken += "$label (×${Json.write(count)})"; continue }
+            val placed = entry["lat"] is Double && entry["lon"] is Double
+            found += Found(
+                country.trim(), region, date(dates[0]), date(dates[1])?.takeIf { it > 0 }, count.toInt(),
+                if (placed) entry["lat"] as Double else null, if (placed) entry["lon"] as Double else null,
+                label, entry["note"] as? String ?: "",
+            )
+        }
+        return found to broken
+    }
+
+    /** A date of this app's format: milliseconds (0 = unknown) or a written date; null if there is none or it is not one. */
+    private fun date(value: Any?): Long? = if (value is Double) value.toLong().takeIf { it >= 0 } else instant(value)
 
     /**
      * The "License Plate Collection" export: items of type `code` (countryCode, code) and
@@ -149,13 +186,13 @@ object AtlasImport {
             // The place is rounded like the app's own.
             val lat = f.latitude?.let { Math.round(it * 100) / 100.0 }
             val lon = f.longitude?.let { Math.round(it * 100) / 100.0 }
-            sightings += Sighting(country.code, region?.code, first, f.count.coerceAtLeast(1), maxOf(first, last), latitude = lat, longitude = lon)
+            sightings += Sighting(country.code, region?.code, first, f.count.coerceAtLeast(1), maxOf(first, last), f.note, lat, lon)
         }
         // The same code twice in one file keeps the sum of the counts and the widest dates.
         val merged = sightings.groupBy { it.countryCode to it.regionCode }.values.map { group ->
             group.reduce { a, b ->
                 Sighting(a.countryCode, a.regionCode, Sighting.earliest(a.firstSeenMillis, b.firstSeenMillis), a.count + b.count,
-                    maxOf(a.lastSeenMillis, b.lastSeenMillis),
+                    maxOf(a.lastSeenMillis, b.lastSeenMillis), a.note.ifBlank { b.note },
                     latitude = a.latitude ?: b.latitude, longitude = if (a.latitude != null) a.longitude else b.longitude)
             }
         }
