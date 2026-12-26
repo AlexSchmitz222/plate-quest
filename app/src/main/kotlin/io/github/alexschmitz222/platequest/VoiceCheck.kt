@@ -55,7 +55,7 @@ fun VoiceCheck(vm: AtlasViewModel, onBack: () -> Unit) {
         Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
             AppCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
-                    listOf(R.string.voice_help_1, R.string.voice_help_2, R.string.voice_help_3, R.string.voice_help_4, R.string.voice_help_5, R.string.voice_help_6)
+                    listOf(R.string.voice_help_1, R.string.voice_help_2, R.string.voice_help_3, R.string.voice_help_4, R.string.voice_help_5, R.string.voice_help_7, R.string.voice_help_6)
                         .forEach { Text("•  " + stringResource(it), style = MaterialTheme.typography.bodyMedium) }
                 }
             }
@@ -98,6 +98,7 @@ private fun sourceLabel(source: String) = stringResource(when (source) {
 @Composable
 private fun resultLabel(result: String): String = when {
     result == VoiceLogEntry.NOT_FOUND -> stringResource(R.string.voice_none)
+    result.endsWith(VoiceLogEntry.GUIDE) -> stringResource(R.string.voice_log_guide, result.removeSuffix(VoiceLogEntry.GUIDE))
     result.endsWith(VoiceLogEntry.WHOLE_COUNTRY) -> stringResource(R.string.voice_log_whole, result.removeSuffix(VoiceLogEntry.WHOLE_COUNTRY))
     else -> CarEvent.entries.firstOrNull { it.stored == result }?.let { stringResource(it.label) } ?: result
 }
@@ -125,7 +126,7 @@ private fun Tryout(vm: AtlasViewModel) {
             text, { text = it; heard = listOf(it) }, Modifier.fillMaxWidth(),
             placeholder = { Text(stringResource(R.string.voice_try_hint)) },
             trailingIcon = if (canSpeak) {
-                { IconButton({ intent.putExtra(RecognizerIntent.EXTRA_PROMPT, speakPrompt); speech.launch(intent) }) { SymbolIcon(R.drawable.ic_microphone, stringResource(R.string.speak)) } }
+                { IconButton({ intent.putExtra(RecognizerIntent.EXTRA_PROMPT, speakPrompt); speech.launchSafely(context, intent) }) { SymbolIcon(R.drawable.ic_microphone, stringResource(R.string.speak)) } }
             } else null,
             singleLine = true, shape = MaterialTheme.shapes.extraLarge,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = {}),
@@ -138,14 +139,14 @@ private fun Tryout(vm: AtlasViewModel) {
 @Composable
 private fun Reading(resolution: Resolution, vm: AtlasViewModel) {
     val chosen = resolution.chosen
-    val ok = resolution.match != null || chosen?.wholeCountry == true
+    val ok = resolution.question != null || resolution.match != null || chosen?.wholeCountry == true
     Card(
         Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = if (ok) MaterialTheme.colorScheme.primaryContainer else if (resolution.ambiguous != null) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.errorContainer),
     ) {
         Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.tiny)) {
             Text(resultLabel(VoiceLogEntry.describe(resolution)), style = MaterialTheme.typography.titleMedium)
-            Text(stringResource(R.string.voice_attempts), style = MaterialTheme.typography.labelMedium)
+            if (resolution.attempts.isNotEmpty()) Text(stringResource(R.string.voice_attempts), style = MaterialTheme.typography.labelMedium)
             resolution.attempts.forEach { AttemptRow(it, vm, picked = it === chosen) }
         }
     }

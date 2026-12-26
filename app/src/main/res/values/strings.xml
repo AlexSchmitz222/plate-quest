@@ -266,10 +266,10 @@
     <string name="gamification_hint">Ranks, stickers, streaks, confetti and the vehicle rides. Off leaves the plain collection and the statistics; your finds and stickers stay and come back when you switch it on.</string>
     <string name="voice_help_title">What you can say</string>
     <string name="voice_try_title">Try a sentence</string>
-    <string name="voice_help_1">Spell the code: “M AB 123”, or with the spelling alphabet: “Martha Anton Berta 123”.</string>
+    <string name="voice_help_1">Spell the code: “M AB 123”, “Martha Anton Berta 123” or “M as in Martha”. Any common first name stands for its first letter (“Marie” is M), and spelling variants such as Ulrich and Ullrich are the same.</string>
     <string name="voice_help_2">Say the place: “Munich”, “Miesbach”. Small mishearings of a place name are forgiven.</string>
-    <string name="voice_help_3">Words around the plate are fine: “plate M AB 123”, “the licence plate is MB 12”, “Kennzeichen M AB 123”.</string>
-    <string name="voice_help_4">Name a country first or last to look in that country: “Luxembourg AB 1234”, “Austria W 123”, “M AB 123 Germany”. A country code such as “DE M AB 123” works when digits follow.</string>
+    <string name="voice_help_3">Words around the plate are fine: “plate M AB 123”, “the licence plate is MB 12”, “the car over there has the plate Martha Berta 12”.</string>
+    <string name="voice_help_4">Name a country first or last to look in that country: “Luxembourg AB 1234”, “country Austria W 123”, “M AB 123 Germany”. A country code such as “DE M AB 123” works when digits follow.</string>
     <string name="voice_help_5">Single letters that are heard apart count as one code: “M E” is ME.</string>
     <string name="voice_help_6">In the car, reply to the notification with the same sentences. Below you see what was heard.</string>
     <string name="voice_try_hint">Type or say a sentence</string>
@@ -510,4 +510,32 @@
     <string name="recovery_title">The file with your finds was damaged</string>
     <string name="recovery_backup">Your collection was restored as it was before the last change. The newest find may be missing.</string>
     <string name="recovery_empty">No earlier state could be read either, so the collection starts empty. If you have a backup, import it under Settings, Data and about, Import &amp; export.</string>
+    <string name="voice_help_7">Ask how the plates of a country are built: “How do plates work in Austria?” opens its guide.</string>
+    <string name="voice_log_guide">%1$s (plate guide)</string>
+    <string name="car_guide">%1$s: %2$s</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="finds_by_day">All finds by day</string>
+    <string name="finds_by_day_hint">Every find stands under the day you found it on. If you saw it again on a later day, it also stands under the last of those days; the days in between are not stored.</string>
+    <string name="finds_today_none">Nothing found yet today</string>
+    <plurals name="finds_today">
+        <item quantity="one">%1$d find today</item>
+        <item quantity="other">%1$d finds today</item>
+    </plurals>
+    <string name="crash_title">Plate Quest crashed last time</string>
+    <string name="crash_text">You can report it, so it gets fixed. The app sends nothing by itself: you see the report first. It names your device, the Android version and what the app was doing, but none of your finds, notes or places. An issue on GitHub is public.</string>
+    <string name="crash_continue">Continue to the app</string>
+    <string name="crash_reports">Crash reports</string>
+    <string name="crash_none">No crash has been recorded.</string>
+    <string name="crash_delete">Delete all reports</string>
+    <string name="crash_report_github">Report on GitHub</string>
+    <string name="crash_share">Share the report</string>
+    <string name="crash_copy">Copy the report</string>
+    <string name="crash_show">Show details</string>
+    <string name="crash_hide">Hide details</string>
+    <string name="crash_kind_crash">Crash</string>
+    <string name="crash_kind_native">Crash in native code</string>
+    <string name="crash_kind_frozen">Not responding</string>
+    <string name="no_app_for_link">No app on this device can open the link.</string>
+    <string name="no_app_for_action">No app on this device can do this.</string>
 </resources>

@@ -54,7 +54,7 @@ import io.github.alexschmitz222.platequest.core.byState
 
 /** "Erfassen": type or say a plate, see where it comes from. */
 @Composable
-fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, modifier: Modifier = Modifier, onTyping: (Boolean) -> Unit = {}, onGallery: () -> Unit = {}) {
+fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, onDays: () -> Unit, modifier: Modifier = Modifier, onTyping: (Boolean) -> Unit = {}, onGallery: () -> Unit = {}) {
     var text by rememberSaveable { mutableStateOf("") }
     // While the field has the focus the page is only the field and its suggestions; the bars (App.kt) leave as well.
     var typing by remember { mutableStateOf(false) }
@@ -98,7 +98,7 @@ fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, modifier: Modifier = 
                         vm.voiceHandled()
                         if (canSpeak) {
                             speechIntent.putExtra(RecognizerIntent.EXTRA_PROMPT, speakPrompt)
-                            speech.launch(speechIntent)
+                            speech.launchSafely(context, speechIntent)
                         }
                     }
                 }
@@ -111,11 +111,14 @@ fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, modifier: Modifier = 
                             if (typing) IconButton({ focusManager.clearFocus() }) { SymbolIcon(R.drawable.ic_arrow_left, stringResource(R.string.back)) }
                             else SymbolIcon(R.drawable.ic_magnify, null)
                         },
-                        trailingIcon = if (canSpeak) {
+                        // One symbol at the end: it empties the field while something is typed, else it listens.
+                        trailingIcon = if (text.isNotEmpty()) {
+                            { IconButton({ text = "" }) { SymbolIcon(R.drawable.ic_close, stringResource(R.string.clear)) } }
+                        } else if (canSpeak) {
                             {
                                 IconButton({
                                     speechIntent.putExtra(RecognizerIntent.EXTRA_PROMPT, speakPrompt)
-                                    speech.launch(speechIntent)
+                                    speech.launchSafely(context, speechIntent)
                                 }) { SymbolIcon(R.drawable.ic_microphone, stringResource(R.string.speak)) }
                             }
                         } else null,
@@ -182,7 +185,7 @@ fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, modifier: Modifier = 
                 PlateInfo(country, onGuide)
                 // Easy to find without opening the settings: the voice message for the car.
                 ShowCarMessageButton(vm)
-                RecentFinds(vm) { region, code -> sheet.open(code, region) }
+                RecentFinds(vm, onDays) { region, code -> sheet.open(code, region) }
             }
         }
     }
@@ -264,28 +267,41 @@ private fun foundMessage(resources: android.content.res.Resources, vm: AtlasView
     return "$name · $progress"
 }
 
+/** The latest finds and the way to all of them, sorted by day. */
 @Composable
-private fun RecentFinds(vm: AtlasViewModel, onOpen: (Region, String) -> Unit) {
-    val recent = vm.recent(3)
+private fun RecentFinds(vm: AtlasViewModel, onDays: () -> Unit, onOpen: (Region, String) -> Unit) {
+    val recent = vm.recent(RECENT_FINDS)
     if (recent.isEmpty()) return
+    val today = remember(vm.atlas, vm.countries) { vm.findDays().firstOrNull { it.date == java.time.LocalDate.now() }?.finds?.size ?: 0 }
     Text(stringResource(R.string.recent), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
     Column(Modifier.fillMaxWidth()) {
-        recent.forEach { find ->
-            val region = find.region
-            val geo = if (region != null) vm.geo(find.country) else null
-            FindRow(
-                region?.code ?: find.country.code, region?.title ?: find.country.name, true,
-                region?.let { { onOpen(it, find.country.code) } },
-                supporting = {
-                    Column {
-                        if (region?.origin != null) OriginLabel(region)
-                        Text(find.millis?.let { since(it) } ?: stringResource(R.string.reached_undated))
-                    }
-                },
-                thumb = if (geo != null && region != null) { { RegionThumb(geo, region, find.country.codesOfStateOf(region), country = find.country.code) } } else { { FlagThumb(find.country.code) } },
-            )
-        }
+        recent.forEach { find -> RecentFindRow(vm, find, find.millis?.let { since(it) } ?: stringResource(R.string.reached_undated), onOpen) }
     }
+    ProgressLink(
+        R.drawable.ic_calendar_outline, stringResource(R.string.finds_by_day),
+        if (today == 0) stringResource(R.string.finds_today_none) else pluralStringResource(R.plurals.finds_today, today, today), onDays,
+    )
+}
+
+/** How many finds the capture page lists; all others are on [FindDaysPage]. */
+private const val RECENT_FINDS = 5
+
+/** A find in a list that mixes countries: its origin and [note] (when it was seen), and the flag on the small map. */
+@Composable
+internal fun RecentFindRow(vm: AtlasViewModel, find: RecentFind, note: String?, onOpen: (Region, String) -> Unit) {
+    val region = find.region
+    val geo = if (region != null) vm.geo(find.country) else null
+    FindRow(
+        region?.code ?: find.country.code, region?.title ?: find.country.name, true,
+        region?.let { { onOpen(it, find.country.code) } },
+        supporting = if (region?.origin == null && note == null) null else { {
+            Column {
+                if (region?.origin != null) OriginLabel(region)
+                note?.let { Text(it) }
+            }
+        } },
+        thumb = if (geo != null && region != null) { { RegionThumb(geo, region, find.country.codesOfStateOf(region), country = find.country.code) } } else { { FlagThumb(find.country.code) } },
+    )
 }
 
 /** The origin town, or else the state: the second line of a region in a list of matches. */

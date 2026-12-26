@@ -137,6 +137,12 @@ translated on purpose, unlike the extensions). Application ID
   an extra stands for its parent (Åland is not abroad for home Finland).
 - The finds file goes through `core/AtlasFile`: atomic write, `atlas.backup.json` holds the state before the last change, a damaged
   file is kept as `atlas.damaged.json` and replaced by the backup (else empty); `AtlasStore.recovery` shows the message once.
+- Spelling: `SpellingAlphabet` lists the alphabets and common first names, compared by sound (`key`) and, from 6 letters, one letter
+  off. No listed word may be a code or a place of a pack (`SpellingTest` checks it, so a new pack may need a name removed). A word that
+  is not listed counts by its first letter only as the last resort (`PlateParser.parseInitials`): offered, never taken, not for typed text.
+- A question ("Wie funktionieren Kennzeichen in Österreich?", `SpokenInput.plateQuestion`) gives `Resolution.question` and no attempts; one that
+  is not understood gives neither. Every caller of `SpokenResolver.resolve` must handle both before it looks for a plate.
+- A find has only a first and a last date (`FindDays`), so the page "All finds by day" cannot show the days in between.
 - `SpokenInput` filler words that are codes too (OF, SAW, WAR, ...) stay when a whole plate of the country follows
   (`PlateParser.isWholePlate`, needs the pack's `formats`); a test reads every regular German code.
 - The voice log stores fixed English phrases (`VoiceLogEntry`, `CarEvent.stored`) as keys, never change them; `resultLabel` translates.
@@ -228,6 +234,11 @@ the extension `build.sh`) does not apply here.
   code that simply stands for its district (A = Augsburg) has no separate origin by design, which
   is why most German codes have none. Regions and landscapes the article names instead of a town
   are listed in `NOT_A_TOWN` and left out.
+- Crash log: `PlateQuestApplication` installs `CrashLog`; reports are `core/CrashReport` text files in `files/crashes`, sent only
+  by the user (browser, share, copy). `CrashScreen` is shown instead of the app and must not touch `AtlasViewModel`. Call
+  `CrashLog.mark` with fixed English text (never user input) where it helps to find a crash, `CrashLog.note` for errors the app
+  survives. Links open with `openLink`, other apps' screens with `launchSafely` (`SafeStart.kt`). R8 does not obfuscate
+  (`app/proguard-rules.pro`), so reports are readable.
 - `AtlasViewModel`: its `init` block with the coroutines (widget refresh, update check, `announceUpdate`) must stay at the
   END of the class. It runs at once (`Dispatchers.Main.immediate`) and reads properties declared above; a property
   declared below it is still null then and the app crashes at start (this happened four times in 0.7.0 work).

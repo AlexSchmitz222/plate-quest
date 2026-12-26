@@ -615,7 +615,7 @@ fun UpdateBanner(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     // Keep the last version while the card folds away.
     var version by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(shownVersion ?: "") }
     if (shownVersion != null) version = shownVersion
-    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+    val context = androidx.compose.ui.platform.LocalContext.current
     Reveal(shownVersion != null, modifier) { androidx.compose.material3.Card(
         Modifier.fillMaxWidth(),
         shape = androidx.compose.material3.MaterialTheme.shapes.large,
@@ -627,7 +627,7 @@ fun UpdateBanner(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                 style = androidx.compose.material3.MaterialTheme.typography.titleMedium,
             )
             androidx.compose.foundation.layout.Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(Spacing.small)) {
-                androidx.compose.material3.FilledTonalButton({ uriHandler.openUri(UpdateCheck.RELEASES_PAGE) }, Modifier.heightIn(min = 48.dp)) {
+                androidx.compose.material3.FilledTonalButton({ context.openLink(UpdateCheck.RELEASES_PAGE) }, Modifier.heightIn(min = 48.dp)) {
                     androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.update_open))
                 }
                 androidx.compose.material3.TextButton({ vm.dismissUpdate() }, Modifier.heightIn(min = 48.dp)) {

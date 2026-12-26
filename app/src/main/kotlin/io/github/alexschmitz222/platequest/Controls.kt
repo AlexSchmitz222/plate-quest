@@ -214,7 +214,12 @@ internal fun SettingToggle(
     compact: Boolean = false,
 ) {
     val name = stringResource(title)
-    val action = Modifier.toggleable(checked, enabled = enabled, role = Role.Switch, onValueChange = onChange)
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val action = Modifier.toggleable(checked, enabled = enabled, role = Role.Switch) {
+        // The resource name, not the shown text: the report is English whatever the app language is.
+        CrashLog.mark("switch ${context.resources.getResourceEntryName(title)} $it")
+        onChange(it)
+    }
     // In the introduction the toggle already sits inside a card; there it stays flat.
     val frame: @Composable (@Composable () -> Unit) -> Unit = { body -> if (compact) Box(action) { body() } else FilledRow(action) { body() } }
     val info: @Composable () -> Unit = { if (!compact && more != null) InfoButton(name, stringResource(more)) }

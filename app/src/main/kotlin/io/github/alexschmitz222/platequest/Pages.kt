@@ -121,12 +121,11 @@ internal fun LinkRow(@DrawableRes icon: Int, @StringRes title: Int, onClick: () 
 /** Opens the project's GitHub issue page with the versions filled in; the app itself sends nothing. */
 @Composable
 private fun ReportProblemRow() {
-    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
     val context = LocalContext.current
     FilledRow(Modifier.clickable {
         val version = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
         val info = "Plate Quest $version, Android ${android.os.Build.VERSION.RELEASE}, ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}"
-        uriHandler.openUri(UpdateCheck.NEW_ISSUE + "?body=" + android.net.Uri.encode("\n\n---\n$info"))
+        context.openLink(UpdateCheck.NEW_ISSUE + "?body=" + android.net.Uri.encode("\n\n---\n$info"))
     }) {
         ListItem(
             headlineContent = { Text(stringResource(R.string.report_problem)) },
@@ -149,7 +148,7 @@ private enum class SettingsGroup(@StringRes val title: Int, @DrawableRes val ico
 
 /** "Einstellungen": a short list of groups; each group opens its own page, so none of them is long. */
 @Composable
-fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onCountries: () -> Unit, onBackup: () -> Unit, onLicences: () -> Unit, onChangelog: () -> Unit, onVoice: () -> Unit, onGallery: (() -> Unit)? = null) {
+fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onCountries: () -> Unit, onBackup: () -> Unit, onLicences: () -> Unit, onChangelog: () -> Unit, onVoice: () -> Unit, onCrashes: () -> Unit, onGallery: (() -> Unit)? = null) {
     val language = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language
     var group by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<SettingsGroup?>(null) }
     BackHandler(group != null) { group = null }
@@ -163,6 +162,7 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onCountries: () -> Unit
                     SettingsGroup.entries.forEach { g -> item { LinkRow(g.icon, g.title) { group = g } } }
                     item { SectionTitle(R.string.feedback_section) }
                     item { ReportProblemRow() }
+                    item { LinkRow(R.drawable.ic_bug_outline, R.string.crash_reports, onCrashes) }
                     item { SectionTitle(R.string.introduction) }
             item { PillButton(stringResource(R.string.repeat_welcome), { vm.repeatOnboarding() }, Modifier.fillMaxWidth().padding(vertical = Spacing.small), icon = R.drawable.ic_play_circle_outline) }
             item { SectionTitle(R.string.reset_section) }
@@ -243,8 +243,8 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onCountries: () -> Unit
             item { LinkRow(R.drawable.ic_history, R.string.changelog, onChangelog) }
             if (onGallery != null) item { LinkRow(R.drawable.ic_palette_swatch, R.string.design_gallery, onGallery) }
             item {
-                val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-                FilledRow(Modifier.clickable { uriHandler.openUri(UpdateCheck.REPO) }) {
+                val context = LocalContext.current
+                FilledRow(Modifier.clickable { context.openLink(UpdateCheck.REPO) }) {
                     ListItem(
                         headlineContent = { Text(stringResource(R.string.github_link)) },
                         leadingContent = { SymbolIcon(R.drawable.ic_open_in_new, null) },
@@ -307,6 +307,7 @@ fun ImportDetails(vm: AtlasViewModel) {
 @Composable
 fun BackupPage(vm: AtlasViewModel, onBack: () -> Unit) {
     val snackbar = remember { SnackbarHostState() }
+    val context = LocalContext.current
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri -> uri?.let(vm::exportTo) }
     val import = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::importFrom) }
     val notice = vm.notice?.let { noticeText(it) }
@@ -322,7 +323,7 @@ fun BackupPage(vm: AtlasViewModel, onBack: () -> Unit) {
                         Text(stringResource(R.string.export_title), style = MaterialTheme.typography.titleMedium)
                     }
                     Text(stringResource(R.string.export_text), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    PillButton(stringResource(R.string.export_button), { export.launch("plate-quest-backup.json") })
+                    PillButton(stringResource(R.string.export_button), { export.launchSafely(context, "plate-quest-backup.json") })
                 }
             }
             AppCard(Modifier.fillMaxWidth()) {
@@ -332,7 +333,7 @@ fun BackupPage(vm: AtlasViewModel, onBack: () -> Unit) {
                         Text(stringResource(R.string.import_title), style = MaterialTheme.typography.titleMedium)
                     }
                     Text(stringResource(R.string.import_text), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    PillButton(stringResource(R.string.import_button), { import.launch(arrayOf("application/json", "text/plain", "text/csv", "text/comma-separated-values", "application/csv", "application/octet-stream")) })
+                    PillButton(stringResource(R.string.import_button), { import.launchSafely(context, arrayOf("application/json", "text/plain", "text/csv", "text/comma-separated-values", "application/csv", "application/octet-stream")) })
                     ImportDetails(vm)
                 }
             }
@@ -651,7 +652,7 @@ internal fun TripModeToggle(vm: AtlasViewModel, compact: Boolean = false) =
 /** "Check for updates now": asks GitHub at once and says what it found; an update is only linked, never installed. */
 @Composable
 internal fun UpdateNow(vm: AtlasViewModel, modifier: Modifier = Modifier) {
-    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+    val context = LocalContext.current
     val status = vm.updateStatus
     androidx.compose.foundation.layout.Column(modifier.softSize().padding(vertical = Spacing.small), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
         PillButton(stringResource(R.string.update_now), { vm.checkUpdateNow() }, icon = R.drawable.ic_update, enabled = status != AtlasViewModel.UpdateStatus.Checking)
@@ -664,7 +665,7 @@ internal fun UpdateNow(vm: AtlasViewModel, modifier: Modifier = Modifier) {
         }
         if (message != null) Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyMedium)
         Reveal(status is AtlasViewModel.UpdateStatus.Newer) {
-            PillButton(stringResource(R.string.update_open), { uriHandler.openUri(UpdateCheck.RELEASES_PAGE) })
+            PillButton(stringResource(R.string.update_open), { context.openLink(UpdateCheck.RELEASES_PAGE) })
         }
     }
 }

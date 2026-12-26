@@ -15,6 +15,7 @@ data class VoiceLogEntry(val millis: Long, val source: String, val heard: List<S
         const val MAX = 30
         const val NOT_FOUND = "not found"
         const val WHOLE_COUNTRY = " (whole country)"
+        const val GUIDE = " (plate guide)"
         private fun clean(text: String) = text.replace('\t', ' ').replace('\n', ' ').replace('|', '/')
         fun parse(line: String): VoiceLogEntry? {
             val p = line.split('\t')
@@ -27,6 +28,7 @@ data class VoiceLogEntry(val millis: Long, val source: String, val heard: List<S
             val chosen = resolution.chosen
             val ambiguous = resolution.ambiguous
             return when {
+                resolution.question != null -> resolution.question + GUIDE
                 chosen?.wholeCountry == true -> chosen.countryCode + WHOLE_COUNTRY
                 resolution.match != null -> "${chosen?.countryCode} ${resolution.match?.code} ${resolution.match?.name}"
                 ambiguous != null -> "? " + (ambiguous.result as ParseResult.Ambiguous).candidates.take(4).joinToString(", ") { it.code }

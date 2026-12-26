@@ -83,6 +83,14 @@ internal fun DesignGallery(onBack: () -> Unit) {
                 // A country found by the format of a typed plate ("1-ABC-123").
                 FindRow("BE", "Belgien", false, {}, supporting = { Text("Ganzes Land: ein Fund") }, thumb = { FlagThumb("BE") })
             }
+            Section("Crash report") {
+                CrashCard(
+                    io.github.alexschmitz222.platequest.core.CrashReport(
+                        0, io.github.alexschmitz222.platequest.core.CrashReport.Kind.CRASH, "0.0.0", "Android", listOf("start"),
+                        "java.lang.IllegalStateException: example",
+                    ),
+                )
+            }
             Section("Progress") {
                 ProgressBar(0f); ProgressBar(0.35f); ProgressBar(1f)
             }

@@ -41,7 +41,10 @@ import io.github.alexschmitz222.platequest.core.Region
 import java.util.Locale
 
 /** A sighting resolved to its country and (unless the country has no regions) region. */
-data class RecentFind(val country: Country, val region: Region?, val millis: Long?)
+data class RecentFind(val country: Country, val region: Region?, val millis: Long?, val again: Boolean = false)
+
+/** The finds of one day, resolved for display; [date] is null when it is unknown. */
+data class DayOfFinds(val date: java.time.LocalDate?, val finds: List<RecentFind>)
 
 /** Something that was reached with the last find: an achievement or a collection goal (what the confetti is for). */
 sealed interface Reached {
@@ -334,10 +337,17 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
      */
     fun enterSpoken(candidates: List<String>) { enterHeard(candidates, "voice") }
 
+    /** The country whose plate guide was asked for ("Wie funktionieren Kennzeichen in Österreich?"), until it is opened. */
+    var guideRequest: String? by mutableStateOf(null); private set
+    fun guideOpened() { guideRequest = null }
+
     private fun enterHeard(heard: List<String>, source: String) {
         val current = selected ?: return
         val resolution = resolveSpoken(heard, fuzzy = source != "typed")
         logVoice(source, heard, resolution)
+        if (resolution.question != null) { outcome = null; guideRequest = resolution.question; return }
+        // A question about plates that was not understood is no plate either.
+        if (resolution.attempts.isEmpty()) { outcome = Outcome.Missing(heard.firstOrNull().orEmpty()); return }
         val chosen = resolution.chosen
         val countryOf = { code: String -> countries.first { it.code == code } }
         // The sentence without its filler words is what is looked up, and what a message names.
@@ -876,7 +886,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
                     Notice(R.plurals.import_skipped, s.size, s.take(6).joinToString(", "), count = s.size, then = countryOnlyNotice(r))
                 } ?: countryOnlyNotice(r),
             )
-        }, { Notice(R.string.import_failed) })
+        }, { CrashLog.note("import", it); Notice(R.string.import_failed) })
     }
 
     private fun countryOnlyNotice(r: ImportResult): Notice? =
@@ -887,11 +897,18 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     fun chooseDynamicColors(on: Boolean) { dynamicColors = on; store.dynamicColors = on }
 
     /** The latest finds across all countries, newest first. */
-    fun recent(limit: Int): List<RecentFind> = atlas.all.asReversed().mapNotNull { s ->
-        val country = countries.firstOrNull { it.code == s.countryCode } ?: return@mapNotNull null
+    fun recent(limit: Int): List<RecentFind> = atlas.all.asReversed().asSequence().mapNotNull { shown(it, it.firstSeen, again = false) }.take(limit).toList()
+
+    /** All finds by the day they were seen on, newest first. */
+    fun findDays(): List<DayOfFinds> = io.github.alexschmitz222.platequest.core.FindDays.of(atlas.within(countries), java.time.ZoneId.systemDefault())
+        .map { day -> DayOfFinds(day.date, day.finds.mapNotNull { shown(it.sighting, it.millis, it.again) }) }.filter { it.finds.isNotEmpty() }
+
+    /** A sighting with its country and region; null if its country is switched off or its code is unknown. */
+    private fun shown(s: io.github.alexschmitz222.platequest.core.Sighting, millis: Long?, again: Boolean): RecentFind? {
+        val country = countries.firstOrNull { it.code == s.countryCode } ?: return null
         val region = country.regions.firstOrNull { it.code == s.regionCode }
-        if (s.regionCode != null && region == null) null else RecentFind(country, region, s.firstSeen)
-    }.take(limit)
+        return if (s.regionCode != null && region == null) null else RecentFind(country, region, millis, again)
+    }
 
     fun dismissNotice() { notice = null }
     // Starts last: these run at once (Dispatchers.Main.immediate) and read properties declared above, so every

@@ -19,6 +19,8 @@ case "${1:-test}" in
              mkdir -p dist
              version=$(sed -n 's/.*versionName = "\(.*\)"/\1/p' app/build.gradle.kts)
              cp app/build/outputs/apk/release/app-release.apk "dist/plate-quest-$version.apk"
+             # Needed to read the line numbers of crash reports of exactly this build.
+             cp app/build/outputs/mapping/release/mapping.txt "dist/plate-quest-$version.mapping.txt"
              echo "APK: dist/plate-quest-$version.apk" ;;
     *) echo "Unknown mode: $1" >&2; exit 2 ;;
 esac

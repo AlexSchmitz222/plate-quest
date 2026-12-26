@@ -107,6 +107,7 @@ fun Onboarding(vm: AtlasViewModel) {
     val pager = rememberPagerState { steps.size }
     val scope = rememberCoroutineScope()
     val page = pager.currentPage
+    androidx.compose.runtime.LaunchedEffect(page) { CrashLog.mark("introduction " + steps[page].name) }
     val last = page == steps.lastIndex
     val go = { to: Int -> scope.launch { pager.animateScrollToPage(to) }; Unit }
     BackHandler(page > 0 || vm.onboarded || vm.onboardingOpen) { if (page > 0) go(page - 1) else vm.finishOnboarding() }
@@ -164,9 +165,10 @@ private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, onJump: (Ste
             Step.IMPORT -> {
                 Body(R.string.onboarding_import_text)
                 Details(stepTitle, R.string.onboarding_import_details)
+                val context = androidx.compose.ui.platform.LocalContext.current
                 val import = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::importFrom) }
                 androidx.compose.material3.FilledTonalButton(
-                    { import.launch(arrayOf("application/json", "text/plain", "text/csv", "text/comma-separated-values", "application/csv", "application/octet-stream")) },
+                    { import.launchSafely(context, arrayOf("application/json", "text/plain", "text/csv", "text/comma-separated-values", "application/csv", "application/octet-stream")) },
                     Modifier.fillMaxWidth().heightIn(min = 56.dp),
                 ) {
                     SymbolIcon(R.drawable.ic_import, null, size = 20.dp)
@@ -207,8 +209,8 @@ private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, onJump: (Ste
                 Body(R.string.onboarding_updates_text)
                 Details(stepTitle, R.string.onboarding_updates_details)
                 AppCard(Modifier.fillMaxWidth()) { UpdateCheckToggle(vm, compact = true) }
-                val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-                PillButton(stringResource(R.string.github_link), { uriHandler.openUri(UpdateCheck.REPO) }, Modifier, icon = R.drawable.ic_open_in_new)
+                val context = androidx.compose.ui.platform.LocalContext.current
+                PillButton(stringResource(R.string.github_link), { context.openLink(UpdateCheck.REPO) }, Modifier, icon = R.drawable.ic_open_in_new)
             }
             Step.CAR -> {
                 Body(R.string.onboarding_car_text)

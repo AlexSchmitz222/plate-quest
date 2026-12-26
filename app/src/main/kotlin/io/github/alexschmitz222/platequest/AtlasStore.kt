@@ -74,6 +74,7 @@ class AtlasStore(private val context: Context) {
     /** Fallback for a reset the system refused: removes the find files and the settings by hand. */
     fun resetFiles() = synchronized(lock) {
         file.delete()
+        java.io.File(context.filesDir, "crashes").deleteRecursively()
         preferences.edit(commit = true) { clear() }
         revision.value++
     }

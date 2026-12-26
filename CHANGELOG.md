@@ -4,6 +4,30 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.15.0] - 2026-12-26
+
+### Added
+
+- After a crash the app shows on the next start what happened and offers to report it: as a filled-in GitHub issue, by sharing or by copying. Nothing is sent by itself. All reports are under Settings, “Crash reports”.
+
+### Fixed
+
+- A device without a browser or file picker shows a message instead of crashing on a link or on “Import”.
+
+## [0.14.0] - 2026-12-26
+
+### Added
+
+- “All finds by day” on the capture page: every find of today and of every day before, across all countries. A find you saw again later also stands under the last day you saw it.
+- Ask how plates are built: “How do plates work in Austria?”, spoken or typed, opens the guide of that country. In the car and through an assistant the answer is the text about its plates.
+- The entry field has a button that empties it.
+
+### Changed
+
+- Spelling understands more: common first names (“Marie Anton” is MA), other spellings (Ulrich and Ullrich, Sophie and Sofie, Viktor and Victor), single letters mixed with words (“M Berta 12”) and “M as in Martha”. When a spoken word is in no alphabet, the codes its first letter would give are offered, never taken.
+- Spelling also works after words such as “plate” in the middle of a sentence (“the car over there has the plate Martha Berta 12”), and “country” (“Land” in German) may stand in front of a country’s name.
+- “Recently found” lists five finds instead of three.
+
 ## [0.13.1] - 2026-12-25
 
 ### Fixed

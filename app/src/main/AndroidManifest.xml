@@ -17,6 +17,7 @@
     </queries>
 
     <application
+        android:name=".PlateQuestApplication"
         android:enableOnBackInvokedCallback="true"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"

@@ -16,8 +16,8 @@ android {
         applicationId = "io.github.alexschmitz222.platequest"
         minSdk = 29
         targetSdk = 37
-        versionCode = 24
-        versionName = "0.13.1"
+        versionCode = 26
+        versionName = "0.15.0"
     }
 
     // The changelog is shown in the app: it is copied into the assets at build time, so there is one source.
@@ -44,7 +44,7 @@ android {
             isMinifyEnabled = true
             // Everything is reached through R (no getIdentifier), so unused resources can go.
             isShrinkResources = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
 

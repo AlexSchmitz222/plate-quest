@@ -8,6 +8,10 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import io.github.alexschmitz222.platequest.core.CrashReport
 import androidx.lifecycle.viewmodel.compose.viewModel
 import java.util.Locale
 
@@ -21,14 +25,18 @@ class AppActivity : ComponentActivity() {
 
     private val vm: AtlasViewModel by viewModels()
 
+    /** The crash to show before the app starts; while it is set, [vm] is not touched. */
+    private var crash by mutableStateOf<CrashReport?>(null)
+
     override fun onResume() {
         super.onResume()
-        vm.reload()
+        if (crash == null) vm.reload()
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        handle(intent)
+        setIntent(intent)
+        if (crash == null) handle(intent)
     }
 
     /** Entry points for assistants and shortcuts: "Say a plate" and text shared to the app. */
@@ -43,10 +51,23 @@ class AppActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         ShareImage.appName = getString(R.string.app_name)
+        crash = CrashLog.files.unseen()
+        CrashLog.mark("start")
         // Only a new start: a recreated activity (rotation, language) still holds the intent it was started with.
-        if (savedInstanceState == null) handle(intent)
+        if (savedInstanceState == null && crash == null) handle(intent)
         setContent {
-            PlateQuestTheme(vm.themeMode, vm.dynamicColors) { PlateQuestApp(vm) }
+            val report = crash
+            if (report == null) PlateQuestTheme(vm.themeMode, vm.dynamicColors) { PlateQuestApp(vm) }
+            else {
+                val store = AtlasStore(this)
+                PlateQuestTheme(ThemeMode.of(store.themeMode), store.dynamicColors) {
+                    CrashScreen(report) {
+                        CrashLog.files.markSeen()
+                        crash = null
+                        handle(intent)
+                    }
+                }
+            }
         }
     }
 

@@ -61,7 +61,8 @@ platform-independent core is in `core/`, the Android app in `app/`.
 
 Say or type any of these; the page Settings, Voice input, What you can say lists them, lets you try a sentence and shows what was heard last, also from the car:
 
-- the code, spelled: “M AB 123”, or with the spelling alphabet: “Martha Anton Berta 123”;
+- the code, spelled: “M AB 123”, “M as in Martha”, or with a spelling alphabet or common first names: “Martha Anton Berta 123”, “Marie Anton 12”;
+- a question: “How do plates work in Austria?” opens the plate guide of that country;
 - a place: “Munich”, “Miesbach” (small mishearings are forgiven);
 - with words around it: “plate M AB 123”, “Kennzeichen M AB 123”;
 - with a country, in front or behind, to look in that country: “Luxembourg AB 1234”, “Austria W 123”, “M AB 123 Germany”; a country code such as “DE M AB 123” works when digits follow;
@@ -104,7 +105,7 @@ In the car, reply to the notification with the same sentences.
 Everything stays on the device; there is no account and no analytics. The app declares the
 internet permission for two optional features only. *Online maps* (Settings, off by default) shows
 a VersaTiles base map (OpenStreetMap data) under the district shapes. While it is on, the tile server sees which
-area is shown and the device's IP address. *Check for new versions* (Settings, on by default since 0.10.0; the first request comes only after the introduction) asks GitHub's public release API at every start whether a newer release exists (or on the button *Check for updates now*, which works with the switch off) and shows a card with a link; GitHub sees the IP address, and nothing is downloaded or installed. With both off, the app makes no network request. *Report a problem or suggest something* (Settings) only opens the project's GitHub issue page in the browser with the app and Android version filled in; the app sends nothing itself.
+area is shown and the device's IP address. *Check for new versions* (Settings, on by default since 0.10.0; the first request comes only after the introduction) asks GitHub's public release API at every start whether a newer release exists (or on the button *Check for updates now*, which works with the switch off) and shows a card with a link; GitHub sees the IP address, and nothing is downloaded or installed. With both off, the app makes no network request. *Report a problem or suggest something* (Settings) only opens the project's GitHub issue page in the browser with the app and Android version filled in; the app sends nothing itself. After a crash the app keeps a report on the device (version, device model, Android version, the last screens and switches, the stack trace; no finds, notes or places) and on the next start offers to open it as a GitHub issue, to share or to copy it. The last five are under Settings, *Crash reports*.
 The only optional sensitive feature is *Remember where I spot plates* (Settings, off by default):
 once turned on, the app asks for the approximate location permission and stores, with a new find,
 the last position the system already knows, rounded to about 1 km. It never starts location

@@ -3,6 +3,30 @@
 
 Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Version nur, was man als Nutzer merkt.
 
+## [0.15.0] - 2026-12-26
+
+### Neu
+
+- Nach einem Absturz zeigt die App beim nächsten Start, was passiert ist, und bietet an, ihn zu melden: als ausgefülltes GitHub-Issue, durch Teilen oder Kopieren. Von selbst wird nichts gesendet. Alle Berichte stehen in den Einstellungen unter „Absturzberichte“.
+
+### Behoben
+
+- Ein Gerät ohne Browser oder Dateiauswahl zeigt bei einem Link oder bei „Importieren“ eine Meldung, statt abzustürzen.
+
+## [0.14.0] - 2026-12-26
+
+### Neu
+
+- „Alle Funde nach Tag“ auf der Erfassen-Seite: alle Funde von heute und von jedem Tag davor, über alle Länder. Ein Fund, den du später erneut gesehen hast, steht auch unter dem letzten Tag, an dem du ihn gesehen hast.
+- Frag, wie Kennzeichen aufgebaut sind: „Wie funktionieren Kennzeichen in Österreich?“, gesprochen oder getippt, öffnet die Anleitung des Landes. Im Auto und über einen Assistenten kommt der Text zu seinen Kennzeichen als Antwort.
+- Das Eingabefeld hat einen Knopf zum Leeren.
+
+### Geändert
+
+- Buchstabieren versteht mehr: gängige Vornamen („Marie Anton“ ist MA), andere Schreibweisen (Ulrich und Ullrich, Sophie und Sofie, Viktor und Victor), einzelne Buchstaben zwischen Wörtern („M Berta 12“) und „M wie Martha“. Steht ein gesprochenes Wort in keinem Alphabet, werden die Kürzel mit seinem ersten Buchstaben nur angeboten, nie übernommen.
+- Buchstabieren geht auch nach Wörtern wie „Kennzeichen“ mitten im Satz („das Auto da vorne hat das Kennzeichen Martha Berta 12“), und vor einem Ländernamen darf „Land“ stehen.
+- „Zuletzt gefunden“ zeigt fünf Funde statt drei.
+
 ## [0.13.1] - 2026-12-25
 
 ### Behoben

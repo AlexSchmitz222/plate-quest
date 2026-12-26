@@ -142,24 +142,6 @@ class PlateParser(
         }
     }
 
-    /** Levenshtein distance; stops with [limit] + 1 as soon as it is larger than [limit]. */
-    private fun editDistance(a: String, b: String, limit: Int): Int {
-        if (kotlin.math.abs(a.length - b.length) > limit) return limit + 1
-        var previous = IntArray(b.length + 1) { it }
-        for (i in 1..a.length) {
-            val current = IntArray(b.length + 1)
-            current[0] = i
-            var rowMin = current[0]
-            for (j in 1..b.length) {
-                current[j] = minOf(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + if (a[i - 1] == b[j - 1]) 0 else 1)
-                rowMin = minOf(rowMin, current[j])
-            }
-            if (rowMin > limit) return limit + 1
-            previous = current
-        }
-        return previous[b.length]
-    }
-
     /**
      * Live suggestions for text typed so far, best first: the code itself, places that start with
      * the text, codes that start with it, then places with a word that starts with it or that contain it.
@@ -276,21 +258,66 @@ class PlateParser(
         }
     }
 
-    /** All non-digit tokens are alphabet words: returns the letters followed by the digit tokens. */
+    /**
+     * The code is spelled with alphabet words, single letters in between are fine ("Martha B 12"): returns the letters
+     * followed by the digit tokens. A text that starts with a whole code is none ("LEO A 1").
+     */
     private fun spelledOut(tokens: List<String>): List<String>? {
-        val letters = StringBuilder()
-        val rest = mutableListOf<String>()
-        for (token in tokens) {
-            if (token.any { it.isDigit() }) { rest += token; continue }
-            val letter = SpellingAlphabet.letterFor(token) ?: return null
-            if (rest.isNotEmpty()) return null
-            letters.append(letter)
+        if (tokens[0].length > 1 && byCode[tokens[0].uppercase(Locale.ROOT)] != null) return null
+        if (tokens.none { it.length > 1 && SpellingAlphabet.letterFor(it) != null }) return null
+        return joinLetters(tokens) { SpellingAlphabet.letterFor(it) }
+    }
+
+    /** One letter for each word in front of the digits; null if a word gives none or letters follow the digits. */
+    private fun joinLetters(tokens: List<String>, letterOf: (String) -> Char?): List<String>? {
+        val spelled = tokens.takeWhile { t -> t.none { it.isDigit() } }
+        val rest = tokens.drop(spelled.size)
+        if (spelled.isEmpty() || rest.any { t -> t.none { it.isDigit() } }) return null
+        val letters = spelled.map { if (it.length == 1) it[0].uppercaseChar() else letterOf(it) ?: return null }
+        return listOf(letters.joinToString("")) + rest
+    }
+
+    /**
+     * The last resort for a spelled code with words no alphabet has ("Thusnelda Anton 12"): the first letter of each
+     * word. That is a guess, so the codes are only offered, never taken. [spelling] says that the sentence announced
+     * it ("buchstabiert ..."); otherwise it takes digits or a word that is surely a letter to try it.
+     */
+    fun parseInitials(input: String, spelling: Boolean = false): ParseResult {
+        val none = ParseResult.NotFound(input)
+        val tokens = TOKEN_SPLIT.split(input.trim()).filter { it.isNotEmpty() }
+        val words = tokens.takeWhile { t -> t.none { it.isDigit() } }
+        // Short words are letters of a plate ("KRE AB 123") or small words, no names.
+        if (words.size !in 1..MAX_CODE + MAX_SERIES || words.any { it.length in 2..3 && SpellingAlphabet.letterFor(it) == null }) return none
+        val sure = tokens.size > words.size || spelling || words.any { it.length == 1 || SpellingAlphabet.letterFor(it) != null }
+        // "Miesbach 12" is a place with a number behind it.
+        if (!sure || words.size == 1 && (words[0].length == 1 || parseName(words[0]) !is ParseResult.NotFound)) return none
+        val plate = joinLetters(tokens) { SpellingAlphabet.letterFor(it) ?: it[0].uppercaseChar() } ?: return none
+        return when (val r = parsePlate(plate, input)) {
+            is ParseResult.Match -> ParseResult.Ambiguous(listOf(primary(r.region)))
+            is ParseResult.Ambiguous -> ParseResult.Ambiguous(r.candidates.map(::primary).distinctBy { it.code })
+            is ParseResult.NotFound -> none
         }
-        if (letters.isEmpty()) return null
-        return listOf(letters.toString()) + rest
     }
 
     companion object {
+        /** Levenshtein distance; stops with [limit] + 1 as soon as it is larger than [limit]. */
+        internal fun editDistance(a: String, b: String, limit: Int): Int {
+            if (kotlin.math.abs(a.length - b.length) > limit) return limit + 1
+            var previous = IntArray(b.length + 1) { it }
+            for (i in 1..a.length) {
+                val current = IntArray(b.length + 1)
+                current[0] = i
+                var rowMin = current[0]
+                for (j in 1..b.length) {
+                    current[j] = minOf(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + if (a[i - 1] == b[j - 1]) 0 else 1)
+                    rowMin = minOf(rowMin, current[j])
+                }
+                if (rowMin > limit) return limit + 1
+                previous = current
+            }
+            return previous[b.length]
+        }
+
         const val MAX_CODE = 3
         const val MAX_SERIES = 2
         val TOKEN_SPLIT = Regex("[^\\p{L}\\p{N}]+")

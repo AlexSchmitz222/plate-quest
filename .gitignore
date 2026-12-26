@@ -13,3 +13,4 @@ __pycache__/
 .claude/settings.local.json
 tools/map/node_modules/
 keystore.properties
+*.code-workspace

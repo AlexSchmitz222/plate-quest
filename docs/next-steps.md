@@ -1,7 +1,14 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 # Next steps
 
-State on 2026-12-25: release 0.13.0 is on GitHub (signed, arm64 only), 0.13.1 (fixes from an audit of the whole app) is prepared. Sections 0 to 4 below are older notes; what is done is marked DONE.
+State on 2026-12-26: release 0.13.1 is on GitHub (signed, arm64 only), 0.15.0 is on GitHub (with what 0.14.0 brought: spelling, questions about plates, all finds by day, plus crash reports; 0.14.0 was never released there). Open: a crash during the introduction on another phone with 0.14.0 could not be reproduced (read it with dist/plate-quest-0.14.0.mapping.txt). Sections 0 to 4 below are older notes; what is done is marked DONE.
+
+## 0.14.0 work (2026-12-26)
+
+- DONE: spelling with first names and spelling variants, spelling after a keyword, "Land", questions about plates, clear button, five recent finds, "All finds by day".
+- Open: import of a backup of the app "Kennzeichensammler" (`KX1` + SQLite, zlib-compressed; table `gesehen(kennid, datum, land, zeit)`). `kennid` is an
+  internal number of that app, not a code; the table number to code is only in the app. Do not guess it (alphabetical order was tried and does not fit).
+- Not checked: real speech recognition (the emulator has none; the sentences were typed and are covered by `SpellingTest`), the spoken reply in the car.
 
 ## 0.12.0 and 0.13.0 work (released 2026-12-17 and 2026-12-25)
 

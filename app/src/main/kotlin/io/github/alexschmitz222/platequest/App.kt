@@ -39,7 +39,7 @@ private enum class Tab(@DrawableRes val icon: Int, @StringRes val label: Int) {
     PROGRESS(R.drawable.ic_trophy, R.string.nav_progress),
 }
 
-private enum class Page { SETTINGS, COUNTRY_SWITCH, BACKUP, LICENCES, CHANGELOG, VOICE, GUIDE, COUNTRIES, BADGES, RANKS, PASSPORT, GALLERY, STATE, SOURCES }
+private enum class Page { SETTINGS, COUNTRY_SWITCH, BACKUP, LICENCES, CHANGELOG, VOICE, GUIDE, COUNTRIES, BADGES, RANKS, PASSPORT, GALLERY, STATE, SOURCES, DAYS, CRASHES }
 
 /** The open pages are saved by name, so a stack survives rotation and process death. */
 private val stackSaver = listSaver<androidx.compose.runtime.MutableState<List<Page>>, String>(
@@ -68,6 +68,8 @@ fun PlateQuestApp(vm: AtlasViewModel) {
     var stateKey by rememberSaveable { mutableStateOf<String?>(null) }
     // The find whose sources the sources page lists: "country|code".
     var sourcesKey by rememberSaveable { mutableStateOf<String?>(null) }
+    // The country of the plate guide, when it is not the selected one (a question named it).
+    var guideCode by rememberSaveable { mutableStateOf<String?>(null) }
     fun open(page: Page) { stack = stack + page }
     fun back() { pageStates.removeState(stateKey(stack)); stack = stack.dropLast(1) }
     fun home() { while (stack.isNotEmpty()) back() }
@@ -76,6 +78,10 @@ fun PlateQuestApp(vm: AtlasViewModel) {
     androidx.compose.runtime.LaunchedEffect(vm.voiceRequested, vm.sharedText) {
         if (vm.voiceRequested || vm.sharedText != null) { tab = Tab.CAPTURE; home() }
     }
+
+    androidx.compose.runtime.LaunchedEffect(vm.guideRequest) { vm.guideRequest?.let { guideCode = it; open(Page.GUIDE); vm.guideOpened() } }
+
+    androidx.compose.runtime.LaunchedEffect(tab, stack) { CrashLog.mark("screen " + (stack.lastOrNull()?.name ?: tab.name)) }
 
     // Existing installs (with finds) skip the first-start screen.
     // Decided once at the start: an import inside the introduction fills the collection, which must not end it.
@@ -139,14 +145,15 @@ fun PlateQuestApp(vm: AtlasViewModel) {
     }, transitionSpec = slideTransition(motion) { s: List<Page> -> s.size }, label = "page") { shown ->
     pageStates.SaveableStateProvider(stateKey(shown)) {
     when (shown.lastOrNull()) {
-        Page.SETTINGS -> SettingsPage(vm, ::back, { open(Page.COUNTRY_SWITCH) }, { open(Page.BACKUP) }, { open(Page.LICENCES) }, { open(Page.CHANGELOG) }, { open(Page.VOICE) }, if (BuildConfig.DEBUG) { { open(Page.GALLERY) } } else null)
+        Page.SETTINGS -> SettingsPage(vm, ::back, { open(Page.COUNTRY_SWITCH) }, { open(Page.BACKUP) }, { open(Page.LICENCES) }, { open(Page.CHANGELOG) }, { open(Page.VOICE) }, { open(Page.CRASHES) }, if (BuildConfig.DEBUG) { { open(Page.GALLERY) } } else null)
         Page.COUNTRY_SWITCH -> CountriesPage(vm, ::back)
         Page.BACKUP -> BackupPage(vm, ::back)
         Page.LICENCES -> LicencesPage(vm, ::back)
         Page.CHANGELOG -> ChangelogPage(::back)
         Page.VOICE -> VoiceCheck(vm, ::back)
         Page.GALLERY -> DesignGallery(::back)
-        Page.GUIDE -> vm.selected?.let { PlateGuide(it, ::back) }
+        Page.CRASHES -> CrashReportsPage(::back)
+        Page.GUIDE -> (vm.countries.firstOrNull { it.code == guideCode } ?: vm.selected)?.let { PlateGuide(it, ::back) }
         Page.COUNTRIES -> AllCountriesPage(vm, { vm.select(it); tab = Tab.COLLECTION; home() }, ::back)
         Page.BADGES -> BadgesPage(vm, ::back)
         Page.RANKS -> RanksPage(vm, ::back)
@@ -157,6 +164,7 @@ fun PlateQuestApp(vm: AtlasViewModel) {
             val r = c?.regions?.firstOrNull { it.code == rc }
             if (c != null && r != null) SourcesPage(vm, c, r, ::back) { open(Page.LICENCES) }
         }
+        Page.DAYS -> FindDaysPage(vm, ::back, snackbar)
         Page.STATE -> { val c = vm.selected; val k = stateKey; if (c != null && k != null) StatePage(vm, c, k, ::back, snackbar) }
         null -> {
         // The bar stays in place on every screen, so the title and the settings are always where they were.
@@ -201,7 +209,7 @@ fun PlateQuestApp(vm: AtlasViewModel) {
             val screen: @Composable (Modifier) -> Unit = { modifier ->
                 androidx.compose.animation.AnimatedContent(tab, transitionSpec = slideTransition(motion) { t: Tab -> t.ordinal }, label = "tab") { shown ->
                     when (shown) {
-                        Tab.CAPTURE -> CaptureScreen(vm, { open(Page.GUIDE) }, modifier, onTyping = { typing = it }, onGallery = { open(Page.GALLERY) })
+                        Tab.CAPTURE -> CaptureScreen(vm, { guideCode = null; open(Page.GUIDE) }, { open(Page.DAYS) }, modifier, onTyping = { typing = it }, onGallery = { open(Page.GALLERY) })
                         Tab.COLLECTION -> CollectionScreen(vm, { stateKey = it; open(Page.STATE) }, modifier)
                         Tab.PROGRESS -> ProgressScreen(vm, { vm.select(it); tab = Tab.COLLECTION }, { open(it.page()) }, modifier)
                     }

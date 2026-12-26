@@ -17,6 +17,8 @@ object PlateEntry {
         data class Added(val country: Country, val region: Region, val repeat: Boolean) : Result
         data class CountryAdded(val country: Country) : Result
         data class Choose(val country: Country, val candidates: List<Region>) : Result
+        /** A question how the plates of a country are built; nothing is stored. */
+        data class Guide(val country: Country) : Result
         data class Missing(val input: String) : Result
         data class UnknownCountry(val code: String) : Result
         data object NoPacks : Result
@@ -42,6 +44,9 @@ object PlateEntry {
         store.logVoice(VoiceLogEntry(now, source, listOf(text), VoiceLogEntry.describe(resolution)))
         val chosen = resolution.chosen
         fun countryOf(code: String) = packs.first { it.code == code }.toCountry(language, texts)
+        resolution.question?.let { return Result.Guide(countryOf(it)) }
+        // A question about plates that was not understood: no plate, so a start country without regions is not counted either.
+        if (resolution.attempts.isEmpty()) return Result.Missing(text)
         if (chosen?.wholeCountry == true || (chosen == null && resolution.ambiguous == null && basePack.regions.isEmpty())) {
             val country = countryOf(chosen?.countryCode ?: basePack.code)
             store.update { it.markCountry(country, now) }
@@ -79,6 +84,7 @@ object PlateEntry {
         }
         is Result.CountryAdded -> ctx.getString(R.string.car_country, result.country.name)
         is Result.Choose -> ctx.getString(R.string.car_choose, result.candidates.take(4).joinToString(", ") { it.code })
+        is Result.Guide -> result.country.description?.let { ctx.getString(R.string.car_guide, result.country.name, it) } ?: ctx.getString(R.string.car_missing, result.country.name)
         is Result.Missing -> ctx.getString(R.string.car_missing, result.input)
         is Result.UnknownCountry -> ctx.getString(R.string.unknown_country, result.code)
         Result.NoPacks -> ctx.getString(R.string.no_packs)

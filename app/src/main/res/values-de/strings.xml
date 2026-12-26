@@ -266,10 +266,10 @@
     <string name="gamification_hint">Ränge, Plaketten, Serien, Konfetti und die Fahrzeugfahrten. Aus bleibt die reine Sammlung mit der Statistik; deine Funde und Plaketten bleiben erhalten und sind wieder da, wenn du es einschaltest.</string>
     <string name="voice_help_title">Was du sagen kannst</string>
     <string name="voice_try_title">Satz ausprobieren</string>
-    <string name="voice_help_1">Buchstabiere das Kürzel: „M AB 123“ oder mit dem Buchstabieralphabet: „Martha Anton Berta 123“.</string>
+    <string name="voice_help_1">Buchstabiere das Kürzel: „M AB 123“, „Martha Anton Berta 123“ oder „M wie Martha“. Jeder gängige Vorname steht für seinen ersten Buchstaben („Marie“ ist M), und Schreibweisen wie Ulrich und Ullrich gelten gleich.</string>
     <string name="voice_help_2">Sag den Ort: „München“, „Miesbach“. Kleine Hörfehler bei Ortsnamen werden verziehen.</string>
-    <string name="voice_help_3">Wörter um das Kennzeichen herum sind in Ordnung: „Kennzeichen M AB 123“, „das Kennzeichen ist MB 12“, „plate M AB 123“.</string>
-    <string name="voice_help_4">Nenne ein Land davor oder dahinter, dann wird in diesem Land gesucht: „Luxemburg AB 1234“, „Österreich W 123“, „M AB 123 Deutschland“. Ein Länderkürzel wie „DE M AB 123“ gilt, wenn Ziffern folgen.</string>
+    <string name="voice_help_3">Wörter um das Kennzeichen herum sind in Ordnung: „Kennzeichen M AB 123“, „das Kennzeichen ist MB 12“, „das Auto da vorne hat das Kennzeichen Martha Berta 12“.</string>
+    <string name="voice_help_4">Nenne ein Land davor oder dahinter, dann wird in diesem Land gesucht: „Luxemburg AB 1234“, „Land Österreich W 123“, „M AB 123 Deutschland“. Ein Länderkürzel wie „DE M AB 123“ gilt, wenn Ziffern folgen.</string>
     <string name="voice_help_5">Einzeln gehörte Buchstaben zählen als ein Kürzel: „M E“ ist ME.</string>
     <string name="voice_help_6">Im Auto antwortest du auf die Benachrichtigung mit denselben Sätzen. Unten siehst du, was gehört wurde.</string>
     <string name="voice_try_hint">Satz tippen oder sagen</string>
@@ -510,4 +510,32 @@
     <string name="recovery_title">Die Datei mit deinen Funden war beschädigt</string>
     <string name="recovery_backup">Deine Sammlung ist wieder so, wie sie vor der letzten Änderung war. Der neueste Fund kann fehlen.</string>
     <string name="recovery_empty">Auch ein früherer Stand war nicht lesbar, deshalb beginnt die Sammlung leer. Falls du ein Backup hast, importiere es unter Einstellungen, Daten und Info, Import &amp; Export.</string>
+    <string name="voice_help_7">Frag, wie die Kennzeichen eines Landes aufgebaut sind: „Wie funktionieren Kennzeichen in Österreich?“ öffnet die Anleitung dazu.</string>
+    <string name="voice_log_guide">%1$s (Anleitung)</string>
+    <string name="car_guide">%1$s: %2$s</string>
+    <string name="today">Heute</string>
+    <string name="yesterday">Gestern</string>
+    <string name="finds_by_day">Alle Funde nach Tag</string>
+    <string name="finds_by_day_hint">Jeder Fund steht unter dem Tag, an dem du ihn gefunden hast. Hast du ihn an einem späteren Tag erneut gesehen, steht er auch unter dem letzten dieser Tage; die Tage dazwischen werden nicht gespeichert.</string>
+    <string name="finds_today_none">Heute noch nichts gefunden</string>
+    <plurals name="finds_today">
+        <item quantity="one">Heute %1$d Fund</item>
+        <item quantity="other">Heute %1$d Funde</item>
+    </plurals>
+    <string name="crash_title">Der Kennzeichenatlas ist zuletzt abgestürzt</string>
+    <string name="crash_text">Du kannst den Absturz melden, damit er behoben wird. Die App sendet selbst nichts: Du siehst den Bericht vorher. Er nennt dein Gerät, die Android-Version und was die App gerade getan hat, aber keine Funde, Notizen oder Orte. Ein Issue auf GitHub ist öffentlich.</string>
+    <string name="crash_continue">Weiter zur App</string>
+    <string name="crash_reports">Absturzberichte</string>
+    <string name="crash_none">Es wurde kein Absturz aufgezeichnet.</string>
+    <string name="crash_delete">Alle Berichte löschen</string>
+    <string name="crash_report_github">Auf GitHub melden</string>
+    <string name="crash_share">Bericht teilen</string>
+    <string name="crash_copy">Bericht kopieren</string>
+    <string name="crash_show">Details anzeigen</string>
+    <string name="crash_hide">Details ausblenden</string>
+    <string name="crash_kind_crash">Absturz</string>
+    <string name="crash_kind_native">Absturz in nativem Code</string>
+    <string name="crash_kind_frozen">Keine Reaktion</string>
+    <string name="no_app_for_link">Keine App auf diesem Gerät kann den Link öffnen.</string>
+    <string name="no_app_for_action">Keine App auf diesem Gerät kann das.</string>
 </resources>

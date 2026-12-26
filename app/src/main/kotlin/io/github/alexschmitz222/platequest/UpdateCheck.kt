@@ -14,6 +14,8 @@ object UpdateCheck {
     const val REPO = "https://github.com/AlexSchmitz222/plate-quest"
     /** The new-issue page; the app only opens it in the browser, nothing is sent from here. */
     const val NEW_ISSUE = "https://github.com/AlexSchmitz222/plate-quest/issues/new/choose"
+    /** The empty new-issue form, which a crash report fills in. */
+    const val ISSUES_NEW = "https://github.com/AlexSchmitz222/plate-quest/issues/new"
     const val RELEASES_PAGE = "https://github.com/AlexSchmitz222/plate-quest/releases/latest"
     private const val API = "https://api.github.com/repos/AlexSchmitz222/plate-quest/releases/latest"
 
