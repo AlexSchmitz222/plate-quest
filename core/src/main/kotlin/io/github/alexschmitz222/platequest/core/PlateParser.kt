@@ -109,6 +109,7 @@ class PlateParser(
 
         if (hasDigit || spelled != null) {
             val plate = parsePlate(words, input)
+            if (spelled != null && !fuzzy) alsoRunTogether(plate, tokens, input)?.let { return it }
             if (plate !is ParseResult.NotFound) return plate
             // Plates that end in the code, as old French ones ("123 ABC 75"): codes with digits only.
             return byCode[words.last().uppercase(Locale.ROOT)]?.takeIf { r -> r.code.any { it.isDigit() } }
@@ -124,6 +125,17 @@ class PlateParser(
         if (plate !is ParseResult.NotFound) return plate
         // Last resort, for a place a recogniser heard slightly wrong ("Miesbah"): the nearest names, if they are near enough.
         return if (fuzzy) parseFuzzy(input) else plate
+    }
+
+    /**
+     * "PAUL 12" typed may be the name for P or the plate PA-UL 12: both are offered, the [spelled] reading first. Null if
+     * the text is no such plate. Spoken, a name is a name, so this is only for typed text.
+     */
+    private fun alsoRunTogether(spelled: ParseResult, tokens: List<String>, input: String): ParseResult? {
+        if (tokens[0].length == 1 || tokens.size < 2 || !tokens[1][0].isDigit()) return null
+        val plates = regionsOf(parsePlate(tokens, input)).ifEmpty { return null }
+        val all = (regionsOf(spelled) + plates).distinctBy { it.code }
+        return if (all.size == 1) ParseResult.Match(all.single()) else ParseResult.Ambiguous(all)
     }
 
     /** Places whose name is one or two letters away from the text (one for short words); the best few are offered, never taken. */
@@ -158,7 +170,9 @@ class PlateParser(
         val tokens = TOKEN_SPLIT.split(input.trim()).filter { it.isNotEmpty() }
         if (tokens.isEmpty()) return emptyList()
         val spelled = spelledOut(tokens)
-        if (spelled != null || tokens.any { t -> t.any { it.isDigit() } }) return fromParse(input).map { it to 0 }
+        // One name alone may also be the start of a place ("Karl" is K, or the way to Karlsruhe): the places stay below it.
+        val named = if (spelled != null && tokens.size == 1) fromParse(input).map { it to 0 } else emptyList()
+        if (spelled != null && tokens.size > 1 || tokens.any { t -> t.any { it.isDigit() } }) return fromParse(input).map { it to 0 }
         val query = foldName(input)
         val code = tokens.joinToString("").uppercase(Locale.ROOT)
         if (query.isEmpty()) return fromParse(input).map { it to 0 }
@@ -176,12 +190,14 @@ class PlateParser(
         }.sortedWith(compareBy({ it.first.first }, { it.first.second }, { it.second })).map { it.first.third to it.first.first }
         // Matches inside a word ("Altmarkkreis" for "kre") only when nothing starts with the text.
         val ranked = rank(false).ifEmpty { rank(true) }
-        return ranked.map { primary(it.first) to it.second }.distinctBy { it.first.code }.take(limit).ifEmpty { fromParse(input).map { it to 0 } }
+        return (named + ranked.map { primary(it.first) to it.second }).distinctBy { it.first.code }.take(limit).ifEmpty { fromParse(input).map { it to 0 } }
     }
 
-    private fun fromParse(input: String): List<Region> = when (val r = parse(input)) {
-        is ParseResult.Match -> listOf(r.region)
-        is ParseResult.Ambiguous -> r.candidates
+    private fun fromParse(input: String): List<Region> = regionsOf(parse(input))
+
+    private fun regionsOf(result: ParseResult): List<Region> = when (result) {
+        is ParseResult.Match -> listOf(result.region)
+        is ParseResult.Ambiguous -> result.candidates
         is ParseResult.NotFound -> emptyList()
     }
 

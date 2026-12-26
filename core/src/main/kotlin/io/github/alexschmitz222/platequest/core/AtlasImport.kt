@@ -22,6 +22,12 @@ private class Found(
 object AtlasImport {
     private const val LEIFHACKS = "leifhacks.license_plate.collection"
 
+    /** Nobody sees a plate more often; more would overflow and make the stored collection unreadable. */
+    private const val MAX_COUNT = 1_000_000
+
+    /** 2000-01-01, see [date]. */
+    private const val EARLIEST_NUMBER = 946_684_800_000L
+
     /** The distinguishing signs on the oval international sticker (D, A, F ...), as the "Kennzeichen" app lists countries. */
     private val SIGNS = mapOf(
         "D" to "DE", "A" to "AT", "CH" to "CH", "F" to "FR", "CZ" to "CZ", "RO" to "RO", "BG" to "BG", "IRL" to "IE",
@@ -58,14 +64,15 @@ object AtlasImport {
         for (raw in list) {
             val entry = raw as? Map<*, *>
             val country = entry?.get("country") as? String
-            if (entry == null || country == null) { broken += "? ${entry?.get("region") ?: raw}"; continue }
-            val region = (entry["region"] as? String)?.trim()?.ifEmpty { null }
+            if (entry == null || country == null) { broken += "? ${written(entry?.get("region") ?: raw)}"; continue }
+            // A number is taken as it is written (75 is "75"); whatever else is no code ends up in the list of the skipped.
+            val region = entry["region"]?.let(::written)?.trim()?.ifEmpty { null }
             val label = if (region == null) country else "$country $region"
             val count = entry["count"] ?: 1.0
             val dates = listOf(entry["firstSeen"], entry["lastSeen"])
             val bad = dates.firstOrNull { it != null && it != "" && date(it) == null }
-            if (bad != null) { broken += "$label ($bad)"; continue }
-            if (count !is Double || count < 1) { broken += "$label (×${Json.write(count)})"; continue }
+            if (bad != null) { broken += "$label (${written(bad)})"; continue }
+            if (count !is Double || count % 1 != 0.0 || count !in 1.0..MAX_COUNT.toDouble()) { broken += "$label (×${written(count)})"; continue }
             val placed = entry["lat"] is Double && entry["lon"] is Double
             found += Found(
                 country.trim(), region, date(dates[0]), date(dates[1])?.takeIf { it > 0 }, count.toInt(),
@@ -76,8 +83,18 @@ object AtlasImport {
         return found to broken
     }
 
-    /** A date of this app's format: milliseconds (0 = unknown) or a written date; null if there is none or it is not one. */
-    private fun date(value: Any?): Long? = if (value is Double) value.toLong().takeIf { it >= 0 } else instant(value)
+    /** A JSON value as it stands in the file, a text without its quotes. */
+    private fun written(value: Any?): String = value as? String ?: Json.write(value)
+
+    /**
+     * A date of this app's format: milliseconds or seconds (0 = unknown) or a written date; null if there is none or it
+     * is not one. A number that would be long before the app existed is something else, such as the year 2025 or 20250301.
+     */
+    private fun date(value: Any?): Long? = when (value) {
+        0.0 -> 0L
+        is Double -> instant(value.toLong().toString())?.takeIf { it >= EARLIEST_NUMBER }
+        else -> instant(value)
+    }
 
     /**
      * The "License Plate Collection" export: items of type `code` (countryCode, code) and
@@ -186,12 +203,12 @@ object AtlasImport {
             // The place is rounded like the app's own.
             val lat = f.latitude?.let { Math.round(it * 100) / 100.0 }
             val lon = f.longitude?.let { Math.round(it * 100) / 100.0 }
-            sightings += Sighting(country.code, region?.code, first, f.count.coerceAtLeast(1), maxOf(first, last), f.note, lat, lon)
+            sightings += Sighting(country.code, region?.code, first, f.count.coerceIn(1, MAX_COUNT), maxOf(first, last), f.note, lat, lon)
         }
         // The same code twice in one file keeps the sum of the counts and the widest dates.
         val merged = sightings.groupBy { it.countryCode to it.regionCode }.values.map { group ->
             group.reduce { a, b ->
-                Sighting(a.countryCode, a.regionCode, Sighting.earliest(a.firstSeenMillis, b.firstSeenMillis), a.count + b.count,
+                Sighting(a.countryCode, a.regionCode, Sighting.earliest(a.firstSeenMillis, b.firstSeenMillis), (a.count + b.count).coerceAtMost(MAX_COUNT),
                     maxOf(a.lastSeenMillis, b.lastSeenMillis), a.note.ifBlank { b.note },
                     latitude = a.latitude ?: b.latitude, longitude = if (a.latitude != null) a.longitude else b.longitude)
             }

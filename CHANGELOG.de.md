@@ -3,6 +3,23 @@
 
 Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Version nur, was man als Nutzer merkt.
 
+## [0.15.2] - 2026-12-26
+
+### Geändert
+
+- Ein getippter Vorname, der auch ein Kennzeichen ist („PAUL 12“: P wie Paul oder PA-UL 12), bietet beides an. Gesprochen steht ein Name weiter für seinen Buchstaben.
+- Beim Tippen zeigt ein Vorname seinen Buchstaben und die Orte, die so anfangen („Karl“: Köln und Karlsruhe).
+
+### Behoben
+
+- „M ZO 123“ ist wieder München und nicht Mainz: Die Buchstaben ZO galten als der Name Zoe.
+- Ein Land hinter dem Kennzeichen zählt auch in längeren Sätzen („Das Auto da vorne hat das Kennzeichen W 1234 aus Österreich“).
+- „How does a licence plate work?“ öffnet die Erklärung der Kennzeichen.
+- Importdateien: Ein als Zahl geschriebenes Kürzel (75) wird gelesen; eine Zahl, die kein Datum ist (2025), und unmögliche Anzahlen stehen unter „Nicht zugeordnet“.
+- „Alle Funde nach Tag“ zeigt einen Fund ohne erstes Datum an dem Tag, an dem du ihn erneut gesehen hast, und „Details“ in der Meldung funktioniert dort.
+- Beim Melden, Teilen und Kopieren enthält ein Absturzbericht keine Fehlertexte mehr, weil sie einen Fund nennen könnten; auf dem Gerät siehst du sie weiter. Abstürze von vor dem Update erscheinen nicht mehr als neu, und ein Bericht nennt die Version, die abgestürzt ist.
+- „Weiter zur App“ nach einem Absturz wiederholt keine alte Aktion wie die Spracheingabe.
+
 ## [0.15.1] - 2026-12-26
 
 ### Neu

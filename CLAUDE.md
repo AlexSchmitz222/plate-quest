@@ -142,6 +142,8 @@ translated on purpose, unlike the extensions). Application ID
 - Spelling: `SpellingAlphabet` lists the alphabets and common first names, compared by sound (`key`) and, from 6 letters, one letter
   off. No listed word may be a code or a place of a pack (`SpellingTest` checks it, so a new pack may need a name removed). A word that
   is not listed counts by its first letter only as the last resort (`PlateParser.parseInitials`): offered, never taken, not for typed text.
+  A first name that is a plate too ("PAUL 12", P or PA-UL 12) is its letter when spoken and a choice when typed (decided 2026-12-26);
+  the live search shows the letter first and keeps the places below it. Words of one or two letters are never names.
 - A question ("Wie funktionieren Kennzeichen in Österreich?", `SpokenInput.plateQuestion`) gives `Resolution.question` and no attempts; one that
   is not understood gives neither. Every caller of `SpokenResolver.resolve` must handle both before it looks for a plate.
 - A find has only a first and a last date (`FindDays`), so the page "All finds by day" cannot show the days in between.
@@ -240,7 +242,8 @@ the extension `build.sh`) does not apply here.
   by the user (browser, share, copy). `CrashScreen` is shown instead of the app and must not touch `AtlasViewModel`. Call
   `CrashLog.mark` with fixed English text (never user input) where it helps to find a crash, `CrashLog.note` for errors the app
   survives. Links open with `openLink`, other apps' screens with `launchSafely` (`SafeStart.kt`). R8 does not obfuscate
-  (`app/proguard-rules.pro`), so reports are readable.
+  (`app/proguard-rules.pro`), so reports are readable. Exception messages are stored and shown on the device but never leave
+  it (`CrashReport.forSending`): they can quote finds, and the app promises that a report holds none.
 - `AtlasViewModel`: its `init` block with the coroutines (widget refresh, update check, `announceUpdate`) must stay at the
   END of the class. It runs at once (`Dispatchers.Main.immediate`) and reads properties declared above; a property
   declared below it is still null then and the app crashes at start (this happened four times in 0.7.0 work).

@@ -11,9 +11,9 @@ import kotlin.test.assertTrue
 
 class CrashReportTest {
     private val trace = """
-        java.lang.RuntimeException: Unable to start
+        java.lang.RuntimeException
             at android.app.ActivityThread.run(ActivityThread.java:1)
-        Caused by: java.lang.IllegalStateException: no country
+        Caused by: java.lang.IllegalStateException
             at io.github.alexschmitz222.platequest.OnboardingKt.Onboarding(Onboarding.kt:42)
     """.trimIndent()
 
@@ -37,6 +37,35 @@ class CrashReportTest {
         assertNull(CrashReport.parse("hello\nworld"))
     }
 
+    @Test fun `messages stay out, they can quote finds`() {
+        val cause = IllegalArgumentException("M is not part of DE\nM\nsecond line: 2026-12-26-DE-M")
+        val error = IllegalStateException("Key \"2026-12-26-DE-M\" was already used", cause).apply { addSuppressed(RuntimeException("note A8")) }
+        val clean = CrashReport.withoutMessages(error.stackTraceToString())
+        for (secret in listOf("2026-12-26", "not part", "second line", "A8")) assertTrue(secret !in clean, clean)
+        assertTrue(clean.lines().none { it == "M" })
+        assertEquals("java.lang.IllegalStateException", clean.lines().first())
+        assertTrue("Caused by: java.lang.IllegalArgumentException" in clean.lines())
+        assertTrue("\tSuppressed: java.lang.RuntimeException" in clean.lines())
+        assertTrue(clean.lines().any { it.startsWith("\tat ") && "CrashReportTest" in it })
+    }
+
+    @Test fun `messages are kept on the device and left out of what is sent`() {
+        val full = report(trace = "java.lang.IllegalArgumentException: M is not part of DE\n\tat a.b.c(D.java:1)")
+        assertEquals(full, CrashReport.parse(full.text()))
+        assertEquals("java.lang.IllegalArgumentException\n\tat a.b.c(D.java:1)", full.forSending().trace)
+        for (max in listOf(CrashReport.MAX_URL, 10)) assertTrue("not part" !in URLDecoder.decode(full.issueUrl("https://example.org/new", max), "UTF-8"))
+        val frozen = full.copy(kind = CrashReport.Kind.NOT_RESPONDING, trace = "NOT_RESPONDING: Input dispatching timed out\n\"main\" prio=5")
+        assertEquals(frozen, frozen.forSending())
+    }
+
+    @Test fun `what ended before the first start with the crash log is no news`() {
+        val exits = listOf(30L, 20L, 10L)
+        assertEquals(emptyList(), newExits(exits, null) { it })
+        assertEquals(listOf(20L, 30L), newExits(exits, 10) { it })
+        assertEquals(exits.reversed(), newExits(exits, 0) { it })
+        assertEquals(emptyList(), newExits(exits, 30) { it })
+    }
+
     @Test fun `long messages and traces are cut`() {
         val cut = CrashReport.trim("x".repeat(5000) + "\n" + "y\n".repeat(1000))
         assertEquals(200, cut.lines().size)
@@ -51,7 +80,7 @@ class CrashReportTest {
             "Caused by: java.lang.IllegalStateException: inner\n\tat e.f(G.java:2)"
         val url = report(trace = long).issueUrl("https://example.org/new", maxLength = 1500)
         assertTrue(url.length <= 1500, "length ${url.length}")
-        assertTrue("IllegalStateException: inner" in body(url))
+        assertTrue("Caused by: java.lang.IllegalStateException\n" in body(url))
         assertTrue("shortened" in body(url))
     }
 

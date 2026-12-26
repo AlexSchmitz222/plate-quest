@@ -5,8 +5,8 @@ import java.io.File
 import java.net.URLEncoder
 
 /**
- * What is known about one crash. [text] is what is stored, shown and sent, so the user sees exactly what a report
- * contains. Its keys are stable English; it holds no finds, notes or places on purpose.
+ * What is known about one crash. [text] is stored and shown on the device; what leaves it is [forSending], without the
+ * messages of the exceptions, so that it holds no finds, notes or places. The keys of the text are stable English.
  */
 data class CrashReport(
     val millis: Long,
@@ -40,11 +40,15 @@ data class CrashReport(
         append(trace)
     }
 
+    /** The report as it may leave the device. */
+    fun forSending(): CrashReport = if (kind == Kind.CRASH) copy(trace = withoutMessages(trace)) else this
+
     /**
-     * The "new issue" page with the report filled in. GitHub rejects long addresses, so the trace is shortened until
+     * The "new issue" page with the report filled in, as [forSending] gives it. GitHub rejects long addresses, so the trace is shortened until
      * the address fits into [maxLength]; the causes are kept longest, they name the fault.
      */
     fun issueUrl(base: String, maxLength: Int = MAX_URL): String {
+        val trace = forSending().trace
         fun url(body: String) = "$base?title=${encode("Crash: " + summary())}&body=${encode(body)}"
         fun body(trace: String) = "**What did you do when it happened?**\n\n\n---\n```\n${copy(trace = trace).text()}\n```\n"
         val full = url(body(trace))
@@ -80,6 +84,20 @@ data class CrashReport(
 
         private fun encode(text: String) = URLEncoder.encode(text, "UTF-8").replace("+", "%20")
 
+        private val EXCEPTION = Regex("""^(\s*(?:Caused by: |Suppressed: ))?([\w.$]+)(?::.*)?$""")
+        private val FRAME = Regex("""^\s+(?:at \S.*|\.\.\. \d+ more)$""")
+
+        /**
+         * A Java stack trace with the names of the exceptions and the frames only. Their messages can quote what the user
+         * collected ("M is not part of DE"), and that must not leave the device.
+         */
+        fun withoutMessages(trace: String): String = trace.lines().mapIndexedNotNull { i, line ->
+            if (FRAME.matches(line)) return@mapIndexedNotNull line
+            val (prefix, name) = EXCEPTION.find(line)?.destructured ?: return@mapIndexedNotNull null
+            // A line without prefix after the first one is the rest of a message.
+            if (i > 0 && prefix.isEmpty()) null else prefix + name
+        }.joinToString("\n")
+
         /** A stack trace of a size that can be stored and read: messages can quote whole files. */
         fun trim(trace: String): String = trace.trimEnd().lines().take(MAX_TRACE_LINES)
             .joinToString("\n") { if (it.length > MAX_MESSAGE) it.take(MAX_MESSAGE) + "…" else it }
@@ -102,6 +120,13 @@ data class CrashReport(
         }
     }
 }
+
+/**
+ * The entries of [exits] that are newer than [last], oldest first. Without a [last] (the first start with the crash log)
+ * there are none: what Android still remembers from before is no news.
+ */
+fun <T> newExits(exits: List<T>, last: Long?, time: (T) -> Long): List<T> =
+    if (last == null) emptyList() else exits.filter { time(it) > last }.sortedBy(time)
 
 /** The last [capacity] things the app did; written into a crash report. Safe to call from every thread. */
 class Trail(private val capacity: Int = 30) {

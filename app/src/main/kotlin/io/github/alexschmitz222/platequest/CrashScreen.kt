@@ -71,7 +71,7 @@ internal fun CrashReportsPage(onBack: () -> Unit) {
     }
 }
 
-/** One report: what and when, the full text on demand, and the ways to pass it on. */
+/** One report: what and when, the full text on demand, and the ways to pass it on (without the messages of the errors). */
 @Composable
 internal fun CrashCard(report: CrashReport) {
     val context = LocalContext.current
@@ -89,6 +89,9 @@ internal fun CrashCard(report: CrashReport) {
             PillButton(stringResource(R.string.crash_share), { share(context, report) }, icon = R.drawable.ic_share_variant_outline)
             PillButton(stringResource(R.string.crash_copy), { copy(context, report) })
             PillButton(stringResource(if (open) R.string.crash_hide else R.string.crash_show), { open = !open })
+            if (open && report.forSending() != report) Text(
+                stringResource(R.string.crash_messages_stay), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             if (open) SelectionContainer {
                 Text(report.text(), style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace))
             }
@@ -104,10 +107,10 @@ private fun kindLabel(kind: CrashReport.Kind) = when (kind) {
 
 /** For people without a GitHub account: the report goes into any messenger. */
 private fun share(context: Context, report: CrashReport) {
-    val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, report.text()) }
+    val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, report.forSending().text()) }
     context.startActivity(Intent.createChooser(send, null))
 }
 
 private fun copy(context: Context, report: CrashReport) {
-    context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Plate Quest crash", report.text()))
+    context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Plate Quest crash", report.forSending().text()))
 }

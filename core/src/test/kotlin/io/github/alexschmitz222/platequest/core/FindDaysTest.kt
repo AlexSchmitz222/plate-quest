@@ -26,6 +26,10 @@ class FindDaysTest {
     }
     @Test fun `seen twice on one day it stands there once`() =
         assertEquals(1, days(Sighting("DE", "M", at("2026-12-26T10:00:00"), 2, at("2026-12-26T11:00:00"))).single().finds.size)
+    @Test fun `a find with an unknown first date stands under the day it was seen again`() {
+        val days = days(Sighting("DE", "M", 0, 2, at("2026-12-26T10:00:00")))
+        assertEquals(listOf(LocalDate.of(2026, 12, 26) to true, null to false), days.map { it.date to it.finds.single().again })
+    }
     @Test fun `finds without a date come last`() =
         assertEquals(listOf(LocalDate.of(2026, 12, 26), null), days(Sighting("DE", "M", 0), Sighting("NL", null, at("2026-12-26T10:00:00"))).map { it.date })
 }

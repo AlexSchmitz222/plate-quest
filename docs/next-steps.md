@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 # Next steps
 
-State on 2026-12-26: release 0.13.1 is on GitHub (signed, arm64 only), 0.15.0 is on GitHub (with what 0.14.0 brought: spelling, questions about plates, all finds by day, plus crash reports; 0.14.0 was never released there), then 0.15.1 (import files written by hand or by an AI, `docs/import-format.md`). Open: a crash during the introduction on another phone with 0.14.0 could not be reproduced (read it with dist/plate-quest-0.14.0.mapping.txt). Sections 0 to 4 below are older notes; what is done is marked DONE.
+State on 2026-12-26: release 0.13.1 is on GitHub (signed, arm64 only), 0.15.0 is on GitHub (with what 0.14.0 brought: spelling, questions about plates, all finds by day, plus crash reports; 0.14.0 was never released there), then 0.15.1 (import files written by hand or by an AI, `docs/import-format.md`) and 0.15.2 (fixes from a code and security review). Open: a crash during the introduction on another phone with 0.14.0 could not be reproduced (read it with dist/plate-quest-0.14.0.mapping.txt). Sections 0 to 4 below are older notes; what is done is marked DONE.
 
 ## 0.14.0 work (2026-12-26)
 

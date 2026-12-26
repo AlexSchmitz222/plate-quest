@@ -14,6 +14,7 @@ data class FindDay(val date: LocalDate?, val finds: List<DayFind>)
 /**
  * The finds sorted by day. A [Sighting] knows when it was first and last seen, not the days in between, so a find
  * stands under one or two days: the one it was found on and, if that is a later one, the one it was last seen on.
+ * An unknown first date (an import without dates) does not hide the day it was seen again.
  */
 object FindDays {
     fun of(sightings: List<Sighting>, zone: ZoneId): List<FindDay> {
@@ -23,7 +24,7 @@ object FindDays {
             val last = s.lastSeen
             listOfNotNull(
                 DayFind(s, first, again = false),
-                last?.takeIf { first != null && day(it) > day(first) }?.let { DayFind(s, it, again = true) },
+                last?.takeIf { first == null || day(it) > day(first) }?.let { DayFind(s, it, again = true) },
             )
         }.groupBy { f -> f.millis?.let(::day) }
             .map { (date, finds) -> FindDay(date, finds.sortedByDescending { it.millis ?: 0 }) }

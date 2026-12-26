@@ -11,6 +11,7 @@ import androidx.core.content.edit
 import io.github.alexschmitz222.platequest.core.CrashFiles
 import io.github.alexschmitz222.platequest.core.CrashReport
 import io.github.alexschmitz222.platequest.core.Trail
+import io.github.alexschmitz222.platequest.core.newExits
 import java.io.File
 
 /** Installs the crash log before anything else runs, so that the car, the widget and an assistant are covered too. */
@@ -27,6 +28,8 @@ class PlateQuestApplication : Application() {
  */
 object CrashLog {
     private const val TAG = "CrashLog"
+    private const val LAST_EXIT = "last_exit"
+    private const val LAST_VERSION = "last_version"
     private val trail = Trail()
     private lateinit var app: Context
 
@@ -61,8 +64,8 @@ object CrashLog {
         mark("$what: ${error.javaClass.simpleName}")
     }
 
-    private fun report(millis: Long, kind: CrashReport.Kind, trail: List<String>, trace: String) = CrashReport(
-        millis, kind, BuildConfig.VERSION_NAME,
+    private fun report(millis: Long, kind: CrashReport.Kind, trail: List<String>, trace: String, version: String = BuildConfig.VERSION_NAME) = CrashReport(
+        millis, kind, version,
         "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), ${Build.MANUFACTURER} ${Build.MODEL}",
         trail, CrashReport.trim(trace),
     )
@@ -71,9 +74,11 @@ object CrashLog {
     private fun collectExits() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
         val preferences = app.getSharedPreferences("crashlog", Context.MODE_PRIVATE)
-        val last = preferences.getLong("last_exit", 0)
+        val last = if (preferences.contains(LAST_EXIT)) preferences.getLong(LAST_EXIT, 0) else null
+        // What ended was the version that started last, not the one an update has just brought.
+        val version = preferences.getString(LAST_VERSION, null) ?: "before ${BuildConfig.VERSION_NAME}"
         val exits = app.getSystemService(ActivityManager::class.java).getHistoricalProcessExitReasons(null, 0, 10)
-        exits.filter { it.timestamp > last }.reversed().forEach { exit ->
+        newExits(exits, last) { it.timestamp }.forEach { exit ->
             val kind = when (exit.reason) {
                 ApplicationExitInfo.REASON_CRASH_NATIVE -> CrashReport.Kind.NATIVE_CRASH
                 ApplicationExitInfo.REASON_ANR -> CrashReport.Kind.NOT_RESPONDING
@@ -84,8 +89,12 @@ object CrashLog {
                 reader.lineSequence().dropWhile { !it.startsWith("\"main\"") }.takeWhile { it.isNotBlank() }.joinToString("\n")
             } else null
             val before = exit.processStateSummary?.decodeToString()?.lines().orEmpty()
-            files.save(report(exit.timestamp, kind, before, listOfNotNull("${kind.name}: ${exit.description.orEmpty()}", details).joinToString("\n")))
+            files.save(report(exit.timestamp, kind, before, listOfNotNull("${kind.name}: ${exit.description.orEmpty()}", details).joinToString("\n"), version))
         }
-        exits.firstOrNull()?.let { preferences.edit { putLong("last_exit", it.timestamp) } }
+        // Written at once: the app may crash right after this.
+        preferences.edit(commit = true) {
+            putLong(LAST_EXIT, exits.maxOfOrNull { it.timestamp } ?: last ?: 0)
+            putString(LAST_VERSION, BuildConfig.VERSION_NAME)
+        }
     }
 }

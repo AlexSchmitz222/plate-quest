@@ -533,6 +533,7 @@
     <string name="crash_copy">Bericht kopieren</string>
     <string name="crash_show">Details anzeigen</string>
     <string name="crash_hide">Details ausblenden</string>
+    <string name="crash_messages_stay">Der Text hinter dem Namen eines Fehlers bleibt auf diesem Gerät. Beim Melden, Teilen und Kopieren fehlt er, weil er einen Fund nennen kann.</string>
     <string name="crash_kind_crash">Absturz</string>
     <string name="crash_kind_native">Absturz in nativem Code</string>
     <string name="crash_kind_frozen">Keine Reaktion</string>

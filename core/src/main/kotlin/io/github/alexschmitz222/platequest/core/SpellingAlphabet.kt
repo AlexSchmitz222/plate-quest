@@ -15,6 +15,7 @@ import java.util.Locale
 object SpellingAlphabet {
     // Declared first: the tables below are built with them.
     private const val FUZZY_LENGTH = 6
+    private const val MIN_WORD = 3
     private val SILENT_H = Regex("([aeiou])h(?![aeiou])")
     private val HARD_C = Regex("c(?!h|e|i)")
     private val DOUBLED = Regex("(.)\\1+")
@@ -54,6 +55,8 @@ object SpellingAlphabet {
 
     /** The letter a spoken word stands for, or `null` if it is not part of an alphabet and no known name. */
     fun letterFor(word: String): Char? {
+        // One or two letters are letters of a plate: "M ZO 123" is no "Zoe", although both sound like "zo".
+        if (word.length < MIN_WORD) return null
         val key = key(word)
         if (key.length < 2) return null
         letters[key]?.let { return it }

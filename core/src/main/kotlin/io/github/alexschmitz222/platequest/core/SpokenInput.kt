@@ -91,7 +91,7 @@ object SpokenInput {
     private val BUILT = setOf(
         "funktionieren", "funktioniert", "aufgebaut", "aufbau", "aussehen", "sehen", "sieht", "gehen", "work", "works", "built", "look", "structured", "erklare", "erklaere", "explain", "fonctionnent",
     )
-    private val SMALL_WORDS = setOf("do", "does", "are", "sind", "werden", "denn", "eigentlich", "aus", "auf", "me", "mir", "how", "les")
+    private val SMALL_WORDS = setOf("do", "does", "are", "sind", "werden", "denn", "eigentlich", "aus", "auf", "me", "mir", "how", "les", "a", "un")
     private val ANY_PLATE = setOf("kennzeichen", "autokennzeichen", "nummernschild", "nummernschilder", "plate", "plates", "plaques")
 
     /** Lower case, no diacritics (ö is o and oe both reachable through the aliases), no punctuation: one space between the words. */
@@ -117,10 +117,10 @@ object SpokenInput {
         // A country named in full comes first; one named only by its code ("B", "L", "DE") comes after the plain reading,
         // because "B AB 1234" is a plate of Berlin before it is a Belgian one.
         val withCountry = withCountry(body, tokens.subList(0, endOfPlate(tokens)).ifEmpty { tokens }, aliases, isPlate)
+        // "Das Auto da vorne hat das Kennzeichen M AB 123": what was said before it is no plate, unless it has digits. So
+        // this comes first: "da vorne ... aus Deutschland" must not be read as DA, Darmstadt.
+        readings += announced(tokens, aliases, isPlate)
         readings += withCountry.filterNot { it.byCode }
-        val announced = announced(tokens, aliases, isPlate)
-        // "Das Auto da vorne hat das Kennzeichen M AB 123": what was said before it is no plate, unless it has digits.
-        if (announced != null) readings += announced
         if (trimmed.isNotEmpty() && trimmed.size < said.size) readings += Spoken(null, trimmed.joinToString(" "))
         readings += Spoken(null, original)
         readings += withCountry.filter { it.byCode }
@@ -175,13 +175,16 @@ object SpokenInput {
         return out
     }
 
-    /** What follows the last word that announces a plate, with the country if one was named before it. */
-    private fun announced(tokens: List<String>, aliases: CountryAliases, isPlate: (String?, List<String>) -> Boolean): Spoken? {
+    /** What follows the last word that announces a plate, with the country if one was named before it or behind the plate. */
+    private fun announced(tokens: List<String>, aliases: CountryAliases, isPlate: (String?, List<String>) -> Boolean): List<Spoken> {
         val at = tokens.indexOfLast { fold(it) in PLATE_WORDS }
-        if (at <= 0 || at == tokens.lastIndex || tokens.take(at).any { t -> t.any { it.isDigit() } }) return null
+        if (at <= 0 || at == tokens.lastIndex || tokens.take(at).any { t -> t.any { it.isDigit() } }) return emptyList()
         val country = countryIn(tokens.take(at).map { fold(it) }, aliases)
-        val plate = trimFiller(tokens.drop(at + 1)) { isPlate(country, it) }
-        return if (plate.isEmpty()) null else Spoken(country, plate.joinToString(" "))
+        val said = tokens.drop(at + 1)
+        val plate = trimFiller(said) { isPlate(country, it) }
+        if (plate.isEmpty()) return emptyList()
+        val behind = if (country == null) withCountry(plate, said.subList(0, endOfPlate(said)), aliases, isPlate).filterNot { it.byCode } else emptyList()
+        return behind + Spoken(country, plate.joinToString(" "))
     }
 
     /** Where the filler words at the end begin. */

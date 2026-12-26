@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import io.github.alexschmitz222.platequest.core.CrashReport
+import io.github.alexschmitz222.platequest.core.EntryAction
 import androidx.lifecycle.viewmodel.compose.viewModel
 import java.util.Locale
 
@@ -27,6 +28,7 @@ class AppActivity : ComponentActivity() {
 
     /** The crash to show before the app starts; while it is set, [vm] is not touched. */
     private var crash by mutableStateOf<CrashReport?>(null)
+    private var actionPending = false
 
     override fun onResume() {
         super.onResume()
@@ -36,7 +38,20 @@ class AppActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        if (crash == null) handle(intent)
+        actionPending = true
+        doPendingAction()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(ACTION_PENDING, actionPending)
+    }
+
+    /** Does what the intent asks for, once, and not while the crash screen is shown. */
+    private fun doPendingAction() {
+        if (!actionPending || crash != null) return
+        actionPending = false
+        handle(intent)
     }
 
     /** Entry points for assistants and shortcuts: "Say a plate" and text shared to the app. */
@@ -53,8 +68,11 @@ class AppActivity : ComponentActivity() {
         ShareImage.appName = getString(R.string.app_name)
         crash = CrashLog.files.unseen()
         CrashLog.mark("start")
-        // Only a new start: a recreated activity (rotation, language) still holds the intent it was started with.
-        if (savedInstanceState == null && crash == null) handle(intent)
+        // A recreated activity (rotation, language, after a crash) still holds the intent it was started with.
+        actionPending = EntryAction.isPending(
+            savedInstanceState?.getBoolean(ACTION_PENDING), intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0,
+        )
+        doPendingAction()
         setContent {
             val report = crash
             if (report == null) PlateQuestTheme(vm.themeMode, vm.dynamicColors) { PlateQuestApp(vm) }
@@ -64,7 +82,7 @@ class AppActivity : ComponentActivity() {
                     CrashScreen(report) {
                         CrashLog.files.markSeen()
                         crash = null
-                        handle(intent)
+                        doPendingAction()
                     }
                 }
             }
@@ -73,5 +91,6 @@ class AppActivity : ComponentActivity() {
 
     companion object {
         const val ACTION_SAY_PLATE = "io.github.alexschmitz222.platequest.action.SAY_PLATE"
+        private const val ACTION_PENDING = "action_pending"
     }
 }

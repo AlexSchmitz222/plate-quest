@@ -39,7 +39,7 @@ class AtlasImportTest {
     }
 
     @Test fun `own backups still import`() {
-        val own = AtlasExport.export(Atlas().mark(de, de.regions[0], 5))
+        val own = AtlasExport.export(Atlas().mark(de, de.regions[0], 1_785_000_000_000))
         assertEquals(1, AtlasImport.read(own, listOf(de)).imported)
     }
 
@@ -48,8 +48,8 @@ class AtlasImportTest {
 
     @Test fun `an own backup comes back unchanged`() {
         val atlas = Atlas.of(listOf(
-            Sighting("DE", "M", 5, 3, 9, "A8", 48.14, 11.58),
-            Sighting("DE", "B", 0, 1, 7),
+            Sighting("DE", "M", 1_785_000_000_000, 3, 1_786_000_000_000, "A8", 48.14, 11.58),
+            Sighting("DE", "B", 0, 1, 1_785_000_000_000),
             Sighting("NL", null, 0),
         ))
         assertEquals(atlas.all, AtlasImport.read(AtlasExport.export(atlas), listOf(de, nl)).atlas.all)
@@ -91,6 +91,38 @@ class AtlasImportTest {
         assertEquals(1, r.imported)
         assertEquals(listOf("DE B (last summer)", "DE B (×0)", "? B", "DE QQ"), r.skipped)
         assertEquals(listOf("Germany"), r.countryOnly)
+    }
+
+    @Test fun `a code written as a number is read, any other value is reported`() {
+        val fr = Country("FR", "France", listOf(Region("75", "Paris"), Region("01", "Ain")))
+        val r = AtlasImport.read(
+            """{"format":"plate-quest-atlas","version":1,"sightings":[{"country":"FR","region":75},{"country":"FR","region":1},
+              {"country":"FR","region":["75"]},{"country":"NL","region":5},{"region":75}]}""", listOf(fr, nl),
+        )
+        assertEquals(listOf("75"), r.atlas.all.map { it.regionCode })
+        assertEquals(listOf("? 75", "FR 1", "FR [\"75\"]", "NL 5"), r.skipped)
+        assertEquals(emptyList(), r.countryOnly)
+    }
+
+    @Test fun `a number that is no time is reported, not dated 1970`() {
+        val r = own(
+            """{"country":"DE","region":"M","firstSeen":2025}""", """{"country":"DE","region":"B","lastSeen":20250301}""",
+            """{"country":"DE","region":"GÖ","firstSeen":-1}""", """{"country":"DE","region":"Y","firstSeen":1785000000}""",
+        )
+        assertEquals(listOf("DE M (2025)", "DE B (20250301)", "DE GÖ (-1)"), r.skipped)
+        assertEquals(1_785_000_000_000, r.atlas.sighting("DE", "Y")!!.firstSeenMillis)
+    }
+
+    @Test fun `huge counts are reported and sums stay readable`() {
+        val r = own(
+            """{"country":"DE","region":"M","count":1000000}""", """{"country":"DE","region":"M","count":1000000}""",
+            """{"country":"DE","region":"B","count":1500000000}""", """{"country":"DE","region":"B","count":2.5}""",
+        )
+        assertEquals(listOf("DE B (×1500000000)", "DE B (×2.5)"), r.skipped)
+        assertEquals(1_000_000, r.atlas.sighting("DE", "M")!!.count)
+        assertEquals(r.atlas.all, AtlasExport.import(AtlasExport.export(r.atlas)).all)
+        val csv = AtlasImport.read("country,code,sightings\nDE,B,2147483647\nDE,B,2147483647\n", listOf(de)).atlas
+        assertEquals(1_000_000, csv.sighting("DE", "B")!!.count)
     }
 
     @Test fun `a newer format version is rejected`() {

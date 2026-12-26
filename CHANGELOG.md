@@ -4,6 +4,23 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.15.2] - 2026-12-26
+
+### Changed
+
+- A typed first name that is a plate too (“PAUL 12”: P for Paul, or PA-UL 12) offers both. Spoken, a name still stands for its letter.
+- While you type, a first name shows its letter and the places that start with it (“Karl”: Köln, and Karlsruhe).
+
+### Fixed
+
+- “M ZO 123” is München again, not Mainz: the series letters ZO were taken for the name Zoe.
+- A country named after the plate counts in longer sentences (“the car over there has the plate W 1234 from Austria”).
+- “How does a licence plate work?” opens the plate guide.
+- Import files: a code written as a number (75) is read, a number that is no date (2025) and impossible counts are listed as not matched.
+- “All finds by day” shows a find without a first date on the day you saw it again, and “Details” in the message works there.
+- A crash report leaves out the messages of errors when you report, share or copy it, because they could name a find; on the device you still see them. Crashes from before the update are no longer shown as new, and a report names the version that crashed.
+- “Continue to the app” after a crash does not repeat an old action such as the voice input.
+
 ## [0.15.1] - 2026-12-26
 
 ### Added

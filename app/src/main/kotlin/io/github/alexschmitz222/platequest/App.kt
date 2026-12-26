@@ -112,7 +112,7 @@ fun PlateQuestApp(vm: AtlasViewModel) {
         if (found != null) {
             try {
                 val result = snackbar.showSnackbar(found.text, detailsLabel, withDismissAction = true, duration = androidx.compose.material3.SnackbarDuration.Long)
-                if (result == androidx.compose.material3.SnackbarResult.ActionPerformed) { tab = Tab.CAPTURE; vm.requestDetail(found) }
+                if (result == androidx.compose.material3.SnackbarResult.ActionPerformed) { tab = Tab.CAPTURE; home(); vm.requestDetail(found) }
             } finally {
                 if (vm.foundNotice === found) vm.clearFoundNotice()
             }

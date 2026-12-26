@@ -533,6 +533,7 @@
     <string name="crash_copy">Copy the report</string>
     <string name="crash_show">Show details</string>
     <string name="crash_hide">Hide details</string>
+    <string name="crash_messages_stay">The text after the name of an error stays on this device. It is left out when you report, share or copy, because it can name a find.</string>
     <string name="crash_kind_crash">Crash</string>
     <string name="crash_kind_native">Crash in native code</string>
     <string name="crash_kind_frozen">Not responding</string>

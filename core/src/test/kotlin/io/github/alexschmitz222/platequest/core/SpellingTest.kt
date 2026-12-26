@@ -53,10 +53,45 @@ class SpellingTest {
             assertEquals("AT W", read(said), said)
         assertEquals("AT IL", read("Innsbruck Land", "AT"))
     }
+    @Test fun `a typed name that is a plate too offers both, a spoken one is its letter`() {
+        assertEquals(listOf("P", "PA"), offered("PAUL 12", fuzzy = false))
+        assertEquals("H", offered("HANS 12", fuzzy = false).first())
+        assertTrue(offered("KARL 12", fuzzy = false).let { it.first() == "K" && "KA" in it })
+        for ((said, code) in mapOf("Paul 12" to "P", "Hans 12" to "H", "Karl 12" to "K")) assertEquals("DE $code", read(said), said)
+        assertEquals("M", resolve("Martha 12", fuzzy = false).match?.code)
+        assertEquals("MB", resolve("M Berta 12", fuzzy = false).match?.code)
+    }
+    @Test fun `two series letters are no name`() {
+        assertNull(SpellingAlphabet.letterFor("ZO")); assertEquals('Z', SpellingAlphabet.letterFor("Zoe"))
+        for ((said, code) in mapOf("M ZO 123" to "M", "B ZO 123" to "B", "H ZO 12" to "H", "S ZO 1" to "S", "G ZO 1" to "G"))
+            for (fuzzy in listOf(true, false)) assertEquals(code, resolve(said, fuzzy = fuzzy).match?.code, said)
+    }
+    @Test fun `no two letters behind a code change it`() {
+        val pairs = ('A'..'Z').flatMap { a -> ('A'..'Z').map { b -> "$a$b" } }
+        val codes = packs.first { it.code == "DE" }.regions.map { it.code }.filter { it.length == 1 }
+        assertEquals(emptyList(), codes.flatMap { c -> pairs.map { "$c $it 12" } }.filter { (parsers.getValue("DE").parse(it) as? ParseResult.Match)?.region?.code != it.take(1) })
+    }
+    @Test fun `a country behind an announced plate counts`() {
+        for (said in listOf(
+            "Das Auto da vorne hat das Kennzeichen W 1234 aus Österreich", "The car over there has the plate W 1234 from Austria",
+            "Das Auto da vorne hat das Kennzeichen W 1234 Österreich", "Das Auto aus Österreich da vorne hat das Kennzeichen W 1234",
+        )) assertEquals("AT W", read(said), said)
+        assertEquals("DE W", read("Das Auto da vorne hat das Kennzeichen W AB 1234 aus Deutschland", "AT"))
+        assertEquals("DE W", read("Das Auto da vorne hat das Kennzeichen W AB 1234"))
+        assertEquals("NL null", read("Das Auto da vorne hat das Kennzeichen AB 123 C aus Holland"))
+    }
+    @Test fun `a name on the way to a place keeps the places in the live search`() {
+        fun live(text: String, country: String = "DE") = parsers.getValue(country).suggest(text).map { it.code }
+        for ((text, letter, place) in listOf(Triple("Karl", "K", "KA"), Triple("Frank", "F", "FF"), Triple("Linda", "L", "LI")))
+            live(text).let { assertEquals(letter, it.first(), text); assertTrue(place in it, "$text: $it") }
+        assertTrue("972" in live("Martin", "FR"))
+        assertEquals(listOf("MA"), live("Martha Anton"))
+    }
     @Test fun `a question about plates names its country`() {
         for ((said, code) in mapOf(
             "Wie funktionieren Kennzeichen in Österreich?" to "AT", "Wie sehen Kennzeichen in den Niederlanden aus" to "NL", "wie funktionieren Nummernschilder in Polen" to "PL",
             "How do licence plates work in Ireland" to "IE", "Erkläre Kennzeichen in Tschechien" to "CZ", "Wie funktionieren Kennzeichen" to "DE", "Wie sieht ein Kennzeichen aus" to "DE",
+            "How does a licence plate work?" to "DE", "How do licence plates work" to "DE",
         )) { val r = resolve(said); assertEquals(code, r.question, said); assertTrue(r.attempts.isEmpty()) }
     }
     @Test fun `a question that is not understood is neither answered nor a find`() {
