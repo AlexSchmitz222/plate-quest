@@ -58,9 +58,10 @@ class PlateParser(
 
     /**
      * [fuzzy] also forgives a place a speech recogniser heard slightly wrong; that never gives a [ParseResult.Match]
-     * (the nearest places are only offered), and it is off for typed text and the live search.
+     * (the nearest places are only offered), and it is off for typed text and the live search. [spoken] says that a first
+     * name stands for its letter and nothing else (see [alsoRunTogether]).
      */
-    fun parse(input: String, fuzzy: Boolean = false): ParseResult = when (val r = parseAny(input, fuzzy)) {
+    fun parse(input: String, fuzzy: Boolean = false, spoken: Boolean = fuzzy): ParseResult = when (val r = parseAny(input, fuzzy, spoken)) {
         is ParseResult.Match -> ParseResult.Match(primary(r.region))
         // Still a choice with one left: a place heard slightly wrong is only ever offered.
         is ParseResult.Ambiguous -> ParseResult.Ambiguous(r.candidates.map(::primary).distinctBy { it.code })
@@ -88,7 +89,7 @@ class PlateParser(
         return formats.any { it.matches(asSaid) || it.matches(joined) }
     }
 
-    private fun parseAny(input: String, fuzzy: Boolean): ParseResult {
+    private fun parseAny(input: String, fuzzy: Boolean, spoken: Boolean): ParseResult {
         val tokens = TOKEN_SPLIT.split(input.trim()).filter { it.isNotEmpty() }
         if (tokens.isEmpty()) return ParseResult.NotFound(input)
 
@@ -109,7 +110,7 @@ class PlateParser(
 
         if (hasDigit || spelled != null) {
             val plate = parsePlate(words, input)
-            if (spelled != null && !fuzzy) alsoRunTogether(plate, tokens, input)?.let { return it }
+            if (spelled != null && !spoken) alsoRunTogether(plate, tokens, input)?.let { return it }
             if (plate !is ParseResult.NotFound) return plate
             // Plates that end in the code, as old French ones ("123 ABC 75"): codes with digits only.
             return byCode[words.last().uppercase(Locale.ROOT)]?.takeIf { r -> r.code.any { it.isDigit() } }

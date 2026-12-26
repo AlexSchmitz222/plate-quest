@@ -104,22 +104,37 @@ class AtlasImportTest {
         assertEquals(emptyList(), r.countryOnly)
     }
 
-    @Test fun `a number that is no time is reported, not dated 1970`() {
+    @Test fun `a number that is no time costs the date, not the find`() {
         val r = own(
-            """{"country":"DE","region":"M","firstSeen":2025}""", """{"country":"DE","region":"B","lastSeen":20250301}""",
+            """{"country":"DE","region":"M","firstSeen":2025}""", """{"country":"DE","region":"B","firstSeen":202503011200,"lastSeen":1785000000000}""",
             """{"country":"DE","region":"GÖ","firstSeen":-1}""", """{"country":"DE","region":"Y","firstSeen":1785000000}""",
         )
-        assertEquals(listOf("DE M (2025)", "DE B (20250301)", "DE GÖ (-1)"), r.skipped)
-        assertEquals(1_785_000_000_000, r.atlas.sighting("DE", "Y")!!.firstSeenMillis)
+        assertEquals(emptyList(), r.skipped)
+        assertEquals(listOf(null, null, null, 1_785_000_000_000), listOf("M", "B", "GÖ", "Y").map { r.atlas.sighting("DE", it)!!.firstSeen })
+        assertEquals(1_785_000_000_000, r.atlas.sighting("DE", "B")!!.lastSeen)
     }
 
-    @Test fun `huge counts are reported and sums stay readable`() {
+    @Test fun `whatever an import takes survives an export`() {
+        val dates = listOf("\"1998-07-12\"", "\"1980-01-02\"", "\"01.03.2025\"", "900194400000", "2025", "0", "\"\"", "null")
+        for (date in dates) for (count in listOf("1", "1000000", "1500000000")) {
+            val first = own("""{"country":"DE","region":"M","firstSeen":$date,"count":$count}""")
+            assertEquals(emptyList(), first.skipped, "$date $count")
+            val again = AtlasImport.read(AtlasExport.export(first.atlas.mark(de, de.regions[0], 1_785_000_000_000)), listOf(de))
+            assertEquals(emptyList(), again.skipped, "$date $count")
+            assertEquals(first.atlas.sighting("DE", "M")!!.firstSeen, again.atlas.sighting("DE", "M")!!.firstSeen, date)
+        }
+        assertEquals(listOf("DE M (1975-05-01)"), own("""{"country":"DE","region":"M","firstSeen":"1975-05-01"}""").skipped)
+    }
+
+    @Test fun `counting stops at the limit and sums stay readable`() {
         val r = own(
             """{"country":"DE","region":"M","count":1000000}""", """{"country":"DE","region":"M","count":1000000}""",
-            """{"country":"DE","region":"B","count":1500000000}""", """{"country":"DE","region":"B","count":2.5}""",
+            """{"country":"DE","region":"B","count":2.5}""", """{"country":"DE","region":"GÖ","count":1e300}""",
         )
-        assertEquals(listOf("DE B (×1500000000)", "DE B (×2.5)"), r.skipped)
+        assertEquals(listOf("DE B (×2.5)"), r.skipped)
         assertEquals(1_000_000, r.atlas.sighting("DE", "M")!!.count)
+        assertEquals(1_000_000, r.atlas.sighting("DE", "GÖ")!!.count)
+        assertEquals(1_000_000, r.atlas.mark(de, de.regions[0], 1_785_000_000_000).sighting("DE", "M")!!.count)
         assertEquals(r.atlas.all, AtlasExport.import(AtlasExport.export(r.atlas)).all)
         val csv = AtlasImport.read("country,code,sightings\nDE,B,2147483647\nDE,B,2147483647\n", listOf(de)).atlas
         assertEquals(1_000_000, csv.sighting("DE", "B")!!.count)

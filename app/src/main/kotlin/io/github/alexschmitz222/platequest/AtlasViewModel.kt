@@ -370,15 +370,15 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
             else -> {
                 // Not a plate of the selected country: when exactly one other country knows it, it is that one.
                 val text = readings.firstOrNull().orEmpty()
-                val others = countries.filter { it.hasRegions && it.code != current.code }.mapNotNull { c ->
-                    readings.firstNotNullOfOrNull { r ->
-                        (parsers.getValue(c.code).parse(r) as? ParseResult.Match)?.takeIf { fitsWholePlate(c, r) }?.let { c to it.region }
-                    }
-                }
+                val others = FormatSearch.others(readings, countries, current.code, spoken = source != "typed") { parsers.getValue(it.code) }
                 // Otherwise a whole plate may be written the way only one country writes its plates (Belgium: "1-ABC-123").
                 val formats = readings.flatMap { r -> formatCountries(r) }.distinct()
                 when {
-                    others.size == 1 -> { val (c, region) = others.single(); select(c); added(c, region) }
+                    others.size == 1 -> {
+                        val (c, result) = others.single()
+                        select(c)
+                        if (result is ParseResult.Match) added(c, result.region) else Outcome.Choose((result as ParseResult.Ambiguous).candidates)
+                    }
                     others.isEmpty() && formats.size == 1 && !formats.single().hasRegions -> { chooseFormatCountry(formats.single()); null }
                     others.isEmpty() && formats.isNotEmpty() -> Outcome.ChooseCountry(formats)
                     else -> Outcome.Missing(text)

@@ -4,6 +4,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.15.3] - 2026-12-26
+
+### Fixed
+
+- A backup always comes back whole: finds with an old date (before 2000) or a very high count were left out when it was imported again. A number that is no date (2025) now costs only the date, not the find.
+- A spoken name (“Rosa 1234”) that the selected country does not know is no longer counted for a wrong country.
+- In a sentence with two countries the one behind the plate counts (“the car here in Germany has the plate W 1234 from Austria”), and “Zürich is the plate in Switzerland” is Zürich again.
+- What leaves the device of a crash report is checked more strictly, so that no part of an error message with several lines gets through.
+
 ## [0.15.2] - 2026-12-26
 
 ### Changed

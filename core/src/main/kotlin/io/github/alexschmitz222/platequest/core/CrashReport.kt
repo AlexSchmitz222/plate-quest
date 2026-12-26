@@ -84,18 +84,18 @@ data class CrashReport(
 
         private fun encode(text: String) = URLEncoder.encode(text, "UTF-8").replace("+", "%20")
 
-        private val EXCEPTION = Regex("""^(\s*(?:Caused by: |Suppressed: ))?([\w.$]+)(?::.*)?$""")
-        private val FRAME = Regex("""^\s+(?:at \S.*|\.\.\. \d+ more)$""")
+        // Strict on purpose: a message may have several lines, and one that only looks like a frame must not pass.
+        private val EXCEPTION = Regex("""^[\w.$]+(?=:|$)""")
+        private val CAUSE = Regex("""^(\s*(?:Caused by|Suppressed): [\w$]+(?:\.[\w$]+)+)(?=:|$)""")
+        private val FRAME = Regex("""^\s+(?:at (?:[\w.@-]*/)*[\w$-]+(?:\.[\w$<>-]+)+\((?:Native Method|Unknown Source(?::\d+)?|[\w$.-]+:\d+|[\w$-]+\.(?:java|kt)|D8[$][$]SyntheticClass)\)|\.\.\. \d+ more)$""")
 
         /**
          * A Java stack trace with the names of the exceptions and the frames only. Their messages can quote what the user
          * collected ("M is not part of DE"), and that must not leave the device.
          */
         fun withoutMessages(trace: String): String = trace.lines().mapIndexedNotNull { i, line ->
-            if (FRAME.matches(line)) return@mapIndexedNotNull line
-            val (prefix, name) = EXCEPTION.find(line)?.destructured ?: return@mapIndexedNotNull null
-            // A line without prefix after the first one is the rest of a message.
-            if (i > 0 && prefix.isEmpty()) null else prefix + name
+            // Any other line after the first one is the rest of a message.
+            if (FRAME.matches(line)) line else (if (i == 0) EXCEPTION else CAUSE).find(line)?.value
         }.joinToString("\n")
 
         /** A stack trace of a size that can be stored and read: messages can quote whole files. */

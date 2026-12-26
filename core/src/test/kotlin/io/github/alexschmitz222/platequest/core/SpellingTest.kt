@@ -80,6 +80,46 @@ class SpellingTest {
         assertEquals("DE W", read("Das Auto da vorne hat das Kennzeichen W AB 1234"))
         assertEquals("NL null", read("Das Auto da vorne hat das Kennzeichen AB 123 C aus Holland"))
     }
+    @Test fun `the country behind the plate beats the one the car is in`() {
+        for ((said, found) in mapOf(
+            "Das Auto hier in Deutschland hat das Kennzeichen AB 123 C aus Holland" to "NL null", "The car here in Germany has the plate AB 123 C from Belgium" to "BE null",
+            "Das Auto hier in Deutschland hat das Kennzeichen W 1234 aus Österreich" to "AT W", "Das Auto aus Österreich hat das Kennzeichen W 1234" to "AT W",
+        )) assertEquals(found, read(said), said)
+    }
+    @Test fun `a place before the keyword and only a country behind it`() {
+        for ((said, found) in mapOf(
+            "Zürich ist das Kennzeichen in der Schweiz" to "CH ZH", "Wien Kennzeichen Österreich" to "AT W", "Wien ist das Kennzeichen aus dem Land Österreich" to "AT W",
+        )) assertEquals(found, read(said), said)
+        assertEquals("DE K", read("Köln ist das Kennzeichen in Deutschland", "AT"))
+        // Three codes are called München, so it is a choice, but one of Germany.
+        assertEquals("DE", resolve("München ist das Kennzeichen in Deutschland", "AT").ambiguous?.countryCode)
+    }
+    @Test fun `every form of sentence finds the country, whichever is selected`() {
+        val names = mapOf("DE" to "Deutschland", "AT" to "Österreich", "CH" to "der Schweiz", "PL" to "Polen", "RO" to "Rumänien", "SI" to "Slowenien", "BG" to "Bulgarien")
+        val plates = mapOf("DE" to "M AB 123", "AT" to "W 1234 AB", "CH" to "ZH 1234", "PL" to "DBA 12345", "RO" to "CJ 12 ABC", "SI" to "LJ 12 345", "BG" to "CB 1234 AB")
+        val forms = listOf(
+            "Das Auto da vorne hat das Kennzeichen %p aus %c", "Das Auto in %o hat das Kennzeichen %p aus %c", "Ich sehe hier ein Auto mit dem Kennzeichen %p aus %c",
+            "Das Auto aus %c hat das Kennzeichen %p", "Kennzeichen %p aus %c", "%p aus %c", "Kennzeichen aus %c %p", "In %c gesehen %p",
+        )
+        val all = packs.filter { it.regions.isNotEmpty() }.map { it.code }.flatMap { selected ->
+            names.keys.flatMap { c -> forms.map { form ->
+                val said = form.replace("%p", plates.getValue(c)).replace("%c", names.getValue(c)).replace("%o", if (c == "DE") "Österreich" else "Deutschland")
+                "$selected: $said" to (read(said, selected) == "$c ${plates.getValue(c).substringBefore(' ')}")
+            } }
+        }
+        assertEquals(10 * 7 * 8, all.size)
+        assertEquals(emptyList(), all.filterNot { it.second }.map { it.first })
+    }
+    @Test fun `a plate the selected country does not know is taken only from the one country that does`() {
+        val countries = packs.map { it.toCountry("de", ShippedAssets.texts) }
+        fun others(text: String, selected: String, spoken: Boolean) = FormatSearch.others(listOf(text), countries, selected, spoken) { parsers.getValue(it.code) }
+            .map { (c, r) -> c.code + " " + ((r as? ParseResult.Match)?.region?.code ?: "?") }
+        assertEquals(listOf("DE R"), others("Rosa 1234", "CH", spoken = true))
+        assertEquals(listOf("DE R"), others("Ruth 1234", "CH", spoken = true).filter { it.startsWith("DE") })
+        assertEquals(setOf("DE D", "IE D"), others("Dirk 1234", "AT", spoken = true).toSet())
+        // Typed, Germany has two readings: it stays in the list, so that no other country is taken for the only one.
+        assertTrue("DE ?" in others("PAUL 12", "CH", spoken = false))
+    }
     @Test fun `a name on the way to a place keeps the places in the live search`() {
         fun live(text: String, country: String = "DE") = parsers.getValue(country).suggest(text).map { it.code }
         for ((text, letter, place) in listOf(Triple("Karl", "K", "KA"), Triple("Frank", "F", "FF"), Triple("Linda", "L", "LI")))

@@ -64,6 +64,18 @@ object FormatSearch {
         country.matchesFormat(text) || countries.none { it.matchesFormat(text) }
 
     /**
+     * What the countries other than [selected] make of a text the selected one does not know, in one of its [readings]:
+     * a clear match, else a choice. A country with a choice is in the list too: left out, the last one would look like
+     * the only one and be taken.
+     */
+    fun others(
+        readings: List<String>, countries: List<Country>, selected: String, spoken: Boolean, parserOf: (Country) -> PlateParser,
+    ): List<Pair<Country, ParseResult>> = countries.filter { it.hasRegions && it.code != selected }.mapNotNull { c ->
+        val results = readings.filter { mayRead(c, it, countries) }.map { parserOf(c).parse(it, spoken = spoken) }
+        (results.firstOrNull { it is ParseResult.Match } ?: results.firstOrNull { it is ParseResult.Ambiguous })?.let { c to it }
+    }
+
+    /**
      * The countries whose plates are written like [text], without those in [except] (a code of theirs is already
      * offered): [selected] first, then [home] (and its extras), then by name.
      */

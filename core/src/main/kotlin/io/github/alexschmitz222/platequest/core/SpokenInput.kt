@@ -117,10 +117,13 @@ object SpokenInput {
         // A country named in full comes first; one named only by its code ("B", "L", "DE") comes after the plain reading,
         // because "B AB 1234" is a plate of Berlin before it is a Belgian one.
         val withCountry = withCountry(body, tokens.subList(0, endOfPlate(tokens)).ifEmpty { tokens }, aliases, isPlate)
-        // "Das Auto da vorne hat das Kennzeichen M AB 123": what was said before it is no plate, unless it has digits. So
-        // this comes first: "da vorne ... aus Deutschland" must not be read as DA, Darmstadt.
-        readings += announced(tokens, aliases, isPlate)
+        // "Das Auto da vorne hat das Kennzeichen M AB 123": what was said before it is no plate, unless it has digits. With
+        // its country this comes first: "da vorne ... aus Deutschland" must not be read as DA, Darmstadt. Without one it
+        // waits for the readings that know the country ("Wien Kennzeichen Österreich").
+        val (located, plain) = announced(tokens, aliases, isPlate).partition { it.countryCode != null }
+        readings += located
         readings += withCountry.filterNot { it.byCode }
+        readings += plain
         if (trimmed.isNotEmpty() && trimmed.size < said.size) readings += Spoken(null, trimmed.joinToString(" "))
         readings += Spoken(null, original)
         readings += withCountry.filter { it.byCode }
@@ -175,16 +178,28 @@ object SpokenInput {
         return out
     }
 
-    /** What follows the last word that announces a plate, with the country if one was named before it or behind the plate. */
+    /**
+     * What follows the last word that announces a plate. A country behind the plate is the plate's; one named before the
+     * word may only say where the car is ("in Deutschland ... das Kennzeichen W 1234 aus Österreich"), so it counts when
+     * there is none behind.
+     */
     private fun announced(tokens: List<String>, aliases: CountryAliases, isPlate: (String?, List<String>) -> Boolean): List<Spoken> {
         val at = tokens.indexOfLast { fold(it) in PLATE_WORDS }
         if (at <= 0 || at == tokens.lastIndex || tokens.take(at).any { t -> t.any { it.isDigit() } }) return emptyList()
-        val country = countryIn(tokens.take(at).map { fold(it) }, aliases)
         val said = tokens.drop(at + 1)
-        val plate = trimFiller(said) { isPlate(country, it) }
-        if (plate.isEmpty()) return emptyList()
-        val behind = if (country == null) withCountry(plate, said.subList(0, endOfPlate(said)), aliases, isPlate).filterNot { it.byCode } else emptyList()
-        return behind + Spoken(country, plate.joinToString(" "))
+        val plate = trimFiller(said) { isPlate(null, it) }
+        // "Zürich ist das Kennzeichen in der Schweiz": only a country follows, the plate was said before.
+        if (plate.isEmpty() || isOnlyCountry(plate.map { fold(it) }, aliases)) return emptyList()
+        val behind = withCountry(plate, said.subList(0, endOfPlate(said)), aliases, isPlate).filterNot { it.byCode }
+        if (behind.isNotEmpty()) return behind + Spoken(null, plate.joinToString(" "))
+        val before = countryIn(tokens.take(at).map { fold(it) }, aliases)
+        return listOf(Spoken(before, trimFiller(said) { isPlate(before, it) }.joinToString(" ")))
+    }
+
+    /** Whether the folded [words] are the name of a country and nothing else than what may stand in front of it. */
+    private fun isOnlyCountry(words: List<String>, aliases: CountryAliases): Boolean {
+        val name = words.drop(if (words[0] in BEFORE_COUNTRY) 1 else 0).dropWhile { it in COUNTRY_WORDS }
+        return name.isNotEmpty() && aliases.byName(name.joinToString(" ")).isNotEmpty()
     }
 
     /** Where the filler words at the end begin. */

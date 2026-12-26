@@ -22,11 +22,11 @@ private class Found(
 object AtlasImport {
     private const val LEIFHACKS = "leifhacks.license_plate.collection"
 
-    /** Nobody sees a plate more often; more would overflow and make the stored collection unreadable. */
-    private const val MAX_COUNT = 1_000_000
-
-    /** 2000-01-01, see [date]. */
-    private const val EARLIEST_NUMBER = 946_684_800_000L
+    /**
+     * 1980-01-01, the earliest date an import takes. One limit for written dates and numbers, so that whatever comes in
+     * survives an export; a smaller number is no time in milliseconds but something like the year 2025 or 202503011200.
+     */
+    private const val EARLIEST = 315_532_800_000L
 
     /** The distinguishing signs on the oval international sticker (D, A, F ...), as the "Kennzeichen" app lists countries. */
     private val SIGNS = mapOf(
@@ -72,7 +72,7 @@ object AtlasImport {
             val dates = listOf(entry["firstSeen"], entry["lastSeen"])
             val bad = dates.firstOrNull { it != null && it != "" && date(it) == null }
             if (bad != null) { broken += "$label (${written(bad)})"; continue }
-            if (count !is Double || count % 1 != 0.0 || count !in 1.0..MAX_COUNT.toDouble()) { broken += "$label (×${written(count)})"; continue }
+            if (count !is Double || count % 1 != 0.0 || count < 1) { broken += "$label (×${written(count)})"; continue }
             val placed = entry["lat"] is Double && entry["lon"] is Double
             found += Found(
                 country.trim(), region, date(dates[0]), date(dates[1])?.takeIf { it > 0 }, count.toInt(),
@@ -88,13 +88,10 @@ object AtlasImport {
 
     /**
      * A date of this app's format: milliseconds or seconds (0 = unknown) or a written date; null if there is none or it
-     * is not one. A number that would be long before the app existed is something else, such as the year 2025 or 20250301.
+     * is not one. A number that is no time counts as unknown and does not cost the find: 0.15.1 stored such numbers, so
+     * a backup may hold them.
      */
-    private fun date(value: Any?): Long? = when (value) {
-        0.0 -> 0L
-        is Double -> instant(value.toLong().toString())?.takeIf { it >= EARLIEST_NUMBER }
-        else -> instant(value)
-    }
+    private fun date(value: Any?): Long? = if (value is Double) instant(value.toLong().toString()) ?: 0L else instant(value)
 
     /**
      * The "License Plate Collection" export: items of type `code` (countryCode, code) and
@@ -203,12 +200,12 @@ object AtlasImport {
             // The place is rounded like the app's own.
             val lat = f.latitude?.let { Math.round(it * 100) / 100.0 }
             val lon = f.longitude?.let { Math.round(it * 100) / 100.0 }
-            sightings += Sighting(country.code, region?.code, first, f.count.coerceIn(1, MAX_COUNT), maxOf(first, last), f.note, lat, lon)
+            sightings += Sighting(country.code, region?.code, first, f.count.coerceIn(1, Sighting.MAX_COUNT), maxOf(first, last), f.note, lat, lon)
         }
         // The same code twice in one file keeps the sum of the counts and the widest dates.
         val merged = sightings.groupBy { it.countryCode to it.regionCode }.values.map { group ->
             group.reduce { a, b ->
-                Sighting(a.countryCode, a.regionCode, Sighting.earliest(a.firstSeenMillis, b.firstSeenMillis), (a.count + b.count).coerceAtMost(MAX_COUNT),
+                Sighting(a.countryCode, a.regionCode, Sighting.earliest(a.firstSeenMillis, b.firstSeenMillis), (a.count + b.count).coerceAtMost(Sighting.MAX_COUNT),
                     maxOf(a.lastSeenMillis, b.lastSeenMillis), a.note.ifBlank { b.note },
                     latitude = a.latitude ?: b.latitude, longitude = if (a.latitude != null) a.longitude else b.longitude)
             }
@@ -218,7 +215,7 @@ object AtlasImport {
 
     /**
      * A date as other apps write it, in milliseconds: with a time zone, without one (then the device's), a day alone
-     * ("2025-03-01", "01.03.2025") or a number of seconds or milliseconds. Null if it is none of these or not after 1970.
+     * ("2025-03-01", "01.03.2025") or a number of seconds or milliseconds. Null if it is none of these or before [EARLIEST].
      */
     private fun instant(value: Any?): Long? {
         val text = (value as? String)?.trim()?.ifEmpty { null } ?: return null
@@ -232,7 +229,7 @@ object AtlasImport {
             { LocalDate.parse(text, GERMAN_DAY).atStartOfDay(zone).toInstant() },
             { text.toLong().let { n -> if (text.length > 10) Instant.ofEpochMilli(n) else Instant.ofEpochSecond(n) }.also { require(text.length >= 9) } },
         )
-        return readers.firstNotNullOfOrNull { runCatching { it().toEpochMilli() }.getOrNull() }?.takeIf { it > 0 }
+        return readers.firstNotNullOfOrNull { runCatching { it().toEpochMilli() }.getOrNull() }?.takeIf { it >= EARLIEST }
     }
 
     private val GERMAN_DAY = DateTimeFormatter.ofPattern("d.M.yyyy")

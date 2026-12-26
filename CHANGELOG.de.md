@@ -3,6 +3,15 @@
 
 Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Version nur, was man als Nutzer merkt.
 
+## [0.15.3] - 2026-12-26
+
+### Behoben
+
+- Ein Backup kommt immer vollständig zurück: Funde mit altem Datum (vor 2000) oder sehr hoher Anzahl fehlten beim erneuten Import. Eine Zahl, die kein Datum ist (2025), kostet jetzt nur das Datum, nicht den Fund.
+- Ein gesprochener Name („Rosa 1234“), den das gewählte Land nicht kennt, zählt nicht mehr für ein falsches Land.
+- Nennt ein Satz zwei Länder, zählt das hinter dem Kennzeichen („Das Auto hier in Deutschland hat das Kennzeichen W 1234 aus Österreich“), und „Zürich ist das Kennzeichen in der Schweiz“ ist wieder Zürich.
+- Was von einem Absturzbericht das Gerät verlässt, wird strenger geprüft, damit kein Teil eines mehrzeiligen Fehlertextes durchrutscht.
+
 ## [0.15.2] - 2026-12-26
 
 ### Geändert

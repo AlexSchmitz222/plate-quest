@@ -144,6 +144,8 @@ translated on purpose, unlike the extensions). Application ID
   is not listed counts by its first letter only as the last resort (`PlateParser.parseInitials`): offered, never taken, not for typed text.
   A first name that is a plate too ("PAUL 12", P or PA-UL 12) is its letter when spoken and a choice when typed (decided 2026-12-26);
   the live search shows the letter first and keeps the places below it. Words of one or two letters are never names.
+- An import never costs a find that the app itself exported: a value it cannot use loses only that value (`AtlasImportTest`, "whatever an import
+  takes survives an export"). Changes to `SpokenInput` must pass the sentence table in `SpellingTest` (every form, every selected country).
 - A question ("Wie funktionieren Kennzeichen in Österreich?", `SpokenInput.plateQuestion`) gives `Resolution.question` and no attempts; one that
   is not understood gives neither. Every caller of `SpokenResolver.resolve` must handle both before it looks for a plate.
 - A find has only a first and a last date (`FindDays`), so the page "All finds by day" cannot show the days in between.

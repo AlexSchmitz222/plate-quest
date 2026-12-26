@@ -46,7 +46,22 @@ class CrashReportTest {
         assertEquals("java.lang.IllegalStateException", clean.lines().first())
         assertTrue("Caused by: java.lang.IllegalArgumentException" in clean.lines())
         assertTrue("\tSuppressed: java.lang.RuntimeException" in clean.lines())
-        assertTrue(clean.lines().any { it.startsWith("\tat ") && "CrashReportTest" in it })
+        assertTrue(clean.lines().count { it.startsWith("\tat ") } > 5, clean)
+    }
+
+    @Test fun `a line of a message that looks like a frame or a cause stays out`() {
+        val message = listOf("note", "  at Grandma's house, Miesbach", "\tat Miesbach", "\tat home (Miesbach)", "Caused by: Miesbach", "Caused by: Miesbach: rain", "... Miesbach")
+        val clean = CrashReport.withoutMessages(IllegalStateException(message.joinToString("\n")).stackTraceToString())
+        assertTrue("Miesbach" !in clean && "note" !in clean, clean)
+    }
+
+    @Test fun `every kind of real frame is kept`() {
+        val frames = listOf(
+            "at android.app.ActivityThread.-\$\$Nest\$mthrowRemoteServiceException(Unknown Source:0)", "at java.lang.reflect.Method.invoke(Native Method)",
+            "at java.base/java.lang.Thread.run(Thread.java:1583)", "at app//a.b.CKt.d(C.kt:7)", "at a.b.C\$\$ExternalSyntheticLambda0.run(D8\$\$SyntheticClass)",
+            "at a.b.C.<init>(C.kt:3)", "at a.b.C.<clinit>(C.kt)", "at a.b.AppActivity.onCreate\$lambda\$0(r8-map-id-ab12:42)", "at a.b.C.d(Unknown Source)", "at a.b.C.d-IoAF18A(SourceFile:9)", "... 12 more",
+        ).map { "\t$it" }
+        assertEquals(frames, CrashReport.withoutMessages((listOf("a.B: text") + frames).joinToString("\n")).lines().drop(1))
     }
 
     @Test fun `messages are kept on the device and left out of what is sent`() {

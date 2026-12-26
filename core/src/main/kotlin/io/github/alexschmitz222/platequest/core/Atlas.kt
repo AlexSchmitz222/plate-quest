@@ -24,6 +24,9 @@ data class Sighting(
     val lastSeen: Long? get() = lastSeenMillis.takeIf { it > 0 }
 
     companion object {
+        /** Counting stops here: nobody sees a plate more often, and an overflow would make the stored collection unreadable. */
+        const val MAX_COUNT = 1_000_000
+
         /** The earlier of two first-seen dates; an unknown one (0) never beats a known one. */
         fun earliest(a: Long, b: Long): Long = if (a <= 0) b else if (b <= 0) a else minOf(a, b)
     }
@@ -126,7 +129,7 @@ class Atlas private constructor(private val sightings: Map<Pair<String, String?>
     private fun add(countryCode: String, regionCode: String?, nowMillis: Long): Atlas {
         val key = countryCode to regionCode
         val old = sightings[key]
-        val next = old?.copy(count = old.count + 1, lastSeenMillis = maxOf(old.lastSeenMillis, nowMillis)) ?: Sighting(countryCode, regionCode, nowMillis)
+        val next = old?.copy(count = minOf(old.count, Sighting.MAX_COUNT - 1) + 1, lastSeenMillis = maxOf(old.lastSeenMillis, nowMillis)) ?: Sighting(countryCode, regionCode, nowMillis)
         return Atlas(sightings + (key to next))
     }
 
