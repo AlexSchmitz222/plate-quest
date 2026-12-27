@@ -145,12 +145,19 @@ translated on purpose, unlike the extensions). Application ID
   A first name that is a plate too ("PAUL 12", P or PA-UL 12) is its letter when spoken and a choice when typed (decided 2026-12-26);
   the live search shows the letter first and keeps the places below it. Words of one or two letters are never names.
 - An import never costs a find that the app itself exported: a value it cannot use loses only that value (`AtlasImportTest`, "whatever an import
-  takes survives an export"). Changes to `SpokenInput` must pass the sentence table in `SpellingTest` (every form, every selected country).
+  takes survives an export"). Changes to how sentences are read must pass the sentence table in `SpellingTest` and `SentenceTest` (every form, every selected country).
+- Sentences (decided 2026-12-27): a code counts only where it can be recognised as a plate: a whole plate, with a number, spelled, a complete
+  place name, or alone besides filler words. What stays unclear is offered or not found, never stored. `PlateParser` is strict (what follows a code
+  must belong to a plate) and says by what it recognised a text (`How`); `Sentence` cuts a sentence into parts (`Segment`), whose `Place` and
+  `verdict` decide between taking, offering and leaving a hit; `SpokenResolver` asks the countries in turn. A new pack may bring codes that are
+  everyday words: add them to `OrdinaryWords`. A new everyday sentence that stores something goes into `SentenceTest.EVERYDAY` first.
+- A country after "aus"/"from" (or without a preposition) is the plate's own, one after "in" only says where the car is: then the better match of that
+  country and the selected one counts.
 - A question ("Wie funktionieren Kennzeichen in Österreich?", `SpokenInput.plateQuestion`) gives `Resolution.question` and no attempts; one that
   is not understood gives neither. Every caller of `SpokenResolver.resolve` must handle both before it looks for a plate.
 - A find has only a first and a last date (`FindDays`), so the page "All finds by day" cannot show the days in between.
 - `SpokenInput` filler words that are codes too (OF, SAW, WAR, ...) stay when a whole plate of the country follows
-  (`PlateParser.isWholePlate`, needs the pack's `formats`); a test reads every regular German code.
+  (`PlateParser.isWholePlate`, needs the pack's `formats`) or when they are written in capitals; a test reads every regular German code.
 - The voice log stores fixed English phrases (`VoiceLogEntry`, `CarEvent.stored`) as keys, never change them; `resultLabel` translates.
 - Turning the phone must not close or empty anything: what is open or typed is `rememberSaveable` (a stable key, never an object), an open
   find is an `OpenFind` (`rememberOpenFind`, held by the page, because wide windows show a pane instead of the sheet). Plain `remember` only

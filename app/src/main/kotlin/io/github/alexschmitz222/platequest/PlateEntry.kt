@@ -4,6 +4,7 @@ package io.github.alexschmitz222.platequest
 import android.content.Context
 import io.github.alexschmitz222.platequest.core.Country
 import io.github.alexschmitz222.platequest.core.CountryAliases
+import io.github.alexschmitz222.platequest.core.FormatSearch
 import io.github.alexschmitz222.platequest.core.ParseResult
 import io.github.alexschmitz222.platequest.core.Region
 import io.github.alexschmitz222.platequest.core.SpokenResolver
@@ -16,7 +17,8 @@ object PlateEntry {
     sealed interface Result {
         data class Added(val country: Country, val region: Region, val repeat: Boolean) : Result
         data class CountryAdded(val country: Country) : Result
-        data class Choose(val country: Country, val candidates: List<Region>) : Result
+        /** [nameCountry]: the country is not the one plates are entered for, so an answer has to name it. */
+        data class Choose(val country: Country, val candidates: List<Region>, val nameCountry: Boolean) : Result
         /** A question how the plates of a country are built; nothing is stored. */
         data class Guide(val country: Country) : Result
         data class Missing(val input: String) : Result
@@ -41,13 +43,17 @@ object PlateEntry {
         val resolution = SpokenResolver.resolve(
             listOf(text), basePack.code, CountryAliases.of(packs, texts), packs.associate { it.code to it.parser(language, texts) },
         ) { code -> packs.first { it.code == code }.regions.isNotEmpty() }
-        store.logVoice(VoiceLogEntry(now, source, listOf(text), VoiceLogEntry.describe(resolution)))
+        // A start country without regions is counted for a plate, not for any words.
+        val isPlateOfBase = resolution.chosen == null && resolution.ambiguous == null && basePack.regions.isEmpty() && packs.map { it.toCountry(language, texts) }.let { all ->
+            resolution.attempts.any { a -> FormatSearch.isPlateOf(all.first { it.code == basePack.code }, a.reading.text, all) }
+        }
+        store.logVoice(VoiceLogEntry(now, source, listOf(text), if (isPlateOfBase) basePack.code + VoiceLogEntry.WHOLE_COUNTRY else VoiceLogEntry.describe(resolution)))
         val chosen = resolution.chosen
         fun countryOf(code: String) = packs.first { it.code == code }.toCountry(language, texts)
         resolution.question?.let { return Result.Guide(countryOf(it)) }
         // A question about plates that was not understood: no plate, so a start country without regions is not counted either.
         if (resolution.attempts.isEmpty()) return Result.Missing(text)
-        if (chosen?.wholeCountry == true || (chosen == null && resolution.ambiguous == null && basePack.regions.isEmpty())) {
+        if (chosen?.wholeCountry == true || isPlateOfBase) {
             val country = countryOf(chosen?.countryCode ?: basePack.code)
             store.update { it.markCountry(country, now) }
             refresh(context, store, packs, language, texts)
@@ -64,7 +70,8 @@ object PlateEntry {
         }
         resolution.ambiguous?.let { a ->
             val country = countryOf(a.countryCode)
-            return Result.Choose(country, (a.result as ParseResult.Ambiguous).candidates.mapNotNull { c -> country.regions.firstOrNull { it.code == c.code } })
+            val candidates = (a.result as ParseResult.Ambiguous).candidates.mapNotNull { c -> country.regions.firstOrNull { it.code == c.code } }
+            return Result.Choose(country, candidates, nameCountry = country.code != basePack.code)
         }
         return Result.Missing(text)
     }
@@ -83,7 +90,10 @@ object PlateEntry {
             ctx.getString(if (result.repeat) R.string.car_again else R.string.car_added, line)
         }
         is Result.CountryAdded -> ctx.getString(R.string.car_country, result.country.name)
-        is Result.Choose -> ctx.getString(R.string.car_choose, result.candidates.take(4).joinToString(", ") { it.code })
+        is Result.Choose -> result.candidates.singleOrNull()?.let { r ->
+            // With the word for it in front, every code is taken (SentenceTest).
+            ctx.getString(R.string.car_choose_one, r.code, r.title, if (result.nameCountry) "${r.code} ${result.country.name}" else r.code)
+        } ?: ctx.getString(R.string.car_choose, result.candidates.take(4).joinToString(", ") { it.code })
         is Result.Guide -> result.country.description?.let { ctx.getString(R.string.car_guide, result.country.name, it) } ?: ctx.getString(R.string.car_missing, result.country.name)
         is Result.Missing -> ctx.getString(R.string.car_missing, result.input)
         is Result.UnknownCountry -> ctx.getString(R.string.unknown_country, result.code)

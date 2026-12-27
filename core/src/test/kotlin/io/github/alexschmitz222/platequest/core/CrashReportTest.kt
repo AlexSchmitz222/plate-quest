@@ -55,6 +55,19 @@ class CrashReportTest {
         assertTrue("Miesbach" !in clean && "note" !in clean, clean)
     }
 
+    @Test fun `neither the title nor the text of an issue quotes a message`() {
+        val messages = listOf("M is not part of DE Miesbach", "note\nCaused by: Miesbach", "note\nCaused by: Miesbach: rain", "Miesbach\n\tat Miesbach", "a\n\nMiesbach")
+        for (message in messages) for (error in listOf(IllegalStateException(message), RuntimeException("Miesbach", IllegalStateException(message)))) {
+            val full = report(trace = CrashReport.trim(error.stackTraceToString()))
+            for (max in listOf(CrashReport.MAX_URL, 800)) {
+                val url = URLDecoder.decode(full.issueUrl("https://example.org/new", max), "UTF-8")
+                assertTrue("Miesbach" !in url, url)
+                assertTrue("title=Crash: IllegalStateException" in url, url)
+            }
+            assertTrue("Miesbach" !in full.forSending().text())
+        }
+    }
+
     @Test fun `every kind of real frame is kept`() {
         val frames = listOf(
             "at android.app.ActivityThread.-\$\$Nest\$mthrowRemoteServiceException(Unknown Source:0)", "at java.lang.reflect.Method.invoke(Native Method)",

@@ -4,6 +4,26 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.15.4] - 2026-12-27
+
+### Changed
+
+- In a sentence a code counts only where it can be recognised as a plate: as a whole plate (“M AB 123”), with a number (“MB 12”), spelled, or as all there is besides words like “I saw” or “the plate is”. Everyday words that are codes too (“da”, “in”, “um”, “so”) no longer store a find: “Da vorne steht ein Auto” is not Darmstadt.
+- Where it is not clear, the app asks instead of storing: “MB da vorne”, “Stau auf der A 8”, “ein SLK 200”. In the car the answer says how to confirm it (“plate MB”).
+- The country a car is in no longer decides whose plate it has: “Das Auto in Österreich hat das Kennzeichen M AB 123” is München.
+
+### Fixed
+
+- A plate named before the word for it is found: “M ist das Kennzeichen in München”, “MB plate on the red car”.
+- “Das Kennzeichen da vorne ist M AB 123” and “Um 12 Uhr habe ich das Kennzeichen M AB 123 gesehen” are M, not DA or UM.
+- A part of a foreign plate is no longer taken for a German one (“Kennzeichen CJ 12 ABC” is Cluj in Romania, not C).
+- “Angola” is the diplomatic code of Angola, not A for “Angela”.
+- The town a code comes from is found when typed or spoken, not only in the suggestions (“Kehl”: KEL).
+- A start country without regions is no longer counted for any words said in the car, only for a plate, and “Last heard” shows it.
+- The link to OpenStreetMap on the map says so when the device has no browser instead of closing the app.
+- The English help and introduction name a place the app knows (Hamburg); “Munich” is only known as München.
+- The title of a crash report on GitHub is made without the messages of errors, like its text.
+
 ## [0.15.3] - 2026-12-26
 
 ### Fixed

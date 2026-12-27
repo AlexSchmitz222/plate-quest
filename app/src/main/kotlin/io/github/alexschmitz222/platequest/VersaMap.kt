@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package io.github.alexschmitz222.platequest
 
-import androidx.core.net.toUri
-import android.content.Intent
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -38,7 +36,7 @@ fun rememberBaseStyle(): BaseStyle.Json {
 fun MapAttribution(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     androidx.compose.material3.Surface(
-        { context.startActivity(Intent(Intent.ACTION_VIEW, OSM_COPYRIGHT.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) },
+        { context.openLink(OSM_COPYRIGHT) },
         modifier, shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         Text(

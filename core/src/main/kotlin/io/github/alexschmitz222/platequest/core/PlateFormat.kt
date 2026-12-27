@@ -18,6 +18,12 @@ class PlateFormat(val pattern: String) {
 
     companion object {
         private const val SEPARATORS = " -.·"
+        private const val MAX_GROUP = 8
+
+        /** Whether [input] has the shape of a plate, whatever the country: short groups of letters and a number. */
+        fun isShaped(input: String): Boolean = normalise(input).split(' ').let { groups ->
+            groups.any { g -> g.any { it.isDigit() } } && groups.all { g -> g.length <= if (g.any { it.isDigit() }) MAX_GROUP else PlateParser.MAX_CODE }
+        }
 
         /** Upper case, one space for any run of separators, none at the ends. */
         fun normalise(input: String): String =
@@ -53,6 +59,15 @@ class PlateFormat(val pattern: String) {
     }
 }
 
+/** What a plate is that the selected country does not know. */
+sealed interface Elsewhere {
+    /** A code, or a choice of them, of the only other country that knows it. */
+    data class Known(val country: Country, val result: ParseResult) : Elsewhere
+
+    /** No code of any country, but written the way these write their plates ("1-ABC-123": Belgium). */
+    data class Written(val countries: List<Country>) : Elsewhere
+}
+
 /** The search by format over a list of countries (the capture field). */
 object FormatSearch {
     /**
@@ -62,6 +77,10 @@ object FormatSearch {
      */
     fun mayRead(country: Country, text: String, countries: List<Country>): Boolean =
         country.matchesFormat(text) || countries.none { it.matchesFormat(text) }
+
+    /** Whether [text] can be a plate of [country], which has no regions: written like one, or at least no plate of another country. */
+    fun isPlateOf(country: Country, text: String, countries: List<Country>): Boolean =
+        PlateFormat.isShaped(text) && mayRead(country, text, countries)
 
     /**
      * What the countries other than [selected] make of a text the selected one does not know, in one of its [readings]:
@@ -73,6 +92,15 @@ object FormatSearch {
     ): List<Pair<Country, ParseResult>> = countries.filter { it.hasRegions && it.code != selected }.mapNotNull { c ->
         val results = readings.filter { mayRead(c, it, countries) }.map { parserOf(c).parse(it, spoken = spoken) }
         (results.firstOrNull { it is ParseResult.Match } ?: results.firstOrNull { it is ParseResult.Ambiguous })?.let { c to it }
+    }
+
+    /** Where the plate in one of its [readings] is from if the [selected] country does not know it; null if nobody knows, or several do. */
+    fun elsewhere(
+        readings: List<String>, countries: List<Country>, selected: String, home: String?, spoken: Boolean, parserOf: (Country) -> PlateParser,
+    ): Elsewhere? {
+        val others = others(readings, countries, selected, spoken, parserOf)
+        if (others.isNotEmpty()) return others.singleOrNull()?.let { (country, result) -> Elsewhere.Known(country, result) }
+        return readings.flatMap { countries(it, countries, selected, home) }.distinct().takeIf { it.isNotEmpty() }?.let { Elsewhere.Written(it) }
     }
 
     /**

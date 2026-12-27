@@ -47,8 +47,10 @@ data class CrashReport(
      * The "new issue" page with the report filled in, as [forSending] gives it. GitHub rejects long addresses, so the trace is shortened until
      * the address fits into [maxLength]; the causes are kept longest, they name the fault.
      */
-    fun issueUrl(base: String, maxLength: Int = MAX_URL): String {
-        val trace = forSending().trace
+    fun issueUrl(base: String, maxLength: Int = MAX_URL): String = forSending().filledIssue(base, maxLength)
+
+    /** Only for a report [forSending]: the title is made from the trace too. */
+    private fun filledIssue(base: String, maxLength: Int): String {
         fun url(body: String) = "$base?title=${encode("Crash: " + summary())}&body=${encode(body)}"
         fun body(trace: String) = "**What did you do when it happened?**\n\n\n---\n```\n${copy(trace = trace).text()}\n```\n"
         val full = url(body(trace))

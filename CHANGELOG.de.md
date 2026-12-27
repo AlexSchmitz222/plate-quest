@@ -3,6 +3,26 @@
 
 Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Version nur, was man als Nutzer merkt.
 
+## [0.15.4] - 2026-12-27
+
+### Geändert
+
+- In einem Satz zählt ein Kürzel nur, wenn es als Kennzeichen erkennbar ist: als ganzes Kennzeichen („M AB 123“), mit Zahl („MB 12“), buchstabiert oder allein neben Wörtern wie „ich habe gesehen“ oder „das Kennzeichen ist“. Alltagswörter, die auch Kürzel sind („da“, „in“, „um“, „so“), speichern keinen Fund mehr: „Da vorne steht ein Auto“ ist nicht Darmstadt.
+- Ist etwas unklar, fragt die App nach, statt zu speichern: „MB da vorne“, „Stau auf der A 8“, „ein SLK 200“. Im Auto sagt die Antwort, wie man es bestätigt („Kennzeichen MB“).
+- Das Land, in dem ein Auto steht, entscheidet nicht mehr über sein Kennzeichen: „Das Auto in Österreich hat das Kennzeichen M AB 123“ ist München.
+
+### Behoben
+
+- Ein Kennzeichen vor dem Wort „Kennzeichen“ wird erkannt: „M ist das Kennzeichen in München“, „MB Kennzeichen vom roten Auto“.
+- „Das Kennzeichen da vorne ist M AB 123“ und „Um 12 Uhr habe ich das Kennzeichen M AB 123 gesehen“ sind M, nicht DA oder UM.
+- Ein Teil eines ausländischen Kennzeichens gilt nicht mehr als deutsches („Kennzeichen CJ 12 ABC“ ist Cluj in Rumänien, nicht C).
+- „Angola“ ist das Diplomatenkennzeichen von Angola, nicht A wie „Angela“.
+- Der Ort, von dem ein Kürzel kommt, wird auch eingetippt und gesprochen gefunden, nicht nur in den Vorschlägen („Kehl“: KEL).
+- Ein Startland ohne Regionen zählt im Auto nicht mehr bei beliebigen Worten, sondern nur bei einem Kennzeichen, und „Zuletzt gehört“ zeigt es an.
+- Der Link zu OpenStreetMap auf der Karte meldet, wenn kein Browser da ist, statt die App zu beenden.
+- Die englische Hilfe und die englische Einführung nennen einen Ort, den die App kennt (Hamburg); „Munich“ kennt sie nur als München.
+- Auch der Titel eines Absturzberichts auf GitHub enthält keine Fehlertexte mehr.
+
 ## [0.15.3] - 2026-12-26
 
 ### Behoben

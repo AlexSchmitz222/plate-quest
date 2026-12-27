@@ -63,7 +63,7 @@ Say or type any of these; the page Settings, Voice input, What you can say lists
 
 - the code, spelled: “M AB 123”, “M as in Martha”, or with a spelling alphabet or common first names: “Martha Anton Berta 123”, “Marie Anton 12”;
 - a question: “How do plates work in Austria?” opens the plate guide of that country;
-- a place: “Munich”, “Miesbach” (small mishearings are forgiven);
+- a place: “Hamburg”, “Miesbach” (small mishearings are forgiven);
 - with words around it: “plate M AB 123”, “Kennzeichen M AB 123”;
 - with a country, in front or behind, to look in that country: “Luxembourg AB 1234”, “Austria W 123”, “M AB 123 Germany”; a country code such as “DE M AB 123” works when digits follow;
 - single letters that are heard apart (“M E”) count as one code (ME).

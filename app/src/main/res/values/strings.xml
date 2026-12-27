@@ -7,6 +7,7 @@
     <string name="no_packs">No country packs installed yet.</string>
     <string name="not_found">Nothing found for “%1$s”.</string>
     <string name="pick_one">Which one?</string>
+    <string name="pick_this">Did you mean this?</string>
     <string name="progress_format">%1$d of %2$d</string>
     <string name="bonus_format">+%1$d bonus</string>
     <string name="origin_label">Origin</string>
@@ -191,6 +192,7 @@
     <string name="car_added">Collected: %s</string>
     <string name="car_again">Seen again: %s</string>
     <string name="car_choose">Several matches: %s. Please say more.</string>
+    <string name="car_choose_one">Not sure you mean %1$s (%2$s). If so, say “plate %3$s”.</string>
     <string name="car_missing">Did not find “%s”. Try again.</string>
     <string name="unknown_country">No country pack for “%s”.</string>
     <string name="car_country">%s collected</string>
@@ -229,7 +231,7 @@
     <string name="onboarding_maps_text">Without them, Plate Quest works fully offline and draws the regions on its own simple maps. With them, a detailed map with roads, rivers and towns lies beneath the regions and at saved places.</string>
     <string name="onboarding_maps_details">The map comes from VersaTiles, with data from OpenStreetMap. Their server then sees your IP address and which area you look at.</string>
     <string name="onboarding_car_title">Collect while driving?</string>
-    <string name="onboarding_car_text">With Android Auto, the car reads out a message from Plate Quest. Answer it by voice, for example “M” or “Munich”, and the plate is collected; the app then tells you what it was.</string>
+    <string name="onboarding_car_text">With Android Auto, the car reads out a message from Plate Quest. Answer it by voice, for example “M” or “Hamburg”, and the plate is collected; the app then tells you what it was.</string>
     <string name="onboarding_car_details">This needs permission to show notifications, which Android asks for when you turn it on. In the car the message appears when you open Plate Quest there. It works on the phone too. Android Auto only shows apps from outside the Play Store when “Unknown sources” is on in its developer settings. The car screens with your progress are there without this switch.</string>
     <string name="onboarding_look_title">How it looks</string>
     <string name="onboarding_look_text">Light, dark or like the system, and if you like, with the colours of your wallpaper (Android 12 and newer).</string>
@@ -267,7 +269,7 @@
     <string name="voice_help_title">What you can say</string>
     <string name="voice_try_title">Try a sentence</string>
     <string name="voice_help_1">Spell the code: “M AB 123”, “Martha Anton Berta 123” or “M as in Martha”. Any common first name stands for its first letter (“Marie” is M), and spelling variants such as Ulrich and Ullrich are the same.</string>
-    <string name="voice_help_2">Say the place: “Munich”, “Miesbach”. Small mishearings of a place name are forgiven.</string>
+    <string name="voice_help_2">Say the place: “Hamburg”, “Miesbach”. Small mishearings of a place name are forgiven.</string>
     <string name="voice_help_3">Words around the plate are fine: “plate M AB 123”, “the licence plate is MB 12”, “the car over there has the plate Martha Berta 12”.</string>
     <string name="voice_help_4">Name a country first or last to look in that country: “Luxembourg AB 1234”, “country Austria W 123”, “M AB 123 Germany”. A country code such as “DE M AB 123” works when digits follow.</string>
     <string name="voice_help_5">Single letters that are heard apart count as one code: “M E” is ME.</string>

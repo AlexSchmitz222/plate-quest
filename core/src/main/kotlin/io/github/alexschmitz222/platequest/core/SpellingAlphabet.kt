@@ -53,6 +53,9 @@ object SpellingAlphabet {
     /** Every word listed, for the test that none of them is a code or a place. */
     val words: List<String> = "$ALPHABETS $FIRST_NAMES".split(' ')
 
+    /** Whether [word] sounds exactly like a word of the list, not only nearly. */
+    fun isListed(word: String): Boolean = word.length >= MIN_WORD && key(word) in letters
+
     /** The letter a spoken word stands for, or `null` if it is not part of an alphabet and no known name. */
     fun letterFor(word: String): Char? {
         // One or two letters are letters of a plate: "M ZO 123" is no "Zoe", although both sound like "zo".

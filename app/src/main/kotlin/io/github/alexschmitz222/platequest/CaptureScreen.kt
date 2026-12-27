@@ -163,7 +163,7 @@ fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, onDays: () -> Unit, m
                         EmptyState(R.drawable.ic_magnify_close, stringResource(R.string.not_found, o.input))
                     }
                     is Outcome.Choose -> Column {
-                        Text(stringResource(R.string.pick_one), Modifier.padding(bottom = Spacing.small).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(if (o.options.size == 1) R.string.pick_this else R.string.pick_one), Modifier.padding(bottom = Spacing.small).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
                         o.options.forEach { r ->
                             FindRow(
                                 r.code, r.title, country != null && vm.atlas.isFound(country.code, r.code), { vm.choose(r) },

@@ -28,6 +28,7 @@ import io.github.alexschmitz222.platequest.core.AtlasFile
 import io.github.alexschmitz222.platequest.core.AtlasImport
 import io.github.alexschmitz222.platequest.core.ImportResult
 import io.github.alexschmitz222.platequest.core.Country
+import io.github.alexschmitz222.platequest.core.Elsewhere
 import io.github.alexschmitz222.platequest.core.FormatSearch
 import io.github.alexschmitz222.platequest.core.extrasOf
 import io.github.alexschmitz222.platequest.core.CountryPack
@@ -350,42 +351,41 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         if (resolution.attempts.isEmpty()) { outcome = Outcome.Missing(heard.firstOrNull().orEmpty()); return }
         val chosen = resolution.chosen
         val countryOf = { code: String -> countries.first { it.code == code } }
-        // The sentence without its filler words is what is looked up, and what a message names.
-        val readings = resolution.attempts.map { it.reading.text }.filter { it.isNotBlank() }.distinct().ifEmpty { heard }
-        // A whole plate written unlike any plate of another country a code was read for is not one of its; the selected
-        // country always has precedence.
-        val fits = { code: String -> code == current.code || readings.any { fitsWholePlate(countryOf(code), it) } }
+        // What was read as a plate is looked up in the other countries too, and is what a message names.
+        val readings = resolution.attempts.map { it.reading.text }.distinct()
         outcome = when {
             chosen?.wholeCountry == true -> { countryOf(chosen.countryCode).let { select(it); countWhole(it) }; null }
-            resolution.match != null && fits(chosen!!.countryCode) -> {
+            resolution.match != null -> {
                 val country = countryOf(chosen!!.countryCode)
                 if (country.code != current.code) select(country)
                 added(country, resolution.match!!)
             }
-            resolution.ambiguous != null && fits(resolution.ambiguous!!.countryCode) -> {
+            resolution.ambiguous != null -> {
                 val a = resolution.ambiguous!!
                 if (a.countryCode != current.code) select(countryOf(a.countryCode))
                 Outcome.Choose((a.result as ParseResult.Ambiguous).candidates)
             }
-            else -> {
-                // Not a plate of the selected country: when exactly one other country knows it, it is that one.
-                val text = readings.firstOrNull().orEmpty()
-                val others = FormatSearch.others(readings, countries, current.code, spoken = source != "typed") { parsers.getValue(it.code) }
-                // Otherwise a whole plate may be written the way only one country writes its plates (Belgium: "1-ABC-123").
-                val formats = readings.flatMap { r -> formatCountries(r) }.distinct()
-                when {
-                    others.size == 1 -> {
-                        val (c, result) = others.single()
-                        select(c)
-                        if (result is ParseResult.Match) added(c, result.region) else Outcome.Choose((result as ParseResult.Ambiguous).candidates)
-                    }
-                    others.isEmpty() && formats.size == 1 && !formats.single().hasRegions -> { chooseFormatCountry(formats.single()); null }
-                    others.isEmpty() && formats.isNotEmpty() -> Outcome.ChooseCountry(formats)
-                    else -> Outcome.Missing(text)
-                }
-            }
+            else -> elsewhere(readings, current, spoken = source != "typed")
         }
     }
+
+    /** Takes a plate the [current] country does not know if exactly one other country does, else asks for the country. */
+    private fun elsewhere(readings: List<String>, current: Country, spoken: Boolean): Outcome? =
+        when (val found = FormatSearch.elsewhere(readings, countries, current.code, defaultCode, spoken) { parsers.getValue(it.code) }) {
+            is Elsewhere.Known -> {
+                select(found.country)
+                when (val r = found.result) {
+                    is ParseResult.Match -> added(found.country, r.region)
+                    is ParseResult.Ambiguous -> Outcome.Choose(r.candidates)
+                    is ParseResult.NotFound -> Outcome.Missing(r.input)
+                }
+            }
+            is Elsewhere.Written -> {
+                val whole = found.countries.singleOrNull()?.takeIf { !it.hasRegions }
+                if (whole != null) { chooseFormatCountry(whole); null } else Outcome.ChooseCountry(found.countries)
+            }
+            null -> Outcome.Missing(readings.first())
+        }
 
     fun choose(region: Region) {
         val country = selected ?: return

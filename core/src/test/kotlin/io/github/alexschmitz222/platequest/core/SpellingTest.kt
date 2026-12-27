@@ -94,6 +94,26 @@ class SpellingTest {
         // Three codes are called München, so it is a choice, but one of Germany.
         assertEquals("DE", resolve("München ist das Kennzeichen in Deutschland", "AT").ambiguous?.countryCode)
     }
+    @Test fun `where the car is, is never its plate`() {
+        val choice = "Das Auto da vorne hat das Kennzeichen München"
+        for (fuzzy in listOf(true, false)) resolve(choice, fuzzy = fuzzy).let { r -> assertNull(r.chosen); assertEquals("DE", r.ambiguous?.countryCode) }
+        assertEquals(listOf("P", "PA"), offered("Das Auto da vorne hat das Kennzeichen PAUL 12", fuzzy = false))
+        // Whatever cannot be read as a plate stores nothing, in no country and in no form.
+        val forms = listOf(
+            "Das Auto da vorne hat das Kennzeichen %p", "Da ist ein Kennzeichen %p", "Da vorne ist das Kennzeichen %p", "Ich sehe da drüben ein Kennzeichen %p",
+            "Das Auto da hinten hat das Kennzeichen %p aus Deutschland", "The car over there has the plate %p", "There is the plate %p",
+        )
+        val stored = packs.filter { it.regions.isNotEmpty() }.flatMap { pack -> forms.flatMap { form -> listOf("Qqqqqq", "Qqqqqq 00").map { form.replace("%p", it) } }
+            .filter { resolve(it, pack.code).chosen != null }.map { pack.code + ": " + it } }
+        assertEquals(emptyList(), stored)
+    }
+    @Test fun `a plate named before the keyword still counts`() {
+        for ((said, found) in mapOf(
+            "MB ist das Kennzeichen vom Auto da vorne" to "DE MB", "Martha Berta ist das Kennzeichen vom Auto dort" to "DE MB", "MB is the plate on that red one" to "DE MB",
+            "MB 12 ist das Kennzeichen vom Auto da vorne" to "DE MB", "MB Kennzeichen" to "DE MB", "DA ist das Kennzeichen von Darmstadt" to "DE DA",
+        )) assertEquals(found, read(said), said)
+        assertEquals("DE M", read("Das Kennzeichen D M AB 123", "CH"))
+    }
     @Test fun `every form of sentence finds the country, whichever is selected`() {
         val names = mapOf("DE" to "Deutschland", "AT" to "Österreich", "CH" to "der Schweiz", "PL" to "Polen", "RO" to "Rumänien", "SI" to "Slowenien", "BG" to "Bulgarien")
         val plates = mapOf("DE" to "M AB 123", "AT" to "W 1234 AB", "CH" to "ZH 1234", "PL" to "DBA 12345", "RO" to "CJ 12 ABC", "SI" to "LJ 12 345", "BG" to "CB 1234 AB")

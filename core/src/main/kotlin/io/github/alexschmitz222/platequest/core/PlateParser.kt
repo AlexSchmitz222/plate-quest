@@ -37,10 +37,46 @@ sealed interface ParseResult {
     data class NotFound(val input: String) : ParseResult
 }
 
+/** What a text was recognised by. */
+enum class How {
+    /** A code in a plate written like one of the country's formats ("M AB 123"). */
+    WHOLE,
+
+    /** A code with a number ("MB 12"). */
+    NUMBER,
+
+    /** Nothing but a code. */
+    CODE,
+
+    /** A code spelled with alphabet words or names ("Martha Berta 12"). */
+    SPELLED,
+
+    /** The name of a place, or how the name of a regular one begins ("Mühldorf"). */
+    NAME,
+
+    /** Some words of a name ("China" of "Diplomaten: China"). */
+    PART_OF_NAME,
+
+    /** A code and the letters behind it, without a number ("M AB"). */
+    SERIES,
+
+    /** A code run together with the letters behind it ("MAB 123"). */
+    TOGETHER,
+
+    /** A place heard slightly wrong. */
+    NEAR,
+}
+
+/** A [result] and what it was recognised by; [how] is null if nothing was. */
+data class Reading(val result: ParseResult, val how: How?)
+
 /**
  * Turns free text ("M AB 123", "mab123", "Kreis Miesbach", "Martha Anton Berta 12") into a
  * [Region] of the given set. A code may be listed more than once with names in several languages:
- * all names are searched, the first region with a code is the one returned. Only the origin code is looked at, the rest of a plate is dropped.
+ * all names are searched, the first region with a code is the one returned.
+ *
+ * A code counts only if what follows it can belong to a plate: "M AB 123" and "M 12" are M, "M ist schön" is nothing.
+ * To find a plate among other words is the job of [SpokenResolver].
  */
 class PlateParser(
     regions: Collection<Region>,
@@ -56,76 +92,76 @@ class PlateParser(
     private val byCode: Map<String, Region> = regions.distinctBy { it.code.uppercase(Locale.ROOT) }.associateBy { it.code.uppercase(Locale.ROOT) }
     private val foldedNames: List<Pair<Region, String>> = regions.map { it to foldName(it.name) }
 
+    /** A code shared by several districts has all their names in one ("Börde / Rems-Murr-Kreis"). */
+    private val namesOfDistricts: Map<Region, List<String>> = regions.associateWith { r -> r.name.split('/').map(::foldName) + listOfNotNull(r.origin?.let(::foldName)) }
+
     /**
      * [fuzzy] also forgives a place a speech recogniser heard slightly wrong; that never gives a [ParseResult.Match]
      * (the nearest places are only offered), and it is off for typed text and the live search. [spoken] says that a first
      * name stands for its letter and nothing else (see [alsoRunTogether]).
      */
-    fun parse(input: String, fuzzy: Boolean = false, spoken: Boolean = fuzzy): ParseResult = when (val r = parseAny(input, fuzzy, spoken)) {
-        is ParseResult.Match -> ParseResult.Match(primary(r.region))
-        // Still a choice with one left: a place heard slightly wrong is only ever offered.
-        is ParseResult.Ambiguous -> ParseResult.Ambiguous(r.candidates.map(::primary).distinctBy { it.code })
-        is ParseResult.NotFound -> r
+    fun parse(input: String, fuzzy: Boolean = false, spoken: Boolean = fuzzy): ParseResult = read(input, fuzzy, spoken).result
+
+    /** Like [parse], with what the text was recognised by. */
+    fun read(input: String, fuzzy: Boolean = false, spoken: Boolean = fuzzy): Reading = readAny(input, fuzzy, spoken).let { (r, how) ->
+        when (r) {
+            is ParseResult.Match -> Reading(ParseResult.Match(primary(r.region)), how)
+            // Still a choice with one left: a place heard slightly wrong is only ever offered.
+            is ParseResult.Ambiguous -> Reading(ParseResult.Ambiguous(r.candidates.map(::primary).distinctBy { it.code }), how)
+            is ParseResult.NotFound -> Reading(r, null)
+        }
     }
 
     /** The first region listed with the code of [region]: the one in the app language, also when another name matched. */
     private fun primary(region: Region): Region = byCode[region.code.uppercase(Locale.ROOT)] ?: region
 
+    /** Whether [word] is a code. */
+    fun hasCode(word: String): Boolean = word.uppercase(Locale.ROOT) in byCode
+
+    /** Whether [text] is written like a whole plate of the country, whatever its code. */
+    fun matchesFormat(text: String): Boolean = formats.any { it.matches(text) }
+
     /**
-     * Whether [tokens] are a whole plate that starts with one of the codes ("OF", "AB", "123"), written like one of
-     * the country's [formats]. A speech recogniser may say digits and series letters in pieces ("OF A B 1 23").
+     * Whether [tokens] are a whole plate with one of the codes ("OF", "AB", "123"), written like one of the country's
+     * [formats]. A speech recogniser may say digits and series letters in pieces ("OF A B 1 23").
      */
-    fun isWholePlate(tokens: List<String>): Boolean {
-        val code = tokens.firstOrNull() ?: return false
-        if (byCode[code.uppercase(Locale.ROOT)] == null) return false
-        val groups = mutableListOf<String>()
-        for (piece in tokens.drop(1).flatMap { t -> RUNS.findAll(t).map { it.value } }) {
-            val last = groups.lastOrNull()
-            val joins = last != null && last.last().isDigit() == piece[0].isDigit() && (piece[0].isDigit() || piece.length == 1)
-            if (joins) groups[groups.lastIndex] = last + piece else groups += piece
-        }
-        val asSaid = tokens.joinToString(" ")
-        val joined = (listOf(code) + groups).joinToString(" ")
-        return formats.any { it.matches(asSaid) || it.matches(joined) }
-    }
+    fun isWholePlate(tokens: List<String>): Boolean =
+        formats.isNotEmpty() && tokens.any { t -> t.any { it.isDigit() } } && readPlate(tokens, "").let { if (it.how == null) endsInCode(tokens) else it }?.how == How.WHOLE
 
-    private fun parseAny(input: String, fuzzy: Boolean, spoken: Boolean): ParseResult {
+    private fun readAny(input: String, fuzzy: Boolean, spoken: Boolean): Reading {
         val tokens = TOKEN_SPLIT.split(input.trim()).filter { it.isNotEmpty() }
-        if (tokens.isEmpty()) return ParseResult.NotFound(input)
+        val none = Reading(ParseResult.NotFound(input), null)
+        if (tokens.isEmpty()) return none
 
-        // The whole input is a code of its own, also one with punctuation ("1-1").
-        byCode[input.trim().uppercase(Locale.ROOT)]?.let { return ParseResult.Match(it) }
-
-        // A single token that is a code of its own, also one with digits ("75", "2A" in France).
-        if (tokens.size == 1) byCode[tokens[0].uppercase(Locale.ROOT)]?.let { return ParseResult.Match(it) }
+        // The whole input is a code of its own, also one with a hyphen ("1-1") or digits ("75", "2A" in France).
+        byCode[tokens.joinToString("-").uppercase(Locale.ROOT)]?.let { return Reading(ParseResult.Match(it), How.CODE) }
 
         // Letters said one by one and heard as separate words ("M E" for ME): without digits the joined letters are the code.
         if (tokens.size in 2..MAX_CODE && tokens.all { it.length == 1 && it[0].isLetter() }) {
-            byCode[tokens.joinToString("").uppercase(Locale.ROOT)]?.let { return ParseResult.Match(it) }
+            byCode[tokens.joinToString("").uppercase(Locale.ROOT)]?.let { return Reading(ParseResult.Match(it), How.CODE) }
         }
 
-        val spelled = spelledOut(tokens)
-        val words = spelled ?: tokens
-        val hasDigit = words.any { token -> token.any { it.isDigit() } }
-
-        if (hasDigit || spelled != null) {
-            val plate = parsePlate(words, input)
-            if (spelled != null && !spoken) alsoRunTogether(plate, tokens, input)?.let { return it }
-            if (plate !is ParseResult.NotFound) return plate
-            // Plates that end in the code, as old French ones ("123 ABC 75"): codes with digits only.
-            return byCode[words.last().uppercase(Locale.ROOT)]?.takeIf { r -> r.code.any { it.isDigit() } }
-                ?.let { ParseResult.Match(it) } ?: plate
+        spelledOut(tokens)?.let { letters ->
+            val plate = readPlate(letters, input)
+            val both = if (spoken) null else alsoRunTogether(plate.result, tokens, input)
+            return if (both == null && plate.how == null) none else Reading(both ?: plate.result, How.SPELLED)
         }
+        if (tokens.any { token -> token.any { it.isDigit() } }) return readPlate(tokens, input).takeIf { it.how != null } ?: endsInCode(tokens) ?: none
 
-        // Letters only: a whole code first, then a place name, then a code run together.
-        val joined = words.joinToString("").uppercase(Locale.ROOT)
-        if (words.size == 1) byCode[joined]?.let { return ParseResult.Match(it) }
-        val byName = parseName(input)
-        if (byName !is ParseResult.NotFound) return byName
-        val plate = parsePlate(words, input)
-        if (plate !is ParseResult.NotFound) return plate
-        // Last resort, for a place a recogniser heard slightly wrong ("Miesbah"): the nearest names, if they are near enough.
-        return if (fuzzy) parseFuzzy(input) else plate
+        // Letters only: a place name, then a code with letters behind it. The last resort is a place a recogniser
+        // heard slightly wrong ("Miesbah"): the nearest names, if they are near enough.
+        return readName(input).takeIf { it.how != null } ?: readPlate(tokens, input).takeIf { it.how != null }
+            ?: if (fuzzy) parseFuzzy(input).let { Reading(it, How.NEAR.takeIf { _ -> it !is ParseResult.NotFound }) } else none
+    }
+
+    /** A plate that ends in the code, as old French ones ("123 ABC 75"): codes with digits only, behind the rest of a plate. */
+    private fun endsInCode(tokens: List<String>): Reading? {
+        val region = byCode[tokens.last().uppercase(Locale.ROOT)]?.takeIf { r -> r.code.any { it.isDigit() } } ?: return null
+        val front = tokens.dropLast(1)
+        if (matchesFormat(tokens.joinToString(" ")) || matchesFormat(front.joinToString(" "))) return Reading(ParseResult.Match(region), How.WHOLE)
+        val groups = groups(front)
+        val isPlate = groups.size in 2..3 && groups.any { it[0].isDigit() } && groups.all { it.length <= if (it[0].isDigit()) MAX_NUMBER else MAX_CODE }
+        return if (isPlate) Reading(ParseResult.Match(region), How.NUMBER) else null
     }
 
     /**
@@ -134,7 +170,7 @@ class PlateParser(
      */
     private fun alsoRunTogether(spelled: ParseResult, tokens: List<String>, input: String): ParseResult? {
         if (tokens[0].length == 1 || tokens.size < 2 || !tokens[1][0].isDigit()) return null
-        val plates = regionsOf(parsePlate(tokens, input)).ifEmpty { return null }
+        val plates = regionsOf(readPlate(tokens, input).result).ifEmpty { return null }
         val all = (regionsOf(spelled) + plates).distinctBy { it.code }
         return if (all.size == 1) ParseResult.Match(all.single()) else ParseResult.Ambiguous(all)
     }
@@ -202,86 +238,127 @@ class PlateParser(
         is ParseResult.NotFound -> emptyList()
     }
 
-    private fun parsePlate(tokens: List<String>, input: String): ParseResult {
+    /** The runs of letters and of digits in [tokens], pieces of one run joined ("A B 1 23" is "AB", "123"). */
+    private fun groups(tokens: List<String>): List<String> {
+        val groups = mutableListOf<String>()
+        for (piece in tokens.flatMap { t -> RUNS.findAll(t).map { it.value } }) {
+            val last = groups.lastOrNull()
+            val joins = last != null && last.last().isDigit() == piece[0].isDigit() && (piece[0].isDigit() || piece.length == 1)
+            if (joins) groups[groups.lastIndex] = last + piece else groups += piece
+        }
+        return groups
+    }
+
+    /** Whether [code] and the [rest] behind it are written like a plate of the country, with or without the E or H of a German one. */
+    private fun isWritten(code: String, rest: List<String>): Boolean {
+        val joined = (listOf(code) + groups(rest)).joinToString(" ")
+        return matchesFormat((listOf(code) + rest).joinToString(" ")) || matchesFormat(joined) || matchesFormat(joined.replace(SUFFIX, "$1$2"))
+    }
+
+    /** What [code] with this [rest] behind it is; null if the rest is no part of a plate ("M ist schön", "MB 12 Uhr"). */
+    private fun howWith(code: String, rest: List<String>): How? {
+        if (rest.isEmpty()) return How.CODE
+        if (isWritten(code, rest)) return How.WHOLE
+        val groups = groups(rest)
+        val series = groups.first().takeIf { it[0].isLetter() }
+        if (series != null && series.length > MAX_SERIES) return null
+        val number = groups.getOrNull(if (series == null) 0 else 1) ?: return How.SERIES
+        val behind = groups.drop(if (series == null) 1 else 2)
+        val endsWell = behind.isEmpty() || behind.size == 1 && if (formats.isEmpty()) behind[0].length <= MAX_CODE else behind[0].uppercase(Locale.ROOT) in setOf("E", "H")
+        return How.NUMBER.takeIf { number[0].isDigit() && number.length <= MAX_NUMBER && endsWell }
+    }
+
+    private fun readPlate(tokens: List<String>, input: String): Reading {
+        val none = Reading(ParseResult.NotFound(input), null)
+        fun hit(region: Region?, how: How?) = if (region != null && how != null) Reading(ParseResult.Match(region), how) else null
+
         // Letters said one by one before the digits ("Z H 123456"): the joined letters are the code when the first letter alone is none.
         // Where both exist ("M E 123") the first letter and a series letter is the usual reading, as typed.
         val lead = tokens.takeWhile { it.length == 1 && it[0].isLetter() }
-        if (lead.size in 2..MAX_CODE && tokens.size > lead.size && tokens[lead.size].any { it.isDigit() } && byCode[lead.first().uppercase(Locale.ROOT)] == null) {
-            byCode[lead.joinToString("").uppercase(Locale.ROOT)]?.let { return ParseResult.Match(it) }
+        if (lead.size in 2..MAX_CODE && tokens.size > lead.size && tokens[lead.size].any { it.isDigit() } && !hasCode(lead.first())) {
+            val code = lead.joinToString("").uppercase(Locale.ROOT)
+            hit(byCode[code], howWith(code, tokens.drop(lead.size)))?.let { return it }
         }
         val first = tokens.first().uppercase(Locale.ROOT)
         val letters = first.takeWhile { it.isLetter() }
+        fun special(code: String, rest: List<String>) = hit(byCode[code]?.takeIf { it.special }, howWith(code, rest))
         // Diplomats in Germany: "0 17-123" is the code "0-17".
-        if (first == "0" && tokens.size > 1) byCode["0-${tokens[1]}"]?.takeIf { it.special }?.let { return ParseResult.Match(it) }
+        if (first == "0" && tokens.size > 1) special("0-${tokens[1]}", tokens.drop(2))?.let { return it }
         // A state body plate: "NRW 5-1234" is the code "NRW 5" (the digit before the hyphen), also "BD 4-123".
-        if (first.length == letters.length && tokens.size > 1 && tokens[1].all { it.isDigit() }) {
-            byCode["$letters ${tokens[1]}"]?.takeIf { it.special }?.let { return ParseResult.Match(it) }
-        }
-        // Countries whose code is not at the start of the plate.
-        if (letters.isEmpty() && layout == PlateLayout.SECOND_CHARACTER) {
-            // "1A2 3456", run together "1A23456", or as a speech recogniser splits it: "1 A 2 3456". The first group is a
-            // digit, one or two letters and digits ("1AB 1234"), so "1-ABC-123" (Belgian) is no Czech plate.
-            fun czechLetters(group: String) = group.takeWhile { it.isLetter() }.takeIf { l ->
-                l.length in 1..2 && group.drop(l.length).all { it.isDigit() }
-            }
-            val code = when {
-                first.length >= 2 && first[0].isDigit() && first[1].isLetter() -> czechLetters(first.drop(1))?.first()
-                first.length == 1 && first[0].isDigit() && tokens.size > 1 && tokens[1].first().isLetter() -> czechLetters(tokens[1])?.first()
-                else -> null
-            }
-            code?.let { byCode[it.uppercaseChar().toString()] }?.let { return ParseResult.Match(it) }
-        }
-        if (letters.isEmpty() && layout == PlateLayout.AFTER_NUMBER) {
-            // "241-D-12345", "241 D 12345" or run together "241D12345".
-            val code = if (first.all { it.isDigit() } && tokens.size > 1) tokens[1].takeWhile { it.isLetter() }
-            else Regex("\\d{2,3}(\\p{L}{1,2})\\d*").matchEntire(first)?.groupValues?.get(1)
-            code?.takeIf { it.isNotEmpty() }?.let { byCode[it.uppercase(Locale.ROOT)] }?.let { return ParseResult.Match(it) }
-        }
-        // Other special codes may be digits.
-        if (letters.isEmpty()) return byCode[first]?.takeIf { it.special }?.let { ParseResult.Match(it) } ?: ParseResult.NotFound(input)
-        // "M AB 123": the first token alone is the code. "MAB 123" / "MAB123": it may be run together.
-        val separated = first.length == letters.length && tokens.size > 1 && tokens[1].first().isLetter()
+        if (first.length == letters.length && tokens.size > 1 && tokens[1].all { it.isDigit() }) special("$letters ${tokens[1]}", tokens.drop(2))?.let { return it }
+        // Countries whose code is not at the start of the plate; other special codes may be digits.
+        if (letters.isEmpty()) return hit(byCode[codeInside(tokens)], if (isInsideWhole(tokens)) How.WHOLE else How.NUMBER) ?: special(first, tokens.drop(1)) ?: none
 
-        byCode[letters]?.let { return ParseResult.Match(it) }
-        if (separated) return ParseResult.NotFound(input)
+        // "M AB 123": the first token alone is the code. "MAB 123" / "MAB123": it may be run together.
+        val rest = listOf(first.drop(letters.length)).filter { it.isNotEmpty() } + tokens.drop(1)
+        byCode[letters]?.let { return hit(it, howWith(letters, rest)) ?: none }
+        if (first.length == letters.length && tokens.size > 1 && tokens[1].first().isLetter()) return none
 
         // Run together ("MAB123"): the code is a 1-3 letter prefix, 1-2 letters may follow.
-        val rest = (listOf(first.drop(letters.length)) + tokens.drop(1)).filter { it.isNotEmpty() }.joinToString(" ")
-        val candidates = (1..minOf(MAX_CODE, letters.length - 1))
-            .filter { letters.length - it in 1..MAX_SERIES }
-            .filter { n -> formats.isEmpty() || formats.any { it.matches("${letters.take(n)} ${letters.drop(n)} $rest") } }
-            .mapNotNull { byCode[letters.take(it)] }
+        val candidates = (1..minOf(MAX_CODE, letters.length - 1)).filter { letters.length - it in 1..MAX_SERIES }.filter { n ->
+            val behind = listOf(letters.drop(n)) + rest
+            if (formats.isEmpty()) howWith(letters.take(n), behind) != null else isWritten(letters.take(n), behind)
+        }.mapNotNull { byCode[letters.take(it)] }
         return when (candidates.size) {
-            0 -> ParseResult.NotFound(input)
-            1 -> ParseResult.Match(candidates.single())
-            else -> ParseResult.Ambiguous(candidates)
+            0 -> none
+            1 -> Reading(ParseResult.Match(candidates.single()), How.TOGETHER)
+            else -> Reading(ParseResult.Ambiguous(candidates), How.TOGETHER)
         }
     }
 
-    private fun parseName(input: String): ParseResult {
+    /** The code inside a plate that starts with a digit, where the country's [layout] has it there; null if [tokens] are no such plate. */
+    private fun codeInside(tokens: List<String>): String? {
+        val said = groups(tokens)
+        val (number, letters) = (said[0] to said.getOrNull(1)?.uppercase(Locale.ROOT)).let { (n, l) -> n to (l ?: return null) }
+        val rest = said.drop(2)
+        if (rest.size > 1 || rest.any { !it[0].isDigit() || it.length > MAX_NUMBER }) return null
+        return when (layout) {
+            PlateLayout.START -> null
+            // "1A2 3456", run together "1A23456", or as a speech recogniser splits it: "1 A 2 3456". The first group is a
+            // digit, one or two letters and digits ("1AB 1234"), so "1-ABC-123" (Belgian) is no Czech plate.
+            PlateLayout.SECOND_CHARACTER -> letters.take(1).takeIf { number.length == 1 && letters.length <= 2 }
+            // "241-D-12345", "241 D 12345" or run together "241D12345".
+            PlateLayout.AFTER_NUMBER -> letters.takeIf { number.length in 2..3 && letters.length <= 2 }
+        }
+    }
+
+    /** Whether [tokens] have the length of a whole plate too, however they are split. */
+    private fun isInsideWhole(tokens: List<String>): Boolean =
+        matchesFormat(tokens.joinToString(" ")) || matchesFormat(groups(tokens).joinToString(" ")) || matchesFormat(tokens.joinToString(""))
+
+    private fun startsName(region: Region, query: String) = namesOfDistricts.getValue(region).any { it == query || it.startsWith("$query ") }
+
+    private fun readName(input: String): Reading {
+        val none = Reading(ParseResult.NotFound(input), null)
         val query = foldName(input)
-        if (query.isEmpty()) return ParseResult.NotFound(input)
-        val exact = foldedNames.filter { it.second == query }.map { it.first }
+        if (query.isEmpty()) return none
+        // The district, else the town its code comes from ("Kehl", KEL).
+        val exact = foldedNames.filter { it.second == query }.ifEmpty { foldedNames.filter { (r, _) -> r.origin?.let(::foldName) == query } }.map { it.first }
         val found = exact.ifEmpty {
             val queryWords = query.split(' ')
             foldedNames.filter { (_, name) -> name.split(' ').toSet().containsAll(queryWords) }.map { it.first }
+                // "an" is a word of many names ("Sankt Veit an der Glan"), but no name.
+                .filter { r -> queryWords.any { it.length > MAX_CODE } || startsName(r, query) }
         }
         // A current code beats a retired or special one for the same place.
         val hits = found.distinctBy { it.code }.let { all -> all.filterNot { it.bonus }.ifEmpty { all } }
+        val how = if (exact.isNotEmpty() || hits.all { !it.special && startsName(it, query) }) How.NAME else How.PART_OF_NAME
         return when (hits.size) {
-            0 -> ParseResult.NotFound(input)
-            1 -> ParseResult.Match(hits.single())
-            else -> ParseResult.Ambiguous(hits)
+            0 -> none
+            1 -> Reading(ParseResult.Match(hits.single()), how)
+            else -> Reading(ParseResult.Ambiguous(hits), how)
         }
     }
 
     /**
      * The code is spelled with alphabet words, single letters in between are fine ("Martha B 12"): returns the letters
-     * followed by the digit tokens. A text that starts with a whole code is none ("LEO A 1").
+     * followed by the digit tokens. A text that starts with a whole code is none ("LEO A 1"), and a place that only
+     * sounds like a name is a place ("Angola", not "Angela").
      */
     private fun spelledOut(tokens: List<String>): List<String>? {
         if (tokens[0].length > 1 && byCode[tokens[0].uppercase(Locale.ROOT)] != null) return null
         if (tokens.none { it.length > 1 && SpellingAlphabet.letterFor(it) != null }) return null
+        if (tokens.any { it.length > 1 && !SpellingAlphabet.isListed(it) && readName(it).how != null }) return null
         return joinLetters(tokens) { SpellingAlphabet.letterFor(it) }
     }
 
@@ -307,9 +384,9 @@ class PlateParser(
         if (words.size !in 1..MAX_CODE + MAX_SERIES || words.any { it.length in 2..3 && SpellingAlphabet.letterFor(it) == null }) return none
         val sure = tokens.size > words.size || spelling || words.any { it.length == 1 || SpellingAlphabet.letterFor(it) != null }
         // "Miesbach 12" is a place with a number behind it.
-        if (!sure || words.size == 1 && (words[0].length == 1 || parseName(words[0]) !is ParseResult.NotFound)) return none
+        if (!sure || words.size == 1 && (words[0].length == 1 || readName(words[0]).how != null)) return none
         val plate = joinLetters(tokens) { SpellingAlphabet.letterFor(it) ?: it[0].uppercaseChar() } ?: return none
-        return when (val r = parsePlate(plate, input)) {
+        return when (val r = readPlate(plate, input).result) {
             is ParseResult.Match -> ParseResult.Ambiguous(listOf(primary(r.region)))
             is ParseResult.Ambiguous -> ParseResult.Ambiguous(r.candidates.map(::primary).distinctBy { it.code })
             is ParseResult.NotFound -> none
@@ -337,8 +414,12 @@ class PlateParser(
 
         const val MAX_CODE = 3
         const val MAX_SERIES = 2
+        private const val MAX_NUMBER = 6
         val TOKEN_SPLIT = Regex("[^\\p{L}\\p{N}]+")
         private val RUNS = Regex("\\p{N}+|\\p{L}+")
+
+        /** The E or H at the end of a German plate, said as a word of its own. */
+        private val SUFFIX = Regex("(\\d) ([EHeh])$")
         val NAME_NOISE = setOf("kreis", "landkreis", "stadtkreis", "stadt", "lk", "sk", "der", "die", "das")
 
         /**
