@@ -64,8 +64,11 @@ sealed interface Elsewhere {
     /** A code, or a choice of them, of the only other country that knows it. */
     data class Known(val country: Country, val result: ParseResult) : Elsewhere
 
-    /** No code of any country, but written the way these write their plates ("1-ABC-123": Belgium). */
-    data class Written(val countries: List<Country>) : Elsewhere
+    /** Not known for sure: written the way these write their plates ("1-ABC-123": Belgium), or a code of several. */
+    data class Written(val countries: List<Country>) : Elsewhere {
+        /** The country if there is only one and it has no regions: then nothing is left to ask. */
+        val wholeCountry: Country? get() = countries.singleOrNull()?.takeIf { !it.hasRegions }
+    }
 }
 
 /** The search by format over a list of countries (the capture field). */
@@ -94,14 +97,20 @@ object FormatSearch {
         (results.firstOrNull { it is ParseResult.Match } ?: results.firstOrNull { it is ParseResult.Ambiguous })?.let { c to it }
     }
 
-    /** Where the plate in one of its [readings] is from if the [selected] country does not know it; null if nobody knows, or several do. */
+    /** Where the plate in one of its [readings] is from if the [selected] country does not know it; null if no country fits. */
     fun elsewhere(
         readings: List<String>, countries: List<Country>, selected: String, home: String?, spoken: Boolean, parserOf: (Country) -> PlateParser,
     ): Elsewhere? {
+        val written = readings.flatMap { countries(it, countries, selected, home) }.distinct()
+        // The selected country has no code to know it by, but the plate is written like its own.
+        if (written.any { it.code == selected && readings.any(parserOf(it)::mayBeWithoutCode) }) return Elsewhere.Written(written)
         val others = others(readings, countries, selected, spoken, parserOf)
-        if (others.isNotEmpty()) return others.singleOrNull()?.let { (country, result) -> Elsewhere.Known(country, result) }
-        return readings.flatMap { countries(it, countries, selected, home) }.distinct().takeIf { it.isNotEmpty() }?.let { Elsewhere.Written(it) }
+        others.singleOrNull()?.let { (country, result) -> if (written.none { it != country } || !isNumber(result)) return Elsewhere.Known(country, result) }
+        return (others.map { it.first } + written).distinct().takeIf { it.isNotEmpty() }?.let { Elsewhere.Written(it) }
     }
+
+    /** Nearly every number is a French code ("93-TC-69" is Dutch or Portuguese as well), so it does not tell the country. */
+    private fun isNumber(result: ParseResult) = result is ParseResult.Match && result.region.code[0].isDigit()
 
     /**
      * The countries whose plates are written like [text], without those in [except] (a code of theirs is already

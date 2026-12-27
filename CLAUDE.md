@@ -151,8 +151,18 @@ translated on purpose, unlike the extensions). Application ID
   must belong to a plate) and says by what it recognised a text (`How`); `Sentence` cuts a sentence into parts (`Segment`), whose `Place` and
   `verdict` decide between taking, offering and leaving a hit; `SpokenResolver` asks the countries in turn. A new pack may bring codes that are
   everyday words: add them to `OrdinaryWords`. A new everyday sentence that stores something goes into `SentenceTest.EVERYDAY` first.
-- A country after "aus"/"from" (or without a preposition) is the plate's own, one after "in" only says where the car is: then the better match of that
-  country and the selected one counts.
+- Countries in a sentence have a role (`Sentence.Role`): after "aus"/"from" or without a preposition (`BESIDE`, weaker) it is the plate's own, one after
+  "in" only says where the car is (then the better match of that country and the selected one counts), one after "Richtung", "kurz vor", "near" is hardly
+  a hint. A road ("auf der A 8") ends a plate like a country does. A code beside its own place ("HH Hamburg", "Paris 75") counts wherever it stands.
+- The letters of a country in front of or behind a plate ("D M AB 123") count only where the whole text is not written like a plate itself ("ZH-219-D" is Dutch).
+- Plates of several countries: a whole plate whose code only one country knows is that country's, else the app asks (`Elsewhere.Written`). Where the
+  selected country's plates may show no code (`PlateParser.mayBeWithoutCode`: countries without regions, new French plates) and the text is written like
+  one, it always asks, the selected country first. The capture field, the car, the assistant and the tests all look elsewhere through `Resolution.elsewhere`,
+  which keeps the doubt of the sentence (`Attempt.isUnsure`: "Which plate has Ulm" is only offered). An answer in the car never asks for a country
+  that was said (`PlateEntry`: `NoCode`, `Missing`). Known limit: "GS-516-KF" is Güssing where Germany is selected, though it may be French. A plate
+  of the selected country in no listed format is known by its code (`codeOfUnlisted`), offered if another country knows it too.
+- `PlateDataTest` makes its sentences from the packs (every code with its place, every format with every country selected, roads, borders), so a new
+  pack is tested by itself; do not replace it by thought-up sentences. `ShippedReading.read` (tests) reads a text as the capture field does.
 - A question ("Wie funktionieren Kennzeichen in Österreich?", `SpokenInput.plateQuestion`) gives `Resolution.question` and no attempts; one that
   is not understood gives neither. Every caller of `SpokenResolver.resolve` must handle both before it looks for a plate.
 - A find has only a first and a last date (`FindDays`), so the page "All finds by day" cannot show the days in between.

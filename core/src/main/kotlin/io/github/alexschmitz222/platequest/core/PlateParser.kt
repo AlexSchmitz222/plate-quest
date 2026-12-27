@@ -92,8 +92,18 @@ class PlateParser(
     private val byCode: Map<String, Region> = regions.distinctBy { it.code.uppercase(Locale.ROOT) }.associateBy { it.code.uppercase(Locale.ROOT) }
     private val foldedNames: List<Pair<Region, String>> = regions.map { it to foldName(it.name) }
 
-    /** A code shared by several districts has all their names in one ("Börde / Rems-Murr-Kreis"). */
-    private val namesOfDistricts: Map<Region, List<String>> = regions.associateWith { r -> r.name.split('/').map(::foldName) + listOfNotNull(r.origin?.let(::foldName)) }
+    /**
+     * What people call a region: a code shared by several districts has all their names in one ("Börde / Rems-Murr-Kreis"),
+     * and nobody says the title of a city ("Freie und Hansestadt Hamburg").
+     */
+    private val spokenNames: Map<Region, List<String>> = regions.associateWith { r ->
+        val names = r.name.split('/').map(::foldName) + listOfNotNull(r.origin?.let(::foldName))
+        (names + names.map { name -> name.split(' ').dropWhile { it in TITLES }.joinToString(" ") }).filter { it.isNotEmpty() }.distinct()
+    }
+
+    /** The country has no regions, or its codes are numbers that its new plates do not carry (France). */
+    private val mayLackCode = regions.none { !it.bonus && it.code[0].isLetter() }
+    private val everyByCode: Map<String, List<Region>> = regions.groupBy { it.code.uppercase(Locale.ROOT) }
 
     /**
      * [fuzzy] also forgives a place a speech recogniser heard slightly wrong; that never gives a [ParseResult.Match]
@@ -120,6 +130,9 @@ class PlateParser(
 
     /** Whether [text] is written like a whole plate of the country, whatever its code. */
     fun matchesFormat(text: String): Boolean = formats.any { it.matches(text) }
+
+    /** Whether [text] is written like a plate of the country that may have no code to know it by ("AB-123-CD" in France). */
+    fun mayBeWithoutCode(text: String): Boolean = mayLackCode && matchesFormat(text)
 
     /**
      * Whether [tokens] are a whole plate with one of the codes ("OF", "AB", "123"), written like one of the country's
@@ -156,11 +169,16 @@ class PlateParser(
 
     /** A plate that ends in the code, as old French ones ("123 ABC 75"): codes with digits only, behind the rest of a plate. */
     private fun endsInCode(tokens: List<String>): Reading? {
-        val region = byCode[tokens.last().uppercase(Locale.ROOT)]?.takeIf { r -> r.code.any { it.isDigit() } } ?: return null
-        val front = tokens.dropLast(1)
-        if (matchesFormat(tokens.joinToString(" ")) || matchesFormat(front.joinToString(" "))) return Reading(ParseResult.Match(region), How.WHOLE)
+        // A speech recogniser may say it in pieces ("1234 AB 2 A").
+        val size = if (tokens.size > 2 && tokens.takeLast(2).all { it.length == 1 }) 2 else 1
+        val code = tokens.takeLast(size).joinToString("").uppercase(Locale.ROOT)
+        val region = byCode[code]?.takeIf { r -> r.code.any { it.isDigit() } } ?: return null
+        val front = tokens.dropLast(size)
+        if (matchesFormat((front + code).joinToString(" ")) || matchesFormat(front.joinToString(" "))) return Reading(ParseResult.Match(region), How.WHOLE)
+        if (front.size == 1 && foldName(front[0]) == DEPARTEMENT) return Reading(ParseResult.Match(region), How.NUMBER)
         val groups = groups(front)
-        val isPlate = groups.size in 2..3 && groups.any { it[0].isDigit() } && groups.all { it.length <= if (it[0].isDigit()) MAX_NUMBER else MAX_CODE }
+        // The old plates begin with the number, so "AX-81-69" is Dutch.
+        val isPlate = groups.size in 2..3 && groups[0][0].isDigit() && groups.all { it.length <= if (it[0].isDigit()) MAX_NUMBER else MAX_CODE }
         return if (isPlate) Reading(ParseResult.Match(region), How.NUMBER) else null
     }
 
@@ -326,7 +344,30 @@ class PlateParser(
     private fun isInsideWhole(tokens: List<String>): Boolean =
         matchesFormat(tokens.joinToString(" ")) || matchesFormat(groups(tokens).joinToString(" ")) || matchesFormat(tokens.joinToString(""))
 
-    private fun startsName(region: Region, query: String) = namesOfDistricts.getValue(region).any { it == query || it.startsWith("$query ") }
+    private fun startsName(region: Region, query: String) = spokenNames.getValue(region).any { it == query || it.startsWith("$query ") }
+
+    /** The region with this [code] if [words] begin with the name of its place: "HH" and "Hamburg gesehen". */
+    fun withItsPlace(code: String, words: List<String>): Region? = regionNamed(code, (1..minOf(words.size, MAX_NAME_WORDS)).map { words.take(it) })
+
+    /** The same with the name in front: "Bezirk Paris" and "75". */
+    fun withItsPlaceBefore(words: List<String>, code: String): Region? = regionNamed(code, (1..minOf(words.size, MAX_NAME_WORDS)).map { words.takeLast(it) })
+
+    private fun regionNamed(code: String, names: List<List<String>>): Region? {
+        val regions = everyByCode[code.uppercase(Locale.ROOT)] ?: return null
+        val isNamed = names.map { it.joinToString(" ") }.filter { it.length >= MIN_NAME }.map(::foldName).any { name -> name.isNotEmpty() && regions.any { startsName(it, name) } }
+        return regions.first().takeIf { isNamed }
+    }
+
+    /**
+     * The code in front of groups that look like the rest of a plate though none of the [formats] lists them ("KR 12AC", a
+     * small Polish plate): the formats of a country are never complete. For its own country only, others would take it too.
+     */
+    fun codeOfUnlisted(tokens: List<String>): Region? {
+        val letters = tokens.first().takeWhile { it.isLetter() }
+        val groups = groups(listOf(tokens.first().drop(letters.length)).filter { it.isNotEmpty() } + tokens.drop(1))
+        val isPlate = groups.size in 1..MAX_GROUPS && groups.any { it[0].isDigit() } && groups.all { it.length <= if (it[0].isDigit()) MAX_NUMBER else MAX_CODE }
+        return byCode[letters.uppercase(Locale.ROOT)]?.takeIf { isPlate }
+    }
 
     private fun readName(input: String): Reading {
         val none = Reading(ParseResult.NotFound(input), null)
@@ -337,8 +378,8 @@ class PlateParser(
         val found = exact.ifEmpty {
             val queryWords = query.split(' ')
             foldedNames.filter { (_, name) -> name.split(' ').toSet().containsAll(queryWords) }.map { it.first }
-                // "an" is a word of many names ("Sankt Veit an der Glan"), but no name.
-                .filter { r -> queryWords.any { it.length > MAX_CODE } || startsName(r, query) }
+                // "an" is a word of many names ("Sankt Veit an der Glan"), but no name, and "in Westerwald" says where something is.
+                .filter { r -> queryWords.any { it.length > MAX_CODE } && queryWords[0] !in SpokenInput.IN_COUNTRY || startsName(r, query) }
         }
         // A current code beats a retired or special one for the same place.
         val hits = found.distinctBy { it.code }.let { all -> all.filterNot { it.bonus }.ifEmpty { all } }
@@ -415,6 +456,15 @@ class PlateParser(
         const val MAX_CODE = 3
         const val MAX_SERIES = 2
         private const val MAX_NUMBER = 6
+        private const val MAX_GROUPS = 4
+        private const val MIN_NAME = 3
+        private const val MAX_NAME_WORDS = 6
+
+        /** The word a French code is often said with ("Département 75"). */
+        private const val DEPARTEMENT = "departement"
+
+        /** In front of the name of a city, folded; not said ("Freie Hansestadt Bremen", "Powiat augustowski"). */
+        private val TITLES = setOf("freie", "und", "hansestadt", "powiat", "kraj", "grafschaft", "herzogtum")
         val TOKEN_SPLIT = Regex("[^\\p{L}\\p{N}]+")
         private val RUNS = Regex("\\p{N}+|\\p{L}+")
 

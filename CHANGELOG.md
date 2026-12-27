@@ -4,6 +4,28 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.15.5] - 2026-12-27
+
+### Changed
+
+- A plate of a country you have not selected is looked up in the car and by the assistant as well, as in the capture field. If several countries write plates like that, the answer names them and asks you to say the country too.
+- A plate that several countries write alike is asked for instead of counted for the wrong one: “B 123 ABC” is Bucharest or Bregenz, not Belgium.
+- A new French plate (“GS-516-KF”) shows no département. With France selected the app asks, instead of storing a place in another country whose code it looks like. In the car the answer asks for the place or the number at the edge of the plate.
+- A road is no plate: “Stau auf der A 8” finds nothing now, instead of asking for Augsburg.
+- “Last heard” also shows a plate that was found in another country.
+
+### Fixed
+
+- A code said with its own place is found: “HH Hamburg”, “MB wie Miesbach”, “Paris 75”, “Département 75”.
+- A country on the way or near no longer decides whose plate it is: “Kurz vor Belgien M AB 123 gesehen” is München.
+- Questions and sentences about a place store nothing: “Welches Kennzeichen hat Miesbach”, “Berlin hat ein neues Kennzeichen”.
+- “Das Kennzeichen ist Hamburg” is stored, not only offered.
+- A piece of a foreign plate is no longer taken for a plate: “LX-UR-09” is not Uri, “ZH-219-D” is not Zürich.
+- “LU AB 1234” is Ludwigshafen and “S ABC 123” is Salzburg, not Luxembourg and Sweden.
+- Plates of the selected country in a form the app does not list are found by their code (“CBR 7C” in Poland, “LJ A1-23B” in Slovenia).
+- Any word can be the example of a letter: “B wie Bus”, “M as in man”.
+- A place of another country comes before one that only sounds like it: “Zürich” said with Germany selected is Zürich, not a choice of Aurich and Norden.
+
 ## [0.15.4] - 2026-12-27
 
 ### Changed

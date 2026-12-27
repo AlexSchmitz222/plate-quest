@@ -52,7 +52,7 @@ class SpokenInputShippedTest {
     ) { code -> packs.first { it.code == code }.regions.isNotEmpty() }
 
     @Test fun `plate Luxemburg AB 1234 looks in Luxembourg`() {
-        for (s in listOf("Kennzeichen Luxemburg AB 1234", "Luxembourg AB 1234", "AB 1234 Luxemburg", "LU AB 1234", "plate in Luxembourg AB 1234")) {
+        for (s in listOf("Kennzeichen Luxemburg AB 1234", "Luxembourg AB 1234", "AB 1234 Luxemburg", "plate in Luxembourg AB 1234")) {
             val r = resolve(s); assertEquals("LU", r.chosen?.countryCode, s); assertTrue(r.chosen?.wholeCountry == true, s)
         }
     }

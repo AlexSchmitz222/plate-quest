@@ -193,6 +193,8 @@
     <string name="car_again">Seen again: %s</string>
     <string name="car_choose">Several matches: %s. Please say more.</string>
     <string name="car_choose_one">Not sure you mean %1$s (%2$s). If so, say “plate %3$s”.</string>
+    <string name="car_choose_country">Plates like this come from several countries: %s. Please say the country too.</string>
+    <string name="car_no_code">%s: this plate shows no code. Please say the place or the number at its edge.</string>
     <string name="car_missing">Did not find “%s”. Try again.</string>
     <string name="unknown_country">No country pack for “%s”.</string>
     <string name="car_country">%s collected</string>

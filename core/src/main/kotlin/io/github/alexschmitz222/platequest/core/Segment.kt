@@ -28,10 +28,12 @@ internal enum class Verdict { TAKE, OFFER, LEAVE }
  * Some [words] of a sentence that may be its plate. [accepts] limits what they may be recognised by.
  *
  * [isOrdinary] tells whether a word (in a part with a number or without one) is an everyday word in this sentence;
- * [afterArticle] says that a word like "ein" or "die" stands in front.
+ * [afterArticle] says that a word like "ein" or "die" stands in front, [isOwner] that they have a plate ("Berlin hat ein
+ * neues Kennzeichen"), and [isAsked] that the sentence is a question.
  */
 internal class Segment(
     val words: List<String>, val place: Place, val accepts: Set<How>, private val isOrdinary: (String, Boolean) -> Boolean, val afterArticle: Boolean,
+    private val isOwner: Boolean, private val isAsked: Boolean,
 ) {
     val text = words.joinToString(" ")
     private val hasDigit = words.any { w -> w.any { it.isDigit() } }
@@ -47,8 +49,16 @@ internal class Segment(
     private val isCodeInCapitals = text.length in 2..PlateParser.MAX_CODE && text.all { it.isUpperCase() }
     private val isEverydayPlace = OrdinaryWords.isPlace(fold(text))
 
+    /** The sentence asks for a plate or tells who has one: it has not seen it. */
+    val isUnsure: Boolean = isAsked || isOwner
+
     /** A hit is taken only where the sentence leaves no doubt that it is a plate; where it does, the hit is offered. */
     fun verdict(how: How): Verdict {
+        val isDoubtful = how != How.WHOLE && isAsked || isOwner && (how == How.NAME || how == How.SPELLED)
+        return verdictOnPlace(how).let { if (it == Verdict.TAKE && isDoubtful) Verdict.OFFER else it }
+    }
+
+    private fun verdictOnPlace(how: How): Verdict {
         val isWord = if (how == How.NAME || how == How.PART_OF_NAME) allOrdinary else startsOrdinary
         return when {
             how !in accepts -> Verdict.LEAVE
@@ -59,7 +69,8 @@ internal class Segment(
                 else -> if (how == How.NUMBER) Verdict.TAKE else Verdict.OFFER
             }
             // One name may be the driver's ("Das Kennzeichen von Paul").
-            place == Place.ANNOUNCED || place == Place.NEAR -> if (how == How.PART_OF_NAME || how == How.SPELLED && words.size == 1) Verdict.OFFER else Verdict.TAKE
+            place == Place.ANNOUNCED || place == Place.NEAR ->
+                if (how == How.PART_OF_NAME || how == How.SPELLED && words.size == 1 || how == How.NUMBER && afterArticle) Verdict.OFFER else Verdict.TAKE
             isEverydayPlace -> if (place == Place.FILLED) Verdict.OFFER else Verdict.LEAVE
             place == Place.AROUND -> if (how == How.NUMBER && accepts == ANY && !afterArticle) Verdict.TAKE else Verdict.OFFER
             else -> verdictOnFilled(how)
@@ -73,7 +84,7 @@ internal class Segment(
         Place.AROUND, Place.FILLED -> when {
             isWord && place == Place.AROUND -> Verdict.LEAVE
             // "Das war um 12", "die S Bahn 3", "ein Mercedes E 220 D".
-            allOrdinary || !isWrittenAlike || CAR.matches(text) -> Verdict.OFFER
+            allOrdinary || !isWrittenAlike || isCar(text) -> Verdict.OFFER
             else -> Verdict.TAKE
         }
     }
@@ -106,12 +117,16 @@ internal class Segment(
     val looksLikePlate: Boolean
         get() = PlateFormat.isShaped(text) && (place == Place.ALONE || letters.none { isOrdinary(it, true) })
 
+    /** Whether it may be a plate that none of the formats lists: nothing in it is an everyday word. */
+    val mayBeUnlisted: Boolean get() = hasDigit && isWrittenAlike && !afterArticle && letters.none { isOrdinary(it, true) }
+
     /** Whether this can be the plate of a country without regions that the sentence says the plate is from. */
     val mayBeAnyPlate: Boolean get() = looksLikePlate && (!onlyDigits || place == Place.ALONE || place == Place.ANNOUNCED)
 
     companion object {
         /** A Mercedes or the like is written as an Austrian plate: "E 220 D". */
         private val CAR = Regex("\\p{L}{1,3} \\d{2,3} (D|E|I|CDI|TDI|TSI|GTI|AMG)", RegexOption.IGNORE_CASE)
+        fun isCar(text: String) = CAR.matches(text)
         val WHOLE_ONLY = setOf(How.WHOLE)
         val WITH_NUMBER = setOf(How.WHOLE, How.NUMBER, How.TOGETHER)
         val ANY = How.entries.toSet()

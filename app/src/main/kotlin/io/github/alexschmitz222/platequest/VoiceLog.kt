@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package io.github.alexschmitz222.platequest
 
+import io.github.alexschmitz222.platequest.core.Elsewhere
 import io.github.alexschmitz222.platequest.core.ParseResult
 import io.github.alexschmitz222.platequest.core.Resolution
 
@@ -24,16 +25,28 @@ data class VoiceLogEntry(val millis: Long, val source: String, val heard: List<S
         }
 
         /** A short result text for the log and, translated, for the check page. */
-        fun describe(resolution: Resolution): String {
+        fun describe(resolution: Resolution, elsewhere: Elsewhere? = null): String {
             val chosen = resolution.chosen
             val ambiguous = resolution.ambiguous
             return when {
                 resolution.question != null -> resolution.question + GUIDE
                 chosen?.wholeCountry == true -> chosen.countryCode + WHOLE_COUNTRY
                 resolution.match != null -> "${chosen?.countryCode} ${resolution.match?.code} ${resolution.match?.name}"
-                ambiguous != null -> "? " + (ambiguous.result as ParseResult.Ambiguous).candidates.take(4).joinToString(", ") { it.code }
-                else -> NOT_FOUND
+                ambiguous != null -> choice((ambiguous.result as ParseResult.Ambiguous).candidates.map { it.code })
+                else -> describe(elsewhere)
             }
         }
+
+        private fun describe(elsewhere: Elsewhere?): String = when (elsewhere) {
+            is Elsewhere.Known -> when (val r = elsewhere.result) {
+                is ParseResult.Match -> "${elsewhere.country.code} ${r.region.code} ${r.region.name}"
+                is ParseResult.Ambiguous -> choice(r.candidates.map { it.code })
+                is ParseResult.NotFound -> NOT_FOUND
+            }
+            is Elsewhere.Written -> elsewhere.wholeCountry?.let { it.code + WHOLE_COUNTRY } ?: choice(elsewhere.countries.map { it.code })
+            null -> NOT_FOUND
+        }
+
+        private fun choice(names: List<String>) = "? " + names.take(4).joinToString(", ")
     }
 }

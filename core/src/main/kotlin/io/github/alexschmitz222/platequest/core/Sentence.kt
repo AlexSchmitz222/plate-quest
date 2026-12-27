@@ -13,56 +13,117 @@ import java.util.Collections
  * only where nothing else can be meant. [parsers] are those of all countries, [whole] is the one of the selected country
  * if it has no regions: then its plates are found by how they are written.
  */
-internal class Sentence(val heard: String, aliases: CountryAliases, private val parsers: Collection<PlateParser>, private val whole: PlateParser? = null) {
+internal class Sentence(val heard: String, private val aliases: CountryAliases, private val parsers: Collection<PlateParser>, private val whole: PlateParser? = null) {
     private val said: List<String> = heard.split(SpokenInput.TOKEN_SPLIT).filter { it.isNotEmpty() }
     private val tokens: List<String> = withoutExamples(said)
 
-    /** Capitals tell a code from a word, unless everything is written in them. */
-    private val capitalsTell = heard.any { it.isLowerCase() } || tokens.size <= PlateParser.MAX_CODE
+    /** Capitals tell a code from a word, unless everything is written in them; but "AB 123 CD 2 A" is no sentence. */
+    private val capitalsTell = heard.any { it.isLowerCase() } || tokens.size <= PlateParser.MAX_CODE ||
+        tokens[1].all { it.isDigit() } && tokens.all { it.length <= PlateParser.MAX_CODE || it.all { c -> c.isDigit() } }
 
     /** Countries a plate is said to be from, the last one first: behind the plate it is the plate's own. */
     val origins: List<String>
 
+    /** Those of the [origins] that stand there without a word like "aus": "Österreich W 1234", but also "Urlaub Holland". */
+    val besides: Set<String>
+
     /** Countries the car is said to be in; the plate may be from another one. */
     val locations: List<String>
 
-    /** The words, with null where a country was named: a plate does not go on behind it. */
+    /** Countries the car was on its way to or near; hardly a hint what its plate is. */
+    val nearby: List<String>
+
+    /** "Welches Kennzeichen hat Ulm?" asks for a plate and has not seen one. */
+    val isQuestion: Boolean
+
+    /** The words, with null where a country or a road was named: a plate does not go on behind it. */
     private val words: List<String?>
 
     init {
-        val from = mutableListOf<String>()
-        val within = mutableListOf<String>()
+        val named = mutableListOf<Named>()
         val rest = mutableListOf<String?>()
         var i = 0
         while (i < tokens.size) {
-            val named = countryAt(i, aliases)
-            if (named == null) rest += tokens[i++] else {
-                (if (named.isLocation) within else from) += named.code
+            val country = countryAt(i)
+            val end = country?.end ?: endOfRoad(i)
+            if (country != null) named += country
+            if (end == null) rest += tokens[i++] else {
                 rest += null
-                i = named.end
+                i = end
             }
         }
-        origins = from.reversed().distinct()
-        locations = within.reversed().distinct() - from.toSet()
+        fun codes(vararg roles: Role) = named.filter { it.role in roles }.map { it.code }.reversed().distinct()
+        origins = codes(Role.FROM, Role.BESIDE)
+        besides = codes(Role.BESIDE).toSet() - codes(Role.FROM).toSet()
+        locations = codes(Role.IN) - origins.toSet()
+        nearby = codes(Role.NEAR) - origins.toSet() - locations.toSet()
         // A country is all there is ("Österreich"): then it is a text like any other.
-        words = if (rest.all { it == null }) tokens else rest
+        words = if (named.isNotEmpty() && rest.all { it == null }) tokens else rest
+        isQuestion = tokens.size > 2 && ('?' in heard || fold(tokens[0]) in SpokenInput.ASKS && !isCodeInCapitals(tokens[0]))
     }
 
-    private class Named(val code: String, val isLocation: Boolean, val end: Int)
+    /** What a sentence says about a country it names: the plate is from there, or the car is there or near it; or nothing ("Österreich W 1234"). */
+    private enum class Role { FROM, BESIDE, IN, NEAR }
+
+    private class Named(val code: String, val role: Role, val end: Int)
+
+    /** The end of the road or line named at [at] ("auf der A 8", "die S3"), or null. A plate would go on with letters ("der M AB 123"). */
+    private fun endOfRoad(at: Int): Int? {
+        if (at == 0 || fold(tokens[at - 1]) !in SpokenInput.IN_FRONT_OF_ROAD) return null
+        val end = if (ROAD.matches(tokens[at])) at + 1 else at + 2
+        if (end > tokens.size || !ROAD.matches(tokens.subList(at, end).joinToString(""))) return null
+        return end.takeIf { it == tokens.size || !isPlatePart(tokens[it]) || isOrdinary(tokens[it], false) }
+    }
 
     /** The country named at [from], with the words in front of its name ("aus dem Land Österreich"). */
-    private fun countryAt(from: Int, aliases: CountryAliases): Named? {
+    private fun countryAt(from: Int): Named? {
         val folded = tokens.drop(from).take(MAX_COUNTRY_WORDS).map { fold(it) }
         val preposition = folded[0].takeIf { it in SpokenInput.IN_COUNTRY || it in SpokenInput.FROM_COUNTRY }
         // "Innsbruck Land Österreich": here the word belongs to the place in front of it.
         if (from > 0 && folded[0] == "land" && parsers.any { it.read(tokens[from - 1] + " " + tokens[from]).how == How.NAME }) return null
         val name = (if (preposition == null) 0 else 1).let { n -> n + folded.drop(n).takeWhile { it in SpokenInput.COUNTRY_WORDS }.size }
+        val role = when {
+            preposition in SpokenInput.FROM_COUNTRY -> Role.FROM
+            preposition != null -> Role.IN
+            from > 0 && fold(tokens[from - 1]) in SpokenInput.NEAR_COUNTRY && !isCodeInCapitals(tokens[from - 1]) -> Role.NEAR
+            else -> Role.BESIDE
+        }
         for (start in setOf(name, 0)) for (n in 3 downTo 1) {
             if (start + n > folded.size) continue
-            aliases.byName(folded.subList(start, start + n).joinToString(" ")).singleOrNull()?.let { return Named(it, preposition in SpokenInput.IN_COUNTRY, from + start + n) }
+            aliases.byName(folded.subList(start, start + n).joinToString(" ")).singleOrNull()?.let { return Named(it, role, from + start + n) }
         }
         return null
     }
+
+    /**
+     * The region of a code that stands beside its own place ("HH Hamburg", "MB wie Miesbach", "Paris 75"): the two
+     * explain each other, whatever else is said. Between them may be the rest of the plate and small words.
+     */
+    fun codeWithItsPlace(parser: PlateParser): Region? {
+        for ((i, code) in tokens.withIndex()) {
+            if (!parser.hasCode(code)) continue
+            val isWord = isOrdinary(code, false)
+            // "A Augsburg" and "I steht für Innsbruck", but not "I was in Innsbruck".
+            if (isWord && !(code.length == 1 && code[0].isUpperCase() && capitalsTell)) continue
+            var behind = i + 1
+            while (behind < tokens.size) {
+                parser.withItsPlace(code, tokens.drop(behind))?.let { return it }
+                val isLinked = !isWord || fold(tokens[i + 1]) in SpokenInput.MEANS
+                if (!isLinked || behind - i > MAX_BETWEEN || !isBetween(tokens[behind])) break
+                behind++
+            }
+            var front = i
+            while (front > 0 && !isWord) {
+                parser.withItsPlaceBefore(tokens.take(front), code)?.let { return it }
+                if (i - front >= MAX_BETWEEN || !isBetween(tokens[front - 1])) break
+                front--
+            }
+        }
+        return null
+    }
+
+    private fun isBetween(word: String) =
+        isPlatePart(word) || fold(word).let { it in SpokenInput.FILLER || it in SpokenInput.LINKS || it in SpokenInput.BEFORE_PLACE } && !isCodeInCapitals(word)
 
     /** The parts to look at in turn; the first that is a plate is the plate. */
     val segments: List<Segment> by lazy {
@@ -113,10 +174,11 @@ internal class Sentence(val heard: String, aliases: CountryAliases, private val 
         val out = mutableListOf<Segment?>()
         val count = words.count { it != null }
         val texts = behind.map { trim(it, SpokenInput.LINKS) }.filter { it.isNotEmpty() }
+        val owners = texts.filter { text -> behind.any { run -> Collections.indexOfSubList(run, text).let { at -> at > 0 && isOwning(run.take(at)) } } }
         val place = if (count == 1 + (texts.singleOrNull()?.size ?: 0)) Place.ALONE else Place.ANNOUNCED
         // "Das Kennzeichen da vorne ist MB".
         val afterIs = behind.mapNotNull { run -> run.indexOfLast(::isCopula).takeIf { it >= 0 }?.let { trim(run.drop(it + 1)) } }.filter { it.isNotEmpty() && it !in texts }
-        fun behind(accepts: Set<How>) = texts.map { segment(it, place, accepts) } + afterIs.map { segment(it, Place.NEAR, accepts) }
+        fun behind(accepts: Set<How>) = texts.map { segment(it, place, accepts, isOwner = it in owners) } + afterIs.map { segment(it, Place.NEAR, accepts) }
 
         // A plate with its number, then "MB ist das Kennzeichen von München", then the names behind the word.
         out += behind(Segment.WITH_NUMBER)
@@ -133,7 +195,8 @@ internal class Sentence(val heard: String, aliases: CountryAliases, private val 
         // All that stands in front of the word, or the code right in front of it ("Da ist ein MB Kennzeichen").
         val front = trim(before, SpokenInput.LINKS)
         val frontPlace = if (count == 1 + front.size) Place.ALONE else if (texts.isEmpty() && isOnly) Place.ANNOUNCED else Place.NEAR
-        if (!isKindOfPlate(front) && (frontPlace == Place.ALONE || !isWords(front))) out += segment(front, frontPlace)
+        val isOwner = isOwning(before.drop(Collections.indexOfSubList(before, front) + front.size))
+        if (!isKindOfPlate(front) && (frontPlace == Place.ALONE || !isWords(front))) out += segment(front, frontPlace, isOwner = isOwner)
         val last = front.takeLast(1)
         if (last.any { isInCapitals(it) || capitalsTell && it.length == 1 && it[0].isUpperCase() } && !isKindOfPlate(last) && front.getOrNull(front.size - 2)?.let(::isPlatePart) != true) {
             out += segment(last, Place.NEAR, setOf(How.CODE))
@@ -141,11 +204,13 @@ internal class Sentence(val heard: String, aliases: CountryAliases, private val 
         return out
     }
 
+    private fun isOwning(words: List<String>) = words.any { fold(it) in SpokenInput.OWNS }
+
     private fun isKindOfPlate(words: List<String>) = words.size == 1 && OrdinaryWords.isKindOfPlate(fold(words[0]))
 
-    private fun segment(words: List<String>, place: Place, accepts: Set<How> = Segment.ANY): Segment? {
+    private fun segment(words: List<String>, place: Place, accepts: Set<How> = Segment.ANY, isOwner: Boolean = false): Segment? {
         if (words.isEmpty()) return null
-        return Segment(words, place, accepts, ::isOrdinary, afterArticle = wordBefore(words, tokens)?.let { fold(it) } in SpokenInput.ARTICLES)
+        return Segment(words, place, accepts, ::isOrdinary, wordBefore(words, tokens)?.let { fold(it) } in SpokenInput.ARTICLES, isOwner, isQuestion)
     }
 
     /** The word in front of [part] in [words]. */
@@ -181,7 +246,9 @@ internal class Sentence(val heard: String, aliases: CountryAliases, private val 
     private fun isInCapitals(word: String) = capitalsTell && word.length > 1 && word.all { it.isUpperCase() }
 
     /** Whether all of [words] mean something in some country: then a part of them is not what was meant ("Zell" of "Zell am See"). */
-    private fun isKnown(words: List<String>) = parsers.any { p -> p.read(words.joinToString(" ")).how.let { it == How.WHOLE || it == How.NAME || it == How.CODE || it == How.SPELLED } }
+    private fun isKnown(words: List<String>) = words.joinToString(" ").let { text ->
+        parsers.any { p -> p.matchesFormat(text) || p.read(text).how.let { it == How.WHOLE || it == How.NAME || it == How.CODE || it == How.SPELLED } }
+    }
 
     private fun isPlate(words: List<String>) = parsers.any { it.isWholePlate(words) }
 
@@ -220,10 +287,16 @@ internal class Sentence(val heard: String, aliases: CountryAliases, private val 
         return if (inner == trim(words)) emptyList() else inner
     }
 
-    /** The whole plates within [words]. */
+    /** The whole plates within [words], also those that no country has a code for ("LX UR 09"). */
     private fun plates(words: List<String>, place: Place = Place.AROUND): List<Segment> =
-        windows(words) { w -> isOneCase(w) && (isPlate(w) || isPlateOfWhole(w)) }.filterNot { goesOn(words, it) || startsInNumber(words, it) }
+        windows(words) { w -> isOneCase(w) && (isPlate(w) || isPlateOfWhole(w) || isWritten(w)) }.filterNot { goesOn(words, it) || startsBefore(words, it) }
             .mapNotNull { segment(it, place, Segment.WHOLE_ONLY) }.filter { !it.afterArticle || isPlate(it.words) }
+
+    /** Written like the plates of some country, in three groups or more: "GT 3" and "BMW 320" are too, but are cars. */
+    private fun isWritten(words: List<String>) =
+        words.size > 2 && words.any { w -> w.all { it.isDigit() } } && !isOrdinary(words[0], true) && !Segment.isCar(words.joinToString(" ")) && isFormat(words)
+
+    private fun isFormat(words: List<String>) = words.joinToString(" ").let { text -> parsers.any { it.matchesFormat(text) } }
 
     /** The codes with a number within [words] ("Da vorne fährt MB 12"): offered, for a car or a road is written like that too ("GT 3", "A 8"). */
     private fun codesWithNumber(words: List<String>): List<Segment> =
@@ -231,18 +304,25 @@ internal class Sentence(val heard: String, aliases: CountryAliases, private val 
 
     private fun isPlateOfWhole(words: List<String>) = whole != null && whole.matchesFormat(words.joinToString(" ")) && words.any { w -> w.any { it.isLetter() } }
 
-    /** Whether a plate goes on behind its first [end] words: "F AB 123" is not all of "F AB 123 CD 75", nor "CJ 12" of "CJ 12 ABC". */
-    private fun goesOn(words: List<String>, end: Int): Boolean {
+    /** Whether a plate in [words] goes on behind [end]: "F AB 123" is not all of "F AB 123 CD 75", nor "CJ 12" of "CJ 12 ABC". It begins at [from]. */
+    private fun goesOn(words: List<String>, end: Int, from: Int = 0): Boolean {
         val next = words.getOrNull(end) ?: return false
         if (next.all { it.isDigit() } || SpellingAlphabet.letterFor(next) != null && SpellingAlphabet.letterFor(words[end - 1]) != null) return true
-        // A single letter behind the number may be the country's ("M AB 123 D").
-        return isGroup(next) && (next.length > 1 || words.getOrNull(end + 1)?.all { it.isDigit() } == true)
+        // A single letter behind the number may be the country's ("M AB 123 D"), but "ZH 219 D" is a plate as it is.
+        return isGroup(next) && (!isCountry(next) || words.getOrNull(end + 1)?.all { it.isDigit() } == true || isFormat(words.subList(from, end + 1)))
     }
 
-    private fun goesOn(words: List<String>, plate: List<String>) = goesOn(words, Collections.indexOfSubList(words, plate) + plate.size)
+    private fun isCountry(letters: String) = aliases.byCode(fold(letters)).isNotEmpty()
 
-    /** "77 AB 12" of "0 77 AB 12". */
-    private fun startsInNumber(words: List<String>, plate: List<String>) = plate[0][0].isDigit() && wordBefore(plate, words)?.all { it.isDigit() } == true
+    private fun goesOn(words: List<String>, plate: List<String>) = Collections.indexOfSubList(words, plate).let { goesOn(words, it + plate.size, it) }
+
+    /** Whether a [plate] is the end of a longer one: "77 AB 12" of "0 77 AB 12", "UR 09" of "LX UR 09", "CD 2 A" of "AB 123 CD 2 A". */
+    private fun startsBefore(words: List<String>, plate: List<String>): Boolean {
+        val at = Collections.indexOfSubList(words, plate)
+        val before = words.getOrNull(at - 1) ?: return false
+        if (before.all { it.isDigit() }) return plate[0][0].isDigit() || words.getOrNull(at - 2)?.let(::isPlatePart) == true
+        return isGroup(before) && !isCountry(before)
+    }
 
     /** Whether [word] looks like the letters of a plate: short, no everyday word, and in capitals where the text has some. */
     private fun isGroup(word: String) =
@@ -294,9 +374,10 @@ internal class Sentence(val heard: String, aliases: CountryAliases, private val 
                 fold(tokens.getOrElse(i + 1) { "" }) == "as" && fold(tokens.getOrElse(i + 2) { "" }) == "in" -> 3
                 else -> 0
             }
-            // Only a word with that letter is an example of it, and none in "I like it".
+            // Only a word with that letter is an example of it, and nobody spells "I like it".
             val word = tokens.getOrNull(i + example)
-            val spelled = example > 0 && word != null && fold(word).let { it.startsWith(fold(tokens[i])) && it !in OrdinaryWords }
+            val isLiking = fold(tokens[i]) == "i" && fold(tokens.getOrElse(i + 1) { "" }) == "like"
+            val spelled = example > 0 && word != null && word.length > 1 && !isLiking && fold(word).startsWith(fold(tokens[i]))
             if (spelled && spelling) out[out.lastIndex] = out.last() + tokens[i] else out += tokens[i]
             spelling = spelled
             i += if (spelled) example + 1 else 1
@@ -307,5 +388,9 @@ internal class Sentence(val heard: String, aliases: CountryAliases, private val 
     private companion object {
         const val MAX_COUNTRY_WORDS = 6
         const val MAX_PLATE_WORDS = 8
+        const val MAX_BETWEEN = 4
+
+        /** The letter and the number of a road or line ("A 8", "S3"). */
+        val ROAD = Regex("\\p{L}\\d{1,4}")
     }
 }

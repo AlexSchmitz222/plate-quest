@@ -193,6 +193,8 @@
     <string name="car_again">Erneut gesehen: %s</string>
     <string name="car_choose">Mehrere Treffer: %s. Bitte genauer.</string>
     <string name="car_choose_one">Unsicher, ob %1$s (%2$s) gemeint ist. Wenn ja, sag „Kennzeichen %3$s“.</string>
+    <string name="car_choose_country">Solche Kennzeichen gibt es in mehreren Ländern: %s. Bitte sag das Land dazu.</string>
+    <string name="car_no_code">%s: Dieses Kennzeichen zeigt kein Kürzel. Bitte sag den Ort oder die Nummer am Rand.</string>
     <string name="car_missing">„%s“ nicht gefunden. Nochmal versuchen.</string>
     <string name="unknown_country">Kein Länderpaket für „%s“.</string>
     <string name="car_country">%s gesammelt</string>

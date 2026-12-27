@@ -4,6 +4,7 @@ package io.github.alexschmitz222.platequest
 import android.content.Context
 import io.github.alexschmitz222.platequest.core.Country
 import io.github.alexschmitz222.platequest.core.CountryAliases
+import io.github.alexschmitz222.platequest.core.Elsewhere
 import io.github.alexschmitz222.platequest.core.FormatSearch
 import io.github.alexschmitz222.platequest.core.ParseResult
 import io.github.alexschmitz222.platequest.core.Region
@@ -19,6 +20,10 @@ object PlateEntry {
         data class CountryAdded(val country: Country) : Result
         /** [nameCountry]: the country is not the one plates are entered for, so an answer has to name it. */
         data class Choose(val country: Country, val candidates: List<Region>, val nameCountry: Boolean) : Result
+        /** Several countries write their plates like this one, or know its code. */
+        data class ChooseCountry(val countries: List<Country>) : Result
+        /** A plate of a country whose new plates show no code (France): the place has to be said. */
+        data class NoCode(val country: Country) : Result
         /** A question how the plates of a country are built; nothing is stored. */
         data class Guide(val country: Country) : Result
         data class Missing(val input: String) : Result
@@ -40,40 +45,58 @@ object PlateEntry {
         else packs.firstOrNull { it.code == store.defaultCountry } ?: packs.first()
         val texts = store.loadTexts()
         val now = System.currentTimeMillis()
-        val resolution = SpokenResolver.resolve(
-            listOf(text), basePack.code, CountryAliases.of(packs, texts), packs.associate { it.code to it.parser(language, texts) },
-        ) { code -> packs.first { it.code == code }.regions.isNotEmpty() }
+        val parsers = packs.associate { it.code to it.parser(language, texts) }
+        val resolution = SpokenResolver.resolve(listOf(text), basePack.code, CountryAliases.of(packs, texts), parsers) { code -> packs.first { it.code == code }.regions.isNotEmpty() }
+        val countries by lazy { packs.map { it.toCountry(language, texts) } }
+        fun countryOf(code: String) = countries.first { it.code == code }
+        // The same look into the other countries as in the capture field.
+        val elsewhere = resolution.elsewhere(countries, basePack.code, store.defaultCountry, spoken = true) { parsers.getValue(it.code) }
         // A start country without regions is counted for a plate, not for any words.
-        val isPlateOfBase = resolution.chosen == null && resolution.ambiguous == null && basePack.regions.isEmpty() && packs.map { it.toCountry(language, texts) }.let { all ->
-            resolution.attempts.any { a -> FormatSearch.isPlateOf(all.first { it.code == basePack.code }, a.reading.text, all) }
-        }
-        store.logVoice(VoiceLogEntry(now, source, listOf(text), if (isPlateOfBase) basePack.code + VoiceLogEntry.WHOLE_COUNTRY else VoiceLogEntry.describe(resolution)))
+        val isPlateOfBase = resolution.isOpen && elsewhere == null && basePack.regions.isEmpty() &&
+            resolution.readings.any { FormatSearch.isPlateOf(countryOf(basePack.code), it, countries) }
+        store.logVoice(VoiceLogEntry(now, source, listOf(text), if (isPlateOfBase) basePack.code + VoiceLogEntry.WHOLE_COUNTRY else VoiceLogEntry.describe(resolution, elsewhere)))
         val chosen = resolution.chosen
-        fun countryOf(code: String) = packs.first { it.code == code }.toCountry(language, texts)
         resolution.question?.let { return Result.Guide(countryOf(it)) }
         // A question about plates that was not understood: no plate, so a start country without regions is not counted either.
         if (resolution.attempts.isEmpty()) return Result.Missing(text)
-        if (chosen?.wholeCountry == true || isPlateOfBase) {
-            val country = countryOf(chosen?.countryCode ?: basePack.code)
+        fun added(country: Country): Result {
             store.update { it.markCountry(country, now) }
             refresh(context, store, packs, language, texts)
             return Result.CountryAdded(country)
         }
-        val match = resolution.match
-        if (chosen != null && match != null) {
-            val country = countryOf(chosen.countryCode)
-            val region = country.regions.first { it.code == match.code }
-            var repeat = false
-            store.update { atlas -> repeat = atlas.isFound(country.code, region.code); atlas.mark(country, region, now) }
-            refresh(context, store, packs, language, texts)
-            return Result.Added(country, region, repeat)
+        fun taken(country: Country, result: ParseResult?): Result = when (result) {
+            is ParseResult.Match -> {
+                val region = country.regions.first { it.code == result.region.code }
+                var repeat = false
+                store.update { atlas -> repeat = atlas.isFound(country.code, region.code); atlas.mark(country, region, now) }
+                refresh(context, store, packs, language, texts)
+                Result.Added(country, region, repeat)
+            }
+            is ParseResult.Ambiguous -> {
+                val candidates = result.candidates.mapNotNull { c -> country.regions.firstOrNull { it.code == c.code } }
+                Result.Choose(country, candidates, nameCountry = country.code != basePack.code)
+            }
+            else -> Result.Missing(text)
         }
-        resolution.ambiguous?.let { a ->
-            val country = countryOf(a.countryCode)
-            val candidates = (a.result as ParseResult.Ambiguous).candidates.mapNotNull { c -> country.regions.firstOrNull { it.code == c.code } }
-            return Result.Choose(country, candidates, nameCountry = country.code != basePack.code)
+        if (isPlateOfBase) return added(countryOf(basePack.code))
+        if (chosen?.wholeCountry == true) return added(countryOf(chosen.countryCode))
+        (chosen ?: resolution.ambiguous)?.let { return taken(countryOf(it.countryCode), it.result) }
+        return when (elsewhere) {
+            is Elsewhere.Known -> taken(elsewhere.country, elsewhere.result)
+            is Elsewhere.Written -> {
+                // A country that was said is not asked for again.
+                val said = resolution.named + listOfNotNull(wanted)
+                val country = elsewhere.countries.firstOrNull { it.code in said } ?: elsewhere.countries.singleOrNull()
+                when {
+                    country == null -> Result.ChooseCountry(elsewhere.countries)
+                    !country.hasRegions -> added(country)
+                    resolution.readings.any(parsers.getValue(country.code)::mayBeWithoutCode) -> Result.NoCode(country)
+                    // Written like its plates, but it has no such code.
+                    else -> Result.Missing(text)
+                }
+            }
+            null -> Result.Missing(text)
         }
-        return Result.Missing(text)
     }
 
     /** Keeps the widget and the launcher icon up to date when no screen is open. */
@@ -94,6 +117,8 @@ object PlateEntry {
             // With the word for it in front, every code is taken (SentenceTest).
             ctx.getString(R.string.car_choose_one, r.code, r.title, if (result.nameCountry) "${r.code} ${result.country.name}" else r.code)
         } ?: ctx.getString(R.string.car_choose, result.candidates.take(4).joinToString(", ") { it.code })
+        is Result.ChooseCountry -> ctx.getString(R.string.car_choose_country, result.countries.take(4).joinToString(", ") { it.name })
+        is Result.NoCode -> ctx.getString(R.string.car_no_code, result.country.name)
         is Result.Guide -> result.country.description?.let { ctx.getString(R.string.car_guide, result.country.name, it) } ?: ctx.getString(R.string.car_missing, result.country.name)
         is Result.Missing -> ctx.getString(R.string.car_missing, result.input)
         is Result.UnknownCountry -> ctx.getString(R.string.unknown_country, result.code)

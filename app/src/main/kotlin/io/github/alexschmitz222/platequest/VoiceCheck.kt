@@ -40,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import io.github.alexschmitz222.platequest.core.Attempt
+import io.github.alexschmitz222.platequest.core.Elsewhere
 import io.github.alexschmitz222.platequest.core.ParseResult
 import io.github.alexschmitz222.platequest.core.Resolution
 
@@ -139,13 +140,15 @@ private fun Tryout(vm: AtlasViewModel) {
 @Composable
 private fun Reading(resolution: Resolution, vm: AtlasViewModel) {
     val chosen = resolution.chosen
-    val ok = resolution.question != null || resolution.match != null || chosen?.wholeCountry == true
+    val elsewhere = vm.elsewhere(resolution)
+    val isTaken = elsewhere is Elsewhere.Known && elsewhere.result is ParseResult.Match || elsewhere is Elsewhere.Written && elsewhere.wholeCountry != null
+    val ok = resolution.question != null || resolution.match != null || chosen?.wholeCountry == true || isTaken
     Card(
         Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = if (ok) MaterialTheme.colorScheme.primaryContainer else if (resolution.ambiguous != null) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.errorContainer),
+        colors = CardDefaults.cardColors(containerColor = if (ok) MaterialTheme.colorScheme.primaryContainer else if (resolution.ambiguous != null || elsewhere != null) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.errorContainer),
     ) {
         Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.tiny)) {
-            Text(resultLabel(VoiceLogEntry.describe(resolution)), style = MaterialTheme.typography.titleMedium)
+            Text(resultLabel(VoiceLogEntry.describe(resolution, elsewhere)), style = MaterialTheme.typography.titleMedium)
             if (resolution.attempts.isNotEmpty()) Text(stringResource(R.string.voice_attempts), style = MaterialTheme.typography.labelMedium)
             resolution.attempts.forEach { AttemptRow(it, vm, picked = it === chosen) }
         }

@@ -196,8 +196,12 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
             countries.firstOrNull { it.code == code }?.hasRegions == true
         }
 
-    private fun logVoice(source: String, heard: List<String>, resolution: io.github.alexschmitz222.platequest.core.Resolution) {
-        store.logVoice(VoiceLogEntry(System.currentTimeMillis(), source, heard, VoiceLogEntry.describe(resolution)))
+    /** Where a plate is from that [resolution] could not find in the countries it asked; null if it did, or if nobody knows it. */
+    fun elsewhere(resolution: io.github.alexschmitz222.platequest.core.Resolution, spoken: Boolean = true): Elsewhere? =
+        resolution.elsewhere(countries, (selected ?: countries.first()).code, defaultCode, spoken) { parsers.getValue(it.code) }
+
+    private fun logVoice(source: String, heard: List<String>, result: String) {
+        store.logVoice(VoiceLogEntry(System.currentTimeMillis(), source, heard, result))
         refreshVoiceLog()
     }
 
@@ -345,14 +349,13 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     private fun enterHeard(heard: List<String>, source: String) {
         val current = selected ?: return
         val resolution = resolveSpoken(heard, fuzzy = source != "typed")
-        logVoice(source, heard, resolution)
+        val elsewhere = elsewhere(resolution, spoken = source != "typed")
+        logVoice(source, heard, VoiceLogEntry.describe(resolution, elsewhere))
         if (resolution.question != null) { outcome = null; guideRequest = resolution.question; return }
         // A question about plates that was not understood is no plate either.
         if (resolution.attempts.isEmpty()) { outcome = Outcome.Missing(heard.firstOrNull().orEmpty()); return }
         val chosen = resolution.chosen
         val countryOf = { code: String -> countries.first { it.code == code } }
-        // What was read as a plate is looked up in the other countries too, and is what a message names.
-        val readings = resolution.attempts.map { it.reading.text }.distinct()
         outcome = when {
             chosen?.wholeCountry == true -> { countryOf(chosen.countryCode).let { select(it); countWhole(it) }; null }
             resolution.match != null -> {
@@ -365,27 +368,26 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
                 if (a.countryCode != current.code) select(countryOf(a.countryCode))
                 Outcome.Choose((a.result as ParseResult.Ambiguous).candidates)
             }
-            else -> elsewhere(readings, current, spoken = source != "typed")
+            else -> taken(elsewhere, resolution.readings.first())
         }
     }
 
-    /** Takes a plate the [current] country does not know if exactly one other country does, else asks for the country. */
-    private fun elsewhere(readings: List<String>, current: Country, spoken: Boolean): Outcome? =
-        when (val found = FormatSearch.elsewhere(readings, countries, current.code, defaultCode, spoken) { parsers.getValue(it.code) }) {
-            is Elsewhere.Known -> {
-                select(found.country)
-                when (val r = found.result) {
-                    is ParseResult.Match -> added(found.country, r.region)
-                    is ParseResult.Ambiguous -> Outcome.Choose(r.candidates)
-                    is ParseResult.NotFound -> Outcome.Missing(r.input)
-                }
+    /** Takes a plate that exactly one country knows, else asks for the country. */
+    private fun taken(found: Elsewhere?, text: String): Outcome? = when (found) {
+        is Elsewhere.Known -> {
+            select(found.country)
+            when (val r = found.result) {
+                is ParseResult.Match -> added(found.country, r.region)
+                is ParseResult.Ambiguous -> Outcome.Choose(r.candidates)
+                is ParseResult.NotFound -> Outcome.Missing(r.input)
             }
-            is Elsewhere.Written -> {
-                val whole = found.countries.singleOrNull()?.takeIf { !it.hasRegions }
-                if (whole != null) { chooseFormatCountry(whole); null } else Outcome.ChooseCountry(found.countries)
-            }
-            null -> Outcome.Missing(readings.first())
         }
+        is Elsewhere.Written -> {
+            val whole = found.wholeCountry
+            if (whole != null) { chooseFormatCountry(whole); null } else Outcome.ChooseCountry(found.countries)
+        }
+        null -> Outcome.Missing(text)
+    }
 
     fun choose(region: Region) {
         val country = selected ?: return

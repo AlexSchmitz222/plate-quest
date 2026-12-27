@@ -3,6 +3,28 @@
 
 Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Version nur, was man als Nutzer merkt.
 
+## [0.15.5] - 2026-12-27
+
+### Geändert
+
+- Ein Kennzeichen aus einem nicht gewählten Land wird jetzt auch im Auto und vom Assistenten gesucht, wie im Eingabefeld. Kommen mehrere Länder infrage, nennt die Antwort sie und bittet dich, das Land dazuzusagen.
+- Sieht ein Kennzeichen in mehreren Ländern gleich aus, fragt die App nach, statt es dem falschen Land zuzuordnen: „B 123 ABC“ ist Bukarest oder Bregenz, nicht Belgien.
+- Ein neues französisches Kennzeichen („GS-516-KF“) zeigt kein Département. Ist Frankreich gewählt, fragt die App nach, statt einen Ort in einem anderen Land zu speichern, dessen Kürzel so aussieht. Im Auto fragt die Antwort nach dem Ort oder der Nummer am Rand.
+- Eine Straße ist kein Kennzeichen: „Stau auf der A 8“ findet jetzt nichts, statt nach Augsburg zu fragen.
+- „Zuletzt gehört“ zeigt auch ein Kennzeichen, das in einem anderen Land gefunden wurde.
+
+### Behoben
+
+- Ein Kürzel mit seinem Ort wird erkannt: „HH Hamburg“, „MB wie Miesbach“, „Paris 75“, „Département 75“.
+- Ein Land auf dem Weg oder in der Nähe entscheidet nicht mehr über das Kennzeichen: „Kurz vor Belgien M AB 123 gesehen“ ist München.
+- Fragen und Sätze über einen Ort speichern nichts: „Welches Kennzeichen hat Miesbach“, „Berlin hat ein neues Kennzeichen“.
+- „Das Kennzeichen ist Hamburg“ wird gespeichert und nicht nur angeboten.
+- Ein Stück eines ausländischen Kennzeichens gilt nicht mehr als Kennzeichen: „LX-UR-09“ ist nicht Uri, „ZH-219-D“ nicht Zürich.
+- „LU AB 1234“ ist Ludwigshafen und „S ABC 123“ Salzburg, nicht Luxemburg und Schweden.
+- Kennzeichen des gewählten Landes in einer Form, die die App nicht kennt, werden am Kürzel erkannt („CBR 7C“ in Polen, „LJ A1-23B“ in Slowenien).
+- Jedes Wort kann das Beispiel für einen Buchstaben sein: „B wie Bus“, „M as in man“.
+- Ein Ort in einem anderen Land kommt vor einem, der nur ähnlich klingt: Gesprochen ist „Zürich“ bei gewähltem Deutschland Zürich und keine Auswahl aus Aurich und Norden.
+
 ## [0.15.4] - 2026-12-27
 
 ### Geändert

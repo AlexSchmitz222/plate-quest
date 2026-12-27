@@ -1,37 +1,19 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package io.github.alexschmitz222.platequest.core
 
+import io.github.alexschmitz222.platequest.core.ShippedReading.countries
+import io.github.alexschmitz222.platequest.core.ShippedReading.packs
+import io.github.alexschmitz222.platequest.core.ShippedReading.parsers
+import io.github.alexschmitz222.platequest.core.ShippedReading.read
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * What the app makes of whole sentences, with the real packs and to the end: also the look into the other countries, as
- * the capture field does it. A result is "DE M" (stored), "NL" (a whole country stored), "DE? M MU" (offered) or "-".
+ * What the app makes of whole sentences ([ShippedReading] explains the results). Sentences made from the packs are in
+ * [PlateDataTest].
  */
 class SentenceTest {
-    private val packs = ShippedAssets.packs.values.toList()
-    private val aliases = CountryAliases.of(packs, ShippedAssets.texts)
-    private val parsers = packs.associate { it.code to it.parser("de", ShippedAssets.texts) }
-    private val countries = packs.map { it.toCountry("de", ShippedAssets.texts) }
-    private val regional = packs.filter { it.regions.isNotEmpty() }.map { it.code }
-
-    private fun shown(country: String, result: ParseResult?): String = when (result) {
-        is ParseResult.Match -> "$country ${result.region.code}"
-        is ParseResult.Ambiguous -> "$country? " + result.candidates.joinToString(" ") { it.code }
-        else -> country
-    }
-
-    private fun read(text: String, selected: String = "DE", spoken: Boolean = true): String {
-        val r = SpokenResolver.resolve(listOf(text), selected, aliases, parsers, spoken) { it in regional }
-        (r.chosen ?: r.ambiguous)?.let { return shown(it.countryCode, it.result) }
-        return when (val e = FormatSearch.elsewhere(r.attempts.map { it.reading.text }.distinct(), countries, selected, null, spoken) { parsers.getValue(it.code) }) {
-            is Elsewhere.Known -> shown(e.country.code, e.result)
-            is Elsewhere.Written -> if (e.countries.size == 1 && !e.countries.single().hasRegions) e.countries.single().code else "? " + e.countries.joinToString(" ") { it.code }
-            null -> "-"
-        }
-    }
-
     private fun check(vararg expected: Pair<String, String>, selected: String = "DE") {
         val wrong = expected.flatMap { (said, found) -> listOf(true, false).map { Triple(said, found, read(said, selected, it)) } }.filter { it.second != it.third }
         assertEquals(emptyList(), wrong.distinct())
@@ -55,8 +37,8 @@ class SentenceTest {
         "Da vorne steht M AB 123" to "DE M", "Auf der Autobahn fuhr HH AB 1234 vor mir" to "DE HH", "Ich habe MB 12 gesehen" to "DE MB", "MB 12 da vorne" to "DE MB",
         "Ich habe Miesbach gesehen" to "DE MB", "I saw MB" to "DE MB", "Da vorne steht MB 12" to "DE MB", "in ab 123" to "DE IN", "Da vorne steht ein M AB 123" to "DE M",
         // Only offered: a code alone may be a shop, a code with a number a road or a car, a name the driver.
-        "MB da vorne" to "DE? MB", "Auf dem Parkplatz sah ich MB 12" to "DE? MB", "Stau auf der A 8" to "DE? A", "Das ist ein SLK 200" to "DE? SLK", "Das ist Essen" to "DE? E",
-        "F AB 123 CD 75" to "FR 75", "S ABC 123" to "SE", "1-1" to "DE 1-1",
+        "MB da vorne" to "DE? MB", "Auf dem Parkplatz sah ich MB 12" to "DE? MB", "Das ist ein SLK 200" to "DE? SLK", "Das ist Essen" to "DE? E",
+        "F AB 123 CD 75" to "FR 75", "S ABC 123" to "AT S", "1-1" to "DE 1-1",
     )
 
     @Test fun `a part of a plate is never taken for one`() {
@@ -72,6 +54,34 @@ class SentenceTest {
             "Innsbruck Land Österreich" to "AT IL",
         )
         check("Das Auto hier in Deutschland hat das Kennzeichen ZH 1234" to "CH ZH", "Das Auto aus Deutschland hat das Kennzeichen M AB 123" to "DE M", selected = "CH")
+    }
+
+    @Test fun `the findings of the review of 0_15_4`() {
+        check(
+            "An der Grenze zu Holland habe ich das Kennzeichen M AB 123 gesehen" to "DE M", "Kurz vor Belgien M AB 123 gesehen" to "DE M", "HH Hamburg" to "DE HH", "HH wie Hamburg" to "DE HH", "MB ist Miesbach" to "DE MB", "B Berlin" to "DE B",
+            "Auf der A 8 habe ich ein Kennzeichen gesehen" to "-", "Welches Kennzeichen hat Miesbach" to "DE? MB", "Berlin hat ein neues Kennzeichen" to "DE? B", "Which plate has Ulm" to "DE? UL",
+            "Das Kennzeichen ist Hamburg" to "DE HH", "Das Auto da vorne hat das Kennzeichen Bremen" to "DE HB", "I saw Hamburg" to "DE HH", "M as in man" to "DE M", "B wie Bus" to "DE B", "M wie Martha B wie Bus 12" to "DE MB",
+            // Bucharest, or a plate with a wish in Bregenz; but never the "123 ABC" of Belgium.
+            "B 123 ABC" to "? AT RO", "LX-UR-09" to "? DE NL AT",
+        )
+        // Leipzig or Linz, not Luxembourg; Lucerne, because the codes of the selected country come first.
+        check("L AB 1234" to "? AT DE", "LU AB 1234" to "CH LU", "DE M AB 123" to "DE M", selected = "CH")
+        check("Paris 75" to "FR 75", "Département 75" to "FR 75", "SH-123-Z" to "? NL AT", "AB 123 CD 2 A" to "FR 2A", "1234 AB 7 5" to "FR 75", "AX-81-69" to "? NL PT CZ", selected = "FR")
+        check("ZH-219-D" to "? AT NL", "Da vorne steht ZH-219-X" to "? AT NL", "Da fuhr M AB 123 D vor mir" to "DE M", selected = "AT")
+        // A new French plate shows no code, so an Austrian one that fits does not decide.
+        check("GS-516-KF" to "? FR IT SK SI AT", "LJ-123-AB" to "? FR IT SK SI AT", selected = "FR")
+        check("A 3816 S" to "? ES AT", "C 3613 L" to "? ES AT", "D M AB 123" to "DE M", selected = "ES")
+        // The country is said: nothing is left to ask but the place.
+        check("AB-123-CD Frankreich" to "? FR", "Frankreich AB-123-CD" to "? FR", "AB-123-CD Italien" to "IT", "Kurz vor Frankreich AB-123-CD gesehen" to "? FR IT SK SI AT", "B 123 ABC Rumänien" to "RO B")
+        // The doubt stays where another country knows the place.
+        check("Which plate has Ulm" to "DE? UL", "Berlin hat ein neues Kennzeichen" to "DE? B", "Hat das Auto das Kennzeichen M AB 123" to "DE M", selected = "AT")
+        check("CBR 7C" to "PL CBR", "KR 12AC" to "PL? KR", selected = "PL")
+        check("LJ A1-23B" to "SI LJ", selected = "SI")
+        // A place of another country, not one that nearly sounds like it (Aurich).
+        check("Zürich" to "CH ZH", "Kennzeichen Zürich" to "CH ZH", "Euskirchen" to "DE EU")
+        check("Euskirchen" to "DE EU", "Kennzeichen BD 4 AB 12" to "AT? BD", selected = "AT")
+        // Typed "Paris 75" is no German plate PAR-IS 75 either.
+        check("Paris 75" to "FR 75", "Département 75" to "FR 75", "AB-123-CD 75" to "FR 75")
     }
 
     @Test fun `a place that sounds like a name is a place`() {

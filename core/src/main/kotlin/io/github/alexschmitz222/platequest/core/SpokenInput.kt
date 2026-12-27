@@ -74,7 +74,13 @@ object SpokenInput {
     private val SPELLING_WORDS = setOf("buchstabiert", "buchstabiere", "buchstabieren", "buchstabe", "buchstaben", "spell", "spelled", "spelt", "spelling")
 
     /** Words in front of a country that say where the car is ("in Luxemburg")... */
-    internal val IN_COUNTRY = setOf("in", "im", "nach", "en", "au", "durch", "through")
+    internal val IN_COUNTRY = setOf("in", "im", "en", "au", "durch", "through", "von", "of")
+
+    /** ...or that it was seen on the way there ("Richtung Holland", "kurz vor Belgien"), which says nothing about its plate... */
+    internal val NEAR_COUNTRY = setOf(
+        "nach", "vor", "hinter", "zu", "zur", "zum", "bei", "nahe", "neben", "richtung", "gen", "gegen", "bis", "ab", "uber", "ueber", "an", "und", "oder", "zwischen", "grenze", "grenzt",
+        "near", "to", "towards", "toward", "before", "behind", "past", "beyond", "via", "by", "at", "and", "or", "between", "border", "around",
+    )
 
     /** ...and where its plate is from ("from Austria"). */
     internal val FROM_COUNTRY = setOf("aus", "from", "de", "uit", "z")
@@ -88,6 +94,27 @@ object SpokenInput {
     /** Words that tie a plate to the word for it: "MB als Kennzeichen", "MB steht auf dem Kennzeichen", "the plate says MB". */
     internal val LINKS = IS + setOf("als", "as", "hat", "hatte", "has", "had", "steht", "stand", "auf", "on", "says", "said", "reads")
 
+    /** Whose plate it is: "Berlin hat ein neues Kennzeichen", "Which plate has Ulm". */
+    internal val OWNS = setOf("hat", "hatte", "haben", "has", "had", "have")
+
+    /** How a question begins; "Welches Kennzeichen hat Ulm" has not seen a plate. */
+    internal val ASKS = setOf(
+        "welches", "welche", "welcher", "welchem", "was", "wie", "wo", "woher", "wofur", "wofuer", "wozu", "wer", "wem", "gibt", "kennt", "kennst", "weiss", "weisst",
+        "which", "what", "whats", "where", "who", "whose", "how", "does", "do", "can", "could",
+    )
+
+    /** In front of the number of a road or a line: "auf der A 8", "die S 3", "on the M 25". A plate is no "die". */
+    internal val IN_FRONT_OF_ROAD = setOf("der", "die", "the", "auf", "on")
+
+    /** "M wie Martha", "M for Mike", "M as in Mike". */
+    internal val LIKE = setOf("wie", "for", "like", "comme")
+
+    /** What says that a letter stands for something: "I steht für Innsbruck". */
+    internal val MEANS = setOf("wie", "fur", "fuer", "for", "steht", "stands", "bedeutet", "means")
+
+    /** Between a code and its place: "HH steht für Hamburg", "MB aus Miesbach". */
+    internal val BEFORE_PLACE = LIKE + MEANS + setOf("aus", "in", "bei", "from", "at", "gehort", "gehoert", "zu", "to")
+
     /** "Ein GT 3", "die A 8": a car or a road, not a plate. */
     internal val ARTICLES = setOf("ein", "eine", "einen", "einem", "einer", "der", "die", "a", "an", "un", "une")
 
@@ -96,9 +123,6 @@ object SpokenInput {
         "da", "dort", "hier", "vorne", "vorn", "hinten", "druben", "drueben", "oben", "unten", "vor", "hinter", "neben", "mir", "uns", "links", "rechts", "steht", "stand", "fahrt", "faehrt", "fuhr",
         "kommt", "parkt", "eben", "jetzt", "heute", "gestern", "schon", "wieder", "there", "here", "over", "now", "today", "yesterday", "again", "ahead", "behind",
     )
-
-    /** "M wie Martha", "M for Mike", "M as in Mike". */
-    internal val LIKE = setOf("wie", "for", "like", "comme")
 
     /** What makes a sentence about plates a question on how they are built. */
     private val QUESTION = setOf("wie", "how", "erklare", "erklaere", "explain", "comment")
