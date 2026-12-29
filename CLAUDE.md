@@ -296,6 +296,10 @@ the extension `build.sh`) does not apply here.
   END of the class. It runs at once (`Dispatchers.Main.immediate`) and reads properties declared above; a property
   declared below it is still null then and the app crashes at start (this happened four times in 0.7.0 work).
   Test a fresh install, an update (`last_seen_version` older) and an existing install after any change there.
+- Start: what the first page does not need is not made before it (`AtlasViewModel`). Packs, texts and finds are read side by side; the
+  parsers and aliases (`SentenceReading`), the state names, the widget with the statistics and the log of what was reached are made off the main thread. The
+  finds are read again only if `AtlasStore.revision` moved since (`readRevision`, taken before reading). In a list that opens with the app the map data
+  comes through `readGeo` after the row (`RecentFindRow`), never through `geo()` while composing. Assets are read in one go (`readAsset`).
 - Launcher icon: the real activity is `AppActivity`; the launcher entry is the alias `.MainActivity` (the old
   component name, so icons placed earlier survive) and, with "Rank as app icon", one of `.IconRank0..6` instead.
   Internal intents must target `AppActivity`, never the alias (it may be disabled). Android closes an activity whose alias is

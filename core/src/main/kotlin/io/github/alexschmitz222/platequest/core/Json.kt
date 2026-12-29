@@ -12,6 +12,9 @@ object Json {
     /** Far more than any file of the app needs; without a limit a crafted file ends in a stack overflow. */
     private const val MAX_DEPTH = 100
 
+    /** Whole numbers of up to this many digits are exact as a `Double`. */
+    private const val MAX_PLAIN_DIGITS = 15
+
     fun parse(text: String): Any? {
         val p = Reader(text)
         val value = p.value()
@@ -74,7 +77,8 @@ object Json {
         var depth = 0
         fun atEnd() = i >= s.length
         fun fail(msg: String): Nothing = throw JsonException("$msg at position $i")
-        fun skipWs() { while (i < s.length && s[i].isWhitespace()) i++ }
+        // Most characters looked at here are plain ones, for which the full test is slow.
+        fun skipWs() { while (i < s.length && (s[i] == ' ' || s[i] == '\n' || (s[i] !in '!'..'~' && s[i].isWhitespace()))) i++ }
 
         fun value(): Any? {
             skipWs()
@@ -100,14 +104,35 @@ object Json {
             i += word.length; return v
         }
 
+        /** Whole numbers, which is nearly all of the map data, are read digit by digit; everything else in [anyNum]. */
         fun num(): Double {
+            val first = if (s[i] == '-') i + 1 else i
+            var end = first
+            var value = 0L
+            while (end < s.length && s[end] in '0'..'9' && end - first < MAX_PLAIN_DIGITS) value = value * 10 + (s[end++] - '0')
+            val negative = first > i
+            // "-0" is a value of its own as a Double.
+            val plain = end > first && !(negative && value == 0L) && (end == s.length || s[end] == ',' || s[end] == ']' || s[end] == '}' || s[end] == '\n')
+            if (!plain) return anyNum()
+            i = end
+            return (if (negative) -value else value).toDouble()
+        }
+
+        fun anyNum(): Double {
             val start = i
             while (i < s.length && (s[i].isDigit() || s[i] in "+-.eE")) i++
             return s.substring(start, i).toDoubleOrNull() ?: run { i = start; fail("invalid number") }
         }
 
+        /** Where the next backslash is, from [i] on; found once, not again for every string. */
+        var escape = -1
+
         fun str(): String {
             i++
+            if (escape < i) escape = s.indexOf('\\', i).let { if (it < 0) s.length else it }
+            val end = s.indexOf('"', i)
+            // Without an escape in it the string stands in the text as it is.
+            if (end in i until escape) return s.substring(i, end).also { i = end + 1 }
             val sb = StringBuilder()
             while (true) {
                 if (atEnd()) fail("unterminated string")

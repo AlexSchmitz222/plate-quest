@@ -30,4 +30,14 @@ object FindDays {
             .map { (date, finds) -> FindDay(date, finds.sortedByDescending { it.millis ?: 0 }) }
             .sortedWith(compareByDescending(nullsFirst()) { it.date })
     }
+
+    /** The finds that [of] lists under [date], without sorting the whole collection into days. */
+    fun seenOn(sightings: List<Sighting>, date: LocalDate, zone: ZoneId): List<Sighting> {
+        val day = date.atStartOfDay(zone).toInstant().toEpochMilli()..<date.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
+        return sightings.filter { s ->
+            val first = s.firstSeen
+            val last = s.lastSeen
+            (first != null && first in day) || (last != null && last in day && (first == null || first < last))
+        }
+    }
 }

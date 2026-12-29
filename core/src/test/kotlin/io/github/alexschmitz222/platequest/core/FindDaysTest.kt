@@ -30,6 +30,14 @@ class FindDaysTest {
         val days = days(Sighting("DE", "M", 0, 2, at("2026-12-26T10:00:00")))
         assertEquals(listOf(LocalDate.of(2026, 12, 26) to true, null to false), days.map { it.date to it.finds.single().again })
     }
+    @Test fun `the finds of one day are those listed under it`() {
+        val edges = listOf("2026-12-25T23:59:59", "2026-12-26T00:00:00", "2026-12-26T12:00:00", "2026-12-26T23:59:59", "2026-12-27T00:00:00").map(::at) + 0L
+        val all = edges.flatMapIndexed { i, first -> edges.mapIndexed { j, last -> Sighting("DE", "$i-$j", first, 2, last) } }
+        for (date in listOf(25, 26, 27, 28).map { LocalDate.of(2026, 12, it) }) assertEquals(
+            FindDays.of(all, zone).firstOrNull { it.date == date }?.finds.orEmpty().map { it.sighting }.toSet(),
+            FindDays.seenOn(all, date, zone).toSet(), "$date",
+        )
+    }
     @Test fun `finds without a date come last`() =
         assertEquals(listOf(LocalDate.of(2026, 12, 26), null), days(Sighting("DE", "M", 0), Sighting("NL", null, at("2026-12-26T10:00:00"))).map { it.date })
 }

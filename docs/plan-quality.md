@@ -23,7 +23,7 @@ work in this repository. The owner accepts the packages from a separate control 
 | Q2 | First start: the right country | Sonnet, medium | – | accepted |
 | Q3 | Understanding more sentences | Opus, high | – (D2 decided) | ready |
 | Q4 | Controls, colours, numbers | Sonnet, medium | – | ready |
-| Q5 | Faster start | Opus, high | – | open |
+| Q5 | Faster start | Opus, high | – | ready |
 | Q6 | Build script and age of the data | Sonnet, medium | – (D3 decided) | open |
 | Q7 | Distribution | Opus, xhigh | – (D4 decided: part 1 only) | open |
 
@@ -219,6 +219,43 @@ State of the rules on 2026-12-29; read them again before you start.
 ## Report
 
 Newest first: package, date, version, what was run with numbers, what was not checked, open questions.
+
+### Q5, 2026-12-29, on top of Q4 (no version number yet)
+
+**Reproduced and measured** in copies outside the repository: release build (R8, x86_64), `pq_test` (Android 14, read-only, `-gpu host`), quiet machine, 8 cold starts with `am start -W` each, median in ms:
+
+| | Before (`1304720`) | Now |
+|---|---|---|
+| 1,530 finds | 416 (397 to 460) | 286 (268 to 317) |
+| No finds | 302 (275 to 452) | 264 (246 to 278) |
+
+This emulator is faster than the one of the control session (405 and 600 ms), so its limits cannot be read off here. By the ratio it would be about 400 ms with finds (limit 450) and about 354 ms without (limit 350):
+**the second one is close and may be missed.**
+
+**Where the time went** (time marks, main thread, 1,530 finds, on a busier machine): packs 80 ms; the finds read three times (constructor, `revision`, `onResume`) 35 ms; map data of three countries for the
+latest finds 53 ms; all finds sorted by day only to count today's 25 ms; widget and statistics twice 23 ms; `backfillReached` 10 ms; parsers, aliases, state names 12 ms; texts 7 ms. After that the first
+frame: the small maps need shaders of their own (with software rendering about 400 ms). What is left without finds is mostly Android's own start, the first composition and drawing, plus some 25 ms for the German pack.
+
+**Done:**
+
+- Packs, texts and finds are read side by side. The finds are read again only if something was stored since (`readRevision`).
+- The small maps of `RecentFindRow` follow after the row, in the room kept for them. `FindDays.seenOn` counts today's finds.
+- Widget, statistics, the first part of the backfill, parsers, aliases and state names are made off the main thread or when first needed.
+- Assets are read in one go (many small reads fought over a lock that the texts of the screen need too). `Json` has fast paths for whole numbers and for strings without escapes.
+- Tried and taken out again: beginning to read before the view model exists (266 instead of 259 ms).
+
+**Run:** `tools/build.sh test`: 344 tests, 0 failed (341 before); `lintDebug` 0 errors, 5 warnings; `check_ui.py` 109 of 109.
+
+**Emulator** `pq_test` (Android 14, read-only), debug build unless noted:
+
+- Film of a cold start with 1,530 finds (release build): the finds are in the first visible frame, the small maps too while the start screen still fades.
+- Update over `1304720` with 1,530 finds, and an older version seen last: finds file byte for byte the same, the page about the new version comes. Fresh install: "Skip" leads to Germany, first find MB, sticker and widget numbers right.
+- "All finds by day" while scrolling fast, 200 % text, typing right after the start, turning while typing, "Rank as app icon" (changes when the app is left).
+- A find stored while the app starts, with a test hook in a copy: at 13 moments from 0 to 600 ms, before, during and after the reading: 13 of 13 on the screen and in the file.
+
+**Not checked:** a real phone; Android 10 and 17; the car's voice reply and the assistant themselves (only their way of storing); the widget on a home screen (only its stored lines); TalkBack; German texts on the screen.
+
+**Shared with Path Quest:** `Json` changed.
 
 ### Q4, 2026-12-29, on top of Q3 (no version number yet)
 

@@ -19,6 +19,7 @@ import io.github.alexschmitz222.platequest.core.GoalKind
 import io.github.alexschmitz222.platequest.core.Versions
 import io.github.alexschmitz222.platequest.core.ChangelogRelease
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.withContext
 import io.github.alexschmitz222.platequest.core.CollectionGoals
 import io.github.alexschmitz222.platequest.core.Atlas
@@ -29,7 +30,9 @@ import io.github.alexschmitz222.platequest.core.Country
 import io.github.alexschmitz222.platequest.core.Elsewhere
 import io.github.alexschmitz222.platequest.core.FormatSearch
 import io.github.alexschmitz222.platequest.core.extrasOf
+import io.github.alexschmitz222.platequest.core.CountryAliases
 import io.github.alexschmitz222.platequest.core.CountryPack
+import io.github.alexschmitz222.platequest.core.LanguageTexts
 import io.github.alexschmitz222.platequest.core.enabled
 import io.github.alexschmitz222.platequest.core.isStorageFull
 import io.github.alexschmitz222.platequest.core.main
@@ -40,6 +43,8 @@ import io.github.alexschmitz222.platequest.core.PlateParser
 import io.github.alexschmitz222.platequest.core.Region
 import java.io.IOException
 import java.util.Locale
+import java.util.concurrent.CompletableFuture
+import java.util.concurrent.ConcurrentHashMap
 
 /** A sighting resolved to its country and (unless the country has no regions) region. */
 data class RecentFind(val country: Country, val region: Region?, val millis: Long?, val again: Boolean = false)
@@ -97,9 +102,17 @@ private const val UPDATE_CHOICE_SINCE = "0.10.0"
 
 class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     private val store = AtlasStore(app)
+
+    /** What was stored when [atlas] was read; taken before reading, so that a find stored meanwhile is read next. */
+    private var readRevision = AtlasStore.revision.value
+
+    // Read while the packs are.
+    private val atlasReading = CompletableFuture.supplyAsync { store.load() }
+    private val textsReading = CompletableFuture.supplyAsync { store.loadTexts() }
+
     /** Every shipped pack, also the countries the user turned off (licences, import, the country page). */
     val packs = store.loadAllPacks()
-    private val texts = store.loadTexts()
+    private val texts = textsReading.join()
 
     /** Codes of the countries turned off in the settings. */
     var disabledCountries: Set<String> by mutableStateOf(store.disabledCountries); private set
@@ -114,12 +127,19 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** The countries that are collected: [everyCountry] without those turned off. */
     var countries: List<Country> by mutableStateOf(everyCountry.enabled(disabledCountries)); private set
 
-    private val geoCache = mutableMapOf<String, GeoPack?>()
+    private val geoCache = ConcurrentHashMap<String, Lazy<GeoPack?>>()
+    private fun geoReading(country: Country): Lazy<GeoPack?> = geoCache.getOrPut(country.code) { lazy { store.loadGeo(country.code) } }
 
     /** Offline map data of a country, loaded on first use; null if the country has none yet. */
-    fun geo(country: Country): GeoPack? = geoCache.getOrPut(country.code) { store.loadGeo(country.code) }
+    fun geo(country: Country): GeoPack? = geoReading(country).value
 
-    private val atStart: Atlas? = store.load()
+    /** Whether [geo] answers at once. */
+    fun isGeoRead(country: Country): Boolean = geoReading(country).isInitialized()
+
+    /** Reads what [geo] needs without holding up the screen. */
+    suspend fun readGeo(country: Country) { withContext(Dispatchers.Default) { geo(country) } }
+
+    private val atStart: Atlas? = atlasReading.join()
     var atlas: Atlas by mutableStateOf(atStart ?: Atlas()); private set
 
     /** What the storage refused, until the user has seen the message about it. */
@@ -130,10 +150,12 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** False while the finds could not be read: [atlas] then only looks empty, and nothing may be derived from it. */
     private var atlasRead = atStart != null
 
-    /** Takes over what is stored; finds that cannot be read right now stay as they are shown. */
+    /** Takes over what is stored, if anything was since the last time; finds that cannot be read right now stay as they are shown. */
     private fun readAtlas() {
+        val revision = AtlasStore.revision.value
+        if (atlasRead && revision == readRevision) return
         val stored = store.load()
-        if (stored != null) { atlas = stored; atlasRead = true } else storageTrouble = StorageTrouble.NOT_READ
+        if (stored != null) { atlas = stored; atlasRead = true; readRevision = revision } else storageTrouble = StorageTrouble.NOT_READ
     }
 
     /**
@@ -162,8 +184,15 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** The launcher icon follows the rank (declared early: the first refresh below reads it). */
     var rankIcon by mutableStateOf(store.rankIcon); private set
 
-    /** The widget shows the same numbers as the progress page; refresh it whenever the finds or the language change. */
-    private fun refreshWidget() {
+    /** Asks for [writeWidget]; several requests at once are one. */
+    private val widgetRequests = Channel<Unit>(Channel.CONFLATED)
+    private fun refreshWidget() { widgetRequests.trySend(Unit) }
+
+    /**
+     * The widget shows the same numbers as the progress page; refresh it whenever the finds or the language change.
+     * Runs beside the screen, one after the other, so that the last request leaves the latest numbers.
+     */
+    private fun writeWidget() {
         if (!atlasRead) return
         PlateWidget.refresh(app, atlas, countries)
         // The longest streak is kept even if finds are removed later (the stats take the larger value).
@@ -212,7 +241,8 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
 
     // Codes overlap between countries (BE is Beckum and Bern), so each country has its own parser.
     // It knows the names in the app language, in English and as in the pack.
-    private var parsers: Map<String, PlateParser> = buildParsers()
+    private var sentences = sentenceReading()
+    private val parsers: Map<String, PlateParser> get() = sentences.parsers
     // An extra (Åland) is never selected on its own: it is shown with its parent.
     val selected: Country? get() = countries.firstOrNull { it.code == selectedCode }?.let { c -> c.partOf?.let { p -> countries.firstOrNull { it.code == p } } ?: c }
 
@@ -227,7 +257,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         atlas.progress(country).let { p -> p.copy(bonus = p.bonus + extrasOf(country).sumOf { atlas.progress(it).found }) }
 
     /** The names and codes by which a sentence can name a country ("Luxemburg AB 1234"). */
-    private var aliases = io.github.alexschmitz222.platequest.core.CountryAliases.of(packs.enabled(disabledCountries), texts)
+    private val aliases get() = sentences.aliases
 
     /** The last sentences that were heard or typed, newest first (the voice check page shows them). */
     var voiceLog: List<VoiceLogEntry> by mutableStateOf(store.voiceLog); private set
@@ -251,7 +281,14 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** Reads the log again: the car, an assistant or the connection receiver write to it while the app is open. */
     fun refreshVoiceLog() { voiceLog = store.voiceLog }
 
-    private fun buildParsers() = packs.enabled(disabledCountries).associate { it.code to it.parser(languageCode(), texts) }
+    private fun sentenceReading() = SentenceReading(packs.enabled(disabledCountries), languageCode(), texts)
+
+    /** What is needed to read an entry, but not to show the first page: made beside it, or when it is first asked for. */
+    private class SentenceReading(packs: List<CountryPack>, language: String, texts: Map<String, LanguageTexts>) {
+        val parsers: Map<String, PlateParser> by lazy { packs.associate { it.code to it.parser(language, texts) } }
+        val aliases: CountryAliases by lazy { CountryAliases.of(packs, texts) }
+        fun prepare() { parsers; aliases }
+    }
 
     private fun languageCode() = appLocale(language).language
 
@@ -267,7 +304,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     private fun applyLanguage() {
         shownLanguage = languageCode()
         countries = everyCountry.enabled(disabledCountries)
-        parsers = buildParsers()
+        sentences = sentenceReading()
     }
 
     /** Every country that can be switched on or off (no extras such as Åland), in the app language, for the countries page. */
@@ -290,8 +327,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     private fun applyDisabled(codes: Set<String>) {
         disabledCountries = codes
         countries = everyCountry.enabled(codes)
-        aliases = io.github.alexschmitz222.platequest.core.CountryAliases.of(packs.enabled(codes), texts)
-        parsers = buildParsers()
+        sentences = sentenceReading()
         if (countries.none { it.code == selectedCode }) selectedCode = startCode()
         outcome = null
         refreshWidget()
@@ -553,14 +589,14 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
      * The names of the states in every language of the app, by country: any name maps to the English one, which is what the log keeps
      * (the log must not change when the language does). Built from the packs; [shownState] goes the other way for the app language.
      */
-    private val stateAliases: Map<String, Map<String, String>> = packs.associate { pack ->
+    private val stateAliases: Map<String, Map<String, String>> by lazy { packs.associate { pack ->
         val english = pack.toCountry("en", texts).regions
         val map = HashMap<String, String>()
         for (lang in texts.keys + pack.language) pack.toCountry(lang, texts).regions.forEachIndexed { i, r ->
             r.states.forEachIndexed { j, name -> english.getOrNull(i)?.states?.getOrNull(j)?.let { map[name] = it } }
         }
         pack.code to map
-    }
+    } }
     /** For the sticker book, whose ids carry the shown name. */
     fun stableStateName(country: String, name: String): String = if (name.isEmpty()) "" else stableState(country, name).orEmpty()
     private fun stableState(country: String, name: String?): String? = name?.let { stateAliases[country]?.get(it) ?: it }
@@ -605,7 +641,14 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
      */
     private suspend fun backfillReached() {
         // Plaques that count as reached but were never logged (finds that came in through an import, a restore or an older version) are added to the log.
-        val unlogged = reachedNow().map { it.key() }.filter { it !in reachedLog }
+        var finds: Atlas
+        var now: List<String>
+        do {
+            finds = atlas
+            now = withContext(Dispatchers.Default) { reachedNow().map { it.key() } }
+            // A find that came or went meanwhile: what was worked out is no longer true.
+        } while (finds !== atlas)
+        val unlogged = now.filter { it !in reachedLog }
         if (unlogged.isNotEmpty()) { reachedLog = reachedLog + unlogged; store.reachedLog = reachedLog }
         // Once more for the ones that stayed undated before this version: the replay may date them now.
         if (store.reachedBackfill < 2) {
@@ -992,6 +1035,10 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     fun findDays(): List<DayOfFinds> = io.github.alexschmitz222.platequest.core.FindDays.of(atlas.within(countries), java.time.ZoneId.systemDefault())
         .map { day -> DayOfFinds(day.date, day.finds.mapNotNull { shown(it.sighting, it.millis, it.again) }) }.filter { it.finds.isNotEmpty() }
 
+    /** How many finds [findDays] lists under today. */
+    fun findsToday(): Int = io.github.alexschmitz222.platequest.core.FindDays.seenOn(atlas.within(countries), java.time.LocalDate.now(), java.time.ZoneId.systemDefault())
+        .count { shown(it, null, again = false) != null }
+
     /** A sighting with its country and region; null if its country is switched off or its code is unknown. */
     private fun shown(s: io.github.alexschmitz222.platequest.core.Sighting, millis: Long?, again: Boolean): RecentFind? {
         val country = countries.firstOrNull { it.code == s.countryCode } ?: return null
@@ -1003,6 +1050,8 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     // Starts last: these run at once (Dispatchers.Main.immediate) and read properties declared above, so every
     // property must exist by now. Keep this block at the end of the class.
     init {
+        viewModelScope.launch(Dispatchers.Default) { sentences.prepare() }
+        viewModelScope.launch(Dispatchers.Default) { for (request in widgetRequests) writeWidget() }
         viewModelScope.launch { androidx.compose.runtime.snapshotFlow { atlas to countries }.collect { refreshWidget() } }
         // The car's voice reply and an assistant store finds while the app may be open (split screen).
         viewModelScope.launch { AtlasStore.revision.collect { readAtlas() } }

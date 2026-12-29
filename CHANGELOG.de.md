@@ -27,6 +27,7 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 - „Zurück“ führt von „Sammlung“ und „Fortschritt“ erst zu „Erfassen“, dann aus der App.
 - Zahlen ab 1.000 haben Tausendertrennzeichen.
 - Ein eingeschalteter Knopf (Suche, Filter, Online-Karte) ist auch an seiner Form erkennbar.
+- Die App startet schneller, vor allem mit vielen Funden. Die kleinen Karten der letzten Funde erscheinen einen Moment nach der Seite.
 
 ### Behoben
 

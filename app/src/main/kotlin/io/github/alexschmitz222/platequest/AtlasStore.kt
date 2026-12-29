@@ -10,7 +10,9 @@ import io.github.alexschmitz222.platequest.core.enabled
 import io.github.alexschmitz222.platequest.core.LanguageTexts
 import io.github.alexschmitz222.platequest.core.GeoPack
 import kotlinx.coroutines.flow.MutableStateFlow
+import java.io.DataInputStream
 import java.io.IOException
+import java.util.stream.Collectors
 
 /** Android side of persistence: the atlas lives as its own JSON export in app-private storage. */
 class AtlasStore(private val context: Context) {
@@ -44,11 +46,14 @@ class AtlasStore(private val context: Context) {
         file.update({ recovery = it }, change).also { revision.value++ }
     }
 
-    /** All country packs shipped as `assets/countries/<code>/pack.json`, also the ones the user turned off. */
+    /**
+     * All country packs shipped as `assets/countries/<code>/pack.json`, also the ones the user turned off. Read side by
+     * side: one after the other they were the longest part of the start.
+     */
     fun loadAllPacks(): List<CountryPack> =
-        context.assets.list("countries").orEmpty().sorted().map { dir ->
-            context.assets.open("countries/$dir/pack.json").use { CountryPack.parse(it.readBytes().decodeToString()) }
-        }
+        context.assets.list("countries").orEmpty().sorted().parallelStream().map { dir ->
+            CountryPack.parse(readAsset("countries/$dir/pack.json"))
+        }.collect(Collectors.toList())
 
     /** The packs the user collects: all of them except the countries turned off in the settings. */
     fun loadPacks(): List<CountryPack> = loadAllPacks().enabled(disabledCountries)
@@ -61,13 +66,22 @@ class AtlasStore(private val context: Context) {
     /** The texts of every language, from `assets/texts/<language>.json`, by language. */
     fun loadTexts(): Map<String, LanguageTexts> =
         context.assets.list("texts").orEmpty().filter { it.endsWith(".json") }.map { name ->
-            context.assets.open("texts/$name").use { LanguageTexts.parse(it.readBytes().decodeToString()) }
+            LanguageTexts.parse(readAsset("texts/$name"))
         }.associateBy { it.language }
 
     /** Offline map data of a country (`assets/countries/<code>/shapes.json`), or null if there is none yet. */
     fun loadGeo(countryCode: String): GeoPack? = runCatching {
-        context.assets.open("countries/${countryCode.lowercase()}/shapes.json").use { GeoPack.parse(it.readBytes().decodeToString()) }
+        GeoPack.parse(readAsset("countries/${countryCode.lowercase()}/shapes.json"))
     }.getOrNull()
+
+    /**
+     * Reads the file in one go: every single read takes a lock that the screen needs for its texts too, and `readBytes`
+     * reads in many small steps.
+     */
+    private fun readAsset(path: String): String = context.assets.open(path).use { stream ->
+        // An asset knows its whole length from the start.
+        ByteArray(stream.available()).also { DataInputStream(stream).readFully(it) }.decodeToString()
+    }
 
     /** Code of the country shown at start, or null if the user has not chosen one. */
     var defaultCountry: String?

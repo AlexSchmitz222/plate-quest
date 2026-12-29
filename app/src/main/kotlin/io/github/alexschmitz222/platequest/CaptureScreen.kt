@@ -8,11 +8,15 @@ import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -273,7 +277,7 @@ private fun foundMessage(resources: android.content.res.Resources, vm: AtlasView
 private fun RecentFinds(vm: AtlasViewModel, onDays: () -> Unit, onOpen: (Region, String) -> Unit) {
     val recent = vm.recent(RECENT_FINDS)
     if (recent.isEmpty()) return
-    val today = remember(vm.atlas, vm.countries) { vm.findDays().firstOrNull { it.date == java.time.LocalDate.now() }?.finds?.size ?: 0 }
+    val today = remember(vm.atlas, vm.countries) { vm.findsToday() }
     Text(stringResource(R.string.recent), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
     Column(Modifier.fillMaxWidth()) {
         recent.forEach { find -> RecentFindRow(vm, find, find.millis?.let { since(it) } ?: stringResource(R.string.reached_undated), onOpen) }
@@ -291,7 +295,9 @@ private const val RECENT_FINDS = 5
 @Composable
 internal fun RecentFindRow(vm: AtlasViewModel, find: RecentFind, note: String?, onOpen: (Region, String) -> Unit) {
     val region = find.region
-    val geo = if (region != null) vm.geo(find.country) else null
+    // The map data of a country is big: the row stands at once, its map follows in the room kept for it.
+    var mapRead by remember(find.country.code) { mutableStateOf(vm.isGeoRead(find.country)) }
+    if (region != null) LaunchedEffect(find.country.code) { vm.readGeo(find.country); mapRead = true }
     FindRow(
         region?.code ?: find.country.code, region?.title ?: find.country.name, true,
         region?.let { { onOpen(it, find.country.code) } },
@@ -301,7 +307,17 @@ internal fun RecentFindRow(vm: AtlasViewModel, find: RecentFind, note: String?, 
                 note?.let { Text(it) }
             }
         } },
-        thumb = if (geo != null && region != null) { { RegionThumb(geo, region, find.country.codesOfStateOf(region), country = find.country.code) } } else { { FlagThumb(find.country.code) } },
+        thumb = {
+            if (region == null) FlagThumb(find.country.code)
+            else Crossfade(mapRead, animationSpec = if (rememberMotion()) tween(Motion.FADE_IN) else snap(), label = "map") { read ->
+                val geo = if (read) vm.geo(find.country) else null
+                when {
+                    !read -> Spacer(Modifier.size(ThumbSize))
+                    geo == null -> FlagThumb(find.country.code)
+                    else -> RegionThumb(geo, region, find.country.codesOfStateOf(region), country = find.country.code)
+                }
+            }
+        },
     )
 }
 
