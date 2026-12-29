@@ -25,7 +25,7 @@ work in this repository. The owner accepts the packages from a separate control 
 | Q4 | Controls, colours, numbers | Sonnet, medium | – | ready |
 | Q5 | Faster start | Opus, high | – | ready |
 | Q6 | Build script and age of the data | Sonnet, medium | – (D3 decided) | ready |
-| Q7 | Distribution | Opus, xhigh | – (D4 decided: part 1 only) | open |
+| Q7 | Distribution | Opus, xhigh | – (D4 decided: part 1 only) | ready |
 
 Status: `open`, `in work`, `ready`, `accepted`, `sent back` (then the reason stands under "Report").
 
@@ -219,6 +219,23 @@ State of the rules on 2026-12-29; read them again before you start.
 ## Report
 
 Newest first: package, date, version, what was run with numbers, what was not checked, open questions.
+
+### Q7, 2026-12-29, on top of Q6 (part 1 only, no version number)
+
+**Done:** `docs/developer-console.md`: values, account, registration with proof of the key, the README text for later. Parts 2 and 3 rest (D4). No app code changed,
+so there is no changelog entry. `CLAUDE.md`: the application ID is final (owner, 2026-12-29).
+
+**Read again at Google:** the state of the rules above still holds. New: the app has been distributed, so it needs the proof, an APK signed with the release key that
+holds a text from Google. Below 50 known installs any key can be registered, first come, first served.
+
+**Run:** package name and certificate of all 31 APKs in `dist/`: one name, one fingerprint, the one on the page. The 0.15.5 APK on GitHub equals the one in `dist/`.
+Proof build in a clone of `56a30f1` with a throwaway key and a sample text: the text is in the minified APK. `check_ui.py` 109 of 109; `gradlew test` 347 tests,
+0 failed (up to date, nothing had changed since Q6).
+
+**Not checked:** everything behind Google's sign-in; the proof build with the real key; the emulator (no app change).
+
+**Open:** Google contradicts itself on changing the plan later, and does not say how long the check takes
+or what a registration becomes with a later Play release.
 
 ### Q6, 2026-12-29, on top of Q5 (no version number yet)
 

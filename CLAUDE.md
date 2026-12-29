@@ -3,7 +3,8 @@
 Android app (Kotlin, Jetpack Compose) for collecting licence-plate origins, with Android Auto
 voice input. English name Plate Quest, German name Kennzeichenatlas (the launcher label is
 translated on purpose, unlike the extensions). Application ID
-`io.github.alexschmitz222.platequest`; may be changed until the first Play Store release.
+`io.github.alexschmitz222.platequest`; final (decided 2026-12-29), never change it. The registration
+with Google is prepared in `docs/developer-console.md`; only the owner enters it.
 
 ## Decisions
 
