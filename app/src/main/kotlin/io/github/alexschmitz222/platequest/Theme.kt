@@ -38,6 +38,9 @@ private val LightColors = lightColorScheme(
     surfaceContainerLowest = Color.White, surfaceContainerLow = Color(0xFFF0F4F8),
     surfaceContainer = Color(0xFFEAEEF2), surfaceContainerHigh = Color(0xFFE4E9EC),
     surfaceContainerHighest = Color(0xFFDFE3E7),
+    inverseSurface = Color(0xFF2C3134), inverseOnSurface = Color(0xFFEDF1F5), inversePrimary = Color(0xFF5FD4FD),
+    error = Color(0xFFBA1A1A), onError = Color.White,
+    errorContainer = Color(0xFFFFDAD6), onErrorContainer = Color(0xFF410002),
 )
 
 private val DarkColors = darkColorScheme(
@@ -54,6 +57,9 @@ private val DarkColors = darkColorScheme(
     surfaceContainerLowest = Color(0xFF0A0F12), surfaceContainerLow = Color(0xFF171C1F),
     surfaceContainer = Color(0xFF1B2023), surfaceContainerHigh = Color(0xFF252B2E),
     surfaceContainerHighest = Color(0xFF303539),
+    inverseSurface = Color(0xFFDEE3E7), inverseOnSurface = Color(0xFF2C3134), inversePrimary = Color(0xFF006780),
+    error = Color(0xFFFFB4AB), onError = Color(0xFF690005),
+    errorContainer = Color(0xFF93000A), onErrorContainer = Color(0xFFFFDAD6),
 )
 
 private val RoundedShapes = Shapes(

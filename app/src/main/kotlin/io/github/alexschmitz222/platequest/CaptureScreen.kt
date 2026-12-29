@@ -75,7 +75,9 @@ fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, onDays: () -> Unit, m
         Column(Modifier.padding(horizontal = Spacing.medium).softSize(), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
             if (country == null) { Text(stringResource(R.string.no_packs)); return@Column }
             // A hidden code opens the design gallery, also in the release build.
-            val submit = { if (isGalleryCode(text)) onGallery() else vm.enter(text); text = "" }
+            // What could not be stored stays in the field, to be entered again.
+            fun clearIfStored() { if (vm.storageTrouble == null) text = "" }
+            val submit = { if (isGalleryCode(text)) onGallery() else vm.enter(text); clearIfStored() }
             val context = LocalContext.current
             val speakPrompt = stringResource(R.string.speak_prompt)
             val speech = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -130,7 +132,7 @@ fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, onDays: () -> Unit, m
             }
             // What may appear under the field (preview, joke, result) has its gap inside, so hidden parts leave none.
             Column(Modifier.fillMaxWidth()) {
-            Reveal(text.isNotBlank() && vm.outcome == null) { Box(Modifier.padding(top = Spacing.small)) { LivePreview(vm, text, { vm.chooseHit(it); text = "" }) { vm.chooseFormatCountry(it); text = "" } } }
+            Reveal(text.isNotBlank() && vm.outcome == null) { Box(Modifier.padding(top = Spacing.small)) { LivePreview(vm, text, { vm.chooseHit(it); clearIfStored() }) { vm.chooseFormatCountry(it); clearIfStored() } } }
         QuipCard(vm, text)
             // A find is announced in a snackbar (App.kt), new or repeated, and the keyboard stays for the next one.
             val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current

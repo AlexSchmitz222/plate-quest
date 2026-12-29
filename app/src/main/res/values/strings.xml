@@ -8,8 +8,8 @@
     <string name="not_found">Nothing found for “%1$s”.</string>
     <string name="pick_one">Which one?</string>
     <string name="pick_this">Did you mean this?</string>
-    <string name="progress_format">%1$d of %2$d</string>
-    <string name="bonus_format">+%1$d bonus</string>
+    <string name="progress_format">%1$,d of %2$,d</string>
+    <string name="bonus_format">+%1$,d bonus</string>
     <string name="origin_label">Origin</string>
     <string name="no_map">No map for this country yet.</string>
     <string name="map_of">Map of %1$s</string>
@@ -46,14 +46,14 @@
     <string name="clear">Clear</string>
     <string name="just_now">just now</string>
     <plurals name="ago_minutes">
-        <item quantity="one">%1$d minute ago</item>
-        <item quantity="other">%1$d minutes ago</item>
+        <item quantity="one">%1$,d minute ago</item>
+        <item quantity="other">%1$,d minutes ago</item>
     </plurals>
     <plurals name="ago_hours">
-        <item quantity="one">%1$d hour ago</item>
-        <item quantity="other">%1$d hours ago</item>
+        <item quantity="one">%1$,d hour ago</item>
+        <item quantity="other">%1$,d hours ago</item>
     </plurals>
-    <string name="group_progress">%1$d of %2$d in %3$s</string>
+    <string name="group_progress">%1$,d of %2$,d in %3$s</string>
     <string name="group_complete">%s complete!</string>
     <string name="recent">Recently found</string>
     <string name="list_view">List</string>
@@ -89,11 +89,11 @@
     <string name="export_text">Save your collection as a file.</string>
     <string name="import_title">Import</string>
     <string name="import_text">Merge a backup of this app or an export (JSON or CSV) of the apps “License Plate Collection”, “Kennzeichen” or “Kennzeichenrallye”. Nothing gets lost.</string>
-    <string name="overall">of %1$d found</string>
+    <string name="overall">of %1$,d found</string>
     <string name="seen_again">Seen again</string>
     <plurals name="seen_times">
         <item quantity="one">Seen once</item>
-        <item quantity="other">Seen %d times</item>
+        <item quantity="other">Seen %,d times</item>
     </plurals>
     <string name="note">Note (e.g. where you saw it)</string>
     <string name="map_tap_hint">Tap an area for details</string>
@@ -104,28 +104,28 @@
     <string name="stat_sightings">Seen</string>
     <string name="stat_week">This week</string>
     <plurals name="goal_found">
-        <item quantity="one">Find %d origin</item>
-        <item quantity="other">Find %d origins</item>
+        <item quantity="one">Find %,d origin</item>
+        <item quantity="other">Find %,d origins</item>
     </plurals>
     <plurals name="goal_countries">
-        <item quantity="one">Visit %d country</item>
-        <item quantity="other">Visit %d countries</item>
+        <item quantity="one">Visit %,d country</item>
+        <item quantity="other">Visit %,d countries</item>
     </plurals>
     <plurals name="goal_completed_countries">
-        <item quantity="one">Complete %d country</item>
-        <item quantity="other">Complete %d countries</item>
+        <item quantity="one">Complete %,d country</item>
+        <item quantity="other">Complete %,d countries</item>
     </plurals>
     <plurals name="goal_completed_states">
-        <item quantity="one">Complete %d state</item>
-        <item quantity="other">Complete %d states</item>
+        <item quantity="one">Complete %,d state</item>
+        <item quantity="other">Complete %,d states</item>
     </plurals>
     <plurals name="goal_bonus">
-        <item quantity="one">Find %d bonus code</item>
-        <item quantity="other">Find %d bonus codes</item>
+        <item quantity="one">Find %,d bonus code</item>
+        <item quantity="other">Find %,d bonus codes</item>
     </plurals>
     <plurals name="goal_sightings">
-        <item quantity="one">Spot %d plate</item>
-        <item quantity="other">Spot %d plates</item>
+        <item quantity="one">Spot %,d plate</item>
+        <item quantity="other">Spot %,d plates</item>
     </plurals>
     <string name="share_find">Share as picture</string>
     <string name="speak">Speak</string>
@@ -134,18 +134,18 @@
     <string name="import_details_show">Show details</string>
     <string name="import_details_hide">Hide details</string>
     <plurals name="import_details_finds">
-        <item quantity="one">%1$d find</item>
-        <item quantity="other">%1$d finds</item>
+        <item quantity="one">%1$,d find</item>
+        <item quantity="other">%1$,d finds</item>
     </plurals>
-    <string name="import_details_skipped">Not matched (%1$d)</string>
+    <string name="import_details_skipped">Not matched (%1$,d)</string>
     <plurals name="import_skipped">
-        <item quantity="one">%1$d could not be matched: %2$s</item>
-        <item quantity="other">%1$d could not be matched: %2$s</item>
+        <item quantity="one">%1$,d could not be matched: %2$s</item>
+        <item quantity="other">%1$,d could not be matched: %2$s</item>
     </plurals>
     <string name="import_country_only">Only ticked as a whole country, so nothing to add (it counts through its codes): %1$s.</string>
     <plurals name="import_count">
-        <item quantity="one">Imported %1$d find.</item>
-        <item quantity="other">Imported %1$d finds.</item>
+        <item quantity="one">Imported %1$,d find.</item>
+        <item quantity="other">Imported %1$,d finds.</item>
     </plurals>
     <string name="remember_location">Remember places</string>
     <string name="remember_location_hint">Saves a rough place (about 1 km) with new finds, on this device only.</string>
@@ -206,7 +206,7 @@
     <string name="car_nothing">Nothing collected yet</string>
     <string name="car_collected">Collected</string>
     <string name="car_not_yet">Not yet</string>
-    <string name="car_bonus_progress">Bonus: %1$d of %2$d</string>
+    <string name="car_bonus_progress">Bonus: %1$,d of %2$,d</string>
     <string name="car_special">Special plate</string>
     <string name="car_retired">Retired</string>
     <string name="car_all_found">All found</string>
@@ -216,7 +216,7 @@
     <string name="zoom_out">Zoom out</string>
     <string name="basemap">Base map</string>
     <string name="map_attribution">© VersaTiles, © OpenStreetMap contributors</string>
-    <string name="car_more">More: %1$d</string>
+    <string name="car_more">More: %1$,d</string>
     <string name="plate_info_title">How plates are built</string>
     <string name="plate_preview_marked">Underlined: %1$s is what you collect</string>
     <string name="goal_state">All codes in %1$s (%2$s)</string>
@@ -226,7 +226,7 @@
     <string name="welcome_start">Let\'s go</string>
     <string name="onboarding_skip">Skip</string>
     <string name="onboarding_next">Next</string>
-    <string name="onboarding_step">Step %1$d of %2$d: %3$s</string>
+    <string name="onboarding_step">Step %1$,d of %2$,d: %3$s</string>
     <string name="onboarding_welcome_privacy">Your finds stay with you: no account, no cloud, no tracking. The next steps set up the app, one decision each. All of them are optional and can be changed later.</string>
     <string name="onboarding_country_title">Your home country</string>
     <string name="onboarding_country_text">Plate Quest starts with this country and lists it first, so you can type a plate straight away. Voice input uses it too. Other countries are always one tap away, above the input field.</string>
@@ -356,10 +356,10 @@
     <string name="feminine">Feminine forms</string>
     <string name="feminine_hint">Ranks and stickers in the feminine form (German only).</string>
     <string name="rank_current">Rank %1$s</string>
-    <string name="rank_left">%1$d more to reach %2$s</string>
+    <string name="rank_left">%1$,d more to reach %2$s</string>
     <string name="rank_top_short">The top rank!</string>
     <string name="next_goal">Next goal</string>
-    <string name="goal_left">%1$d to go</string>
+    <string name="goal_left">%1$,d to go</string>
     <string name="stat_streak">days in a row</string>
     <string name="badges_title">Sticker book</string>
     <string name="badge_hidden">Hidden sticker</string>
@@ -379,11 +379,11 @@
     <string name="ranks_hint">Your road from learner driver to plate legend.</string>
     <string name="ranks_hint_f">Your road from learner driver to plate legend.</string>
     <plurals name="rank_from">
-        <item quantity="one">From %1$d find</item>
-        <item quantity="other">From %1$d finds</item>
+        <item quantity="one">From %1$,d find</item>
+        <item quantity="other">From %1$,d finds</item>
     </plurals>
     <string name="rank_here">You are here</string>
-    <string name="rank_missing">%1$d more to the next stop</string>
+    <string name="rank_missing">%1$,d more to the next stop</string>
     <string name="badges_all">Open the sticker book</string>
     <string name="stickers_milestones">Milestones</string>
     <string name="stickers_collections">Collections</string>
@@ -408,8 +408,8 @@
     <string name="quip_7">Banks, skyscrapers, and a very big airport.</string>
     <string name="quip_8">Berlin: the plate that is never in a hurry.</string>
     <plurals name="goal_streak">
-        <item quantity="one">%d day in a row</item>
-        <item quantity="other">%d days in a row</item>
+        <item quantity="one">%,d day in a row</item>
+        <item quantity="other">%,d days in a row</item>
     </plurals>
     <string name="trip_title">Trip</string>
     <string name="trip_idle">Start a trip to see what it brings.</string>
@@ -418,33 +418,34 @@
     <string name="trip_end">End trip</string>
     <string name="trip_done">Trip finished</string>
     <plurals name="trip_new_plates">
-        <item quantity="one">%d new plate</item>
-        <item quantity="other">%d new plates</item>
+        <item quantity="one">%,d new plate</item>
+        <item quantity="other">%,d new plates</item>
     </plurals>
     <plurals name="trip_new_countries">
-        <item quantity="one">%d new country</item>
-        <item quantity="other">%d new countries</item>
+        <item quantity="one">%,d new country</item>
+        <item quantity="other">%,d new countries</item>
     </plurals>
     <plurals name="trip_seen_again">
-        <item quantity="one">%d plate seen again</item>
-        <item quantity="other">%d plates seen again</item>
+        <item quantity="one">%,d plate seen again</item>
+        <item quantity="other">%,d plates seen again</item>
     </plurals>
     <string name="passport_title">Passport</string>
     <string name="widget_description">Your rank and how far you are from the next one.</string>
     <string name="widget_top">Top rank reached</string>
     <plurals name="widget_found">
-        <item quantity="one">%d plate found</item>
-        <item quantity="other">%d plates found</item>
+        <item quantity="one">%,d plate found</item>
+        <item quantity="other">%,d plates found</item>
     </plurals>
     <plurals name="widget_missing">
-        <item quantity="one">%d more for the next rank</item>
-        <item quantity="other">%d more for the next rank</item>
+        <item quantity="one">%,d more for the next rank</item>
+        <item quantity="other">%,d more for the next rank</item>
     </plurals>
     <string name="bonus_title">What are bonus plates?</string>
     <string name="bonus_explain">Some plates are not a district: retired codes of districts that no longer exist, and special plates such as army, police or diplomats. They are not part of the total, so you can never fall behind, but every one you find is a bonus on top.</string>
     <string name="chill_mode">Day streak</string>
     <string name="chill_mode_hint">Counts the days in a row you found a plate: the line on the progress page and its stickers. Switch it off to collect without a streak; nothing is lost, switch it on again and the streak is back.</string>
     <string name="sticker_earned">Earned</string>
+    <string name="sticker_locked">Not yet earned</string>
     <string name="sticker_open">Not yet earned. Progress: %1$s</string>
     <string name="rank_icon">Rank as app icon</string>
     <string name="rank_icon_hint">The colour of the app icon shows your rank, from grey for a learner to gold for a plate legend (the Ranks page shows each rank’s colour). It changes when you leave the app; some launchers show it a moment late, and a shortcut you placed yourself may need to be placed again.</string>
@@ -527,8 +528,8 @@
     <string name="finds_by_day_hint">Every find stands under the day you found it on. If you saw it again on a later day, it also stands under the last of those days; the days in between are not stored.</string>
     <string name="finds_today_none">Nothing found yet today</string>
     <plurals name="finds_today">
-        <item quantity="one">%1$d find today</item>
-        <item quantity="other">%1$d finds today</item>
+        <item quantity="one">%1$,d find today</item>
+        <item quantity="other">%1$,d finds today</item>
     </plurals>
     <string name="crash_title">Plate Quest crashed last time</string>
     <string name="crash_text">You can report it, so it gets fixed. The app sends nothing by itself: you see the report first. It names your device, the Android version and what the app was doing, but none of your finds, notes or places. An issue on GitHub is public.</string>

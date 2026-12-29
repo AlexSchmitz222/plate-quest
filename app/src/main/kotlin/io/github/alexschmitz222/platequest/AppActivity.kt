@@ -89,6 +89,7 @@ class AppActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         ShareImage.appName = getString(R.string.app_name)
+        ShareImage.locale = resources.configuration.locales[0]
         crash = CrashLog.files.unseen()
         CrashLog.mark("start")
         // A recreated activity (rotation, language, after a crash) still holds the intent it was started with.

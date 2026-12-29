@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package io.github.alexschmitz222.platequest
 
+import java.util.Locale
+import io.github.alexschmitz222.platequest.core.Numbers
 import android.widget.Toast
 import androidx.core.graphics.withTranslation
 import androidx.core.graphics.withClip
@@ -35,6 +37,11 @@ object ShareImage {
 
     /** The name in the picture's header, in the app's language; set by the activity. */
     var appName = "Plate Quest"
+
+    /** The app's language, for the numbers in the pictures; set by the activity. */
+    var locale: Locale = Locale.ENGLISH
+
+    private fun count(found: Int, total: Int) = "${Numbers.count(found, locale)} / ${Numbers.count(total, locale)}"
 
     private const val TEAL = 0xFF2190A4.toInt()
     private const val INK = 0xFF10252B.toInt()
@@ -152,7 +159,7 @@ object ShareImage {
         canvas.withTranslation(left, 250f) { drawScene(canvas, scene, w, 1.2f) }
         var y = 250f + maxOf(w * scene.aspect, 200f) + 100f
 
-        canvas.drawText("${progress.found} / ${progress.total}", MARGIN, y, paint(TEAL, 110f, bold = true))
+        canvas.drawText(count(progress.found, progress.total), MARGIN, y, paint(TEAL, 110f, bold = true))
         y += 40f
         drawBar(canvas, y, progress.fraction.toFloat())
         y += 110f
@@ -170,14 +177,14 @@ object ShareImage {
         canvas.drawText(appName, MARGIN, 105f, paint(TEAL, 44f, bold = true))
         val found = lines.sumOf { it.found }
         val total = lines.sumOf { it.total }
-        canvas.drawText("$found / $total", MARGIN, 250f, paint(TEAL, 130f, bold = true))
+        canvas.drawText(count(found, total), MARGIN, 250f, paint(TEAL, 130f, bold = true))
         canvas.drawText(fit(summary, paint(MUTED, 44f), WIDTH - 2 * MARGIN), MARGIN, 320f, paint(MUTED, 44f))
         var y = 420f
         val name = paint(INK, 46f, bold = true)
         val count = paint(MUTED, 46f)
         for (line in lines) {
             canvas.drawText(fit("${line.flag} ${line.name}", name, WIDTH - 2 * MARGIN - 260f), MARGIN, y, name)
-            val text = "${line.found} / ${line.total}"
+            val text = count(line.found, line.total)
             canvas.drawText(text, WIDTH - MARGIN - count.measureText(text), y, count)
             drawBar(canvas, y + 22f, if (line.total == 0) 0f else line.found.toFloat() / line.total, height = 22f)
             y += 150f

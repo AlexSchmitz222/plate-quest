@@ -52,11 +52,14 @@ translated on purpose, unlike the extensions). Application ID
   banner. Symbol buttons are round `IconButton`s. A button that only opens another page is a `FilledRow` with an arrow (a filled,
   rounded surface), never a pill. Every tappable thing is a filled surface: a flat row or a bare icon is a bug
   (Material 3 Expressive: containers make controls recognisable). Switch rows are `FilledRow`s too (flat only inside a card,
-  as in the introduction). Chips are for choosing and filtering only (the country chips, the state filter of the map), never for actions; the one other
+  as in the introduction). `FilledRow(modifier) { ListItem(modifier = it) }`: the `clickable`/`toggleable`, with its
+  `Role`, sits on the content element, never on a box around it (TalkBack would read a nameless button). Chips are for
+  choosing and filtering only (the country chips, the state filter of the map), never for actions; the one other
   chip is the `InfoChip` ("+2 bonus"), which only opens an explanation sheet.
   Choices of two or three options (list/map, theme, language) are a `ChoiceGroup` (connected button group).
 - Symbol buttons in headers and next to lists (back, settings, search, filter) are `ToolButton`s: round, tonal, 48 dp, filled in
-  the primary colour while active. No bare icons without a fill; the (i) `InfoButton` stays a plain icon.
+  the primary colour while active. One that switches something takes `active` (shape and `toggleableState`), one that holds a
+  chosen value says it in `state`. No bare icons without a fill; the (i) `InfoButton` stays a plain icon.
 - Share is a `ToolButton` (share icon) at the top right of what it shares (title row of the detail, header row of the map,
   top right of the progress card, title of the trip result), always the last button of that row. Never a pill in a button list.
 - Explanations: under an element at most one short line; anything longer sits behind an (i) `InfoButton`, which opens
@@ -68,7 +71,14 @@ translated on purpose, unlike the extensions). Application ID
   the margin to the screen edge is `medium` on every page (lists, cards, buttons, headers); the inside of a card is `medium`;
   between blocks and between cards `medium`; between the rows of one list (`FilledRow`, `FindRow`, state tiles, country cards) `small`; inside a block (title to content, label to value) `small`;  a section title has `large` above it. A leading
   symbol, badge or ring is `medium` away from its text. A sentence or a count that does not fit moves to the next line
-  (`FlowRow`), it is never cut. A fixed-size disc with a digit uses a font size that does not scale (`toSp()` of a dp value).
+  (`FlowRow`), it is never cut. A drawing with letters in it (sample plate, digit in a disc, number in the ring, sticker
+  symbols) has a fixed size and is wrapped in `FixedTextSize`; give its `lineHeight` too.
+- Screen readers: a row, card or tile is one node with one role; a value and its label are merged (`mergeDescendants`).
+  What only decorates what is already said (flag beside a country name, progress bar, ring, drawing) is silent
+  (`clearAndSetSemantics {}`). A state is said too (`stateDescription`), never shown by colour alone.
+- Numbers from 1,000 are grouped as the app language writes them: `%,d` in `strings.xml` (a test refuses `%d`),
+  `formatCount()` / `core/Numbers` in code.
+- Back on the tabs Collection and Progress leads to Capture first (`PredictiveBackHandler` in `App.kt`).
 - Motion: durations and springs come from `object Motion` in `Motion.kt` (fade in 220 ms, fade out 110, delay 40 for something
   that appears, 70 for a content swap, one soft spring `spatial()` for sizes); use `Reveal` for anything that appears or goes
   away, `slideTransition` for a swap of screens, `Crossfade` with `Motion.FADE_IN` for a swap in place, `softSize()` for a
@@ -76,7 +86,8 @@ translated on purpose, unlike the extensions). Application ID
   (sticker pop, confetti, vehicle ride). Everything is skipped when `rememberMotion()` is false (system "remove animations").
 - Fixed `dp` values and colours belong in `Theme.kt` (`Spacing`, the colour scheme). `tools/check_ui.py` (run by
   `tools/build.sh test`) counts them per file against `tools/check_ui_baseline.json`; the number may only go down
-  (`--update` after cleaning up).
+  (`--update` after cleaning up). It also fails if a text pair of the colour schemes in `Theme.kt` has less than
+  4.5 : 1.
 - Lists: every list of codes or finds is a `FindRow` (badge with check, name, optional second line, optional small map);
   no page builds its own row. Names may use three lines and are never hyphenated by hand. A name that would be split mid-word or need more than three lines next to them stacks under the
   badge and the map; above a font scale of 1.15 the map is left out of lists (the detail shows it). Search results

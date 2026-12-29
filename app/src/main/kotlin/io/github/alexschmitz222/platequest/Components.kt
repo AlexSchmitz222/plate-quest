@@ -3,6 +3,9 @@
 
 package io.github.alexschmitz222.platequest
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.core.net.toUri
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.annotation.DrawableRes
@@ -119,7 +122,9 @@ fun Modifier.peekOnLongPress(onPeek: (Boolean) -> Unit): Modifier = pointerInput
 /** The label of a country chip: the name or the code as chosen, the other one while the chip is held. */
 @Composable
 fun CountryChipLabel(c: Country, names: Boolean, peek: Boolean) {
-    Text(flag(c.code) + "  " + if (names != peek) c.name else c.code)
+    // Silent for a screen reader: the label may be only the code ("DE"), so the chip is given the name.
+    val silent = Modifier.clearAndSetSemantics {}
+    Text(flag(c.code) + "  " + if (names != peek) c.name else c.code, silent)
 }
 
 /** The countries as a row of chips; the selection is shared by all three main screens. */
@@ -142,8 +147,7 @@ fun CountryRow(vm: AtlasViewModel, modifier: Modifier = Modifier) {
                 selected = c.code == vm.selected?.code,
                 onClick = { vm.select(c) },
                 label = { CountryChipLabel(c, vm.countryNames, peek) },
-                // The label may be only the code ("DE"): a screen reader always gets the name.
-                modifier = Modifier.peekOnLongPress { peek = it }.semantics { contentDescription = c.name },
+                modifier = Modifier.peekOnLongPress { peek = it }.semantics { contentDescription = c.name; role = Role.RadioButton },
             )
         }
     }
@@ -464,7 +468,7 @@ fun FindRow(
     // A row that opens something is a filled, rounded surface with a gap to the next one, so it reads as a button.
     var rowWidth by remember { androidx.compose.runtime.mutableIntStateOf(0) }
     val rowModifier = if (onClick != null) {
-        modifier.onSizeChanged { rowWidth = it.width }.padding(vertical = Spacing.tiny).heightIn(min = 72.dp).clip(MaterialTheme.shapes.large).clickable(onClick = onClick)
+        modifier.onSizeChanged { rowWidth = it.width }.padding(vertical = Spacing.tiny).heightIn(min = 72.dp).clip(MaterialTheme.shapes.large).clickable(role = Role.Button, onClick = onClick)
     } else modifier.onSizeChanged { rowWidth = it.width }.heightIn(min = 72.dp)
     val colors = if (onClick != null) androidx.compose.material3.ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer) else rowColors()
     // A long name next to the badge and the small map is squeezed into a narrow column. Only when it would be split
@@ -515,7 +519,7 @@ fun FindRow(
 @Composable
 fun FlagThumb(code: String) {
     androidx.compose.foundation.layout.Box(
-        Modifier.size(56.dp).clip(MaterialTheme.shapes.extraSmall)
+        Modifier.clearAndSetSemantics {}.size(56.dp).clip(MaterialTheme.shapes.extraSmall)
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.extraSmall),
         contentAlignment = Alignment.Center,
     ) { Text(flag(code), style = MaterialTheme.typography.headlineMedium) }
@@ -535,21 +539,38 @@ fun EmptyState(@DrawableRes icon: Int, text: String, modifier: Modifier = Modifi
 fun formatDate(millis: Long): String =
     io.github.alexschmitz222.platequest.core.Dates.date(millis, androidx.compose.ui.platform.LocalConfiguration.current.locales[0])
 
+/** A count as the app writes it everywhere, grouped in the app's language. */
+@Composable
+fun formatCount(value: Int): String =
+    io.github.alexschmitz222.platequest.core.Numbers.count(value, androidx.compose.ui.platform.LocalConfiguration.current.locales[0])
+
+/**
+ * A drawing with letters in it (a sample plate, the digit in a disc, the number in a ring) has a fixed size: its letters
+ * do not grow with the system's font size, or they would be cut off. What it says is also there as text that does grow.
+ */
+@Composable
+fun FixedTextSize(content: @Composable () -> Unit) {
+    val density = LocalDensity.current.density
+    androidx.compose.runtime.CompositionLocalProvider(LocalDensity provides androidx.compose.ui.unit.Density(density, fontScale = 1f), content = content)
+}
+
 /** List rows take the colour of what they lie on, so the same row looks right on a page and in a card. */
 @Composable
 fun rowColors() = androidx.compose.material3.ListItemDefaults.colors(containerColor = Color.Transparent)
 
 /**
  * The one look of a tappable list row (settings, links, switches): a filled, rounded surface
- * so that a row is recognised as a button and rows of a list read the same on every page. [action] is the
- * clickable or toggleable of the row. The page supplies the side margin and the gap between rows ([Spacing.small]).
+ * so that a row is recognised as a button and rows of a list read the same on every page. [modifier] carries the
+ * clickable or toggleable of the row, and [content] has to put it on its outermost element. Around a ListItem, which keeps
+ * its texts to itself, TalkBack would find a button without a name and beside it the texts.
+ * The page supplies the side margin and the gap between rows ([Spacing.small]).
  */
 @Composable
-fun FilledRow(modifier: Modifier, content: @Composable () -> Unit) {
+fun FilledRow(modifier: Modifier, content: @Composable (Modifier) -> Unit) {
     Box(
         Modifier.fillMaxWidth()
-            .clip(MaterialTheme.shapes.large).background(MaterialTheme.colorScheme.surfaceContainer).then(modifier),
-    ) { content() }
+            .clip(MaterialTheme.shapes.large).background(MaterialTheme.colorScheme.surfaceContainer),
+    ) { content(modifier) }
 }
 
 /**
@@ -565,7 +586,7 @@ fun AppCard(
 ) {
     val shape = MaterialTheme.shapes.large
     androidx.compose.material3.Card(
-        if (onClick == null) modifier else modifier.clip(shape).clickable(onClickLabel = onClickLabel, onClick = onClick),
+        if (onClick == null) modifier else modifier.clip(shape).clickable(onClickLabel = onClickLabel, role = Role.Button, onClick = onClick),
         shape = shape,
         colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         content = content,

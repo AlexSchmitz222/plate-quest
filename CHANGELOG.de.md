@@ -24,6 +24,9 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 - Dateien mit mehr als 20 MB werden beim Import abgelehnt.
 - „Rang als App-Symbol“ wechselt das Symbol, wenn du die App verlässt.
 - „Orte merken“ zeigt „aus“, solange die Berechtigung fehlt, zum Beispiel auf einem neuen Gerät.
+- „Zurück“ führt von „Sammlung“ und „Fortschritt“ erst zu „Erfassen“, dann aus der App.
+- Zahlen ab 1.000 haben Tausendertrennzeichen.
+- Ein eingeschalteter Knopf (Suche, Filter, Online-Karte) ist auch an seiner Form erkennbar.
 
 ### Behoben
 
@@ -31,6 +34,10 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 - Orte werden so gefunden, wie man sie schreibt, auch in der Suche der Sammlung: „Rostock“, „Frankfurt am Main“, „Sankt Wendel“. „toel ab 12“ ist TÖL.
 - Ist der Speicher voll, stürzt die App nicht mehr ab. Sie sagt, dass nichts gespeichert wurde, und die bisherigen Funde bleiben erhalten.
 - Die Online-Karte schreibt nicht mehr ins Systemprotokoll, welche Kartenteile sie nicht laden konnte.
+- TalkBack liest jede Zeile als einen Knopf mit Namen, Zahlen zusammen mit ihrer Bezeichnung. Flaggen, Balken und Zeichnungen werden nicht mehr vorgelesen.
+- Bei großer Schrift bleibt die Zahl im Fortschrittsring, Datumsangaben und Ländernamen werden nicht mehr zerrissen.
+- Meldungen am unteren Rand haben die Farben der App (sie waren lila).
+- Nach „Nicht gespeichert“ bleibt das Getippte im Eingabefeld stehen.
 
 ## [0.15.5] - 2026-12-27
 

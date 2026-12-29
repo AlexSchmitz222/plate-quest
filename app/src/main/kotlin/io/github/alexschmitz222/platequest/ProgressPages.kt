@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package io.github.alexschmitz222.platequest
 
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.ui.semantics.Role
 import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -76,8 +78,9 @@ enum class ProgressPage(@StringRes val title: Int) {
 }
 
 @Composable
-internal fun ProgressLink(icon: Int, title: String, value: String, onClick: () -> Unit) = FilledRow(Modifier.clickable(onClick = onClick)) {
+internal fun ProgressLink(icon: Int, title: String, value: String, onClick: () -> Unit) = FilledRow(Modifier.clickable(role = Role.Button, onClick = onClick)) { m ->
     ListItem(
+        modifier = m,
         headlineContent = { Text(title) },
         supportingContent = { Text(value) },
         leadingContent = { SymbolIcon(icon, null) },
@@ -91,10 +94,18 @@ internal fun CountryCard(country: Country, p: io.github.alexschmitz222.plateques
     AppCard(Modifier.fillMaxWidth().softSize(), onClick = { onOpen(country) }) {
         Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
-                Text(flag(country.code), style = MaterialTheme.typography.headlineMedium)
-                Text(country.name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                if (p.total > 0 && p.found >= p.total) Seal(country)
-                Text(stringResource(R.string.progress_format, p.found, p.total), style = MaterialTheme.typography.titleMedium)
+                Text(flag(country.code), Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.headlineMedium)
+                // The count moves under the name where both do not fit in one line; a name is never split to make room.
+                FlowRow(
+                    Modifier.weight(1f), horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalArrangement = Arrangement.spacedBy(Spacing.small), itemVerticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(country.name, Modifier.padding(end = Spacing.medium), style = MaterialTheme.typography.titleMedium)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
+                        if (p.total > 0 && p.found >= p.total) Seal(country)
+                        Text(stringResource(R.string.progress_format, p.found, p.total), style = MaterialTheme.typography.titleMedium)
+                    }
+                }
             }
             ProgressBar(p.fraction.toFloat(), Modifier.fillMaxWidth())
             if (p.bonus > 0) {
@@ -162,13 +173,16 @@ fun rememberStickers(vm: AtlasViewModel): Stickers {
     val hiddenNames = Badge.entries.map { stringResource(it.nameRes()) to stringResource(it.textRes()) }
     val hiddenLabel = stringResource(R.string.badge_hidden)
     val seals = vm.mainCountries.map { stringResource(R.string.seal_complete, it.name) }
+    val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+    fun ratio(found: Int, total: Int) =
+        io.github.alexschmitz222.platequest.core.Numbers.count(found, locale) + "/" + io.github.alexschmitz222.platequest.core.Numbers.count(total, locale)
     return remember(vm.atlas, vm.countries, vm.defaultCode, vm.badges, vm.chillMode, hiddenNames, seals) {
         val stats = vm.stats()
         fun order(list: List<Sticker>) = list.sortedWith(compareBy({ !it.earned }, { -it.fraction }))
         Stickers(
-            order(vm.goals(stats).map { Sticker("a-${it.kind}-${it.target}", it.kind.symbol(), achievementTitle(context, it.kind, it.target), null, "${it.current}/${it.target}", it.fraction, it.unlocked, milestoneCount(it.kind, it.target), isRare(it.kind, it.target)) }),
-            order(CollectionGoals.all(vm.atlas, vm.countries).map { Sticker("g-${it.country.code}-${it.kind}-${it.state}", goalEmoji(it.kind, it.country.code), goalTitle(context, it.kind, it.state, it.country.code), null, "${it.found}/${it.total}", it.fraction, it.complete) }),
-            order(vm.mainCountries.mapIndexed { i, c -> vm.atlas.progress(c).let { p -> Sticker("c-${c.code}", flag(c.code), seals[i], null, "${p.found}/${p.total}", p.fraction.toFloat(), p.total > 0 && p.found >= p.total) } }),
+            order(vm.goals(stats).map { Sticker("a-${it.kind}-${it.target}", it.kind.symbol(), achievementTitle(context, it.kind, it.target), null, ratio(it.current, it.target), it.fraction, it.unlocked, milestoneCount(it.kind, it.target), isRare(it.kind, it.target)) }),
+            order(CollectionGoals.all(vm.atlas, vm.countries).map { Sticker("g-${it.country.code}-${it.kind}-${it.state}", goalEmoji(it.kind, it.country.code), goalTitle(context, it.kind, it.state, it.country.code), null, ratio(it.found, it.total), it.fraction, it.complete) }),
+            order(vm.mainCountries.mapIndexed { i, c -> vm.atlas.progress(c).let { p -> Sticker("c-${c.code}", flag(c.code), seals[i], null, ratio(p.found, p.total), p.fraction.toFloat(), p.total > 0 && p.found >= p.total) } }),
             Badge.entries.mapIndexed { i, b -> val earned = b.id in vm.badges; Sticker("h-${b.id}", if (earned) b.emoji() else "❔", if (earned) hiddenNames[i].first else hiddenLabel, if (earned) hiddenNames[i].second else null, null, if (earned) 1f else 0f, earned, gold = true) },
         )
     }
@@ -235,8 +249,10 @@ fun BadgesPage(vm: AtlasViewModel, onBack: () -> Unit) {
     // Only what has been reached, unless the open ones are asked for.
     var showOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     Page(ProgressPage.BADGES.title, onBack) { padding ->
+        // With a large font a cell grows too, else a date would break in the middle ("26.12.202 / 6").
+        val cellScale = androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceIn(1f, 1.5f)
         LazyVerticalGrid(
-            GridCells.Adaptive(104.dp), Modifier.padding(padding), contentPadding = PaddingValues(Spacing.medium),
+            GridCells.Adaptive(104.dp * cellScale), Modifier.padding(padding), contentPadding = PaddingValues(Spacing.medium),
             horizontalArrangement = Arrangement.spacedBy(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium),
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
@@ -264,7 +280,7 @@ fun BadgesPage(vm: AtlasViewModel, onBack: () -> Unit) {
     stickers.all.firstOrNull { it.key == open }?.let { s ->
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { open = null },
-            icon = { Text(s.emoji.repeat(s.count), style = MaterialTheme.typography.headlineLarge) },
+            icon = { Text(s.emoji.repeat(s.count), Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.headlineLarge) },
             title = { Text(s.title, textAlign = TextAlign.Center) },
             text = {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
@@ -287,8 +303,10 @@ private fun StickerTile(s: Sticker, reachedMillis: Long?, onClick: () -> Unit) {
     val gold = s.gold && s.earned
     val ring = if (gold) androidx.compose.ui.graphics.Color(0xFFE0A800) else if (s.earned) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
     val face = if (gold) androidx.compose.ui.graphics.Color(0xFF5A4300) else if (s.earned) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.surfaceVariant
-    Column(Modifier.fillMaxWidth().clickable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
-        Box(Modifier.size(88.dp), contentAlignment = Alignment.Center) {
+    // The disc is a picture: the symbols on it would be read one by one, so TalkBack only hears whether it is earned.
+    val state = stringResource(if (s.earned) R.string.sticker_earned else R.string.sticker_locked)
+    Column(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).semantics { stateDescription = state }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
+        Box(Modifier.size(88.dp).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
             androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().fillMaxHeight()) {
                 val c = center
                 val outer = size.minDimension / 2f
@@ -315,11 +333,14 @@ private fun StickerTile(s: Sticker, reachedMillis: Long?, onClick: () -> Unit) {
             // 1 centred; 2 side by side; 3 a triangle (point up); 4 a diamond (point down); 5 a pentagon (point up).
             val spots = symbolSpots(s.count)
             val size = when (s.count) { 1 -> 34.sp; 2 -> 26.sp; 3 -> 22.sp; else -> 19.sp }
-            spots.forEach { (x, y) ->
-                Text(
-                    s.emoji, Modifier.offset(x = (x * 30).dp, y = (y * 30).dp).grayscale(!s.earned).alpha(if (s.earned) 1f else 0.75f),
-                    maxLines = 1, fontSize = size,
-                )
+            // The symbols are part of the drawing: with the system's font they would grow over each other.
+            FixedTextSize {
+                spots.forEach { (x, y) ->
+                    Text(
+                        s.emoji, Modifier.offset(x = (x * 30).dp, y = (y * 30).dp).grayscale(!s.earned).alpha(if (s.earned) 1f else 0.75f),
+                        maxLines = 1, fontSize = size,
+                    )
+                }
             }
         }
         Text(s.title, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis, color = if (s.earned) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
@@ -377,9 +398,11 @@ fun RanksPage(vm: AtlasViewModel, onBack: () -> Unit) {
                         if (here) RoadPiece(0.dp, if (arrived) 43.dp else hereH, lead, total, shift, done, roadColour, fadeEnd = !arrived, moving = !arrived, finish = arrived)
                         if (i == current + 1) RoadPiece(0.dp, tail, lead + hereH, total, shift, done, roadColour)
                         if (here) {
+                            val vehicleName = stringResource(rankRes(i))
                             VehicleIcon(
                                 rankVehicle(i, surprise), if (motion && !arrived) blink.value else 0f,
                                 Modifier.align(Alignment.TopCenter).offset(y = 28.dp).size(44.dp, 78.dp)
+                                    .semantics { contentDescription = vehicleName }
                                     // No ripple: it is a little extra, not a button to look at.
                                     .clickable(
                                         interactionSource = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null,
@@ -395,7 +418,7 @@ fun RanksPage(vm: AtlasViewModel, onBack: () -> Unit) {
                             Box(Modifier.align(Alignment.TopCenter).padding(top = Spacing.small).size(18.dp).background(if (reached) done else open, CircleShape))
                         }
                     }
-                    Column(Modifier.weight(1f).padding(start = Spacing.small, bottom = Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.tiny)) {
+                    Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}.padding(start = Spacing.small, bottom = Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.tiny)) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.small)) {
                             // The colour the app icon has at this rank (when the rank icon is on).
                             if (vm.rankIcon) Box(Modifier.size(12.dp).background(androidx.compose.ui.res.colorResource(rankIconColour(i)), CircleShape))

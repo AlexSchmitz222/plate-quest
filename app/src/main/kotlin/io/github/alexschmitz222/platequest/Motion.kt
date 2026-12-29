@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package io.github.alexschmitz222.platequest
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
@@ -93,10 +94,12 @@ fun animatedFraction(target: Float): Float {
 @Composable
 fun ProgressBar(fraction: Float, modifier: Modifier = Modifier) {
     val shown = animatedFraction(fraction)
+    // Every bar stands next to its numbers; by itself it would be one more stop for a screen reader inside a card.
+    val silent = modifier.clearAndSetSemantics {}
     if (rememberMotion() && shown > 0.001f && shown < 0.999f) {
-        androidx.compose.material3.LinearWavyProgressIndicator(progress = { shown }, modifier = modifier.fillMaxWidth(), waveSpeed = 0.dp)
+        androidx.compose.material3.LinearWavyProgressIndicator(progress = { shown }, modifier = silent.fillMaxWidth(), waveSpeed = 0.dp)
     } else {
-        LinearProgressIndicator(progress = { shown }, modifier.fillMaxWidth().height(6.dp), gapSize = 0.dp, drawStopIndicator = {})
+        LinearProgressIndicator(progress = { shown }, silent.fillMaxWidth().height(6.dp), gapSize = 0.dp, drawStopIndicator = {})
     }
 }
 

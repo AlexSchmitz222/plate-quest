@@ -41,9 +41,9 @@ fun PlateGuide(country: Country, onBack: () -> Unit) {
                 Column(Modifier.padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
                     PlatePreview(country, Modifier.fillMaxWidth(), numbered = true)
                     plateElements(plate).forEachIndexed { i, element ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.medium), verticalAlignment = Alignment.CenterVertically) {
+                        Row(Modifier.semantics(mergeDescendants = true) {}, horizontalArrangement = Arrangement.spacedBy(Spacing.medium), verticalAlignment = Alignment.CenterVertically) {
                             Box(Modifier.size(24.dp).background(Color(0xFFFFB300), CircleShape), contentAlignment = Alignment.Center) {
-                                Text((i + 1).toString(), color = Color(0xFF1B1B1B), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                                FixedTextSize { Text((i + 1).toString(), color = Color(0xFF1B1B1B), fontSize = 13.sp, fontWeight = FontWeight.Bold, lineHeight = 13.sp) }
                             }
                             Text(stringResource(elementText(element)), style = MaterialTheme.typography.bodyMedium)
                         }

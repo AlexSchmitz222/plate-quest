@@ -25,6 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An import refuses files of more than 20 MB with a message of its own.
 - “Rank as app icon” changes the icon when you leave the app; Android closed the app when it changed while in use.
 - “Remember places” shows as off while the permission is missing, for example on a new device.
+- Back on the tabs “Collection” and “Progress” leads to “Capture” first; a second Back leaves the app.
+- Numbers from 1,000 are grouped as the app language writes them (“1,409”), in the app, the widget, the shared picture and the car.
+- A button that switches something on (search, filter, online map) shows it by its shape too, not only by its colour.
 
 ### Fixed
 
@@ -34,6 +37,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Finds that cannot be read for a moment are no longer at risk of being replaced by an empty collection.
 - A deeply nested file no longer overflows the import.
 - The online map no longer writes to the system log which parts of the map it could not load.
+- TalkBack reads each row as one button with its name, numbers together with what they count, and the state of switches and stickers. Flags, progress bars and drawings are no longer read.
+- With large text the number stays inside the progress ring, dates and country names are no longer broken in the sticker book and the list of all countries, and sticker symbols and sample plates keep their size.
+- Messages at the bottom of the screen and error colours use the colours of the app (they were purple).
+- After “Not saved” the typed plate stays in the capture field.
 
 ## [0.15.5] - 2026-12-27
 

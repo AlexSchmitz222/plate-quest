@@ -69,6 +69,8 @@ fun ProgressScreen(vm: AtlasViewModel, onOpen: (Country) -> Unit, onPage: (Progr
         item {
             val context = LocalContext.current
             val shareTitle = stringResource(R.string.share_progress)
+            val countries = formatCount(stats.countries)
+            val sightings = formatCount(stats.sightings)
             val countriesLabel = androidx.compose.ui.res.pluralStringResource(R.plurals.stat_countries, stats.countries)
             val sightingsLabel = stringResource(R.string.stat_sightings)
             Card(
@@ -81,23 +83,21 @@ fun ProgressScreen(vm: AtlasViewModel, onOpen: (Country) -> Unit, onPage: (Progr
                         Box(contentAlignment = Alignment.Center) {
                             val ring = animatedFraction(if (total == 0) 0f else found.toFloat() / total)
                             androidx.compose.material3.CircularWavyProgressIndicator(
-                                progress = { ring }, Modifier.size(88.dp),
+                                progress = { ring }, Modifier.size(88.dp).clearAndSetSemantics {},
                                 trackColor = MaterialTheme.colorScheme.outline, waveSpeed = 0.dp,
                             )
-                            Text(
-                                "%.1f%%".format(LocalConfiguration.current.locales[0], if (total == 0) 0.0 else found * 100.0 / total),
-                                style = MaterialTheme.typography.titleMedium,
-                            )
+                            val percent = "%.1f%%".format(LocalConfiguration.current.locales[0], if (total == 0) 0.0 else found * 100.0 / total)
+                            FixedTextSize { Text(percent, style = MaterialTheme.typography.titleMedium) }
                         }
-                        Column(Modifier.weight(1f)) {
-                            Text(found.toString(), style = MaterialTheme.typography.displayMedium)
+                        Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
+                            Text(formatCount(found), style = MaterialTheme.typography.displayMedium)
                             Text(stringResource(R.string.overall, total), style = MaterialTheme.typography.bodyLarge)
                         }
                         // Share is always the last tool button at the top right of what it shares.
                         ToolButton(R.drawable.ic_share_variant_outline, shareTitle, {
                             val lines = vm.mainCountries.map { c -> progress.getValue(c).let { ShareImage.CountryLine(flag(c.code), c.name + if (it.total > 0 && it.found >= it.total) " ★" else "", it.found, it.total) } }
                             ShareImage.shareProgress(
-                                context, ShareImage.renderOverall(lines, "${stats.countries} $countriesLabel · ${stats.sightings} $sightingsLabel", if (vm.gamification) reachedTitles(context, goals) else emptyList()),
+                                context, ShareImage.renderOverall(lines, "$countries $countriesLabel · $sightings $sightingsLabel", if (vm.gamification) reachedTitles(context, goals) else emptyList()),
                                 "plate-quest-progress", shareTitle,
                             )
                         }, Modifier.align(Alignment.Top))
@@ -134,9 +134,9 @@ private fun StatsRow(stats: Stats, streak: Int) {
         AppCard(m) {
             // With a large font three columns split words ("Coun-tries"): then one per row.
             val tiles = listOf<@Composable (Modifier) -> Unit>(
-                { t -> StatTile(stats.countries.toString(), androidx.compose.ui.res.pluralStringResource(R.plurals.stat_countries, stats.countries), t) },
-                { t -> StatTile(stats.sightings.toString(), stringResource(R.string.stat_sightings), t) },
-                { t -> StatTile(stats.lastWeek.toString(), stringResource(R.string.stat_week), t) },
+                { t -> StatTile(formatCount(stats.countries), androidx.compose.ui.res.pluralStringResource(R.plurals.stat_countries, stats.countries), t) },
+                { t -> StatTile(formatCount(stats.sightings), stringResource(R.string.stat_sightings), t) },
+                { t -> StatTile(formatCount(stats.lastWeek), stringResource(R.string.stat_week), t) },
             )
             Column(Modifier.fillMaxWidth().padding(vertical = Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
                 tiles.chunked(if (largeFont) 1 else 3).forEach { row -> Row(Modifier.fillMaxWidth()) { row.forEach { it(Modifier.weight(1f)) } } }
@@ -147,7 +147,7 @@ private fun StatsRow(stats: Stats, streak: Int) {
         AppCard(m) {
             val spoken = androidx.compose.ui.res.pluralStringResource(R.plurals.goal_streak, streak, streak)
             Box(Modifier.fillMaxWidth().padding(vertical = Spacing.medium), contentAlignment = Alignment.Center) {
-                StatTile("🔥 $streak", stringResource(R.string.stat_streak), Modifier.clearAndSetSemantics { contentDescription = spoken })
+                StatTile("🔥 " + formatCount(streak), stringResource(R.string.stat_streak), Modifier.clearAndSetSemantics { contentDescription = spoken })
             }
         }
     }
@@ -163,7 +163,7 @@ private fun StatsRow(stats: Stats, streak: Int) {
 private fun RankBlock(found: Int, onOpen: () -> Unit) {
     val rank = Ranks.of(found)
     val missing = Ranks.missing(found)
-    Column(Modifier.fillMaxWidth().clickable(onClickLabel = stringResource(R.string.ranks_title), onClick = onOpen), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
+    Column(Modifier.fillMaxWidth().clickable(onClickLabel = stringResource(R.string.ranks_title), role = androidx.compose.ui.semantics.Role.Button, onClick = onOpen), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
         Text(stringResource(R.string.rank_current, stringResource(rankRes(rank))), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
         if (missing == null) Text(stringResource(R.string.rank_top_short), style = MaterialTheme.typography.bodyMedium)
         else {
@@ -191,7 +191,7 @@ private fun NextGoalCard(goal: CollectionGoal, onOpen: () -> Unit) {
 
 @Composable
 private fun StatTile(value: String, label: String, modifier: Modifier = Modifier) {
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(modifier.semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(value, style = MaterialTheme.typography.headlineMedium)
         Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }

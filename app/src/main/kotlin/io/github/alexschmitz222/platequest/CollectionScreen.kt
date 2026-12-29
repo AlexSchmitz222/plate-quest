@@ -3,6 +3,7 @@
 
 package io.github.alexschmitz222.platequest
 
+import androidx.compose.ui.semantics.role
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.graphics.Color
@@ -111,12 +112,15 @@ private fun SearchButton(tools: ListTools) =
  * (the sheet that picks a state). An active filter shows as a filled button.
  */
 @Composable
-private fun FilterButton(tools: ListTools, map: Boolean, stateActive: Boolean, onState: () -> Unit) {
+private fun FilterButton(tools: ListTools, map: Boolean, state: String?, onState: () -> Unit) {
     var menu by remember { mutableStateOf(false) }
     Box {
+        val chosen = if (map) state ?: stringResource(R.string.state_filter_all) else stringResource(
+            when (tools.filter) { Filter.ALL -> R.string.filter_all; Filter.FOUND -> R.string.filter_found; Filter.MISSING -> R.string.filter_missing },
+        )
         ToolButton(
             R.drawable.ic_filter_variant, stringResource(if (map) R.string.state_filter_title else R.string.filter_open),
-            { if (map) onState() else menu = true }, active = if (map) stateActive else tools.filter != Filter.ALL,
+            { if (map) onState() else menu = true }, active = if (map) state != null else tools.filter != Filter.ALL, state = chosen,
         )
         androidx.compose.material3.DropdownMenu(menu && !map, { menu = false }) {
             listOf(Filter.ALL to R.string.filter_all, Filter.FOUND to R.string.filter_found, Filter.MISSING to R.string.filter_missing).forEach { (f, label) ->
@@ -134,7 +138,7 @@ private fun FilterButton(tools: ListTools, map: Boolean, stateActive: Boolean, o
 @Composable
 private fun ListToolButtons(tools: ListTools) {
     SearchButton(tools)
-    FilterButton(tools, map = false, stateActive = false) {}
+    FilterButton(tools, map = false, state = null) {}
 }
 
 /** The search field under the header; closing it clears the text. */
@@ -194,7 +198,7 @@ fun CollectionScreen(vm: AtlasViewModel, onOpenState: (String) -> Unit, modifier
                     !mapMode || hasStates,
                     enter = if (motion) Motion.slideAwayIn() else EnterTransition.None,
                     exit = if (motion) Motion.slideAwayOut() else ExitTransition.None,
-                ) { FilterButton(tools, mapMode, stateFilter != null) { stateSheet = true } }
+                ) { FilterButton(tools, mapMode, stateFilter) { stateSheet = true } }
             }
             if (!mapMode && country?.hasRegions == true) ListSearchField(tools)
         }
@@ -481,7 +485,7 @@ internal fun StateTile(name: String, p: io.github.alexschmitz222.platequest.core
     val found = if (p.total > 0) p.found else p.bonus
     val total = if (p.total > 0) p.total else entries
     androidx.compose.material3.Card(
-        onClick, modifier.fillMaxWidth().padding(vertical = Spacing.tiny),
+        onClick, modifier.fillMaxWidth().padding(vertical = Spacing.tiny).semantics { role = Role.Button },
         shape = MaterialTheme.shapes.extraLarge,
         colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
     ) {

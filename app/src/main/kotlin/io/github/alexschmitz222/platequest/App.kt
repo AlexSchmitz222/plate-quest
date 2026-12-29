@@ -134,10 +134,11 @@ fun PlateQuestApp(vm: AtlasViewModel) {
     val motion = rememberMotion()
     // Predictive back: while the gesture runs the page shrinks and follows the finger; cancelling springs it back.
     var backProgress by androidx.compose.runtime.remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
-    androidx.activity.compose.PredictiveBackHandler(stack.isNotEmpty()) { progress ->
+    // On the other two tabs "back" leads to Capture before it leaves the app.
+    androidx.activity.compose.PredictiveBackHandler(stack.isNotEmpty() || tab != Tab.CAPTURE) { progress ->
         try {
             progress.collect { if (motion) backProgress = it.progress }
-            back()
+            if (stack.isNotEmpty()) back() else tab = Tab.CAPTURE
         } finally { backProgress = 0f }
     }
     androidx.compose.animation.AnimatedContent(stack, Modifier.graphicsLayer {

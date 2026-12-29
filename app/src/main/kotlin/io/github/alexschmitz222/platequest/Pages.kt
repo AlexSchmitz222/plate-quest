@@ -3,6 +3,7 @@
 
 package io.github.alexschmitz222.platequest
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.animation.AnimatedContent
 import android.app.Activity
 import android.Manifest
@@ -111,8 +112,9 @@ private fun SectionTitle(@StringRes text: Int) =
     )
 
 @Composable
-internal fun LinkRow(@DrawableRes icon: Int, @StringRes title: Int, onClick: () -> Unit) = FilledRow(Modifier.clickable(onClick = onClick)) {
+internal fun LinkRow(@DrawableRes icon: Int, @StringRes title: Int, onClick: () -> Unit) = FilledRow(Modifier.clickable(role = Role.Button, onClick = onClick)) { m ->
     ListItem(
+        modifier = m,
         headlineContent = { Text(stringResource(title)) },
         leadingContent = { SymbolIcon(icon, null) },
         trailingContent = { SymbolIcon(R.drawable.ic_chevron_right, null) },
@@ -124,12 +126,13 @@ internal fun LinkRow(@DrawableRes icon: Int, @StringRes title: Int, onClick: () 
 @Composable
 private fun ReportProblemRow() {
     val context = LocalContext.current
-    FilledRow(Modifier.clickable {
+    FilledRow(Modifier.clickable(role = Role.Button) {
         val version = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
         val info = "Plate Quest $version, Android ${android.os.Build.VERSION.RELEASE}, ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}"
         context.openLink(UpdateCheck.NEW_ISSUE + "?body=" + android.net.Uri.encode("\n\n---\n$info"))
-    }) {
+    }) { m ->
         ListItem(
+            modifier = m,
             headlineContent = { Text(stringResource(R.string.report_problem)) },
             supportingContent = { Text(stringResource(R.string.report_problem_short)) },
             leadingContent = { SymbolIcon(R.drawable.ic_bug_outline, null) },
@@ -246,8 +249,9 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onCountries: () -> Unit
             if (onGallery != null) item { LinkRow(R.drawable.ic_palette_swatch, R.string.design_gallery, onGallery) }
             item {
                 val context = LocalContext.current
-                FilledRow(Modifier.clickable { context.openLink(UpdateCheck.REPO) }) {
+                FilledRow(Modifier.clickable(role = Role.Button, onClick = { context.openLink(UpdateCheck.REPO) })) { m ->
                     ListItem(
+                        modifier = m,
                         headlineContent = { Text(stringResource(R.string.github_link)) },
                         leadingContent = { SymbolIcon(R.drawable.ic_open_in_new, null) },
                         colors = rowColors(),
@@ -427,8 +431,9 @@ fun SourcesPage(vm: AtlasViewModel, country: Country, region: Region, onBack: ()
                 }
             }
             item {
-                FilledRow(Modifier.clickable(onClick = onAllLicences)) {
+                FilledRow(Modifier.clickable(role = Role.Button, onClick = onAllLicences)) { m ->
                     ListItem(
+                        modifier = m,
                         headlineContent = { Text(stringResource(R.string.licences_all)) },
                         leadingContent = { SymbolIcon(R.drawable.ic_scale_balance, null) },
                         trailingContent = { SymbolIcon(R.drawable.ic_chevron_right, null) },
@@ -558,11 +563,12 @@ fun CountriesPage(vm: AtlasViewModel, onBack: () -> Unit) {
             items(all, key = { it.code }) { country ->
                 val on = vm.isCountryOn(country)
                 val last = on && onCount == 1
-                FilledRow(Modifier.toggleable(on, enabled = !last, role = Role.Switch) { vm.setCountryOn(country, it) }) {
+                FilledRow(Modifier.toggleable(on, enabled = !last, role = Role.Switch) { vm.setCountryOn(country, it) }) { m ->
                     ListItem(
+                        modifier = m,
                         headlineContent = { Text(country.name) },
                         supportingContent = if (last) { { Text(stringResource(R.string.country_stays_on)) } } else null,
-                        leadingContent = { Text(flag(country.code)) },
+                        leadingContent = { Text(flag(country.code), Modifier.clearAndSetSemantics {}) },
                         trailingContent = { Switch(on, null, enabled = !last) },
                         colors = rowColors(),
                     )
@@ -611,8 +617,9 @@ internal fun FeminineToggle(vm: AtlasViewModel) =
 
 @Composable
 internal fun VoiceCheckRow(onOpen: () -> Unit) {
-    FilledRow(Modifier.clickable(onClick = onOpen)) {
+    FilledRow(Modifier.clickable(role = Role.Button, onClick = onOpen)) { m ->
         ListItem(
+            modifier = m,
             headlineContent = { Text(stringResource(R.string.voice_help_title)) },
             supportingContent = { Text(stringResource(R.string.voice_try_title) + " · " + stringResource(R.string.voice_log_title)) },
             leadingContent = { SymbolIcon(R.drawable.ic_microphone, null) },

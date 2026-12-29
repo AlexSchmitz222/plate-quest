@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package io.github.alexschmitz222.platequest
 
+import androidx.compose.ui.semantics.Role
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -271,8 +272,8 @@ private fun Summary(vm: AtlasViewModel, jump: (Step) -> Unit) {
     Text(stringResource(R.string.summary_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
     // Each row leads back to its step, to change the choice.
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) { rows.forEach { (icon, step, text) ->
-        FilledRow(Modifier.clickable(onClickLabel = stringResource(R.string.sum_change)) { jump(step) }) { Row(
-            Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = Spacing.medium, vertical = Spacing.small),
+        FilledRow(Modifier.clickable(onClickLabel = stringResource(R.string.sum_change), role = Role.Button) { jump(step) }) { m -> Row(
+            m.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = Spacing.medium, vertical = Spacing.small),
             horizontalArrangement = Arrangement.spacedBy(Spacing.medium), verticalAlignment = Alignment.CenterVertically,
         ) {
             SymbolIcon(icon, null, tint = MaterialTheme.colorScheme.primary)

@@ -8,8 +8,8 @@
     <string name="not_found">Nichts gefunden für „%1$s“.</string>
     <string name="pick_one">Welches davon?</string>
     <string name="pick_this">Meinst du das?</string>
-    <string name="progress_format">%1$d von %2$d</string>
-    <string name="bonus_format">+%1$d Bonus</string>
+    <string name="progress_format">%1$,d von %2$,d</string>
+    <string name="bonus_format">+%1$,d Bonus</string>
     <string name="origin_label">Herkunft</string>
     <string name="no_map">Für dieses Land gibt es noch keine Karte.</string>
     <string name="map_of">Karte von %1$s</string>
@@ -46,14 +46,14 @@
     <string name="clear">Leeren</string>
     <string name="just_now">gerade eben</string>
     <plurals name="ago_minutes">
-        <item quantity="one">vor %1$d Minute</item>
-        <item quantity="other">vor %1$d Minuten</item>
+        <item quantity="one">vor %1$,d Minute</item>
+        <item quantity="other">vor %1$,d Minuten</item>
     </plurals>
     <plurals name="ago_hours">
-        <item quantity="one">vor %1$d Stunde</item>
-        <item quantity="other">vor %1$d Stunden</item>
+        <item quantity="one">vor %1$,d Stunde</item>
+        <item quantity="other">vor %1$,d Stunden</item>
     </plurals>
-    <string name="group_progress">%1$d von %2$d in %3$s</string>
+    <string name="group_progress">%1$,d von %2$,d in %3$s</string>
     <string name="group_complete">%s komplett!</string>
     <string name="recent">Zuletzt gefunden</string>
     <string name="list_view">Liste</string>
@@ -89,11 +89,11 @@
     <string name="export_text">Sammlung als Datei sichern.</string>
     <string name="import_title">Import</string>
     <string name="import_text">Spiele ein Backup dieser App oder einen Export (JSON oder CSV) der Apps „License Plate Collection“, „Kennzeichen“ oder „Kennzeichenrallye“ ein. Nichts geht verloren.</string>
-    <string name="overall">von %1$d gefunden</string>
+    <string name="overall">von %1$,d gefunden</string>
     <string name="seen_again">Erneut gesehen</string>
     <plurals name="seen_times">
         <item quantity="one">Einmal gesehen</item>
-        <item quantity="other">%d-mal gesehen</item>
+        <item quantity="other">%,d-mal gesehen</item>
     </plurals>
     <string name="note">Notiz (z. B. wo du es gesehen hast)</string>
     <string name="map_tap_hint">Tippe auf ein Gebiet für Details</string>
@@ -104,28 +104,28 @@
     <string name="stat_sightings">Gesehen</string>
     <string name="stat_week">Diese Woche</string>
     <plurals name="goal_found">
-        <item quantity="one">%d Herkunftsort finden</item>
-        <item quantity="other">%d Herkunftsorte finden</item>
+        <item quantity="one">%,d Herkunftsort finden</item>
+        <item quantity="other">%,d Herkunftsorte finden</item>
     </plurals>
     <plurals name="goal_countries">
-        <item quantity="one">%d Land besuchen</item>
-        <item quantity="other">%d Länder besuchen</item>
+        <item quantity="one">%,d Land besuchen</item>
+        <item quantity="other">%,d Länder besuchen</item>
     </plurals>
     <plurals name="goal_completed_countries">
-        <item quantity="one">%d Land vervollständigen</item>
-        <item quantity="other">%d Länder vervollständigen</item>
+        <item quantity="one">%,d Land vervollständigen</item>
+        <item quantity="other">%,d Länder vervollständigen</item>
     </plurals>
     <plurals name="goal_completed_states">
-        <item quantity="one">%d Bundesland vervollständigen</item>
-        <item quantity="other">%d Bundesländer vervollständigen</item>
+        <item quantity="one">%,d Bundesland vervollständigen</item>
+        <item quantity="other">%,d Bundesländer vervollständigen</item>
     </plurals>
     <plurals name="goal_bonus">
-        <item quantity="one">%d Bonus-Kürzel finden</item>
-        <item quantity="other">%d Bonus-Kürzel finden</item>
+        <item quantity="one">%,d Bonus-Kürzel finden</item>
+        <item quantity="other">%,d Bonus-Kürzel finden</item>
     </plurals>
     <plurals name="goal_sightings">
-        <item quantity="one">%d Kennzeichen sehen</item>
-        <item quantity="other">%d Kennzeichen sehen</item>
+        <item quantity="one">%,d Kennzeichen sehen</item>
+        <item quantity="other">%,d Kennzeichen sehen</item>
     </plurals>
     <string name="share_find">Als Bild teilen</string>
     <string name="speak">Sprechen</string>
@@ -134,18 +134,18 @@
     <string name="import_details_show">Details anzeigen</string>
     <string name="import_details_hide">Details ausblenden</string>
     <plurals name="import_details_finds">
-        <item quantity="one">%1$d Fund</item>
-        <item quantity="other">%1$d Funde</item>
+        <item quantity="one">%1$,d Fund</item>
+        <item quantity="other">%1$,d Funde</item>
     </plurals>
-    <string name="import_details_skipped">Nicht zugeordnet (%1$d)</string>
+    <string name="import_details_skipped">Nicht zugeordnet (%1$,d)</string>
     <plurals name="import_skipped">
-        <item quantity="one">%1$d ließ sich nicht zuordnen: %2$s</item>
-        <item quantity="other">%1$d ließen sich nicht zuordnen: %2$s</item>
+        <item quantity="one">%1$,d ließ sich nicht zuordnen: %2$s</item>
+        <item quantity="other">%1$,d ließen sich nicht zuordnen: %2$s</item>
     </plurals>
     <string name="import_country_only">Nur als ganzes Land abgehakt, daher nichts zu übernehmen (es zählt über seine Kürzel): %1$s.</string>
     <plurals name="import_count">
-        <item quantity="one">%1$d Fund importiert.</item>
-        <item quantity="other">%1$d Funde importiert.</item>
+        <item quantity="one">%1$,d Fund importiert.</item>
+        <item quantity="other">%1$,d Funde importiert.</item>
     </plurals>
     <string name="remember_location">Orte merken</string>
     <string name="remember_location_hint">Speichert zu neuen Funden einen groben Ort (ca. 1 km), nur auf diesem Gerät.</string>
@@ -206,7 +206,7 @@
     <string name="car_nothing">Noch nichts gesammelt</string>
     <string name="car_collected">Gesammelt</string>
     <string name="car_not_yet">Noch nicht</string>
-    <string name="car_bonus_progress">Bonus: %1$d von %2$d</string>
+    <string name="car_bonus_progress">Bonus: %1$,d von %2$,d</string>
     <string name="car_special">Sonderkennzeichen</string>
     <string name="car_retired">Ausgelaufen</string>
     <string name="car_all_found">Alles gefunden</string>
@@ -216,7 +216,7 @@
     <string name="zoom_out">Verkleinern</string>
     <string name="basemap">Basiskarte</string>
     <string name="map_attribution">© VersaTiles, © OpenStreetMap-Mitwirkende</string>
-    <string name="car_more">Weitere: %1$d</string>
+    <string name="car_more">Weitere: %1$,d</string>
     <string name="plate_info_title">So sind Kennzeichen aufgebaut</string>
     <string name="plate_preview_marked">Unterstrichen: %1$s wird gesammelt</string>
     <string name="goal_state">Alle Kürzel in %1$s (%2$s)</string>
@@ -226,7 +226,7 @@
     <string name="welcome_start">Los geht\'s</string>
     <string name="onboarding_skip">Überspringen</string>
     <string name="onboarding_next">Weiter</string>
-    <string name="onboarding_step">Schritt %1$d von %2$d: %3$s</string>
+    <string name="onboarding_step">Schritt %1$,d von %2$,d: %3$s</string>
     <string name="onboarding_welcome_privacy">Deine Funde bleiben bei dir: kein Konto, keine Cloud, kein Tracking. Die nächsten Schritte richten die App ein, eine Entscheidung pro Seite. Alle sind freiwillig und später änderbar.</string>
     <string name="onboarding_country_title">Dein Heimatland</string>
     <string name="onboarding_country_text">Der Kennzeichenatlas startet mit diesem Land und zeigt es zuerst, damit du gleich ein Kennzeichen eintippen kannst. Auch die Spracheingabe nutzt es. Andere Länder sind immer nur einen Tipp entfernt, über dem Eingabefeld.</string>
@@ -356,10 +356,10 @@
     <string name="feminine">Weibliche Formen</string>
     <string name="feminine_hint">Ränge und Plaketten in der weiblichen Form (Fahranfängerin, Beifahrerin, Frühaufsteherin, …).</string>
     <string name="rank_current">Rang %1$s</string>
-    <string name="rank_left">noch %1$d bis %2$s</string>
+    <string name="rank_left">noch %1$,d bis %2$s</string>
     <string name="rank_top_short">Ganz oben!</string>
     <string name="next_goal">Nächstes Ziel</string>
-    <string name="goal_left">noch %1$d</string>
+    <string name="goal_left">noch %1$,d</string>
     <string name="stat_streak">Tage in Folge</string>
     <string name="badges_title">Plakettenheft</string>
     <string name="badge_hidden">Versteckte Plakette</string>
@@ -379,11 +379,11 @@
     <string name="ranks_hint">Dein Weg vom Fahranfänger zur Kennzeichen-Legende.</string>
     <string name="ranks_hint_f">Dein Weg von der Fahranfängerin zur Kennzeichen-Legende.</string>
     <plurals name="rank_from">
-        <item quantity="one">Ab %1$d Fund</item>
-        <item quantity="other">Ab %1$d Funden</item>
+        <item quantity="one">Ab %1$,d Fund</item>
+        <item quantity="other">Ab %1$,d Funden</item>
     </plurals>
     <string name="rank_here">Du bist hier</string>
-    <string name="rank_missing">Noch %1$d bis zur nächsten Station</string>
+    <string name="rank_missing">Noch %1$,d bis zur nächsten Station</string>
     <string name="badges_all">Plakettenheft öffnen</string>
     <string name="stickers_milestones">Meilensteine</string>
     <string name="stickers_collections">Sammlungen</string>
@@ -408,8 +408,8 @@
     <string name="quip_7">Banken, Hochhäuser und ein sehr großer Flughafen.</string>
     <string name="quip_8">Berlin: das Kennzeichen, das es nie eilig hat.</string>
     <plurals name="goal_streak">
-        <item quantity="one">%d Tag in Folge</item>
-        <item quantity="other">%d Tage in Folge</item>
+        <item quantity="one">%,d Tag in Folge</item>
+        <item quantity="other">%,d Tage in Folge</item>
     </plurals>
     <string name="trip_title">Reise</string>
     <string name="trip_idle">Starte eine Reise und sieh, was sie bringt.</string>
@@ -418,33 +418,34 @@
     <string name="trip_end">Reise beenden</string>
     <string name="trip_done">Reise beendet</string>
     <plurals name="trip_new_plates">
-        <item quantity="one">%d neues Kennzeichen</item>
-        <item quantity="other">%d neue Kennzeichen</item>
+        <item quantity="one">%,d neues Kennzeichen</item>
+        <item quantity="other">%,d neue Kennzeichen</item>
     </plurals>
     <plurals name="trip_new_countries">
-        <item quantity="one">%d neues Land</item>
-        <item quantity="other">%d neue Länder</item>
+        <item quantity="one">%,d neues Land</item>
+        <item quantity="other">%,d neue Länder</item>
     </plurals>
     <plurals name="trip_seen_again">
-        <item quantity="one">%d Kennzeichen erneut gesehen</item>
-        <item quantity="other">%d Kennzeichen erneut gesehen</item>
+        <item quantity="one">%,d Kennzeichen erneut gesehen</item>
+        <item quantity="other">%,d Kennzeichen erneut gesehen</item>
     </plurals>
     <string name="passport_title">Reisepass</string>
     <string name="widget_description">Dein Rang und wie weit es bis zum nächsten ist.</string>
     <string name="widget_top">Höchster Rang erreicht</string>
     <plurals name="widget_found">
-        <item quantity="one">%d Kennzeichen gefunden</item>
-        <item quantity="other">%d Kennzeichen gefunden</item>
+        <item quantity="one">%,d Kennzeichen gefunden</item>
+        <item quantity="other">%,d Kennzeichen gefunden</item>
     </plurals>
     <plurals name="widget_missing">
-        <item quantity="one">Noch %d bis zum nächsten Rang</item>
-        <item quantity="other">Noch %d bis zum nächsten Rang</item>
+        <item quantity="one">Noch %,d bis zum nächsten Rang</item>
+        <item quantity="other">Noch %,d bis zum nächsten Rang</item>
     </plurals>
     <string name="bonus_title">Was sind Bonus-Kennzeichen?</string>
     <string name="bonus_explain">Manche Kennzeichen sind kein Landkreis: alte Unterscheidungszeichen von Kreisen, die es nicht mehr gibt, und Sonderkennzeichen wie Bundeswehr, Polizei oder Diplomaten. Sie zählen nicht zur Gesamtzahl, du kannst also nie ins Hintertreffen geraten, aber jedes gefundene ist ein Bonus obendrauf.</string>
     <string name="chill_mode">Tagesserie</string>
     <string name="chill_mode_hint">Zählt die Tage in Folge, an denen du ein Kennzeichen gefunden hast: die Zeile auf der Fortschrittsseite und ihre Plaketten. Schalte sie aus, um ohne Serie zu sammeln; es geht nichts verloren, schaltest du sie wieder ein, ist die Serie zurück.</string>
     <string name="sticker_earned">Erreicht</string>
+    <string name="sticker_locked">Noch nicht erreicht</string>
     <string name="sticker_open">Noch nicht erreicht. Fortschritt: %1$s</string>
     <string name="rank_icon">Rang als App-Symbol</string>
     <string name="rank_icon_hint">Die Farbe des App-Symbols zeigt deinen Rang, von Grau für Fahranfänger bis Gold für Kennzeichen-Legende (die Rangseite zeigt die Farbe jedes Rangs). Es wechselt, wenn du die App verlässt; manche Launcher zeigen es mit etwas Verzögerung, und eine selbst angelegte Verknüpfung muss eventuell neu angelegt werden.</string>
@@ -527,8 +528,8 @@
     <string name="finds_by_day_hint">Jeder Fund steht unter dem Tag, an dem du ihn gefunden hast. Hast du ihn an einem späteren Tag erneut gesehen, steht er auch unter dem letzten dieser Tage; die Tage dazwischen werden nicht gespeichert.</string>
     <string name="finds_today_none">Heute noch nichts gefunden</string>
     <plurals name="finds_today">
-        <item quantity="one">Heute %1$d Fund</item>
-        <item quantity="other">Heute %1$d Funde</item>
+        <item quantity="one">Heute %1$,d Fund</item>
+        <item quantity="other">Heute %1$,d Funde</item>
     </plurals>
     <string name="crash_title">Der Kennzeichenatlas ist zuletzt abgestürzt</string>
     <string name="crash_text">Du kannst den Absturz melden, damit er behoben wird. Die App sendet selbst nichts: Du siehst den Bericht vorher. Er nennt dein Gerät, die Android-Version und was die App gerade getan hat, aber keine Funde, Notizen oder Orte. Ein Issue auf GitHub ist öffentlich.</string>

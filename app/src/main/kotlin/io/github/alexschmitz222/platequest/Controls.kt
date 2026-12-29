@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package io.github.alexschmitz222.platequest
 
+import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -195,7 +198,7 @@ fun InfoRow(
             trailing?.invoke()
         }
     }
-    if (onClick == null) row(modifier) else FilledRow(Modifier.clickable(onClick = onClick)) { row(modifier.padding(horizontal = Spacing.medium)) }
+    if (onClick == null) row(modifier) else FilledRow(Modifier.clickable(role = Role.Button, onClick = onClick)) { m -> row(m.then(modifier).padding(horizontal = Spacing.medium)) }
 }
 
 /**
@@ -221,12 +224,12 @@ internal fun SettingToggle(
         onChange(it)
     }
     // In the introduction the toggle already sits inside a card; there it stays flat.
-    val frame: @Composable (@Composable () -> Unit) -> Unit = { body -> if (compact) Box(action) { body() } else FilledRow(action) { body() } }
+    val frame: @Composable (@Composable (Modifier) -> Unit) -> Unit = { body -> if (compact) body(action) else FilledRow(action, body) }
     val info: @Composable () -> Unit = { if (!compact && more != null) InfoButton(name, stringResource(more)) }
     // With a large font the title would be squeezed between symbol, (i) and switch and split mid-word ("Kar-te"):
     // then title and line get the whole width and (i) and switch sit under them.
-    if (LocalDensity.current.fontScale > MAX_THUMB_FONT_SCALE) frame {
-        Column(Modifier.fillMaxWidth().padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.tiny)) {
+    if (LocalDensity.current.fontScale > MAX_THUMB_FONT_SCALE) frame { m ->
+        Column(m.fillMaxWidth().padding(Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.tiny)) {
             Text(name, style = MaterialTheme.typography.bodyLarge)
             if (!compact && short != null) Text(stringResource(short), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
@@ -234,7 +237,8 @@ internal fun SettingToggle(
                 Switch(checked, null, enabled = enabled)
             }
         }
-    } else frame { ListItem(
+    } else frame { m -> ListItem(
+        modifier = m,
         headlineContent = { Text(name) },
         supportingContent = if (!compact && short != null) { { Text(stringResource(short)) } } else null,
         leadingContent = icon?.let { { SymbolIcon(it, null) } },
@@ -250,10 +254,28 @@ internal fun SettingToggle(
 
 /**
  * Round symbol button for tools in headers (back, settings, search, filter). A tonal fill makes it recognisable as a
- * button; [active] switches to the primary fill (e.g. a filter that is on).
+ * button. One that switches something passes [active]: on, it has another shape and the primary fill, and TalkBack says so.
+ * One that only shows that something is set behind it (the filter, which opens a menu) also passes [state], which
+ * TalkBack says instead of "on" or "off".
  */
 @Composable
-fun ToolButton(icon: Int, description: String, onClick: () -> Unit, modifier: Modifier = Modifier, active: Boolean = false, enabled: Boolean = true) {
-    if (active) androidx.compose.material3.FilledIconButton(onClick, modifier, enabled = enabled) { SymbolIcon(icon, description) }
-    else androidx.compose.material3.FilledTonalIconButton(onClick, modifier, enabled = enabled) { SymbolIcon(icon, description) }
+fun ToolButton(
+    icon: Int,
+    description: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    active: Boolean? = null,
+    state: String? = null,
+    enabled: Boolean = true,
+) {
+    val button = when {
+        state != null -> modifier.semantics { stateDescription = state }
+        active != null -> modifier.semantics { toggleableState = ToggleableState(active) }
+        else -> modifier
+    }
+    if (active == true) {
+        androidx.compose.material3.FilledIconButton(onClick, button, enabled, MaterialTheme.shapes.medium) { SymbolIcon(icon, description) }
+    } else {
+        androidx.compose.material3.FilledTonalIconButton(onClick, button, enabled) { SymbolIcon(icon, description) }
+    }
 }

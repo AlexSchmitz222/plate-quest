@@ -22,7 +22,7 @@ work in this repository. The owner accepts the packages from a separate control 
 | Q1 | Moving to a new device, privacy, stored finds | Opus, high | – (D1 decided) | accepted |
 | Q2 | First start: the right country | Sonnet, medium | – | accepted |
 | Q3 | Understanding more sentences | Opus, high | – (D2 decided) | ready |
-| Q4 | Controls, colours, numbers | Sonnet, medium | – | open |
+| Q4 | Controls, colours, numbers | Sonnet, medium | – | ready |
 | Q5 | Faster start | Opus, high | – | open |
 | Q6 | Build script and age of the data | Sonnet, medium | – (D3 decided) | open |
 | Q7 | Distribution | Opus, xhigh | – (D4 decided: part 1 only) | open |
@@ -219,6 +219,33 @@ State of the rules on 2026-12-29; read them again before you start.
 ## Report
 
 Newest first: package, date, version, what was run with numbers, what was not checked, open questions.
+
+### Q4, 2026-12-29, on top of Q3 (no version number yet)
+
+**Reproduced** on the unchanged build with 1,410 finds: ungrouped numbers; the ring at 200 %; a purple action in the snackbar; Back on Progress leaving the app; TalkBack reading the
+country chips twice, rows without "button", numbers apart from their labels, flags and progress bars as stops of their own. The note of the control session (typed code gone after "Not saved") was
+reproduced after the fix, with the old build.
+
+**Done:** points 1 to 7. Beyond them, found at 200 %: clipped digits and plate letters in the plate guide, broken dates in the sticker book, country names split in "All countries",
+sticker symbols overlapping.
+
+**Run:** `tools/build.sh test`: 341 tests, 0 failed (339 before); `lintDebug` 0 errors, 5 warnings; `check_ui.py` 109 (baseline lowered from 110). It now also checks the contrast of 12 pairs
+in both schemes, lowest 6.16 : 1 (light) and 5.00 : 1 (dark).
+
+**Emulator** (debug build, read-only):
+
+- `pq_test` (Android 14): update over the Q3 build with 1,410 finds, the finds file byte for byte the same, no crash; Back by key and by gesture from both tabs: Capture, then launcher; snackbar light
+  and dark; active search button; "Not saved" forced by a read-only `files` folder, "HH" stays (the old build empties the field); grouping in German and English, also in the shared picture.
+- `pq_test` at 200 %: all pages, the sticker dialog and all 11 introduction steps. Controls without a name: none at 100 % and 200 % (reports only for elements cut at the screen edge).
+- `pq_test37` (Android 17) with TalkBack: the three tabs, a detail, settings and its pages, list, map, state page, all countries, ranks, sticker book and its dialog, plate guide, the introduction
+  on a fresh install.
+
+**Shared with Path Quest:** `Controls` (`ToolButton`) and `Motion` (`ProgressBar` is silent) changed.
+
+**Not checked:** the widget and the car on a device (their numbers come from `strings.xml`); the release build; a real phone; Android 10; 100 % pages were not all looked at one by one, only
+crawled; a full storage does not make the write fail on this emulator, hence the read-only folder.
+
+**Known:** "Komplett: Belgien" repeats the country's name in the row of "All countries"; on the ranks page at 200 % the road line has small gaps between rows (as before).
 
 ### Q3, 2026-12-29, on top of Q1 and Q2 (no version number yet)
 

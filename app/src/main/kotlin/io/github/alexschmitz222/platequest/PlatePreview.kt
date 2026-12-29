@@ -81,39 +81,41 @@ fun PlatePreview(
     var originX by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
     val report: (Int, Float) -> Unit = { n, x -> centres[n] = x }
     Column(modifier.onGloballyPositioned { originX = it.positionInRoot().x }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Row(
-            Modifier
-                .height(if (compact) 52.dp else 64.dp)
-                .clip(RoundedCornerShape(8.dp))
-                .background(backgroundColour)
-                .border(2.dp, edge, RoundedCornerShape(8.dp))
-                .clearAndSetSemantics { contentDescription = plate.text },
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            plate.euLetters?.takeIf { !noEu }?.let { letters -> Numbered(if (numbered) numbers.indexOf(PlateElement.EU) + 1 else 0, report, Modifier.fillMaxHeight()) { EuStrip(letters, compact, plate.stars) } }
-            Row(Modifier.padding(horizontal = if (compact) 8.dp else 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                plate.parts.forEachIndexed { i, part ->
-                    if (i > 0 && !part.joined) Spacer(Modifier.width(if (compact) 6.dp else 8.dp))
-                    Numbered(if (numbered) numbers.indexOf(elementOf(part)) + 1 else 0, report) { PartView(part, inkColour, compact) }
+        FixedTextSize {
+            Row(
+                Modifier
+                    .height(if (compact) 52.dp else 64.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(backgroundColour)
+                    .border(2.dp, edge, RoundedCornerShape(8.dp))
+                    .clearAndSetSemantics { contentDescription = plate.text },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                plate.euLetters?.takeIf { !noEu }?.let { letters -> Numbered(if (numbered) numbers.indexOf(PlateElement.EU) + 1 else 0, report, Modifier.fillMaxHeight()) { EuStrip(letters, compact, plate.stars) } }
+                Row(Modifier.padding(horizontal = if (compact) 8.dp else 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    plate.parts.forEachIndexed { i, part ->
+                        if (i > 0 && !part.joined) Spacer(Modifier.width(if (compact) 6.dp else 8.dp))
+                        Numbered(if (numbered) numbers.indexOf(elementOf(part)) + 1 else 0, report) { PartView(part, inkColour, compact) }
+                    }
+                    suffix?.let {
+                        if (it.startsWith(" ")) Spacer(Modifier.width(if (compact) 6.dp else 8.dp))
+                        val lines = it.trim().split('\n')
+                        if (lines.size == 2) {
+                            // Stacked like a fraction (the months of a seasonal plate: 04 over 10).
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                val small = if (compact) 16.sp else 20.sp
+                                Text(lines[0], color = inkColour, fontSize = small, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif, lineHeight = small)
+                                Box(Modifier.width(if (compact) 22.dp else 28.dp).height(2.dp).background(inkColour))
+                                Text(lines[1], color = inkColour, fontSize = small, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif, lineHeight = small)
+                            }
+                        } else PartView(PlatePart(PlatePart.Kind.TEXT, lines[0], joined = true), inkColour, compact)
+                    }
                 }
-                suffix?.let {
-                    if (it.startsWith(" ")) Spacer(Modifier.width(if (compact) 6.dp else 8.dp))
-                    val lines = it.trim().split('\n')
-                    if (lines.size == 2) {
-                        // Stacked like a fraction (the months of a seasonal plate: 04 over 10).
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            val small = if (compact) 16.sp else 20.sp
-                            Text(lines[0], color = inkColour, fontSize = small, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif, lineHeight = small)
-                            Box(Modifier.width(if (compact) 22.dp else 28.dp).height(2.dp).background(inkColour))
-                            Text(lines[1], color = inkColour, fontSize = small, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif, lineHeight = small)
-                        }
-                    } else PartView(PlatePart(PlatePart.Kind.TEXT, lines[0], joined = true), inkColour, compact)
-                }
+                plate.territorial?.let { Numbered(if (numbered) numbers.indexOf(PlateElement.REGIONAL) + 1 else 0, report, Modifier.fillMaxHeight()) { TerritorialBand(it) } }
+                stripe?.let { Spacer(Modifier.width(2.dp)); Box(Modifier.width(10.dp).fillMaxHeight().background(Color(it.toColorInt()))) }
             }
-            plate.territorial?.let { Numbered(if (numbered) numbers.indexOf(PlateElement.REGIONAL) + 1 else 0, report, Modifier.fillMaxHeight()) { TerritorialBand(it) } }
-            stripe?.let { Spacer(Modifier.width(2.dp)); Box(Modifier.width(10.dp).fillMaxHeight().background(Color(it.toColorInt()))) }
+            if (numbered) NumberRow(centres, originX)
         }
-        if (numbered) NumberRow(centres, originX)
         if (collected != null) {
             Text(
                 stringResource(R.string.plate_preview_marked, collected),
@@ -167,8 +169,8 @@ private fun Numbered(number: Int, onCentre: (Int, Float) -> Unit, modifier: Modi
 /** The number discs of the numbered plate, each under its part. */
 @Composable
 private fun NumberRow(centres: Map<Int, Float>, originX: Float) {
-    val density = androidx.compose.ui.platform.LocalDensity.current
-    Box(Modifier.fillMaxWidth().height(24.dp)) {
+    // The list under the plate has the numbers beside their texts; here TalkBack would read them alone.
+    Box(Modifier.fillMaxWidth().height(24.dp).clearAndSetSemantics {}) {
         centres.forEach { (number, x) ->
             Box(
                 Modifier.offset { androidx.compose.ui.unit.IntOffset((x - originX - 10.dp.toPx()).toInt(), 2.dp.roundToPx()) }
@@ -176,7 +178,7 @@ private fun NumberRow(centres: Map<Int, Float>, originX: Float) {
                 contentAlignment = Alignment.Center,
             ) {
                 // The disc has a fixed size, so its digit must not grow with the font scale (it would be pushed out of the disc).
-                Text(number.toString(), color = Ink, fontSize = with(density) { 12.dp.toSp() }, fontWeight = FontWeight.Bold)
+                FixedTextSize { Text(number.toString(), color = Ink, fontSize = 12.sp, fontWeight = FontWeight.Bold, lineHeight = 12.sp) }
             }
         }
     }
