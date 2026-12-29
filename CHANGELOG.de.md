@@ -5,6 +5,8 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 
 ## [Unreleased]
 
+## [0.15.6] - 2026-12-29
+
 ### Neu
 
 - Umzug auf ein neues Gerät: Kopierst du deine Daten beim Einrichten direkt vom alten Gerät, kommen Funde und Einstellungen mit. In die Cloud geht nichts.

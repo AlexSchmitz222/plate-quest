@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.6] - 2026-12-29
+
 ### Added
 
 - Moving to a new device is now intended and limited: with Android's direct transfer from the old device the finds and settings come along, crash reports do not. Nothing goes to Android's cloud backup.
