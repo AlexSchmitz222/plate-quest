@@ -194,11 +194,13 @@ fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, onDays: () -> Unit, m
 private fun LivePreview(vm: AtlasViewModel, text: String, onPick: (Hit) -> Unit, onCountry: (Country) -> Unit) {
     val hits = vm.suggestAll(text)
     val formats = vm.formatCountries(text, hits)
-    if (hits.isEmpty() && formats.isEmpty()) return
+    val named = vm.namedCountries(text)
+    if (hits.isEmpty() && formats.isEmpty() && named.isEmpty()) return
     // The flag only where more than one country is in the list.
-    val several = hits.any { it.country.code != vm.selected?.code } || (hits.isNotEmpty() && formats.isNotEmpty())
+    val several = hits.any { it.country.code != vm.selected?.code } || (hits.isNotEmpty() && (formats.isNotEmpty() || named.isNotEmpty()))
     // The rows are buttons of their own, so they stand on the page, not in a card (their gap is their own padding).
     Column {
+        FormatCountries(vm, named, onCountry)
         hits.forEach { (country, r) ->
             FindRow(
                 r.code, r.title, vm.atlas.isFound(country.code, r.code), { onPick(Hit(country, r)) },

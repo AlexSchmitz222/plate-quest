@@ -85,13 +85,11 @@ private class ListTools(query: String = "", filter: Filter = Filter.ALL, searchi
     val active get() = query.isNotBlank() || filter != Filter.ALL
 
     fun matches(e: io.github.alexschmitz222.platequest.core.Entry): Boolean {
-        val fold = io.github.alexschmitz222.platequest.core.PlateParser::foldName
-        val folded = fold(query)
+        val isIn = io.github.alexschmitz222.platequest.core.PlateParser::isInName
         return (filter == Filter.ALL || (filter == Filter.FOUND) == e.found) &&
             (filter != Filter.MISSING || !e.region.bonus) &&
             (query.isBlank() || e.region.code.contains(query.trim(), true) ||
-                folded.isNotEmpty() && fold(e.region.name).contains(folded) ||
-                folded.isNotEmpty() && e.region.origin?.let { fold(it).contains(folded) } == true)
+                isIn(query, e.region.name) || e.region.origin?.let { isIn(query, it) } == true)
     }
 
     companion object {

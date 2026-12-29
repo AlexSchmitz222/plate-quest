@@ -10,7 +10,7 @@ internal object OrdinaryWords {
     private const val GERMAN =
         "ab ah als am an bad bar bei bin bot bus da das dem den der des die dir du dud eck eh ein eine eis em er es ha hab ham hat her hin hol hopp hor hos hot " +
             "im in ist ja je lag las lau le lob los mai mal man mehr met mir mit mo muss na nah neu nicht nie noch nor nun nur ob oder oh ok ost pro rad rar rat red rot ruf rum " +
-            "sah sag see sie sim so sog sol sud tag tat tee ton tor tot tu tun tut uhr um und uns vom von vor wan war warm was web weg wem wen wer wie wir wo zu zum zur " +
+            "sah sag see sie sim so sog sol sud tag tat tee ton tor tot tu tue tun tut uhr um und uns vom von vor wan war warm was web weg wem wen wer wie wir wo zu zum zur " +
             "alt alte alten auch auf aus ausser bald dann dass doch dort euch euro eure fur gar ganz gross gut hier hoch hohe ich ihr kam kann kein kommt nach nord oben ohne sein seine sich sind ski toll uber viel wenn wird"
     private const val ENGLISH =
         "a an as at be bed bid big bit bog bra bud but by cal can car cry did do dog don for get go god got gun had has have he her hi him hip his ho hog how i if ill it its lab lip lot low " +

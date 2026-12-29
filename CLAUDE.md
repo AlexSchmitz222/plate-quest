@@ -156,6 +156,14 @@ translated on purpose, unlike the extensions). Application ID
   must belong to a plate) and says by what it recognised a text (`How`); `Sentence` cuts a sentence into parts (`Segment`), whose `Place` and
   `verdict` decide between taking, offering and leaving a hit; `SpokenResolver` asks the countries in turn. A new pack may bring codes that are
   everyday words: add them to `OrdinaryWords`. A new everyday sentence that stores something goes into `SentenceTest.EVERYDAY` first.
+- Letters without a gap (Q3, 2026-12-29): a code of three letters with only a number behind it is no whole plate. Spelled or written together ("MAB123") the only cut that gives a whole
+  plate is taken, several are asked for; with a gap ("SAB 12") the code itself is a choice too. Two letters ("MB 12") stay a code with a number.
+- A country alone ("Italien", "Italien bitte") counts if it has no regions; one with regions is only selected (`Resolution.country`; the car and the assistant ask for the place). Diplomatic
+  plates need a word for diplomats ("Diplomat Angola", `PlateParser.DIPLOMATS`) or the code on the plate ("0-12"); the name of a country alone never finds them, not even as an offer (decided by the owner,
+  2026-12-29). The live search still lists them to tap.
+- A place with "aus"/"from", an adjective of it ("Dresdner") or a country in the same forms is taken only beside a word for a vehicle, a plate or an entry (`SpokenInput.VEHICLES`, `ENTRY`); else offered at most
+  ("Tante Erna kommt aus Hamburg"). A place in front of the rest of a plate stands for its code ("München AB 123"). Number words (`NumberWords`) count only behind at most two letters or spelled words
+  ("Golf drei" is a car). No word of these lists may be a place, and one that is a code (EIN, AM) must still be found in capitals: `SentenceTest` checks both.
 - Countries in a sentence have a role (`Sentence.Role`): after "aus"/"from" or without a preposition (`BESIDE`, weaker) it is the plate's own, one after
   "in" only says where the car is (then the better match of that country and the selected one counts), one after "Richtung", "kurz vor", "near" is hardly
   a hint. A road ("auf der A 8") ends a plate like a country does. A code beside its own place ("HH Hamburg", "Paris 75") counts wherever it stands.
@@ -183,7 +191,8 @@ translated on purpose, unlike the extensions). Application ID
   for what may be lost (menus, animations).
 - The map in the details (`RegionMap`) is the interactive `ZoomableMap` itself, no pop-up; its height is limited so that the page still scrolls next to it.
 - Dates: `core/Dates` (medium date in the app language; relative only up to hours), `formatDate()` in the app.
-- Search folds ae/oe/ue like ä/ö/ü (`PlateParser.foldName`), in the capture field and the collection search.
+- Search folds ae/oe/ue like ä/ö/ü (`PlateParser.foldName`). Names of places are compared through `PlateParser.foldPlace` only (titles of cities, "St."/"Sankt", "am Main"/"/Main",
+  words for diplomats), the collection search through `isInName`; never fold a name anywhere else. `PacksTest` pins the places that become equal by it: a new pack may add one.
 
 - Assistants: App Actions are not usable (en-US only, Play only, no Gemini, unchanged since 2024).
   `PlateAppFunctions.kt` declares the AppFunction `collectPlate` (androidx.appfunctions 1.0.0, KSP

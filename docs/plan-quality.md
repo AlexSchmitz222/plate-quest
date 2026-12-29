@@ -21,7 +21,7 @@ work in this repository. The owner accepts the packages from a separate control 
 |---|---|---|---|---|
 | Q1 | Moving to a new device, privacy, stored finds | Opus, high | – (D1 decided) | accepted |
 | Q2 | First start: the right country | Sonnet, medium | – | accepted |
-| Q3 | Understanding more sentences | Opus, high | – (D2 decided) | open |
+| Q3 | Understanding more sentences | Opus, high | – (D2 decided) | ready |
 | Q4 | Controls, colours, numbers | Sonnet, medium | – | open |
 | Q5 | Faster start | Opus, high | – | open |
 | Q6 | Build script and age of the data | Sonnet, medium | – (D3 decided) | open |
@@ -219,6 +219,47 @@ State of the rules on 2026-12-29; read them again before you start.
 ## Report
 
 Newest first: package, date, version, what was run with numbers, what was not checked, open questions.
+
+### Q3, 2026-12-29, on top of Q1 and Q2 (no version number yet)
+
+**Reproduced:** every kind of the package, with 8 wrong finds (MAB123, two spelled plates stored as MAB, one as SAB, and four country names stored as diplomats).
+The new everyday sentences were added first; the unchanged code passed with them.
+
+**Run:** `tools/build.sh debug` and `lintDebug`: 339 tests, 0 failed (324 before); lint 0 errors, 5 warnings; `check_ui.py` 110 of 110. Sentences of my own, Germany selected
+(rightly / offered / not found / wrongly):
+
+| List | 0.15.5 | Now |
+|---|---|---|
+| a, partly used while building | 4 / 6 / 27 / 4 | 35 / 4 / 2 / 0 |
+| b, partly used while building | 20 / 21 / 63 / 6 | 96 / 14 / 0 / 0 |
+| d, partly used while building | 6 / 5 / 25 / 1 | 34 / 3 / 0 / 0 |
+| 54 sentences written without looking at the rules | not run | 43 / 7 / 4 / 0, then 47 / 6 / 1 / 0 with three more verb forms |
+
+39 more everyday sentences, written the same way: nothing stored (DE, AT, FR selected). `EVERYDAY` has 585 sentences and stores nothing for any country.
+The control session's own list was not available here.
+
+**Emulator** `pq_test` (Android 14, read-only, debug build):
+
+- Existing install (0.15.1, 29 finds): all finds kept; Italien, Österreich (selected only), München AB 123, Sankt Wendel, toel ab 12, Ein Auto aus Norwegen, Schreib Miesbach auf, Dresdner Kennzeichen,
+  Siegfried Anton Berta 12 as expected; "Tante Erna kommt aus Hamburg" stores nothing; "Martha Anton Berta 123" asks M or MA.
+- Update from 0.15.5: the finds file is byte for byte the same; Italy and Sankt Wendel counted, Austria stores nothing.
+- Fresh install in English: Rosenheim A 12, Save Miesbach, Netherlands counted; MAB123 asks. No crash of the app.
+
+**Decided on the way:**
+
+- The owner (2026-12-29): a diplomatic plate always needs a word for diplomats or its code; the country alone does not even offer it ("Angola", "China", "USA": nothing found). The live search still
+  lists them to tap. Checked on the existing install only, not again with a fresh install and an update.
+- Five sentences left `EVERYDAY`, because point 6 wants them understood: "Ein Auto aus Holland", "Das Auto aus Holland da vorne", "Das Kennzeichen ist aus Holland", "Kennzeichen aus
+  Luxemburg", "A car from Belgium". They count the country now. "Das ist ein SLK 200" is offered (SLK, S, SL).
+- "WOB 12" and "SAB 12" with a gap ask now, because three letters and a number alone are no whole plate.
+- "Wismar" is HWI and "Greifswald" HGW: the town itself before the town another code comes from.
+
+**Known limits:** a town with several codes (Rostock, Leipzig, Kassel) is a choice. "Ein norwegisches Auto" stores nothing (it may be the make). "München A 8" is read as a plate, as "Rosenheim A 12" demands.
+Unchanged: a brand with digits written like a plate of another selected country is stored ("MAN 18", "DHL 5", "RTL 2", "ARD 1", "PIN 1234").
+
+**Not checked:** real voice input; the answer of the car and the assistant to a country alone (`OnlyCountry`) on a device; the release build; 200 % font size; TalkBack; Android 10.
+
+**Not from this package:** `tools/build.sh` has changes in the working tree that look like Q6; left as they are. For Q5: the name tables of a pack are now built when they are first needed.
 
 ### Control session, 2026-12-29: Q1 and Q2 accepted
 

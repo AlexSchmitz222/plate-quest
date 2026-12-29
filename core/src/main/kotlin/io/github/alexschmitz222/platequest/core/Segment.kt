@@ -29,11 +29,12 @@ internal enum class Verdict { TAKE, OFFER, LEAVE }
  *
  * [isOrdinary] tells whether a word (in a part with a number or without one) is an everyday word in this sentence;
  * [afterArticle] says that a word like "ein" or "die" stands in front, [isOwner] that they have a plate ("Berlin hat ein
- * neues Kennzeichen"), and [isAsked] that the sentence is a question.
+ * neues Kennzeichen"), and [isAsked] that the sentence is a question. [weighed] is the verdict where the words around
+ * have decided it already ("ein Auto aus Stuttgart").
  */
 internal class Segment(
     val words: List<String>, val place: Place, val accepts: Set<How>, private val isOrdinary: (String, Boolean) -> Boolean, val afterArticle: Boolean,
-    private val isOwner: Boolean, private val isAsked: Boolean,
+    private val isOwner: Boolean, private val isAsked: Boolean, private val weighed: Verdict? = null,
 ) {
     val text = words.joinToString(" ")
     private val hasDigit = words.any { w -> w.any { it.isDigit() } }
@@ -50,7 +51,7 @@ internal class Segment(
     private val isEverydayPlace = OrdinaryWords.isPlace(fold(text))
 
     /** The sentence asks for a plate or tells who has one: it has not seen it. */
-    val isUnsure: Boolean = isAsked || isOwner
+    val isUnsure: Boolean = isAsked || isOwner || weighed == Verdict.OFFER
 
     /** A hit is taken only where the sentence leaves no doubt that it is a plate; where it does, the hit is offered. */
     fun verdict(how: How): Verdict {
@@ -62,6 +63,7 @@ internal class Segment(
         val isWord = if (how == How.NAME || how == How.PART_OF_NAME) allOrdinary else startsOrdinary
         return when {
             how !in accepts -> Verdict.LEAVE
+            weighed != null -> weighed
             how == How.WHOLE -> verdictOnWhole(isWord)
             place == Place.ALONE -> if (isWord && (how == How.SERIES || how == How.PART_OF_NAME)) Verdict.LEAVE else Verdict.TAKE
             isWord -> when {
@@ -107,7 +109,7 @@ internal class Segment(
         Place.NEAR -> !startsOrdinary && (looksLikePlate || isCodeInCapitals && !OrdinaryWords.isKindOfPlate(fold(text)))
         Place.FILLED -> !isOrdinaryText && !onlyDigits && !isEverydayPlace && !(afterArticle && (hasDigit || text.length <= PlateParser.MAX_CODE)) &&
             letters.none { SpellingAlphabet.letterFor(it) != null }
-        Place.AROUND -> accepts == WHOLE_ONLY && !startsOrdinary
+        Place.AROUND -> weighed != null || accepts == WHOLE_ONLY && !startsOrdinary
     }
 
     /** Whether it may be spelled with names no alphabet has: no word in it is an everyday one ("heute 12"). */

@@ -198,6 +198,7 @@
     <string name="car_no_code">%s: this plate shows no code. Please say the place or the number at its edge.</string>
     <string name="car_not_saved_full">Not saved: the phone\'s storage is full.</string>
     <string name="car_not_saved">Not saved: the phone could not write the find.</string>
+    <string name="car_only_country">%s: please say the code or the place too.</string>
     <string name="car_missing">Did not find “%s”. Try again.</string>
     <string name="unknown_country">No country pack for “%s”.</string>
     <string name="car_country">%s collected</string>

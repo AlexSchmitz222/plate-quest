@@ -13,9 +13,11 @@ data class Attempt(
  * The outcome of a spoken sentence with every try that led to it: [chosen] is what it says, [ambiguous] a choice to
  * offer. [question] is the country whose plates the sentence asks about ("Wie funktionieren Kennzeichen in
  * Österreich?"); such a sentence names no plate. [named] are the countries it says the plate is from or the car is in.
+ * [country] is one with regions that is all it says ("Österreich"): its place is still to be named.
  */
 data class Resolution(
     val attempts: List<Attempt>, val chosen: Attempt?, val ambiguous: Attempt?, val question: String? = null, val named: List<String> = emptyList(),
+    val country: String? = null,
 ) {
     val match: Region? get() = (chosen?.result as? ParseResult.Match)?.region
 
@@ -28,6 +30,7 @@ data class Resolution(
     /** Where the plate is from if the countries asked so far do not know it (see [FormatSearch.elsewhere]); null if they do, or if nobody does. */
     fun elsewhere(countries: List<Country>, selected: String, home: String?, spoken: Boolean, parserOf: (Country) -> PlateParser): Elsewhere? {
         if (!isOpen) return null
+        if (country != null) return countries.firstOrNull { it.code == country }?.let { Elsewhere.Written(listOf(it)) }
         // "AB-123-CD Frankreich": the country is said, only its plate shows no code.
         countries.firstOrNull { it.code in named && readings.any(parserOf(it)::mayBeWithoutCode) }?.let { return Elsewhere.Written(listOf(it)) }
         val found = FormatSearch.elsewhere(readings, countries, selected, home, spoken, parserOf)
@@ -51,9 +54,9 @@ object SpokenResolver {
         if (alternatives.any { SpokenInput.isPlateQuestion(it) }) return Resolution(emptyList(), null, null)
         val search = Search(selected, aliases, parsers, fuzzy, hasRegions)
         val sentences = alternatives.filter { it.isNotBlank() }.map { Sentence(it, aliases, parsers.values, parsers[selected].takeIf { _ -> !hasRegions(selected) }) }
-        val found = sentences.mapNotNull { search.find(it) }.ifEmpty { if (fuzzy) sentences.mapNotNull { search.guess(it) } else emptyList() }
+        val found = sentences.mapNotNull { search.find(it) }.ifEmpty { if (fuzzy && search.country == null) sentences.mapNotNull { search.guess(it) } else emptyList() }
         val chosen = found.firstOrNull { it.wholeCountry || it.result is ParseResult.Match }
-        return Resolution(search.attempts.distinct(), chosen, found.firstOrNull { it.result is ParseResult.Ambiguous }, named = sentences.flatMap { it.origins + it.locations }.distinct())
+        return Resolution(search.attempts.distinct(), chosen, found.firstOrNull { it.result is ParseResult.Ambiguous }, named = sentences.flatMap { it.origins + it.locations }.distinct(), country = search.country)
     }
 
     private class Search(
@@ -62,14 +65,25 @@ object SpokenResolver {
     ) {
         val attempts = mutableListOf<Attempt>()
 
+        /** The first country with regions that a sentence says and nothing else. */
+        var country: String? = null
+            private set
+
         private inner class Hit(val attempt: Attempt, val strength: Int, val isName: Boolean = false) {
             fun recorded() = attempt.also { attempts += it }
         }
 
         /** What [sentence] says; a whole plate counts most, then a code beside its own place, then the rest. */
         fun find(sentence: Sentence): Attempt? {
+            sentence.seenCountry?.let { code ->
+                val attempt = Attempt(sentence.heard, Spoken(code, sentence.heard), code, null, wholeCountry = !hasRegions(code))
+                attempts += attempt
+                if (!attempt.wholeCountry && country == null) country = code
+                return attempt.takeIf { it.wholeCountry }
+            }
             val plate = plate(sentence)
             if (plate != null && plate.strength >= SURE) return plate.recorded()
+            if (plate != null && plate.strength == DOUBTFUL) withPlaceElsewhere(sentence)?.let { return it.recorded() }
             val here = (sentence.origins + sentence.locations + selected).distinct()
             here.firstNotNullOfOrNull { withItsPlace(sentence, it) }?.takeIf { plate == null || !it.isPartOf(plate) }?.let { return it.recorded() }
             if (plate != null && plate.strength >= LIKELY) return plate.recorded()
@@ -77,6 +91,15 @@ object SpokenResolver {
             // "FR Freiburg" is one in Germany and one in Switzerland: the code is left to look up, which asks for the country.
             if (elsewhere.size > 1 && plate == null) attempts += elsewhere[0].attempt.copy(result = null)
             return (elsewhere.singleOrNull() ?: plate ?: unlisted(sentence))?.recorded()
+        }
+
+        /**
+         * "Wien AB 123" is a whole plate in Austria; of the selected country only its end could be one. Null if several
+         * countries know such a plate.
+         */
+        private fun withPlaceElsewhere(sentence: Sentence): Hit? {
+            val segments = sentence.segments.filter { (it.place == Place.ALONE || it.place == Place.ANNOUNCED) && it.words[0].length > PlateParser.MAX_CODE }
+            return segments.flatMap { s -> (parsers.keys - selected).mapNotNull { hit(sentence, s, it, it) } }.filter { it.strength == SURE }.distinctBy { it.attempt.countryCode }.singleOrNull()
         }
 
         /** Whether the code is a word of what [other] was read from ("Stadtverband außer Völklingen (VK)"). */

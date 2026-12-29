@@ -198,6 +198,7 @@
     <string name="car_no_code">%s: Dieses Kennzeichen zeigt kein Kürzel. Bitte sag den Ort oder die Nummer am Rand.</string>
     <string name="car_not_saved_full">Nicht gespeichert: Der Speicher des Handys ist voll.</string>
     <string name="car_not_saved">Nicht gespeichert: Das Handy konnte den Fund nicht schreiben.</string>
+    <string name="car_only_country">%s: Bitte sag auch das Kürzel oder den Ort.</string>
     <string name="car_missing">„%s“ nicht gefunden. Nochmal versuchen.</string>
     <string name="unknown_country">Kein Länderpaket für „%s“.</string>
     <string name="car_country">%s gesammelt</string>

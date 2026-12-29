@@ -11,7 +11,9 @@ data class Spoken(val countryCode: String?, val text: String)
  * The names a country can be called (in every language of the app, as in its pack, a few spoken
  * variants) and its codes (ISO and the letters of the European strip), folded for comparison.
  */
-class CountryAliases(private val names: Map<String, Set<String>>, private val codes: Map<String, Set<String>>) {
+class CountryAliases(private val names: Map<String, Set<String>>, private val codes: Map<String, Set<String>>, private val adjectives: Map<String, String> = emptyMap()) {
+    /** The country [folded] is the adjective of ("norwegisches", "Swiss"). */
+    fun byAdjective(folded: String): String? = adjectives[folded]
     fun byName(folded: String): Set<String> = names[folded].orEmpty()
     fun byCode(folded: String): Set<String> = codes[folded].orEmpty()
 
@@ -29,6 +31,17 @@ class CountryAliases(private val names: Map<String, Set<String>>, private val co
             "GR" to listOf("griechenland", "greece"),
         )
 
+        /** What comes from a country is called, folded: German (without its ending), then English. */
+        private val ADJECTIVES = mapOf(
+            "AT" to ("osterreichisch" to "austrian"), "BE" to ("belgisch" to "belgian"), "BG" to ("bulgarisch" to "bulgarian"), "CH" to ("schweizer" to "swiss"),
+            "CZ" to ("tschechisch" to "czech"), "DE" to ("deutsch" to "german"), "DK" to ("danisch" to "danish"), "EE" to ("estnisch" to "estonian"), "ES" to ("spanisch" to "spanish"),
+            "FI" to ("finnisch" to "finnish"), "FR" to ("franzosisch" to "french"), "HU" to ("ungarisch" to "hungarian"), "IE" to ("irisch" to "irish"), "IT" to ("italienisch" to "italian"),
+            "LT" to ("litauisch" to "lithuanian"), "LU" to ("luxemburgisch" to "luxembourgish"), "NL" to ("niederlandisch" to "dutch"), "NO" to ("norwegisch" to "norwegian"),
+            "PL" to ("polnisch" to "polish"), "PT" to ("portugiesisch" to "portuguese"), "RO" to ("rumanisch" to "romanian"), "SE" to ("schwedisch" to "swedish"),
+            "SI" to ("slowenisch" to "slovenian"), "SK" to ("slowakisch" to "slovak"),
+        )
+        private val ENDINGS = listOf("", "e", "er", "es", "en", "em")
+
         fun of(packs: Collection<CountryPack>, texts: Map<String, LanguageTexts>): CountryAliases {
             val names = HashMap<String, MutableSet<String>>()
             val codes = HashMap<String, MutableSet<String>>()
@@ -41,7 +54,10 @@ class CountryAliases(private val names: Map<String, Set<String>>, private val co
                 code(pack.code, pack.code)
                 code(pack.plate?.euLetters, pack.code)
             }
-            return CountryAliases(names, codes)
+            val adjectives = packs.flatMap { p -> ADJECTIVES[p.code]?.let { (german, english) -> ENDINGS.map { german + it } + english }.orEmpty().map { it to p.code } }.toMap() +
+                // "Holländisch" is said more often than "niederländisch".
+                if (packs.any { it.code == "NL" }) ENDINGS.map { "hollandisch$it" to "NL" } else emptyList()
+            return CountryAliases(names, codes, adjectives)
         }
     }
 }
@@ -70,6 +86,43 @@ object SpokenInput {
         "plate", "spelled", "spelt", "plaque", "matricula", "targa", "kenteken",
     )
 
+    /** Words for what has a plate. */
+    internal val VEHICLES = setOf(
+        "auto", "autos", "wagen", "fahrzeug", "kfz", "pkw", "lkw", "laster", "lastwagen", "transporter", "motorrad", "wohnmobil", "taxi", "car", "vehicle", "truck", "lorry", "van", "motorcycle", "motorbike",
+        "voiture", "coche", "macchina",
+    )
+
+    /** Words that ask for an entry: "Schreib ... auf", "Trag ... ein", "Neuer Fund ...", "Add ...". */
+    internal val ENTRY = setOf(
+        "schreib", "schreibe", "notier", "notiere", "trag", "trage", "speicher", "speichere", "speichern", "fug", "fuge", "fueg", "fuege", "erfass", "erfasse", "erfassen", "eintragen", "fund", "eintrag",
+        "hinzufugen", "hinzufuegen", "aufschreiben", "notieren", "add", "save", "spotted", "found", "collect",
+    )
+
+    /** What belongs to them and is no part of the plate ("Füge HH zur Sammlung hinzu", "Add HH to my list"). */
+    internal val WITH_ENTRY = setOf(
+        "auf", "ein", "hinzu", "dazu", "neuer", "neuen", "zu", "zur", "meiner", "liste", "sammlung", "als", "i", "new", "find", "to", "my", "list", "collection", "down", "mal", "doch", "kannst", "du", "can", "you",
+    )
+
+    /** That a plate or a car was seen. */
+    internal val SEEN = setOf("gesehen", "sehe", "sah", "entdeckt", "entdecke", "saw", "seen", "see", "spotted")
+
+    /** A car from there was not seen. */
+    internal val NOT = setOf("kein", "keine", "keinen", "nicht", "nie", "ohne", "no", "not", "never", "without")
+
+    /** What may stand beside a country that is all there is ("Italien bitte", "Italien gesehen"). */
+    internal val POLITE = setOf("bitte", "please", "gesehen", "seen")
+
+    /** Somebody or something: "Da ist einer aus Hamburg". */
+    internal val SOMEONE = setOf("einer", "einen", "eins", "one")
+
+    /** Where a car is seen, and how it looks: says nothing about its plate ("Auf der Autobahn fuhr ein rotes Auto aus Kiel"). */
+    internal val SCENE = setOf(
+        "am", "im", "an", "in", "auf", "on", "at", "den", "dem", "des", "my", "autobahn", "landstrasse", "strasse", "ampel", "parkplatz", "rastplatz", "tankstelle", "motorway", "highway", "street", "road", "parked", "driving",
+        "rotes", "rote", "roter", "rot", "blaues", "blauer", "blau", "schwarzes", "schwarzer", "schwarz", "weisses", "weisser", "weiss", "grunes", "gruner", "grun", "graues", "grauer", "grau", "gelbes", "gelber", "gelb", "silbernes",
+        "weisse", "schwarze", "blaue", "grune", "graue", "gelbe", "dieses", "dieser", "diese", "this", "vorhin", "soeben", "hab",
+        "red", "blue", "black", "white", "green", "grey", "gray", "yellow", "silver", "i", "we", "wir", "me", "us", "front", "uber",
+    )
+
     /** Words that announce spelling. */
     private val SPELLING_WORDS = setOf("buchstabiert", "buchstabiere", "buchstabieren", "buchstabe", "buchstaben", "spell", "spelled", "spelt", "spelling")
 
@@ -84,6 +137,9 @@ object SpokenInput {
 
     /** ...and where its plate is from ("from Austria"). */
     internal val FROM_COUNTRY = setOf("aus", "from", "de", "uit", "z")
+
+    /** The same in front of a place ("ein Auto aus Stuttgart"). */
+    internal val FROM_PLACE = setOf("aus", "from")
 
     /** Words between those and the country ("aus dem Land Österreich", "in the country Austria"). */
     internal val COUNTRY_WORDS = setOf("land", "staat", "country", "dem", "der", "den", "die", "the", "les")

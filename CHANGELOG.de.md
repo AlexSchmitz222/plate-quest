@@ -8,9 +8,14 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 ### Neu
 
 - Umzug auf ein neues Gerät: Kopierst du deine Daten beim Einrichten direkt vom alten Gerät, kommen Funde und Einstellungen mit. In die Cloud geht nichts.
+- Ein Land allein zählt, wenn seine Kennzeichen keine Region zeigen („Italien“, „Niederlande“). Ein Land mit Regionen („Österreich“) wird ausgewählt; im Auto fragt die Antwort nach dem Ort.
+- Ein Ort darf vor dem Rest des Kennzeichens stehen: „München AB 123“ ist M AB 123.
+- Mehr Alltagssätze werden verstanden: „Schreib Miesbach auf“, „Trag HH ein“, „Dresdner Kennzeichen“, „Ein Auto aus Norwegen“, „Schweizer Kennzeichen aus Bern“.
+- Zahlwörter gelten als Nummer: „M A B eins zwei drei“.
 
 ### Geändert
 
+- Ohne Lücke buchstabierte oder geschriebene Kennzeichen werden richtig getrennt: „Siegfried Anton Berta 12“ ist S AB 12. Gibt es mehrere Möglichkeiten („MAB123“: München oder Mannheim), fragt die App nach.
 - Ohne Heimatland startet die App mit dem Land der Region deines Geräts, sonst mit dem Land mit den meisten Kürzeln, nicht mehr mit dem ersten im Alphabet (auf Deutsch Belgien, auf Englisch Österreich). Auto, Assistent, „Kennzeichen sagen“ und geteilter Text wählen genauso (ohne Heimatland nahmen sie Österreich).
 - Der Schritt „Dein Heimatland“ in der Einführung zeigt dieses Land zuerst; wählen musst du es selbst.
 - Die Seite „Erfassen“ hat das Eingabefeld bei jedem Land, auch bei Ländern ohne Regionen; „Als gesehen markieren“ steht darunter.
@@ -22,6 +27,8 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 
 ### Behoben
 
+- „Italien“ oder „Belgien“ speichern nicht mehr das deutsche Diplomatenkennzeichen des Landes. Für ein Diplomatenkennzeichen muss immer „Diplomat“ dabeistehen („Diplomat Italien“, „Diplomat Angola“) oder das Kürzel („0-65“).
+- Orte werden so gefunden, wie man sie schreibt, auch in der Suche der Sammlung: „Rostock“, „Frankfurt am Main“, „Sankt Wendel“. „toel ab 12“ ist TÖL.
 - Ist der Speicher voll, stürzt die App nicht mehr ab. Sie sagt, dass nichts gespeichert wurde, und die bisherigen Funde bleiben erhalten.
 - Die Online-Karte schreibt nicht mehr ins Systemprotokoll, welche Kartenteile sie nicht laden konnte.
 

@@ -341,6 +341,10 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     fun formatCountries(text: String, hits: List<Hit> = emptyList()): List<Country> =
         FormatSearch.countries(text, countries, selected?.code, defaultCode, hits.map { it.country.code }.toSet())
 
+    /** The country called [text] ("Italien"): entering it counts or selects that one, so the live search lists it first. */
+    fun namedCountries(text: String): List<Country> =
+        aliases.byName(io.github.alexschmitz222.platequest.core.SpokenInput.fold(text)).let { codes -> countries.filter { it.code in codes } }
+
     private fun fitsWholePlate(country: Country, text: String): Boolean = FormatSearch.mayRead(country, text, countries)
 
     /**
@@ -395,6 +399,8 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         if (resolution.question != null) { outcome = null; guideRequest = resolution.question; return }
         // A question about plates that was not understood is no plate either.
         if (resolution.attempts.isEmpty()) { outcome = Outcome.Missing(heard.firstOrNull().orEmpty()); return }
+        // "Österreich": there is nothing to count yet, but the code typed next is one of that country.
+        resolution.country?.takeIf { resolution.isOpen }?.let { code -> select(countries.first { it.code == code }); return }
         val chosen = resolution.chosen
         val countryOf = { code: String -> countries.first { it.code == code } }
         outcome = when {

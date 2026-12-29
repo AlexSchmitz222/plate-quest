@@ -16,7 +16,8 @@ import kotlinx.coroutines.withContext
  * @property status One of: added (a new find), seen_again (it was collected before), country_added (the
  *   country has no regions, the country itself was collected), choose (several regions match, ask the user
  *   which one), choose_country (several countries have such plates, ask the user which one and pass it as country),
- *   no_code (a plate of that country without a region code, ask the user for the place or the number at its edge),
+ *   no_code (only the country is known, because the plate shows no region code or only the country was said; ask the user for
+ *   the place or the code, on a French plate the number at its edge),
  *   not_found (no region has this code), unknown_country (no pack for that country),
  *   guide (it was a question how the plates of a country are built, the message answers it, nothing was collected),
  *   not_saved (the plate was understood, but the device could not store it, for example because its storage is full).
@@ -75,6 +76,7 @@ abstract class BasePlateAppFunctionService : AppFunctionService() {
             )
             is PlateEntry.Result.ChooseCountry -> PlateResult("choose_country", message, null, null, null, null, result.countries.joinToString(", ") { it.code })
             is PlateEntry.Result.NoCode -> PlateResult("no_code", message, result.country.code, null, null, null, null)
+            is PlateEntry.Result.OnlyCountry -> PlateResult("no_code", message, result.country.code, null, null, null, null)
             is PlateEntry.Result.Guide -> PlateResult("guide", message, result.country.code, null, null, null, null)
             is PlateEntry.Result.Missing -> PlateResult("not_found", message, null, null, null, null, null)
             is PlateEntry.Result.UnknownCountry -> PlateResult("unknown_country", message, result.code, null, null, null, null)

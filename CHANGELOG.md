@@ -9,9 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Moving to a new device is now intended and limited: with Android's direct transfer from the old device the finds and settings come along, crash reports do not. Nothing goes to Android's cloud backup.
+- A country said or typed alone counts if its plates show no region (“Italy”, “Netherlands”); one with regions (“Austria”) is selected, and the car and the assistant ask for the place. The live search lists the country first.
+- The name of a place can stand in front of the rest of a plate: “München AB 123” is M AB 123, “Rosenheim A 12” is RO A 12.
+- More everyday ways to say a find: “Schreib Miesbach auf”, “Trag HH ein”, “Add Berlin”, “I just saw a plate from Berlin”, “Dresdner Kennzeichen”, “Ein Auto aus Norwegen”, “Schweizer Kennzeichen aus Bern”.
+- Number words count as the number of a plate: “M A B eins zwei drei”.
 
 ### Changed
 
+- Letters spelled or written without a gap are cut where they give a whole plate: “Siegfried Anton Berta 12” is S AB 12. If there are several ways (“MAB123”: München or Mannheim), or a gap says otherwise (“SAB 12”), the app asks.
 - Without a home country the app starts on the country of your device's language region, else on the one with the most codes, no longer on the first in the alphabet (Belgium in German, Austria in English). The car, the assistant, the “Say a plate” shortcut and shared text choose the same way (without a home country they took Austria).
 - The step “Your home country” of the introduction lists that country first; it is still yours to choose.
 - The capture page has the input field for every country, also for those without regions; “Mark as seen” stands under it.
@@ -23,6 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- “Italien”, “Belgien” or “Netherlands” no longer store the German diplomatic plate of that country. A diplomatic plate now always needs a word for it (“Diplomat Italien”, “Diplomat Angola”) or its code (“0-65”).
+- Places are found as people write them, also in the search of the collection: “Rostock”, “Frankfurt am Main”, “Sankt Wendel”; and codes with ae, oe, ue: “toel ab 12” is TÖL.
 - A full storage no longer crashes the app. It says that nothing was saved, the finds saved so far stay, a note being written stays in its field, and Undo is offered again. The car and the assistant say so too.
 - Finds that cannot be read for a moment are no longer at risk of being replaced by an empty collection.
 - A deeply nested file no longer overflows the import.

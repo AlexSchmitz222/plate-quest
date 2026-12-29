@@ -26,6 +26,8 @@ object PlateEntry {
         data class ChooseCountry(val countries: List<Country>) : Result
         /** A plate of a country whose new plates show no code (France): the place has to be said. */
         data class NoCode(val country: Country) : Result
+        /** Only a country with regions was said ("Österreich"): the code or the place is still to be named. */
+        data class OnlyCountry(val country: Country) : Result
         /** A question how the plates of a country are built; nothing is stored. */
         data class Guide(val country: Country) : Result
         data class Missing(val input: String) : Result
@@ -93,6 +95,7 @@ object PlateEntry {
         if (isPlateOfBase) return added(countryOf(basePack.code))
         if (chosen?.wholeCountry == true) return added(countryOf(chosen.countryCode))
         (chosen ?: resolution.ambiguous)?.let { return taken(countryOf(it.countryCode), it.result) }
+        resolution.country?.let { return Result.OnlyCountry(countryOf(it)) }
         return when (elsewhere) {
             is Elsewhere.Known -> taken(elsewhere.country, elsewhere.result)
             is Elsewhere.Written -> {
@@ -136,6 +139,7 @@ object PlateEntry {
         } ?: ctx.getString(R.string.car_choose, result.candidates.take(4).joinToString(", ") { it.code })
         is Result.ChooseCountry -> ctx.getString(R.string.car_choose_country, result.countries.take(4).joinToString(", ") { it.name })
         is Result.NoCode -> ctx.getString(R.string.car_no_code, result.country.name)
+        is Result.OnlyCountry -> ctx.getString(R.string.car_only_country, result.country.name)
         is Result.Guide -> result.country.description?.let { ctx.getString(R.string.car_guide, result.country.name, it) } ?: ctx.getString(R.string.car_missing, result.country.name)
         is Result.Missing -> ctx.getString(R.string.car_missing, result.input)
         is Result.UnknownCountry -> ctx.getString(R.string.unknown_country, result.code)

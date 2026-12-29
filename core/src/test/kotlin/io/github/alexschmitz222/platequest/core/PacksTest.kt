@@ -259,4 +259,20 @@ class PacksTest {
         assertEquals(setOf("W", "WW", "CMD", "CD", "C", "K"), fr.map { it.code }.toSet())
         assertTrue(ch.all { it.sources == listOf("wikipedia-ch") } && fr.all { it.sources == listOf("wikipedia-fr") })
     }
+
+    /** Names are compared without titles and small words; two places must not become one by that. */
+    @Test fun `no two places of a country share a name only because it is folded`() {
+        val merged = ShippedAssets.packs.values.flatMap { p ->
+            p.regions.filter { !it.bonus }.groupBy { PlateParser.foldPlace(it.name) }.filter { (_, regions) -> regions.map { PlateParser.foldName(it.name) }.distinct().size > 1 }
+                .map { (name, regions) -> "${p.code} $name: " + regions.map { it.code }.sorted().joinToString(" ") }
+        }
+        // The city beside its district (a choice), and districts the source writes in two ways.
+        assertEquals(listOf("DE rostock: BÜZ DBR GÜ HRO LRO ROS TET", "DE neustadt aisch bad windsheim: NEA SEF UFF", "DE neustadt waldnaab: NEW VOH"), merged)
+    }
+
+    @Test fun `the search in a list finds a name however it is written`() {
+        for ((query, name) in listOf("Frankfurt am Main" to "Frankfurt/Main, Stadt", "Sankt Wen" to "St. Wendel", "St. Wen" to "St. Wendel", "Hansestadt Ro" to "Hansestadt Rostock", "muench" to "München", "zell am" to "Zell am See"))
+            assertTrue(PlateParser.isInName(query, name), query)
+        assertTrue(!PlateParser.isInName("", "München") && !PlateParser.isInName("Ulm", "München"))
+    }
 }

@@ -16,6 +16,9 @@ object SpellingAlphabet {
     // Declared first: the tables below are built with them.
     private const val FUZZY_LENGTH = 6
     private const val MIN_WORD = 3
+    /** Countries nearly called like a name ("Angela"). */
+    private val COUNTRIES = setOf("angola")
+
     private val SILENT_H = Regex("([aeiou])h(?![aeiou])")
     private val HARD_C = Regex("c(?!h|e|i)")
     private val DOUBLED = Regex("(.)\\1+")
@@ -63,7 +66,7 @@ object SpellingAlphabet {
         val key = key(word)
         if (key.length < 2) return null
         letters[key]?.let { return it }
-        if (key.length < FUZZY_LENGTH) return null
+        if (key.length < FUZZY_LENGTH || key in COUNTRIES) return null
         return longWords[key[0]].orEmpty().filter { PlateParser.editDistance(key, it, 1) <= 1 }.mapNotNull { letters[it] }.distinct().singleOrNull()
     }
 
