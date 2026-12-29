@@ -21,6 +21,15 @@ class JsonTest {
         assertEquals(Json.parse(Json.write(v)), back)
     }
 
+    @Test fun `limits how deep values are nested`() {
+        assertEquals(listOf<Any?>(emptyMap<String, Any?>()), Json.parse("[{}]"))
+        Json.parse("[".repeat(100) + "]".repeat(100))
+        // One after the other is not nested.
+        Json.parse("[" + List(1000) { "[[]]" }.joinToString(",") + "]")
+        for (deep in listOf("[".repeat(101) + "]".repeat(101), "[".repeat(100_000), "{\"a\":".repeat(100_000)))
+            assertFailsWith<JsonException> { Json.parse(deep) }
+    }
+
     @Test fun `rejects broken input`() {
         for (bad in listOf("", "{", "[1,]", "{\"a\" 1}", "\"abc", "tru", "1 2", "{\"a\":1,}"))
             assertFailsWith<JsonException>(bad) { Json.parse(bad) }

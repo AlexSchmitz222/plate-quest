@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package io.github.alexschmitz222.platequest
 
+import android.widget.Toast
 import androidx.core.graphics.withTranslation
 import androidx.core.graphics.withClip
 import androidx.core.graphics.createBitmap
@@ -21,6 +22,7 @@ import io.github.alexschmitz222.platequest.core.Progress
 import io.github.alexschmitz222.platequest.core.Region
 import io.github.alexschmitz222.platequest.core.ShapeRole
 import java.io.File
+import java.io.IOException
 
 /**
  * Draws a find as a picture (map, code, name, origin) and hands it to the system share sheet.
@@ -250,7 +252,17 @@ object ShareImage {
     private fun shareBitmap(context: Context, bitmap: Bitmap, name: String, chooserTitle: String) {
         val dir = File(context.cacheDir, "share").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
         val file = File(dir, "$name.png")
-        file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        val written = try {
+            file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        } catch (e: IOException) {
+            CrashLog.note("share", e)
+            false
+        }
+        if (!written) {
+            file.delete()
+            Toast.makeText(context, R.string.share_failed, Toast.LENGTH_LONG).show()
+            return
+        }
         val uri = FileProvider.getUriForFile(context, context.packageName + ".files", file)
         val send = Intent(Intent.ACTION_SEND).apply {
             type = "image/png"

@@ -399,7 +399,7 @@ private const val NOTE_PAUSE_MS = 600L
  * the app leaves the screen.
  */
 @Composable
-private fun NoteRow(note: String, editing: Boolean, onEditing: (Boolean) -> Unit, onNote: (String) -> Unit) {
+private fun NoteRow(note: String, editing: Boolean, onEditing: (Boolean) -> Unit, onNote: (String) -> Boolean) {
     if (!editing) {
         InfoRow(R.drawable.ic_file_document_outline, note, onClick = { onEditing(true) })
         return
@@ -414,8 +414,9 @@ private fun NoteRow(note: String, editing: Boolean, onEditing: (Boolean) -> Unit
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     var saved by remember { mutableStateOf(note) }
     // Keeps the first [onNote], the one of the find this field was opened for: another find may already be shown when it closes.
-    val save = remember { { if (field.text != saved) { saved = field.text; onNote(saved) } } }
-    val close = { save(); onEditing(false) }
+    // False if it could not be stored: the field then stays open, so that the text is not lost.
+    val save = remember { { val now = field.text; (now == saved || onNote(now)).also { if (it) saved = now } } }
+    val close = { if (save()) onEditing(false) }
     androidx.compose.runtime.LaunchedEffect(text) { kotlinx.coroutines.delay(NOTE_PAUSE_MS); save() }
     androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_STOP) { save() }
     androidx.compose.runtime.DisposableEffect(Unit) { onDispose { save() } }
@@ -636,6 +637,26 @@ fun UpdateBanner(vm: AtlasViewModel, modifier: Modifier = Modifier) {
             }
         }
     } }
+}
+
+/**
+ * Tells that the storage refused the finds, and that the stored ones are still there. A dialog and no snackbar: a note is
+ * written and a find marked in a sheet, which would cover it.
+ */
+@Composable
+fun StorageDialog(vm: AtlasViewModel) {
+    val trouble = vm.storageTrouble ?: return
+    val (title, text) = when (trouble) {
+        AtlasViewModel.StorageTrouble.FULL -> R.string.not_saved_title_full to R.string.not_saved_full
+        AtlasViewModel.StorageTrouble.NOT_SAVED -> R.string.not_saved_title to R.string.not_saved
+        AtlasViewModel.StorageTrouble.NOT_READ -> R.string.not_read_title to R.string.not_read
+    }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = vm::dismissStorageTrouble,
+        title = { Text(stringResource(title)) },
+        text = { Text(stringResource(text)) },
+        confirmButton = { androidx.compose.material3.TextButton(vm::dismissStorageTrouble) { Text(stringResource(R.string.close)) } },
+    )
 }
 
 /** Tells once that the file with the finds was damaged and what the app did about it. */

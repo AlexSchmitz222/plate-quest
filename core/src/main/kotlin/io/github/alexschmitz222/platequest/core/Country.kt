@@ -51,11 +51,15 @@ fun List<Country>.main(): List<Country> = filter { !it.isExtra }
 fun List<Country>.extrasOf(parent: Country): List<Country> = filter { it.partOf == parent.code }
 
 /**
- * The country the app starts on: the home country if there is one, else the first country by name, the one
- * the country chips list first (never an extra such as Åland).
+ * The country the app starts on: the first of [hints] that is in the list (the home country, then the regions of the
+ * device's languages), else the one with the most regular regions; the name only decides between equals. Never an
+ * extra such as Åland. A country that is switched off is not in the list in the first place (see [enabled]).
  */
-fun List<Country>.startCountry(homeCode: String?, byName: Comparator<String>): Country? =
-    firstOrNull { it.code == homeCode && !it.isExtra } ?: main().minWithOrNull { a, b -> byName.compare(a.name, b.name) }
+fun List<Country>.startCountry(hints: List<String?>, byName: Comparator<String>): Country? {
+    val candidates = main()
+    return hints.firstNotNullOfOrNull { code -> candidates.firstOrNull { it.code == code } }
+        ?: candidates.sortedWith { a, b -> byName.compare(a.name, b.name) }.maxByOrNull { c -> c.regions.count { !it.bonus } }
+}
 
 /**
  * The packs that are switched on: a country the user turned off is left out together with its extras (Åland with

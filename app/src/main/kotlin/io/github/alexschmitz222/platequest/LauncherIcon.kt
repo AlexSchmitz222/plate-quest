@@ -5,13 +5,35 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
 
-/** The launcher icon: the standard one, or (with "Rank as app icon") one per rank, switched through activity aliases. */
+/**
+ * The launcher icon: the standard one, or (with "Rank as app icon") one per rank, switched through activity aliases.
+ * Android closes an activity whose alias is switched off, so nothing is switched while the app is in front.
+ */
 object LauncherIcon {
+    private var inFront = false
+    /** The icon wanted while the app was in front. */
+    private var waiting: String? = null
+
+    /** The app comes to the front: from now on [apply] waits. */
+    @Synchronized fun hold() { inFront = true }
+
+    /** The user left the app: switches to the icon that was wanted meanwhile. */
+    @Synchronized fun release(context: Context) {
+        inFront = false
+        waiting?.let { switchTo(context, it) }
+        waiting = null
+    }
+
     private val aliases = listOf("MainActivity") + List(7) { "IconRank$it" }
 
-    /** Shows the icon of [rank], or the standard one when [rank] is null. Nothing is touched when it is already shown. */
-    fun apply(context: Context, rank: Int?) {
+    /** Shows the icon of [rank], or the standard one when [rank] is null; while the app is in front once it is left. */
+    @Synchronized fun apply(context: Context, rank: Int?) {
         val wanted = if (rank == null) "MainActivity" else "IconRank${rank.coerceIn(0, 6)}"
+        if (inFront) waiting = wanted else switchTo(context, wanted)
+    }
+
+    /** Nothing is touched when [wanted] is already shown. */
+    private fun switchTo(context: Context, wanted: String) {
         val manager = context.packageManager
         fun component(name: String) = ComponentName(context.packageName, "io.github.alexschmitz222.platequest.$name")
         fun enabled(name: String) = manager.getComponentEnabledSetting(component(name)).let {

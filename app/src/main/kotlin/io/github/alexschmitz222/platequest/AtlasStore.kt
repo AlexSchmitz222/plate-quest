@@ -10,6 +10,7 @@ import io.github.alexschmitz222.platequest.core.enabled
 import io.github.alexschmitz222.platequest.core.LanguageTexts
 import io.github.alexschmitz222.platequest.core.GeoPack
 import kotlinx.coroutines.flow.MutableStateFlow
+import java.io.IOException
 
 /** Android side of persistence: the atlas lives as its own JSON export in app-private storage. */
 class AtlasStore(private val context: Context) {
@@ -22,8 +23,11 @@ class AtlasStore(private val context: Context) {
 
     private val file = AtlasFile(context.filesDir)
 
-    /** The stored finds; a damaged file is replaced by the state before it, which [recovery] remembers for a message. */
-    fun load(): Atlas = synchronized(lock) { file.load { recovery = it } }
+    /**
+     * The stored finds; a damaged file is replaced by the state before it, which [recovery] remembers for a message.
+     * Null if they cannot be read right now ([AtlasFile.load]).
+     */
+    fun load(): Atlas? = synchronized(lock) { file.load({ CrashLog.note("load finds", it) }) { recovery = it } }
 
     /** What became of a damaged file, until the user has seen the message about it. */
     var recovery: AtlasFile.Recovery?
@@ -33,12 +37,11 @@ class AtlasStore(private val context: Context) {
     /**
      * Reads the stored atlas, changes it and writes it back as one step. The app, the car's voice reply and
      * an assistant all write through here, so none of them overwrites a find another one just stored.
+     * An [IOException] says that nothing was stored (a full storage) and the old finds are still there.
      */
+    @Throws(IOException::class)
     fun update(change: (Atlas) -> Atlas): Atlas = synchronized(lock) {
-        val atlas = change(load())
-        file.save(atlas)
-        revision.value++
-        atlas
+        file.update({ recovery = it }, change).also { revision.value++ }
     }
 
     /** All country packs shipped as `assets/countries/<code>/pack.json`, also the ones the user turned off. */
@@ -167,11 +170,21 @@ class AtlasStore(private val context: Context) {
         preferences.edit(commit = true) { keys.forEach { remove(it) } }
     }
 
-    /** Ask GitHub at every start whether a newer release exists (needs the internet; on by default since 0.10.0). */
+    /**
+     * Ask GitHub at every start whether a newer release exists (needs the internet). On by default since 0.10.0, but off for
+     * who skipped the introduction before it came to this choice.
+     */
     var updateCheck: Boolean
-        get() = preferences.getBoolean("update_check", true)
+        get() = preferences.getBoolean("update_check", updateChoiceSeen ?: true)
         set(value) = preferences.edit { putBoolean("update_check", value) }
 
+    /**
+     * Whether the introduction had shown the choice about the update check when it ended; null while it is not decided and for
+     * installs from before this was kept. Not part of [resetSettings]: a reset must not turn on what was never shown.
+     */
+    var updateChoiceSeen: Boolean?
+        get() = if (preferences.contains("update_choice_seen")) preferences.getBoolean("update_choice_seen", true) else null
+        set(value) = preferences.edit { if (value == null) remove("update_choice_seen") else putBoolean("update_choice_seen", value) }
 
     /** The newest release found by the last check, and the one the user dismissed the banner for. */
     var latestVersion: String?

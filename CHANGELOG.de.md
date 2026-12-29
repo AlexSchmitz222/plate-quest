@@ -3,6 +3,28 @@
 
 Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Version nur, was man als Nutzer merkt.
 
+## [Unreleased]
+
+### Neu
+
+- Umzug auf ein neues Gerät: Kopierst du deine Daten beim Einrichten direkt vom alten Gerät, kommen Funde und Einstellungen mit. In die Cloud geht nichts.
+
+### Geändert
+
+- Ohne Heimatland startet die App mit dem Land der Region deines Geräts, sonst mit dem Land mit den meisten Kürzeln, nicht mehr mit dem ersten im Alphabet (auf Deutsch Belgien, auf Englisch Österreich). Auto, Assistent, „Kennzeichen sagen“ und geteilter Text wählen genauso (ohne Heimatland nahmen sie Österreich).
+- Der Schritt „Dein Heimatland“ in der Einführung zeigt dieses Land zuerst; wählen musst du es selbst.
+- Die Seite „Erfassen“ hat das Eingabefeld bei jedem Land, auch bei Ländern ohne Regionen; „Als gesehen markieren“ steht darunter.
+- „Überspringen“ in der Einführung lässt die Suche nach Updates aus, wenn du die Frage danach noch nicht gesehen hast. Einschalten kannst du sie in den Einstellungen. Wer die App schon nutzt, behält seine Einstellung.
+- Import und Export halten die App nicht mehr an. „Backup gespeichert“ erscheint erst, wenn die Datei wirklich gespeichert ist.
+- Dateien mit mehr als 20 MB werden beim Import abgelehnt.
+- „Rang als App-Symbol“ wechselt das Symbol, wenn du die App verlässt.
+- „Orte merken“ zeigt „aus“, solange die Berechtigung fehlt, zum Beispiel auf einem neuen Gerät.
+
+### Behoben
+
+- Ist der Speicher voll, stürzt die App nicht mehr ab. Sie sagt, dass nichts gespeichert wurde, und die bisherigen Funde bleiben erhalten.
+- Die Online-Karte schreibt nicht mehr ins Systemprotokoll, welche Kartenteile sie nicht laden konnte.
+
 ## [0.15.5] - 2026-12-27
 
 ### Geändert

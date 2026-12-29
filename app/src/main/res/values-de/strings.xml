@@ -33,6 +33,7 @@
     <string name="import_button">Backup importieren</string>
     <string name="export_done">Backup gespeichert.</string>
     <string name="export_failed">Das Backup konnte nicht gespeichert werden.</string>
+    <string name="import_too_large">Diese Datei hat mehr als 20 MB und ist deshalb kein Backup einer Sammlung. Es wurde nichts importiert.</string>
     <string name="import_failed">Diese Datei ist kein bekanntes Backup.</string>
     <string name="licence_app">© 2026 Alex Schmitz. Code: PolyForm Noncommercial 1.0.0 (polyformproject.org/licenses/noncommercial/1.0.0). Daten, Texte und Grafiken: CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0). Die Code-Lizenz ist keine OSI-Open-Source-Lizenz.</string>
     <string name="licence_maps">Nur genutzt, wenn Online-Karten eingeschaltet sind. Kartenkacheln: VersaTiles (tiles.versatiles.org) mit Daten © OpenStreetMap-Mitwirkende, ODbL 1.0 (openstreetmap.org/copyright). Die Kacheln werden nur angezeigt und sind nicht Teil der Daten dieser App. Kartenstil erzeugt mit VersaTiles Style (MIT) mit Noto-Sans-Schriften (SIL OFL 1.1); dargestellt mit MapLibre Native (BSD-2-Clause).</string>
@@ -195,6 +196,8 @@
     <string name="car_choose_one">Unsicher, ob %1$s (%2$s) gemeint ist. Wenn ja, sag „Kennzeichen %3$s“.</string>
     <string name="car_choose_country">Solche Kennzeichen gibt es in mehreren Ländern: %s. Bitte sag das Land dazu.</string>
     <string name="car_no_code">%s: Dieses Kennzeichen zeigt kein Kürzel. Bitte sag den Ort oder die Nummer am Rand.</string>
+    <string name="car_not_saved_full">Nicht gespeichert: Der Speicher des Handys ist voll.</string>
+    <string name="car_not_saved">Nicht gespeichert: Das Handy konnte den Fund nicht schreiben.</string>
     <string name="car_missing">„%s“ nicht gefunden. Nochmal versuchen.</string>
     <string name="unknown_country">Kein Länderpaket für „%s“.</string>
     <string name="car_country">%s gesammelt</string>
@@ -223,7 +226,7 @@
     <string name="onboarding_skip">Überspringen</string>
     <string name="onboarding_next">Weiter</string>
     <string name="onboarding_step">Schritt %1$d von %2$d: %3$s</string>
-    <string name="onboarding_welcome_privacy">Alles bleibt auf diesem Gerät: kein Konto, keine Cloud, kein Tracking. Die nächsten Schritte richten die App ein, eine Entscheidung pro Seite. Alle sind freiwillig und später änderbar.</string>
+    <string name="onboarding_welcome_privacy">Deine Funde bleiben bei dir: kein Konto, keine Cloud, kein Tracking. Die nächsten Schritte richten die App ein, eine Entscheidung pro Seite. Alle sind freiwillig und später änderbar.</string>
     <string name="onboarding_country_title">Dein Heimatland</string>
     <string name="onboarding_country_text">Der Kennzeichenatlas startet mit diesem Land und zeigt es zuerst, damit du gleich ein Kennzeichen eintippen kannst. Auch die Spracheingabe nutzt es. Andere Länder sind immer nur einen Tipp entfernt, über dem Eingabefeld.</string>
     <string name="onboarding_places_title">Orte merken?</string>
@@ -242,7 +245,7 @@
     <string name="onboarding_done_text">Tippe oder sag ein Kennzeichen, um es zu sammeln.</string>
     <string name="tip_shortcut">Halte das App-Symbol gedrückt und wähle „%s“, um gleich mit dem Mikrofon zu starten.</string>
     <string name="tip_share">Teile ein Kennzeichen als Text aus einer anderen App, um es hier nachzuschlagen.</string>
-    <string name="tip_backup">Es gibt keine Cloud: Sichere deine Sammlung ab und zu unter Einstellungen, Daten und Info, Import &amp; Export.</string>
+    <string name="tip_backup">Es gibt keine Cloud. Richtest du ein neues Handy ein und kopierst deine Daten direkt vom alten, kommen Funde und Einstellungen mit. Sichere deine Sammlung außerdem ab und zu als Datei unter Einstellungen, Daten und Info, Import &amp; Export.</string>
     <string name="tip_settings">Alles aus diesen Schritten lässt sich in den Einstellungen ändern; dort kannst du sie auch noch einmal ansehen.</string>
     <string name="repeat_welcome">Einführung erneut zeigen</string>
     <string name="reached_ok">Super</string>
@@ -443,8 +446,8 @@
     <string name="sticker_earned">Erreicht</string>
     <string name="sticker_open">Noch nicht erreicht. Fortschritt: %1$s</string>
     <string name="rank_icon">Rang als App-Symbol</string>
-    <string name="rank_icon_hint">Die Farbe des App-Symbols zeigt deinen Rang, von Grau für Fahranfänger bis Gold für Kennzeichen-Legende (die Rangseite zeigt die Farbe jedes Rangs). Manche Launcher zeigen es mit etwas Verzögerung, und eine selbst angelegte Verknüpfung muss eventuell neu angelegt werden.</string>
-    <string name="rank_icon_hint_f">Die Farbe des App-Symbols zeigt deinen Rang, von Grau für Fahranfängerin bis Gold für Kennzeichen-Legende (die Rangseite zeigt die Farbe jedes Rangs). Manche Launcher zeigen es mit etwas Verzögerung, und eine selbst angelegte Verknüpfung muss eventuell neu angelegt werden.</string>
+    <string name="rank_icon_hint">Die Farbe des App-Symbols zeigt deinen Rang, von Grau für Fahranfänger bis Gold für Kennzeichen-Legende (die Rangseite zeigt die Farbe jedes Rangs). Es wechselt, wenn du die App verlässt; manche Launcher zeigen es mit etwas Verzögerung, und eine selbst angelegte Verknüpfung muss eventuell neu angelegt werden.</string>
+    <string name="rank_icon_hint_f">Die Farbe des App-Symbols zeigt deinen Rang, von Grau für Fahranfängerin bis Gold für Kennzeichen-Legende (die Rangseite zeigt die Farbe jedes Rangs). Es wechselt, wenn du die App verlässt; manche Launcher zeigen es mit etwas Verzögerung, und eine selbst angelegte Verknüpfung muss eventuell neu angelegt werden.</string>
     <string name="onboarding_play_title">Dein Spielstil</string>
     <string name="onboarding_play_text">Beim Sammeln gibt es Ränge, Plaketten und eine Tagesserie. Schalte alles aus, wenn du nur eine Liste willst, oder behalte das Spiel und lass nur die Serie weg. Der Reisemodus fügt für eine Fahrt einen Start- und einen Endknopf hinzu und fasst sie am Ende zusammen.</string>
     <string name="onboarding_play_details">„Rang als App-Symbol“ färbt das App-Symbol nach deinem Rang. Außerdem gibt es ein Widget für den Startbildschirm: Startbildschirm lange drücken und Widgets wählen.</string>
@@ -542,5 +545,12 @@
     <string name="crash_kind_native">Absturz in nativem Code</string>
     <string name="crash_kind_frozen">Keine Reaktion</string>
     <string name="no_app_for_link">Keine App auf diesem Gerät kann den Link öffnen.</string>
+    <string name="share_failed">Das Bild konnte zum Teilen nicht gespeichert werden. Ist der Speicher voll?</string>
+    <string name="not_saved_title_full">Nicht gespeichert: Der Speicher ist voll</string>
+    <string name="not_saved_full">Lösche etwas auf diesem Gerät oder verschiebe es und versuche es dann noch einmal. Die bisher gespeicherten Funde sind alle noch da.</string>
+    <string name="not_saved_title">Nicht gespeichert</string>
+    <string name="not_saved">Das Gerät konnte die Änderung nicht schreiben. Versuche es noch einmal. Die bisher gespeicherten Funde sind alle noch da.</string>
+    <string name="not_read_title">Deine Funde lassen sich gerade nicht lesen</string>
+    <string name="not_read">Das Gerät hat die Datei mit deinen Funden nicht herausgegeben oder hat keinen Platz, sie zu reparieren. Es wurde nichts verändert. Schaffe Platz, falls der Speicher voll ist, und öffne die App dann neu.</string>
     <string name="no_app_for_action">Keine App auf diesem Gerät kann das.</string>
 </resources>

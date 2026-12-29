@@ -18,7 +18,7 @@ features are an optional map (off until you turn it on) and an update notice (on
   Slovenia by region; fourteen more European countries as a whole (Åland counts with Finland). Countries you
   do not collect can be switched off.
 - *Reset app* (Settings, with confirmation) deletes all finds, places and settings on the device.
-- Update notice (on by default, can be switched off): a card with a link when GitHub has a newer release, plus a button to look by hand and a link to the project.
+- Update notice (on by default, off if you skip the introduction, can be switched off): a card with a link when GitHub has a newer release, plus a button to look by hand and a link to the project.
 - Confetti shot up from three horns with a short party-horn sound (switchable) and a dialog that says what it is for.
 - Optional online maps (VersaTiles, based on OpenStreetMap, off by default): the district on a base map; a saved place is only drawn when asked for.
 - Optional places: remember roughly where a plate was spotted (off by default, see Data and privacy).
@@ -102,10 +102,12 @@ In the car, reply to the notification with the same sentences.
 
 ## Data and privacy
 
-Everything stays on the device; there is no account and no analytics. The app declares the
+There is no account, no analytics and no cloud: Android's cloud backup gets nothing from this app. When you set up a new
+device and copy your data directly from the old one, Android takes the finds and the settings along (crash reports and
+permissions stay behind). The backup file under *Import & export* is the other way. The app declares the
 internet permission for two optional features only. *Online maps* (Settings, off by default) shows
 a VersaTiles base map (OpenStreetMap data) under the district shapes. While it is on, the tile server sees which
-area is shown and the device's IP address. *Check for new versions* (Settings, on by default since 0.10.0; the first request comes only after the introduction) asks GitHub's public release API at every start whether a newer release exists (or on the button *Check for updates now*, which works with the switch off) and shows a card with a link; GitHub sees the IP address, and nothing is downloaded or installed. With both off, the app makes no network request. *Report a problem or suggest something* (Settings) only opens the project's GitHub issue page in the browser with the app and Android version filled in; the app sends nothing itself. After a crash the app keeps a report on the device (version, device model, Android version, the last screens and switches, the stack trace; when it is reported, shared or copied the messages of the errors are left out, so that it holds no finds, notes or places) and on the next start offers to open it as a GitHub issue, to share or to copy it. The last five are under Settings, *Crash reports*.
+area is shown and the device's IP address. *Check for new versions* (Settings, on by default, but off if you skip the introduction before it shows this choice; the first request comes only after the introduction) asks GitHub's public release API at every start whether a newer release exists (or on the button *Check for updates now*, which works with the switch off) and shows a card with a link; GitHub sees the IP address, and nothing is downloaded or installed. With both off, the app makes no network request. *Report a problem or suggest something* (Settings) only opens the project's GitHub issue page in the browser with the app and Android version filled in; the app sends nothing itself. After a crash the app keeps a report on the device (version, device model, Android version, the last screens and switches, the stack trace; when it is reported, shared or copied the messages of the errors are left out, so that it holds no finds, notes or places) and on the next start offers to open it as a GitHub issue, to share or to copy it. The last five are under Settings, *Crash reports*.
 The only optional sensitive feature is *Remember where I spot plates* (Settings, off by default):
 once turned on, the app asks for the approximate location permission and stores, with a new find,
 the last position the system already knows, rounded to about 1 km. It never starts location

@@ -91,7 +91,8 @@ fun hasNewSteps(last: String): Boolean = Step.entries.any { it.since != null && 
 
 /**
  * Shown after the installation and again from the settings. Every optional feature stays off until it
- * is chosen here; swiping and the buttons both move between the steps, and "Skip" keeps the defaults.
+ * is chosen here, except the update check: it is on, but only for who has seen its step. Swiping and the buttons both move
+ * between the steps; "Skip" keeps the defaults.
  */
 @Composable
 fun Onboarding(vm: AtlasViewModel) {
@@ -107,7 +108,9 @@ fun Onboarding(vm: AtlasViewModel) {
     val pager = rememberPagerState { steps.size }
     val scope = rememberCoroutineScope()
     val page = pager.currentPage
-    androidx.compose.runtime.LaunchedEffect(page) { CrashLog.mark("introduction " + steps[page].name) }
+    androidx.compose.runtime.LaunchedEffect(page) { CrashLog.mark("introduction " + steps[page].name)
+        if (steps[page] == Step.UPDATES || steps[page] == Step.UPDATES_ON) vm.updateChoiceShown()
+    }
     val last = page == steps.lastIndex
     val go = { to: Int -> scope.launch { pager.animateScrollToPage(to) }; Unit }
     BackHandler(page > 0 || vm.onboarded || vm.onboardingOpen) { if (page > 0) go(page - 1) else vm.finishOnboarding() }
@@ -169,7 +172,7 @@ private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, onJump: (Ste
                 val import = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::importFrom) }
                 androidx.compose.material3.FilledTonalButton(
                     { import.launchSafely(context, arrayOf("application/json", "text/plain", "text/csv", "text/comma-separated-values", "application/csv", "application/octet-stream")) },
-                    Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                    Modifier.fillMaxWidth().heightIn(min = 56.dp), enabled = !vm.backupBusy,
                 ) {
                     SymbolIcon(R.drawable.ic_import, null, size = 20.dp)
                     Spacer(Modifier.width(Spacing.small))
@@ -188,7 +191,7 @@ private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, onJump: (Ste
                 Body(R.string.onboarding_country_text)
                 Body(R.string.onboarding_country_off)
                 AppCard(Modifier.fillMaxWidth()) { CountryNamesToggle(vm, compact = true) }
-                CountryChoice(vm)
+                CountryChoice(vm, first = vm.hintedCountry?.code)
             }
             Step.PLACES -> {
                 Body(R.string.onboarding_places_text)

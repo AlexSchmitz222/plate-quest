@@ -86,7 +86,7 @@ fun PlateQuestApp(vm: AtlasViewModel) {
     // Existing installs (with finds) skip the first-start screen.
     // Decided once at the start: an import inside the introduction fills the collection, which must not end it.
     val freshStart = androidx.compose.runtime.remember { !vm.onboarded && vm.atlas.all.isEmpty() }
-    if (vm.onboardingOpen || vm.tourSince != null || (!vm.onboarded && freshStart)) { Onboarding(vm); return }
+    if (vm.onboardingOpen || vm.tourSince != null || (!vm.onboarded && freshStart)) { Onboarding(vm); StorageDialog(vm); return }
     val paradeHaptic = androidx.compose.ui.platform.LocalHapticFeedback.current
     androidx.compose.runtime.CompositionLocalProvider(LocalOpenSources provides { c, r -> sourcesKey = c.code + "|" + r.code; open(Page.SOURCES) }) {
     androidx.compose.foundation.layout.Box(Modifier.swipeCode { if (vm.haptics) paradeHaptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress); vm.parade() }) {
@@ -250,6 +250,7 @@ fun PlateQuestApp(vm: AtlasViewModel) {
     Rides(vm.rides, vm.ridePlayed, { id -> vm.rideRequests[id]?.let { it.vehicle to (it.sound && vm.vehicleSound) } ?: (null to vm.vehicleSound) }) { vm.ridePlayed = it }
     ReachedDialog(vm)
     RecoveryDialog(vm)
+    StorageDialog(vm)
     }
     }
 }

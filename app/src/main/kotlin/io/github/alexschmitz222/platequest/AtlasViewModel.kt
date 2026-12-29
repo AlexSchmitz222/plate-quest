@@ -23,9 +23,7 @@ import kotlinx.coroutines.withContext
 import io.github.alexschmitz222.platequest.core.CollectionGoals
 import io.github.alexschmitz222.platequest.core.Atlas
 import io.github.alexschmitz222.platequest.core.AppLanguages
-import io.github.alexschmitz222.platequest.core.AtlasExport
 import io.github.alexschmitz222.platequest.core.AtlasFile
-import io.github.alexschmitz222.platequest.core.AtlasImport
 import io.github.alexschmitz222.platequest.core.ImportResult
 import io.github.alexschmitz222.platequest.core.Country
 import io.github.alexschmitz222.platequest.core.Elsewhere
@@ -33,12 +31,14 @@ import io.github.alexschmitz222.platequest.core.FormatSearch
 import io.github.alexschmitz222.platequest.core.extrasOf
 import io.github.alexschmitz222.platequest.core.CountryPack
 import io.github.alexschmitz222.platequest.core.enabled
+import io.github.alexschmitz222.platequest.core.isStorageFull
 import io.github.alexschmitz222.platequest.core.main
 import io.github.alexschmitz222.platequest.core.startCountry
 import io.github.alexschmitz222.platequest.core.GeoPack
 import io.github.alexschmitz222.platequest.core.ParseResult
 import io.github.alexschmitz222.platequest.core.PlateParser
 import io.github.alexschmitz222.platequest.core.Region
+import java.io.IOException
 import java.util.Locale
 
 /** A sighting resolved to its country and (unless the country has no regions) region. */
@@ -92,6 +92,9 @@ sealed interface Outcome {
     data class ChooseCountry(val countries: List<Country>) : Outcome
 }
 
+/** The version whose introduction first asked about the update check as "on by default" (the step UPDATES_ON). */
+private const val UPDATE_CHOICE_SINCE = "0.10.0"
+
 class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     private val store = AtlasStore(app)
     /** Every shipped pack, also the countries the user turned off (licences, import, the country page). */
@@ -116,7 +119,39 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** Offline map data of a country, loaded on first use; null if the country has none yet. */
     fun geo(country: Country): GeoPack? = geoCache.getOrPut(country.code) { store.loadGeo(country.code) }
 
-    var atlas: Atlas by mutableStateOf(store.load()); private set
+    private val atStart: Atlas? = store.load()
+    var atlas: Atlas by mutableStateOf(atStart ?: Atlas()); private set
+
+    /** What the storage refused, until the user has seen the message about it. */
+    enum class StorageTrouble { FULL, NOT_SAVED, NOT_READ }
+    var storageTrouble: StorageTrouble? by mutableStateOf(if (atStart == null) StorageTrouble.NOT_READ else null); private set
+    fun dismissStorageTrouble() { storageTrouble = null }
+
+    /** False while the finds could not be read: [atlas] then only looks empty, and nothing may be derived from it. */
+    private var atlasRead = atStart != null
+
+    /** Takes over what is stored; finds that cannot be read right now stay as they are shown. */
+    private fun readAtlas() {
+        val stored = store.load()
+        if (stored != null) { atlas = stored; atlasRead = true } else storageTrouble = StorageTrouble.NOT_READ
+    }
+
+    /**
+     * Every change of the finds goes through here. False if nothing was stored: the shown finds stay as they are, a message
+     * says why, and the caller must not announce anything.
+     */
+    private inline fun saving(change: () -> Atlas): Boolean =
+        try {
+            atlas = change()
+            atlasRead = true
+            true
+        } catch (e: IOException) {
+            CrashLog.note("save finds", e)
+            storageTrouble = if (e.isStorageFull) StorageTrouble.FULL else StorageTrouble.NOT_SAVED
+            false
+        }
+
+    private fun save(change: (Atlas) -> Atlas): Boolean = saving { store.update(change) }
 
     /** Set when the file with the finds was damaged (declared after [atlas], whose loading finds out); shown once. */
     var recovery: AtlasFile.Recovery? by mutableStateOf(store.recovery); private set
@@ -129,6 +164,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
 
     /** The widget shows the same numbers as the progress page; refresh it whenever the finds or the language change. */
     private fun refreshWidget() {
+        if (!atlasRead) return
         PlateWidget.refresh(app, atlas, countries)
         // The longest streak is kept even if finds are removed later (the stats take the larger value).
         val streak = Achievements.stats(atlas, countries, System.currentTimeMillis(), defaultCode, bestStreak = store.bestStreak).streak
@@ -146,7 +182,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         val last = store.lastSeenVersion
         if (last == current) return
         store.lastSeenVersion = current
-        val existing = store.load().all.isNotEmpty()
+        val existing = atlas.all.isNotEmpty() || !atlasRead
         if (!store.onboarded) {
             // Never saw the introduction (an update from before it existed, e.g. 0.5.x): show all of it once.
             if (existing) onboardingOpen = true
@@ -166,7 +202,14 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     var defaultCode: String? by mutableStateOf(store.defaultCountry); private set
     var themeMode: ThemeMode by mutableStateOf(ThemeMode.of(store.themeMode)); private set
     var dynamicColors: Boolean by mutableStateOf(store.dynamicColors); private set
-    private var selectedCode: String? by mutableStateOf(countries.startCountry(defaultCode, java.text.Collator.getInstance() as Comparator<String>)?.code)
+    private var selectedCode: String? by mutableStateOf(startCode())
+
+    /** The country the app starts on and falls back to. */
+    private fun startCode(): String? = countries.startCountryHere(defaultCode)?.code
+
+    /** The country the device's languages point to; the introduction lists it first, the choice stays with the user. */
+    val hintedCountry: Country? get() = countries.startCountryHere(home = null)
+
     // Codes overlap between countries (BE is Beckum and Bern), so each country has its own parser.
     // It knows the names in the app language, in English and as in the pack.
     private var parsers: Map<String, PlateParser> = buildParsers()
@@ -249,7 +292,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         countries = everyCountry.enabled(codes)
         aliases = io.github.alexschmitz222.platequest.core.CountryAliases.of(packs.enabled(codes), texts)
         parsers = buildParsers()
-        if (countries.none { it.code == selectedCode }) selectedCode = countries.startCountry(defaultCode, java.text.Collator.getInstance() as Comparator<String>)?.code
+        if (countries.none { it.code == selectedCode }) selectedCode = startCode()
         outcome = null
         refreshWidget()
     }
@@ -312,8 +355,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** Counts a country without regions and says so, with Undo. */
     private fun countWhole(country: Country) {
         val before = atlas.sighting(country.code, null)
-        markCountry(country)
-        countryFound = CountryFound(country, before)
+        if (markCountry(country)) countryFound = CountryFound(country, before)
     }
 
     /** A country just counted through its plate format or its name, with its find as it was before ([before], null if new). */
@@ -325,8 +367,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     fun undoCountryFound() {
         val found = countryFound ?: return
         countryFound = null
-        atlas = store.update { a -> found.before?.let { a.restore(it) } ?: a.unmark(found.country.code, null) }
-        forgetReachedBy(found.country.code, null)
+        if (save { a -> found.before?.let { a.restore(it) } ?: a.unmark(found.country.code, null) }) forgetReachedBy(found.country.code, null)
     }
 
     /** Takes a hit of [suggestAll]: switches to its country, then adds it. */
@@ -394,16 +435,16 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         outcome = added(country, region)
     }
 
-    private fun added(country: Country, region: Region): Outcome.Added {
+    /** Null if the find could not be stored. */
+    private fun added(country: Country, region: Region): Outcome.Added? {
         val isNew = !atlas.isFound(country.code, region.code)
-        mark(country, region)
-        return Outcome.Added(region, isNew)
+        return if (mark(country, region)) Outcome.Added(region, isNew) else null
     }
 
-    /** A country without regions (NL, BE) is collected as a whole. */
-    fun markCountry(country: Country? = selected) {
-        if (country == null) return
-        celebrate(country.code to null) { atlas = store.update { it.markCountry(country, System.currentTimeMillis()) } }
+    /** A country without regions (NL, BE) is collected as a whole; false if it could not be stored. */
+    fun markCountry(country: Country? = selected): Boolean {
+        if (country == null) return false
+        return celebrate(country.code to null) { save { it.markCountry(country, System.currentTimeMillis()) } }
     }
 
     /** A new find to announce in a snackbar (with "Details"), until it is gone; [region] opens its detail. */
@@ -421,20 +462,20 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
      * A find that was just removed, until the Undo snackbar is gone: [label] names it in the message (the code, or the
      * country), [forgotten] are the log entries it had reached, which Undo puts back.
      */
-    data class RemovedFind(val sighting: io.github.alexschmitz222.platequest.core.Sighting, val label: String, val forgotten: Map<String, ReachedInfo>)
+    class RemovedFind(val sighting: io.github.alexschmitz222.platequest.core.Sighting, val label: String, val forgotten: Map<String, ReachedInfo>)
     var removedFind: RemovedFind? by mutableStateOf(null); private set
     fun clearRemoved() { removedFind = null }
     fun undoRemove() {
         val removed = removedFind ?: return
-        removedFind = null
-        atlas = store.update { it.restore(removed.sighting) }
-        relog(removed.forgotten)
+        // Not stored: offered again (as a new object, so that the snackbar comes back), else the find would be gone for good.
+        removedFind = if (save { it.restore(removed.sighting) }) null else RemovedFind(removed.sighting, removed.label, removed.forgotten)
+        if (removedFind == null) relog(removed.forgotten)
     }
 
     /** Removes the find of a whole country (or an extra such as Åland), with Undo. */
     fun removeCountry(country: Country) {
         val gone = atlas.sighting(country.code, null) ?: return
-        atlas = store.update { it.unmark(country.code, null) }
+        if (!save { it.unmark(country.code, null) }) return
         removedFind = RemovedFind(gone, flag(country.code) + " " + country.name, forgetReachedBy(country.code, null))
     }
 
@@ -471,7 +512,7 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         country ?: return
         if (atlas.isFound(country.code, region.code)) {
             val gone = atlas.sighting(country.code, region.code)
-            atlas = store.update { it.unmark(country.code, region.code) }
+            if (!save { it.unmark(country.code, region.code) }) return
             if (gone != null) removedFind = RemovedFind(gone, region.code, forgetReachedBy(country.code, region.code))
             if ((outcome as? Outcome.Added)?.region == region) outcome = null
         } else mark(country, region)
@@ -591,10 +632,10 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     var reached: List<Reached> by mutableStateOf(emptyList()); private set
     fun dismissReached() { reached = emptyList() }
 
-    /** Runs [change] and plays the confetti if it reached a new achievement or goal. */
-    private fun celebrate(cause: Pair<String, String?>? = null, change: () -> Unit) {
+    /** Runs [change] and plays the confetti if it reached a new achievement or goal; false if [change] could not be stored. */
+    private fun celebrate(cause: Pair<String, String?>? = null, change: () -> Boolean): Boolean {
         val before = reachedNow()
-        change()
+        if (!change()) return false
         if (gameComplete() && io.github.alexschmitz222.platequest.core.Badge.COMPLETE.id !in badges) { badges = badges + io.github.alexschmitz222.platequest.core.Badge.COMPLETE.id; store.badges = badges }
         // What was reached before (and perhaps lost again by a removal) is not celebrated a second time.
         val added = (reachedNow() - before).filter { it.key() !in reachedLog }.toSet()
@@ -612,12 +653,13 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
                 added.filterIsInstance<Reached.Rank>().maxOfOrNull { it.rank }?.let { startRide(rankVehicle(it, kotlin.random.Random.nextInt(4) == 0).ordinal, sound = vehicleSound) }
             }
         }
+        return true
     }
 
     /** Earns a hidden badge (once); that plays the confetti like an achievement. */
     fun earn(badge: io.github.alexschmitz222.platequest.core.Badge) {
         if (badge.id in badges) return
-        celebrate { badges = badges + badge.id; store.badges = badges }
+        celebrate { badges = badges + badge.id; store.badges = badges; true }
     }
 
     /** Bumped for every ride of the "pit stop" surprise; the app drives a vehicle across the screen. */
@@ -643,25 +685,28 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     /** The confetti already played, so that a rebuilt screen (rotation, language) does not play it again. */
     var celebrated = 0
 
-    private fun mark(country: Country, region: Region) {
+    private fun mark(country: Country, region: Region): Boolean {
         val isNew = !atlas.isFound(country.code, region.code)
         val before = celebrations
-        markNow(country, region)
+        if (!markNow(country, region)) return false
         if (gamification && isNew && celebrations == before && !region.bonus) smallCelebrations++
+        return true
     }
 
-    private fun markNow(country: Country, region: Region) = celebrate(country.code to region.code) {
+    private fun markNow(country: Country, region: Region): Boolean = celebrate(country.code to region.code) {
         // The place is only looked up for a first sighting and only if the user allowed it.
         val place = if (rememberLocation && !atlas.isFound(country.code, region.code)) LocationHelper.lastKnown(app) else null
-        atlas = store.update { stored ->
+        val saved = save { stored ->
             val marked = stored.mark(country, region, System.currentTimeMillis())
             if (place != null && stored.sighting(country.code, region.code) == null) marked.setLocation(country.code, region.code, place.first, place.second)
             else marked
         }
+        if (!saved) return@celebrate false
         // A find in the small hours or early in the morning earns a hidden sticker.
         val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
         val timeBadge = when (hour) { in 0..4 -> io.github.alexschmitz222.platequest.core.Badge.NIGHT; in 5..6 -> io.github.alexschmitz222.platequest.core.Badge.EARLY; else -> null }
         if (timeBadge != null && timeBadge.id !in badges) { badges = badges + timeBadge.id; store.badges = badges }
+        true
     }
 
     var countryNames by mutableStateOf(store.countryNames); private set
@@ -801,16 +846,32 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     fun voiceHandled() { voiceRequested = false }
     fun shareText(text: String) { selectCountryWithRegions(); sharedText = text.trim().take(80).ifEmpty { null } }
 
-    /** A plate needs a country with regions (the capture field is only there): the home country, else the first. */
+    /** A plate from outside the app is read in a country with codes first, chosen like the start country. */
     private fun selectCountryWithRegions() {
         if (selected?.hasRegions == true) return
-        val country = countries.firstOrNull { it.code == defaultCode && it.hasRegions } ?: countries.firstOrNull { it.hasRegions } ?: return
+        val country = countries.filter { it.hasRegions }.startCountryHere(defaultCode) ?: return
         select(country)
     }
     fun sharedTextHandled() { sharedText = null }
 
+    /** The introduction shows the choice about the update check: from now on it stands as the switch says (on by default). */
+    fun updateChoiceShown() { if (store.updateChoiceSeen == null) store.updateChoiceSeen = true }
+
+    /**
+     * Skipped before the choice about the update check came up: the check stays off until it is switched on in the settings.
+     * Only where this introduction has that step; who has been through it with an earlier version keeps what they have.
+     */
+    private fun settleUpdateCheck() {
+        val hasChoice = !store.onboarded || tourSince?.let { Versions.isNewer(UPDATE_CHOICE_SINCE, it) } == true
+        if (!hasChoice || store.updateChoiceSeen != null) return
+        store.updateChoiceSeen = false
+        updateCheck = store.updateCheck
+        availableUpdate = pendingUpdate()
+    }
+
     /** Ends the introduction; with [celebrate] ("Let's go!") the confetti plays on the first screen. */
     fun finishOnboarding(celebrate: Boolean = false) {
+        settleUpdateCheck()
         onboarded = true; store.onboarded = true; onboardingOpen = false; tourSince = null; whatsNew = emptyList()
         // The home country may be switched off; then the selection, which always is a country that is on, stays.
         if (countries.any { it.code == defaultCode }) selectedCode = defaultCode
@@ -834,62 +895,82 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
 
     /** Picks up finds that were added while the app was not in front (voice replies from the car). */
     fun reload() {
-        atlas = store.load(); recovery = store.recovery; carVoice = store.carVoice && CarVoice.canNotify(app)
+        readAtlas(); recovery = store.recovery
+        carVoice = store.carVoice && CarVoice.canNotify(app); rememberLocation = store.rememberLocation && LocationHelper.hasPermission(app)
         if (languageCode() != shownLanguage) applyLanguage()
     }
 
-    var rememberLocation by mutableStateOf(store.rememberLocation); private set
+    /** On only while the permission is there too: settings that moved to a new device arrive without it. */
+    var rememberLocation by mutableStateOf(store.rememberLocation && LocationHelper.hasPermission(app)); private set
 
     fun chooseRememberLocation(on: Boolean) { rememberLocation = on; store.rememberLocation = on }
 
     /** Saves the current position for a find that has none yet; false if no position is known. */
     fun saveLocationHere(country: Country, region: Region): Boolean {
         val (lat, lon) = LocationHelper.lastKnown(app) ?: return false
-        atlas = store.update { it.setLocation(country.code, region.code, lat, lon) }
+        save { it.setLocation(country.code, region.code, lat, lon) }
         return true
     }
 
     fun clearLocation(country: Country, region: Region) {
-        atlas = store.update { it.setLocation(country.code, region.code, null, null) }
+        save { it.setLocation(country.code, region.code, null, null) }
     }
 
-    fun setNote(country: Country, region: Region, note: String) {
-        atlas = store.update { it.setNote(country.code, region.code, note) }
+    /** False if the note could not be stored. */
+    fun setNote(country: Country, region: Region, note: String): Boolean = save { it.setNote(country.code, region.code, note) }
+
+    /** An export or import is running; its buttons are locked meanwhile. */
+    var backupBusy by mutableStateOf(false); private set
+
+    private fun backup(work: suspend () -> Unit) {
+        if (backupBusy) return
+        backupBusy = true
+        viewModelScope.launch { try { work() } finally { backupBusy = false } }
     }
 
-    fun exportTo(uri: Uri) {
-        notice = runCatching {
-            app.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(AtlasExport.export(atlas).toByteArray()) }
-        }.fold({ Notice(R.string.export_done) }, { Notice(R.string.export_failed) })
+    fun exportTo(uri: Uri) = backup {
+        // Finds that only look empty must not replace a good backup.
+        val finds = atlas.takeIf { atlasRead }
+        val written = finds != null && withContext(Dispatchers.IO) { BackupFile.write(app, uri, finds) }
+        notice = Notice(if (written) R.string.export_done else R.string.export_failed)
     }
 
-    /** Merges a backup into the collection; nothing is lost. Reads this app's backups and other apps' exports. */
     /** What the last import did, for the optional detail view. */
     var importReport: ImportReport? by mutableStateOf(null); private set
     fun dismissImportReport() { importReport = null }
 
-    fun importFrom(uri: Uri) {
-        notice = runCatching {
-            val text = app.contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() }
-            val result = AtlasImport.read(text, everyCountry)
-            atlas = store.update { it.merge(result.atlas) }
-            importReport = ImportReport(
-                result.imported, result.skipped,
-                result.atlas.all.groupBy { it.countryCode }.map { (code, list) ->
-                    val country = everyCountry.firstOrNull { it.code == code }
-                    ImportedCountry(code, country?.name ?: code, list.size, list.map { s -> s.regionCode?.let { r -> country?.regions?.firstOrNull { it.code == r }?.code } ?: s.regionCode.orEmpty() }.filter { it.isNotEmpty() }.sorted())
-                }.sortedByDescending { it.finds },
-            )
-            result
-        }.fold({ r ->
-            Notice(
-                R.plurals.import_count, r.imported, count = r.imported,
-                then = r.skipped.takeIf { it.isNotEmpty() }?.let { s ->
-                    Notice(R.plurals.import_skipped, s.size, s.take(6).joinToString(", "), count = s.size, then = countryOnlyNotice(r))
-                } ?: countryOnlyNotice(r),
-            )
-        }, { CrashLog.note("import", it); Notice(R.string.import_failed) })
+    /** Merges a backup into the collection; nothing is lost. Reads this app's backups and other apps' exports. */
+    fun importFrom(uri: Uri) = backup {
+        val known = everyCountry
+        when (val read = withContext(Dispatchers.IO) { BackupFile.read(app, uri, known) }) {
+            BackupFile.Read.TooLarge -> notice = Notice(R.string.import_too_large)
+            BackupFile.Read.Failed -> notice = Notice(R.string.import_failed)
+            is BackupFile.Read.Finds -> {
+                val result = read.result
+                // Read again afterwards: a find may have been stored between the merge and this line.
+                val saved = saving {
+                    val merged = withContext(Dispatchers.IO) { store.update { it.merge(result.atlas) } }
+                    store.load() ?: merged
+                }
+                if (saved) { importReport = reportOf(result, known); notice = importNotice(result) }
+            }
+        }
     }
+
+    private fun reportOf(result: ImportResult, known: List<Country>) = ImportReport(
+        result.imported, result.skipped,
+        result.atlas.all.groupBy { it.countryCode }.map { (code, list) ->
+            val country = known.firstOrNull { it.code == code }
+            ImportedCountry(code, country?.name ?: code, list.size, list.map { s -> s.regionCode?.let { r -> country?.regions?.firstOrNull { it.code == r }?.code } ?: s.regionCode.orEmpty() }.filter { it.isNotEmpty() }.sorted())
+        }.sortedByDescending { it.finds },
+    )
+
+    private fun importNotice(r: ImportResult) = Notice(
+        R.plurals.import_count, r.imported, count = r.imported,
+        then = r.skipped.takeIf { it.isNotEmpty() }?.let { s ->
+            Notice(R.plurals.import_skipped, s.size, s.take(6).joinToString(", "), count = s.size, then = countryOnlyNotice(r))
+        } ?: countryOnlyNotice(r),
+    )
 
     private fun countryOnlyNotice(r: ImportResult): Notice? =
         r.countryOnly.takeIf { it.isNotEmpty() }?.let { Notice(R.string.import_country_only, it.joinToString(", ")) }
@@ -918,11 +999,11 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     init {
         viewModelScope.launch { androidx.compose.runtime.snapshotFlow { atlas to countries }.collect { refreshWidget() } }
         // The car's voice reply and an assistant store finds while the app may be open (split screen).
-        viewModelScope.launch { AtlasStore.revision.collect { atlas = store.load() } }
+        viewModelScope.launch { AtlasStore.revision.collect { readAtlas() } }
         announceUpdate()
         // The network is asked only once the user has seen the choice: not during the first start or the tour after an update.
         if (store.onboarded && tourSince == null && !onboardingOpen) checkForUpdate()
-        viewModelScope.launch { backfillReached() }
+        if (atlasRead) viewModelScope.launch { backfillReached() }
     }
 }
 
@@ -935,6 +1016,17 @@ class Notice(val res: Int, vararg val args: Any, val count: Int? = null, val the
 fun appLocale(chosen: String?): Locale {
     val system = Resources.getSystem().configuration.locales
     return AppLanguages.locale(chosen, List(system.size()) { system[it] })
+}
+
+/**
+ * The country to start with here (see [startCountry]): [home], else where the device's languages point to. The regions of
+ * the system locales are a hint where the user lives, not the language of any text. App, car and assistant all ask here.
+ */
+fun List<Country>.startCountryHere(home: String?): Country? {
+    val locales = Resources.getSystem().configuration.locales
+    @Suppress("UNCHECKED_CAST")
+    val byName = java.text.Collator.getInstance() as Comparator<String>
+    return startCountry(listOf(home) + List(locales.size()) { locales[it].country }, byName)
 }
 
 /** This context with the texts, dates and numbers of the app language. */

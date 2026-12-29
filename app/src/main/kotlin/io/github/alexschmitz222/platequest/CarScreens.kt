@@ -73,7 +73,7 @@ private class CarData(context: CarContext) {
     private val store = AtlasStore(context)
     val locale: Locale = appLocale(store.language)
     val language: String = locale.language
-    val atlas: Atlas = store.load()
+    val atlas: Atlas = store.load() ?: Atlas()
     // The packs are big and never change while the app runs: parse them once per language.
     val countries: List<Country> = synchronized(cache) {
         cache.getOrPut(language) { val texts = store.loadTexts(); store.loadAllPacks().map { it.toCountry(language, texts) } }

@@ -9,6 +9,8 @@ import io.github.alexschmitz222.platequest.core.FormatSearch
 import io.github.alexschmitz222.platequest.core.ParseResult
 import io.github.alexschmitz222.platequest.core.Region
 import io.github.alexschmitz222.platequest.core.SpokenResolver
+import io.github.alexschmitz222.platequest.core.isStorageFull
+import java.io.IOException
 
 /**
  * A plate entered outside the app's screens (the car's voice reply, an assistant): parse it for a
@@ -29,6 +31,8 @@ object PlateEntry {
         data class Missing(val input: String) : Result
         data class UnknownCountry(val code: String) : Result
         data object NoPacks : Result
+        /** The plate was understood, but the storage took nothing; [full]: because no space is left. */
+        data class NotSaved(val full: Boolean) : Result
     }
 
     /**
@@ -41,13 +45,13 @@ object PlateEntry {
         val packs = store.loadPacks()
         if (packs.isEmpty()) return Result.NoPacks
         val wanted = countryCode?.trim()?.uppercase()?.takeIf { it.isNotEmpty() }
-        val basePack = if (wanted != null) packs.firstOrNull { it.code == wanted } ?: return Result.UnknownCountry(wanted)
-        else packs.firstOrNull { it.code == store.defaultCountry } ?: packs.first()
         val texts = store.loadTexts()
+        val countries by lazy { packs.map { it.toCountry(language, texts) } }
+        val basePack = if (wanted != null) packs.firstOrNull { it.code == wanted } ?: return Result.UnknownCountry(wanted)
+        else countries.startCountryHere(store.defaultCountry)?.code.let { start -> packs.firstOrNull { it.code == start } } ?: return Result.NoPacks
         val now = System.currentTimeMillis()
         val parsers = packs.associate { it.code to it.parser(language, texts) }
         val resolution = SpokenResolver.resolve(listOf(text), basePack.code, CountryAliases.of(packs, texts), parsers) { code -> packs.first { it.code == code }.regions.isNotEmpty() }
-        val countries by lazy { packs.map { it.toCountry(language, texts) } }
         fun countryOf(code: String) = countries.first { it.code == code }
         // The same look into the other countries as in the capture field.
         val elsewhere = resolution.elsewhere(countries, basePack.code, store.defaultCountry, spoken = true) { parsers.getValue(it.code) }
@@ -60,7 +64,11 @@ object PlateEntry {
         // A question about plates that was not understood: no plate, so a start country without regions is not counted either.
         if (resolution.attempts.isEmpty()) return Result.Missing(text)
         fun added(country: Country): Result {
-            store.update { it.markCountry(country, now) }
+            try {
+                store.update { it.markCountry(country, now) }
+            } catch (e: IOException) {
+                return notSaved(e)
+            }
             refresh(context, store, packs, language, texts)
             return Result.CountryAdded(country)
         }
@@ -68,7 +76,11 @@ object PlateEntry {
             is ParseResult.Match -> {
                 val region = country.regions.first { it.code == result.region.code }
                 var repeat = false
-                store.update { atlas -> repeat = atlas.isFound(country.code, region.code); atlas.mark(country, region, now) }
+                try {
+                    store.update { atlas -> repeat = atlas.isFound(country.code, region.code); atlas.mark(country, region, now) }
+                } catch (e: IOException) {
+                    return notSaved(e)
+                }
                 refresh(context, store, packs, language, texts)
                 Result.Added(country, region, repeat)
             }
@@ -99,9 +111,14 @@ object PlateEntry {
         }
     }
 
+    private fun notSaved(error: IOException): Result {
+        CrashLog.note("save find", error)
+        return Result.NotSaved(error.isStorageFull)
+    }
+
     /** Keeps the widget and the launcher icon up to date when no screen is open. */
     private fun refresh(context: Context, store: AtlasStore, packs: List<io.github.alexschmitz222.platequest.core.CountryPack>, language: String, texts: Map<String, io.github.alexschmitz222.platequest.core.LanguageTexts>) {
-        runCatching { PlateWidget.refresh(context, store.load(), packs.map { it.toCountry(language, texts) }) }
+        runCatching { PlateWidget.refresh(context, store.load() ?: return, packs.map { it.toCountry(language, texts) }) }
     }
 
     /** One line in the app's language (pass a localized context). */
@@ -123,5 +140,6 @@ object PlateEntry {
         is Result.Missing -> ctx.getString(R.string.car_missing, result.input)
         is Result.UnknownCountry -> ctx.getString(R.string.unknown_country, result.code)
         Result.NoPacks -> ctx.getString(R.string.no_packs)
+        is Result.NotSaved -> ctx.getString(if (result.full) R.string.car_not_saved_full else R.string.car_not_saved)
     }
 }

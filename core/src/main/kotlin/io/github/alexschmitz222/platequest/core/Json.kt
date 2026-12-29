@@ -9,6 +9,9 @@ class JsonException(message: String) : Exception(message)
  * Values are `Map<String, Any?>`, `List<Any?>`, `String`, `Double`, `Boolean` or `null`.
  */
 object Json {
+    /** Far more than any file of the app needs; without a limit a crafted file ends in a stack overflow. */
+    private const val MAX_DEPTH = 100
+
     fun parse(text: String): Any? {
         val p = Reader(text)
         val value = p.value()
@@ -68,6 +71,7 @@ object Json {
 
     private class Reader(val s: String) {
         var i = 0
+        var depth = 0
         fun atEnd() = i >= s.length
         fun fail(msg: String): Nothing = throw JsonException("$msg at position $i")
         fun skipWs() { while (i < s.length && s[i].isWhitespace()) i++ }
@@ -76,14 +80,19 @@ object Json {
             skipWs()
             if (atEnd()) fail("unexpected end")
             return when (val c = s[i]) {
-                '{' -> obj()
-                '[' -> arr()
+                '{' -> nested { obj() }
+                '[' -> nested { arr() }
                 '"' -> str()
                 't' -> literal("true", true)
                 'f' -> literal("false", false)
                 'n' -> literal("null", null)
                 else -> if (c == '-' || c.isDigit()) num() else fail("unexpected '$c'")
             }
+        }
+
+        inline fun <T> nested(read: () -> T): T {
+            if (++depth > MAX_DEPTH) fail("nested too deeply")
+            return read().also { depth-- }
         }
 
         fun literal(word: String, v: Any?): Any? {

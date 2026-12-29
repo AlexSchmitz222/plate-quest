@@ -15,7 +15,6 @@
     <issue id="PrivateResource" severity="ignore" />
     <!-- The attributes are read by Android 12 / 13 and simply ignored below; minSdk is 29. -->
     <issue id="UnusedAttribute" severity="ignore" />
-    <issue id="DataExtractionRules" severity="ignore" />
     <!-- The widget paints its own rounded background; there is nothing behind it to overdraw. -->
     <issue id="Overdraw" severity="ignore" />
     <!-- The words after the number do not change with the number (+1 bonus, of 5 found, 3 more). -->

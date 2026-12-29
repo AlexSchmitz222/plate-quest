@@ -4,6 +4,30 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Moving to a new device is now intended and limited: with Android's direct transfer from the old device the finds and settings come along, crash reports do not. Nothing goes to Android's cloud backup.
+
+### Changed
+
+- Without a home country the app starts on the country of your device's language region, else on the one with the most codes, no longer on the first in the alphabet (Belgium in German, Austria in English). The car, the assistant, the “Say a plate” shortcut and shared text choose the same way (without a home country they took Austria).
+- The step “Your home country” of the introduction lists that country first; it is still yours to choose.
+- The capture page has the input field for every country, also for those without regions; “Mark as seen” stands under it.
+- “Skip” in the introduction leaves the check for updates off if its step was not shown yet; it can be switched on in the settings. Who has been through the introduction, or already uses the app, keeps their setting.
+- Importing and exporting no longer block the app; the buttons are locked meanwhile. “Backup saved” appears only when the file is really on the storage, and a file that could not be completed is removed.
+- An import refuses files of more than 20 MB with a message of its own.
+- “Rank as app icon” changes the icon when you leave the app; Android closed the app when it changed while in use.
+- “Remember places” shows as off while the permission is missing, for example on a new device.
+
+### Fixed
+
+- A full storage no longer crashes the app. It says that nothing was saved, the finds saved so far stay, a note being written stays in its field, and Undo is offered again. The car and the assistant say so too.
+- Finds that cannot be read for a moment are no longer at risk of being replaced by an empty collection.
+- A deeply nested file no longer overflows the import.
+- The online map no longer writes to the system log which parts of the map it could not load.
+
 ## [0.15.5] - 2026-12-27
 
 ### Changed

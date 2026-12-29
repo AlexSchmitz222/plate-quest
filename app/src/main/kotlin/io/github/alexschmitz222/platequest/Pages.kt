@@ -325,7 +325,7 @@ fun BackupPage(vm: AtlasViewModel, onBack: () -> Unit) {
                         Text(stringResource(R.string.export_title), style = MaterialTheme.typography.titleMedium)
                     }
                     Text(stringResource(R.string.export_text), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    PillButton(stringResource(R.string.export_button), { export.launchSafely(context, "plate-quest-backup.json") })
+                    PillButton(stringResource(R.string.export_button), { export.launchSafely(context, "plate-quest-backup.json") }, enabled = !vm.backupBusy)
                 }
             }
             AppCard(Modifier.fillMaxWidth()) {
@@ -335,7 +335,7 @@ fun BackupPage(vm: AtlasViewModel, onBack: () -> Unit) {
                         Text(stringResource(R.string.import_title), style = MaterialTheme.typography.titleMedium)
                     }
                     Text(stringResource(R.string.import_text), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    PillButton(stringResource(R.string.import_button), { import.launchSafely(context, arrayOf("application/json", "text/plain", "text/csv", "text/comma-separated-values", "application/csv", "application/octet-stream")) })
+                    PillButton(stringResource(R.string.import_button), { import.launchSafely(context, arrayOf("application/json", "text/plain", "text/csv", "text/comma-separated-values", "application/csv", "application/octet-stream")) }, enabled = !vm.backupBusy)
                     ImportDetails(vm)
                 }
             }
@@ -526,12 +526,15 @@ internal fun LanguageChoice(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     )
 }
 
-/** The home country as chips: flag and name (sorted by name) or flag and code, as chosen. */
+/** The home country as chips: flag and name (sorted by name) or flag and code, as chosen; [first] leads the row. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun CountryChoice(vm: AtlasViewModel, modifier: Modifier = Modifier) {
+internal fun CountryChoice(vm: AtlasViewModel, modifier: Modifier = Modifier, first: String? = null) {
     val names = vm.countryNames
-    val countries = if (names) remember(vm.countries) { vm.mainCountries.sortedWith(compareBy(java.text.Collator.getInstance()) { it.name }) } else vm.mainCountries
+    val countries = remember(vm.countries, names, first) {
+        val sorted = if (names) vm.mainCountries.sortedWith(compareBy(java.text.Collator.getInstance()) { it.name }) else vm.mainCountries
+        sorted.sortedBy { it.code != first }
+    }
     FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(Spacing.small), verticalArrangement = Arrangement.spacedBy(Spacing.tiny)) {
         countries.forEach { c ->
             var peek by remember { mutableStateOf(false) }

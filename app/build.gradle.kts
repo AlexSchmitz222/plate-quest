@@ -50,7 +50,6 @@ android {
 
     buildFeatures { compose = true; buildConfig = true }
 
-    // No cloud backup: data leaves the device only through the JSON export.
     lint { warningsAsErrors = false; lintConfig = file("lint.xml") }
 }
 

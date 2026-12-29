@@ -125,17 +125,45 @@ class CountryPackTest {
         assertFailsWith<JsonException> { CountryPack.parse("""{"code":"X","language":"x","name":"x","license":"l","regions":[{"code":"X","name":"x"}]}""") }
     }
 
-    @Test fun `the start country is the home country, else the first by name, never an extra`() {
-        val de = Country("DE", "Deutschland", emptyList())
-        val at = Country("AT", "Österreich", emptyList())
-        val ax = Country("AX", "Åland", emptyList(), partOf = "FI")
-        val fi = Country("FI", "Finnland", emptyList())
+    /** The shipped countries, those in [off] switched off, and the start country for [home] and the device's languages. */
+    private fun start(vararg tags: String, home: String? = null, off: Set<String> = emptySet()): String? {
+        val countries = ShippedAssets.packs.values.map { it.toCountry("de", ShippedAssets.texts) }.enabled(off)
+        @Suppress("UNCHECKED_CAST")
         val byName = java.text.Collator.getInstance(java.util.Locale.GERMAN) as Comparator<String>
-        val all = listOf(at, ax, de, fi)
-        assertEquals(de, all.startCountry("DE", byName))
-        assertEquals(de, all.startCountry(null, byName))
-        assertEquals(de, all.startCountry("XX", byName))
-        assertEquals(de, all.startCountry("AX", byName)) // an extra is never the start
-        assertEquals(null, emptyList<Country>().startCountry(null, byName))
+        return countries.startCountry(listOf(home) + tags.map { java.util.Locale.forLanguageTag(it).country }, byName)?.code
+    }
+
+    @Test fun `the start country is the home country, else the region of the device`() {
+        assertEquals("CH", start("de-DE", home = "CH"))
+        assertEquals("DE", start("de-DE"))
+        assertEquals("AT", start("de-AT"))
+        assertEquals("CH", start("fr-CH"))
+        assertEquals("AT", start("en-US", "de-AT", "de-DE")) // the first region that is a country
+        assertEquals("BE", start("nl-BE")) // also one without regions
+    }
+
+    @Test fun `without a region that fits it is the country with the most regular regions`() {
+        assertEquals("DE", start("de"))
+        assertEquals("DE", start("en-US"))
+        assertEquals("DE", start())
+        assertEquals("DE", start("en-US", home = "XX"))
+    }
+
+    @Test fun `a switched off country and an extra are never the start`() {
+        assertEquals("AT", start("de-AT", home = "CH", off = setOf("CH")))
+        assertEquals("DE", start("en-US", home = "CH", off = setOf("CH")))
+        assertTrue(start("de-DE", off = setOf("DE")) != "DE")
+        assertTrue(start("sv-AX") != "AX")
+        assertTrue(start("de-DE", home = "AX") == "DE")
+        val others = ShippedAssets.countryCodes.map { it.uppercase() }.toSet() - "BE"
+        assertEquals("BE", start("de-DE", home = "CH", off = others))
+    }
+
+    @Test fun `the name decides only between equals`() {
+        val whole = listOf(Country("NL", "Niederlande", emptyList()), Country("BE", "Belgien", emptyList()))
+        @Suppress("UNCHECKED_CAST")
+        val byName = java.text.Collator.getInstance(java.util.Locale.GERMAN) as Comparator<String>
+        assertEquals("BE", whole.startCountry(listOf(null, ""), byName)?.code)
+        assertEquals(null, emptyList<Country>().startCountry(listOf("DE"), byName))
     }
 }

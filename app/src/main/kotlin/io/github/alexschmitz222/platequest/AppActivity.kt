@@ -62,7 +62,30 @@ class AppActivity : ComponentActivity() {
         }
     }
 
+    /** The user is sent to another app (speech input, a file, a link) and comes back here: this activity has to stay. */
+    private var sentAway = false
+
+    @Suppress("OVERRIDE_DEPRECATION")
+    override fun startActivityForResult(intent: Intent, requestCode: Int, options: Bundle?) {
+        sentAway = true
+        @Suppress("DEPRECATION")
+        super.startActivityForResult(intent, requestCode, options)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        sentAway = false
+        LauncherIcon.hold()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (!sentAway && !isChangingConfigurations) LauncherIcon.release(this)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Before the view model, which wants the icon of the rank at once.
+        LauncherIcon.hold()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         ShareImage.appName = getString(R.string.app_name)
@@ -80,7 +103,8 @@ class AppActivity : ComponentActivity() {
                 val store = AtlasStore(this)
                 PlateQuestTheme(ThemeMode.of(store.themeMode), store.dynamicColors) {
                     CrashScreen(report) {
-                        CrashLog.files.markSeen()
+                        // With a full storage it is shown once more at the next start.
+                        runCatching { CrashLog.files.markSeen() }.onFailure { CrashLog.note("mark crash seen", it) }
                         crash = null
                         doPendingAction()
                     }

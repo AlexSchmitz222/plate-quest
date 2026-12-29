@@ -18,7 +18,8 @@ import kotlinx.coroutines.withContext
  *   which one), choose_country (several countries have such plates, ask the user which one and pass it as country),
  *   no_code (a plate of that country without a region code, ask the user for the place or the number at its edge),
  *   not_found (no region has this code), unknown_country (no pack for that country),
- *   guide (it was a question how the plates of a country are built, the message answers it, nothing was collected).
+ *   guide (it was a question how the plates of a country are built, the message answers it, nothing was collected),
+ *   not_saved (the plate was understood, but the device could not store it, for example because its storage is full).
  * @property message A short sentence for the user in the app's language, ready to be read out.
  * @property country The ISO country code the plate was entered for, for example DE.
  * @property code The region code that was collected, for example MB, or null.
@@ -77,6 +78,7 @@ abstract class BasePlateAppFunctionService : AppFunctionService() {
             is PlateEntry.Result.Guide -> PlateResult("guide", message, result.country.code, null, null, null, null)
             is PlateEntry.Result.Missing -> PlateResult("not_found", message, null, null, null, null, null)
             is PlateEntry.Result.UnknownCountry -> PlateResult("unknown_country", message, result.code, null, null, null, null)
+            is PlateEntry.Result.NotSaved -> PlateResult("not_saved", message, null, null, null, null, null)
             PlateEntry.Result.NoPacks -> PlateResult("not_found", message, null, null, null, null, null)
         }
     }

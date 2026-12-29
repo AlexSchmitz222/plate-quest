@@ -33,6 +33,7 @@
     <string name="import_button">Import backup</string>
     <string name="export_done">Backup saved.</string>
     <string name="export_failed">The backup could not be saved.</string>
+    <string name="import_too_large">This file has more than 20 MB, so it is not a backup of a collection. Nothing was imported.</string>
     <string name="import_failed">This file is not a known backup.</string>
     <string name="licence_app">© 2026 Alex Schmitz. Code: PolyForm Noncommercial 1.0.0 (polyformproject.org/licenses/noncommercial/1.0.0). Data, texts and graphics: CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0). The code licence is not an OSI open source licence.</string>
     <string name="licence_maps">Only used when online maps are turned on. Map tiles: VersaTiles (tiles.versatiles.org) with data © OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright). The tiles are only displayed and are not part of this app\'s data. Map style generated with VersaTiles Style (MIT) with Noto Sans fonts (SIL OFL 1.1); drawn with MapLibre Native (BSD-2-Clause).</string>
@@ -195,6 +196,8 @@
     <string name="car_choose_one">Not sure you mean %1$s (%2$s). If so, say “plate %3$s”.</string>
     <string name="car_choose_country">Plates like this come from several countries: %s. Please say the country too.</string>
     <string name="car_no_code">%s: this plate shows no code. Please say the place or the number at its edge.</string>
+    <string name="car_not_saved_full">Not saved: the phone\'s storage is full.</string>
+    <string name="car_not_saved">Not saved: the phone could not write the find.</string>
     <string name="car_missing">Did not find “%s”. Try again.</string>
     <string name="unknown_country">No country pack for “%s”.</string>
     <string name="car_country">%s collected</string>
@@ -223,7 +226,7 @@
     <string name="onboarding_skip">Skip</string>
     <string name="onboarding_next">Next</string>
     <string name="onboarding_step">Step %1$d of %2$d: %3$s</string>
-    <string name="onboarding_welcome_privacy">Everything stays on this device: no account, no cloud, no tracking. The next steps set up the app, one decision each. All of them are optional and can be changed later.</string>
+    <string name="onboarding_welcome_privacy">Your finds stay with you: no account, no cloud, no tracking. The next steps set up the app, one decision each. All of them are optional and can be changed later.</string>
     <string name="onboarding_country_title">Your home country</string>
     <string name="onboarding_country_text">Plate Quest starts with this country and lists it first, so you can type a plate straight away. Voice input uses it too. Other countries are always one tap away, above the input field.</string>
     <string name="onboarding_places_title">Remember places?</string>
@@ -242,7 +245,7 @@
     <string name="onboarding_done_text">Type or say a plate to collect it.</string>
     <string name="tip_shortcut">Long-press the app icon and choose “%s” to start right away with the microphone.</string>
     <string name="tip_share">Share a plate as text from another app to look it up here.</string>
-    <string name="tip_backup">There is no cloud: save a backup now and then under Settings, Data and about, Import &amp; export.</string>
+    <string name="tip_backup">There is no cloud. When you set up a new phone and copy your data directly from the old one, your finds and settings come along. Besides, save a backup file now and then under Settings, Data and about, Import &amp; export.</string>
     <string name="tip_settings">Everything from these steps can be changed in the settings, where you can also show them again.</string>
     <string name="repeat_welcome">Show the introduction again</string>
     <string name="reached_ok">Great</string>
@@ -443,8 +446,8 @@
     <string name="sticker_earned">Earned</string>
     <string name="sticker_open">Not yet earned. Progress: %1$s</string>
     <string name="rank_icon">Rank as app icon</string>
-    <string name="rank_icon_hint">The colour of the app icon shows your rank, from grey for a learner to gold for a plate legend (the Ranks page shows each rank’s colour). Some launchers show it a moment late, and a shortcut you placed yourself may need to be placed again.</string>
-    <string name="rank_icon_hint_f">The colour of the app icon shows your rank, from grey for a learner to gold for a plate legend (the Ranks page shows each rank’s colour). Some launchers show it a moment late, and a shortcut you placed yourself may need to be placed again.</string>
+    <string name="rank_icon_hint">The colour of the app icon shows your rank, from grey for a learner to gold for a plate legend (the Ranks page shows each rank’s colour). It changes when you leave the app; some launchers show it a moment late, and a shortcut you placed yourself may need to be placed again.</string>
+    <string name="rank_icon_hint_f">The colour of the app icon shows your rank, from grey for a learner to gold for a plate legend (the Ranks page shows each rank’s colour). It changes when you leave the app; some launchers show it a moment late, and a shortcut you placed yourself may need to be placed again.</string>
     <string name="onboarding_play_title">Your way of playing</string>
     <string name="onboarding_play_text">Collecting comes with ranks, stickers and a day streak. Switch all of it off if you only want a list, or keep the game and drop just the streak. Trip mode adds a start and an end button for a drive and sums it up at the end.</string>
     <string name="onboarding_play_details">“Rank as app icon” colours the app icon with your rank. There is also a widget for the home screen: long-press the home screen and choose Widgets.</string>
@@ -542,5 +545,12 @@
     <string name="crash_kind_native">Crash in native code</string>
     <string name="crash_kind_frozen">Not responding</string>
     <string name="no_app_for_link">No app on this device can open the link.</string>
+    <string name="share_failed">The picture could not be saved for sharing. Is the storage full?</string>
+    <string name="not_saved_title_full">Not saved: the storage is full</string>
+    <string name="not_saved_full">Delete something from this device or move it away, then try again. The finds saved so far are all still there.</string>
+    <string name="not_saved_title">Not saved</string>
+    <string name="not_saved">The device could not write the change. Try again. The finds saved so far are all still there.</string>
+    <string name="not_read_title">Your finds cannot be read right now</string>
+    <string name="not_read">The device did not hand over the file with your finds, or has no space to repair it. Nothing was changed. Free some space if the storage is full, then open the app again.</string>
     <string name="no_app_for_action">No app on this device can do this.</string>
 </resources>

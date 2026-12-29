@@ -12,6 +12,7 @@ import io.github.alexschmitz222.platequest.core.CrashFiles
 import io.github.alexschmitz222.platequest.core.CrashReport
 import io.github.alexschmitz222.platequest.core.Trail
 import io.github.alexschmitz222.platequest.core.newExits
+import org.maplibre.compose.logging.MapLogging
 import java.io.File
 
 /** Installs the crash log before anything else runs, so that the car, the widget and an assistant are covered too. */
@@ -19,6 +20,8 @@ class PlateQuestApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         CrashLog.install(this)
+        // MapLibre logs every tile it cannot load with its place, which would tell where the map was looked at.
+        MapLogging.logger = null
     }
 }
 

@@ -74,112 +74,109 @@ fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, onDays: () -> Unit, m
         }
         Column(Modifier.padding(horizontal = Spacing.medium).softSize(), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
             if (country == null) { Text(stringResource(R.string.no_packs)); return@Column }
-            if (!country.hasRegions) {
-                CountryOnly(vm)
-            } else {
-                // A hidden code opens the design gallery, also in the release build.
-                val submit = { if (isGalleryCode(text)) onGallery() else vm.enter(text); text = "" }
-                val context = LocalContext.current
-                val speakPrompt = stringResource(R.string.speak_prompt)
-                val speech = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-                    val spoken = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
-                    if (result.resultCode == Activity.RESULT_OK && !spoken.isNullOrEmpty()) vm.enterSpoken(spoken)
-                }
-                val speechIntent = remember {
-                    Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-                        putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                        putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
-                        putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
-                    }
-                }
-                val canSpeak = remember { speechIntent.resolveActivity(context.packageManager) != null }
-                LaunchedEffect(vm.voiceRequested) {
-                    if (vm.voiceRequested) {
-                        vm.voiceHandled()
-                        if (canSpeak) {
-                            speechIntent.putExtra(RecognizerIntent.EXTRA_PROMPT, speakPrompt)
-                            speech.launchSafely(context, speechIntent)
-                        }
-                    }
-                }
-                LaunchedEffect(vm.sharedText) { vm.sharedText?.let { text = it; vm.sharedTextHandled() } }
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.small)) {
-                    OutlinedTextField(
-                        text, { text = it; if (it.isNotEmpty()) vm.dismissOutcome() }, Modifier.weight(1f).onFocusChanged { typing = it.isFocused },
-                        placeholder = { Text(stringResource(R.string.plate_hint)) },
-                        leadingIcon = {
-                            if (typing) IconButton({ focusManager.clearFocus() }) { SymbolIcon(R.drawable.ic_arrow_left, stringResource(R.string.back)) }
-                            else SymbolIcon(R.drawable.ic_magnify, null)
-                        },
-                        // One symbol at the end: it empties the field while something is typed, else it listens.
-                        trailingIcon = if (text.isNotEmpty()) {
-                            { IconButton({ text = "" }) { SymbolIcon(R.drawable.ic_close, stringResource(R.string.clear)) } }
-                        } else if (canSpeak) {
-                            {
-                                IconButton({
-                                    speechIntent.putExtra(RecognizerIntent.EXTRA_PROMPT, speakPrompt)
-                                    speech.launchSafely(context, speechIntent)
-                                }) { SymbolIcon(R.drawable.ic_microphone, stringResource(R.string.speak)) }
-                            }
-                        } else null,
-                        singleLine = true,
-                        shape = MaterialTheme.shapes.extraLarge,
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                        keyboardActions = KeyboardActions(onDone = { if (text.isNotBlank()) submit() }),
-                    )
-                    FilledIconButton(submit, enabled = text.isNotBlank()) {
-                        SymbolIcon(R.drawable.ic_check, stringResource(R.string.add))
-                    }
-                }
-                // What may appear under the field (preview, joke, result) has its gap inside, so hidden parts leave none.
-                Column(Modifier.fillMaxWidth()) {
-                Reveal(text.isNotBlank() && vm.outcome == null) { Box(Modifier.padding(top = Spacing.small)) { LivePreview(vm, text, { vm.chooseHit(it); text = "" }) { vm.chooseFormatCountry(it); text = "" } } }
-            QuipCard(vm, text)
-                // A find is announced in a snackbar (App.kt), new or repeated, and the keyboard stays for the next one.
-                val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
-                val resources = androidx.compose.ui.platform.LocalResources.current
-                LaunchedEffect(vm.outcome) {
-                    val added = vm.outcome as? Outcome.Added ?: return@LaunchedEffect
-                    val where = vm.selected
-                    if (where != null) {
-                        val text = if (added.isNew) foundMessage(resources, vm, where, added.region)
-                        else resources.getString(R.string.found_again, "${added.region.code} ${added.region.title}")
-                        if (added.isNew && vm.haptics) haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.Confirm)
-                        vm.announceFound(AtlasViewModel.FoundNotice(text, where.code, added.region))
-                    }
-                    vm.dismissOutcome()
-                }
-                androidx.compose.animation.AnimatedContent(
-                    vm.outcome,
-                    transitionSpec = {
-                        (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(Motion.FADE_IN, delayMillis = Motion.DELAY)) togetherWith
-                            androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(Motion.FADE_OUT))) using
-                            androidx.compose.animation.SizeTransform(clip = false)
-                    },
-                    label = "outcome",
-                ) { o -> Box(if (o == null) Modifier else Modifier.padding(top = Spacing.small)) { when (o) {
-                    is Outcome.Added -> {}
-                    is Outcome.Missing -> AppCard(Modifier.fillMaxWidth()) {
-                        EmptyState(R.drawable.ic_magnify_close, stringResource(R.string.not_found, o.input))
-                    }
-                    is Outcome.Choose -> Column {
-                        Text(stringResource(if (o.options.size == 1) R.string.pick_this else R.string.pick_one), Modifier.padding(bottom = Spacing.small).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
-                        o.options.forEach { r ->
-                            FindRow(
-                                r.code, r.title, country != null && vm.atlas.isFound(country.code, r.code), { vm.choose(r) },
-                                supporting = placeLine(r), subtitle = r.abbreviation,
-                            )
-                        }
-                    }
-                    is Outcome.ChooseCountry -> Column {
-                        Text(stringResource(R.string.pick_country), Modifier.padding(bottom = Spacing.small).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
-                        FormatCountries(vm, o.countries) { vm.chooseFormatCountry(it) }
-                    }
-                    null -> {}
-                } } }
+            // A hidden code opens the design gallery, also in the release build.
+            val submit = { if (isGalleryCode(text)) onGallery() else vm.enter(text); text = "" }
+            val context = LocalContext.current
+            val speakPrompt = stringResource(R.string.speak_prompt)
+            val speech = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+                val spoken = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+                if (result.resultCode == Activity.RESULT_OK && !spoken.isNullOrEmpty()) vm.enterSpoken(spoken)
+            }
+            val speechIntent = remember {
+                Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                    putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                    putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+                    putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
                 }
             }
+            val canSpeak = remember { speechIntent.resolveActivity(context.packageManager) != null }
+            LaunchedEffect(vm.voiceRequested) {
+                if (vm.voiceRequested) {
+                    vm.voiceHandled()
+                    if (canSpeak) {
+                        speechIntent.putExtra(RecognizerIntent.EXTRA_PROMPT, speakPrompt)
+                        speech.launchSafely(context, speechIntent)
+                    }
+                }
+            }
+            LaunchedEffect(vm.sharedText) { vm.sharedText?.let { text = it; vm.sharedTextHandled() } }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.small)) {
+                OutlinedTextField(
+                    text, { text = it; if (it.isNotEmpty()) vm.dismissOutcome() }, Modifier.weight(1f).onFocusChanged { typing = it.isFocused },
+                    placeholder = { Text(stringResource(R.string.plate_hint)) },
+                    leadingIcon = {
+                        if (typing) IconButton({ focusManager.clearFocus() }) { SymbolIcon(R.drawable.ic_arrow_left, stringResource(R.string.back)) }
+                        else SymbolIcon(R.drawable.ic_magnify, null)
+                    },
+                    // One symbol at the end: it empties the field while something is typed, else it listens.
+                    trailingIcon = if (text.isNotEmpty()) {
+                        { IconButton({ text = "" }) { SymbolIcon(R.drawable.ic_close, stringResource(R.string.clear)) } }
+                    } else if (canSpeak) {
+                        {
+                            IconButton({
+                                speechIntent.putExtra(RecognizerIntent.EXTRA_PROMPT, speakPrompt)
+                                speech.launchSafely(context, speechIntent)
+                            }) { SymbolIcon(R.drawable.ic_microphone, stringResource(R.string.speak)) }
+                        }
+                    } else null,
+                    singleLine = true,
+                    shape = MaterialTheme.shapes.extraLarge,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { if (text.isNotBlank()) submit() }),
+                )
+                FilledIconButton(submit, enabled = text.isNotBlank()) {
+                    SymbolIcon(R.drawable.ic_check, stringResource(R.string.add))
+                }
+            }
+            // What may appear under the field (preview, joke, result) has its gap inside, so hidden parts leave none.
+            Column(Modifier.fillMaxWidth()) {
+            Reveal(text.isNotBlank() && vm.outcome == null) { Box(Modifier.padding(top = Spacing.small)) { LivePreview(vm, text, { vm.chooseHit(it); text = "" }) { vm.chooseFormatCountry(it); text = "" } } }
+        QuipCard(vm, text)
+            // A find is announced in a snackbar (App.kt), new or repeated, and the keyboard stays for the next one.
+            val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+            val resources = androidx.compose.ui.platform.LocalResources.current
+            LaunchedEffect(vm.outcome) {
+                val added = vm.outcome as? Outcome.Added ?: return@LaunchedEffect
+                val where = vm.selected
+                if (where != null) {
+                    val text = if (added.isNew) foundMessage(resources, vm, where, added.region)
+                    else resources.getString(R.string.found_again, "${added.region.code} ${added.region.title}")
+                    if (added.isNew && vm.haptics) haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.Confirm)
+                    vm.announceFound(AtlasViewModel.FoundNotice(text, where.code, added.region))
+                }
+                vm.dismissOutcome()
+            }
+            androidx.compose.animation.AnimatedContent(
+                vm.outcome,
+                transitionSpec = {
+                    (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(Motion.FADE_IN, delayMillis = Motion.DELAY)) togetherWith
+                        androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(Motion.FADE_OUT))) using
+                        androidx.compose.animation.SizeTransform(clip = false)
+                },
+                label = "outcome",
+            ) { o -> Box(if (o == null) Modifier else Modifier.padding(top = Spacing.small)) { when (o) {
+                is Outcome.Added -> {}
+                is Outcome.Missing -> AppCard(Modifier.fillMaxWidth()) {
+                    EmptyState(R.drawable.ic_magnify_close, stringResource(R.string.not_found, o.input))
+                }
+                is Outcome.Choose -> Column {
+                    Text(stringResource(if (o.options.size == 1) R.string.pick_this else R.string.pick_one), Modifier.padding(bottom = Spacing.small).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                    o.options.forEach { r ->
+                        FindRow(
+                            r.code, r.title, country != null && vm.atlas.isFound(country.code, r.code), { vm.choose(r) },
+                            supporting = placeLine(r), subtitle = r.abbreviation,
+                        )
+                    }
+                }
+                is Outcome.ChooseCountry -> Column {
+                    Text(stringResource(R.string.pick_country), Modifier.padding(bottom = Spacing.small).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                    FormatCountries(vm, o.countries) { vm.chooseFormatCountry(it) }
+                }
+                null -> {}
+            } } }
+            }
             if (!typing) {
+                if (!country.hasRegions) CountryOnly(vm)
                 TripCard(vm)
                 // How a plate is built sits next to the place where plates are typed.
                 PlateInfo(country, onGuide)
