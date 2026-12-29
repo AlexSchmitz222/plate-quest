@@ -22,10 +22,10 @@ work in this repository. The owner accepts the packages from a separate control 
 | Q1 | Moving to a new device, privacy, stored finds | Opus, high | – (D1 decided) | accepted |
 | Q2 | First start: the right country | Sonnet, medium | – | accepted |
 | Q3 | Understanding more sentences | Opus, high | – (D2 decided) | ready |
-| Q4 | Controls, colours, numbers | Sonnet, medium | – | ready |
-| Q5 | Faster start | Opus, high | – | ready |
+| Q4 | Controls, colours, numbers | Sonnet, medium | – | accepted |
+| Q5 | Faster start | Opus, high | – | accepted |
 | Q6 | Build script and age of the data | Sonnet, medium | – (D3 decided) | ready |
-| Q7 | Distribution | Opus, xhigh | – (D4 decided: part 1 only) | ready |
+| Q7 | Distribution | Opus, xhigh | – (D4 decided: part 1 only) | accepted |
 
 Status: `open`, `in work`, `ready`, `accepted`, `sent back` (then the reason stands under "Report").
 
@@ -219,6 +219,69 @@ State of the rules on 2026-12-29; read them again before you start.
 ## Report
 
 Newest first: package, date, version, what was run with numbers, what was not checked, open questions.
+
+### Q3 and Q6 again, 2026-12-29, on top of Q7 (no version number yet)
+
+**Q3, reproduced:** every code of letters of every pack, with every country selected: "SAB 12" as Finland for 441 German codes (BG and CZ 440, PL 427, AT 88), and also 316 Polish and one
+French code. The same fault with Luxembourg, not named in the reason: "B 1234" for 21 German and 13 Austrian codes, and more.
+
+**Done:** `FormatSearch.elsewhere` adds the countries that have the code in front of a mere number (`PlateParser.isCodeWithNumber`), ahead of those that only write alike, because the car
+names four at most. "SAB 12" with NL: Germany, Finland; "MB 12": Germany, Slovenia, Finland, Switzerland; "WUE 12" counts as WÜ. The live search lists the code as well.
+With Finland selected "SAB 12" stays Finland, with Luxembourg "B 1234" stays Luxembourg; "XQX 12" is Finland at once.
+
+- Test: every letter code of the packs with a two-digit and a four-digit number, the regular German ones also with three digits and in a sentence, with every country selected
+  (over 100,000 cases, 11 s). `SentenceTest`: "MB 12" with France selected now expects the longer choice; nothing else in the tables changed.
+
+**Q6, done:** `release` runs `check_ui.py` after the checks of `dist/` and the changelog, before Gradle. In a copy (0.99.0, throwaway key): one `dp` too many stops it, a contrast of
+1.64 : 1 stops it, no `dist/` either time; clean, it writes APK and mapping; the next run stops and leaves both unchanged.
+
+**Q7:** the line about the key file is gone from the page and from the commit, which is `898cae3` now (was `8b9c0fd`, never pushed). The file has mode 600.
+
+**Run:** 349 tests, 0 failed; lint 0 errors, 5 warnings; `check_ui.py` 109 of 109. Emulator `pq_test` (Android 14, debug build): update over 0.15.1, finds file unchanged; Belgium
+selected: "SAB 12", "MB 12", "B 1234" ask and store nothing, "XQX 12" is Finland, "1-ABC-123" Belgium; Finland selected: "SAB 12" is Finland. Fresh install: introduction skipped, the first
+page opens. No crash.
+
+**Not checked:** the car and the assistant on a device (they use the same `Resolution.elsewhere`, covered by the tests), "SAB 12" on the fresh install, TalkBack, Android 10 and 17.
+
+**Left over:** "L 12345" is Luxembourg by its country letter, also where another country is selected (Linz and Leipzig are L too). After "Which country?" the code has to be typed again
+in the chosen country, as before; the live search saves that.
+
+### Control session, 2026-12-29: Q3 and Q6 sent back
+
+Decided by the owner: both points have to be fixed before the next release. Everything else in Q3 and Q6 passed (next entry) and stays as it is.
+
+**Q3: a German code with a number is stored as Finland.** Older than Q3 (0.15.5 does the same), but it breaks the rule that what is unclear is never stored.
+
+- Reproduce: select the Netherlands, type "SAB 12": "Finland found". The same with CH, FR, BE, IT, HU and SE for 441 German codes of three letters with two digits, with PL for 427,
+  with AT for some ("CAS 12"). "MB 12" does ask there, but offers only Finland and Switzerland, not Germany.
+- Cause: `FormatSearch.mayRead` leaves Germany out because "SAB 12" is no whole German plate but is written like a Finnish one. So Finland is the only country in
+  `Elsewhere.Written`, has no regions and is counted at once.
+- Accepted when:
+  1. With any country but Finland selected, no code of another country with a number behind it is stored as a country whose format alone fits. The app asks, and the
+     country that knows the code is among the choices. That holds typed and spoken, and for the car and the assistant too (`Resolution.elsewhere`).
+  2. "MB 12" with the Netherlands selected offers Germany as well.
+  3. With Finland selected "SAB 12" stays Finland, and letters that are no code anywhere still count as Finland at once.
+  4. A test goes through every regular German code with every country selected, made from the packs. `EVERYDAY` and the sentence tables stay green.
+
+**Q6: `release` does not run `check_ui.py`.** Accepted when `tools/build.sh release` runs it before Gradle and stops with nothing written to `dist/` if it reports more hits than the
+baseline or a contrast fault. Show the stop once in a copy.
+
+### Control session, 2026-12-29: Q3 to Q7 checked, Q4, Q5 and Q7 accepted
+
+Checked at `8b9c0fd` in a copy, on a release build (R8, x86_64) on an emulator with Android 14. The diffs of Q3 to Q6 were read in the main code, not line by line everywhere.
+Tests: 347, 0 failed; lint 0 errors; `check_ui.py` 109.
+
+- **Q3:** the control session's own list (145 sentences with a plate): 106 right, 22 offered, 17 not found, 0 wrong (0.15.5: 78 / 17 / 42 / 8; limit 0 wrong, 20 not found).
+  40 everyday sentences store nothing. None of the list's sentences came into the repository with these packages.
+- **Q4:** three tabs, all countries, sticker book, ranks, a state, settings, "Licences" and the introduction in German at 200 %, the tabs at 100 % too: nothing overlaps,
+  no control without a name (only elements cut at the screen edge). Back leads to Capture, then out. With a storage that is really full "HB" stays in the field.
+- **Q5:** `am start -W`, 8 cold starts each, median: 1,530 finds 495 to 272 ms (limit 450), no finds 427 to 254 ms (limit 350). Other work ran on the machine. In a film of the start
+  the finds are there from the first visible frame. Update from 0.15.5 with 1,530 finds: the export before and after is byte for byte the same.
+- **Q6:** `release` stops with the APK or the mapping of the version in `dist/` (file unchanged) and without a changelog section. 77 of 77 sources have a `version`.
+- **Q7:** the package name and fingerprint on the page are those of all 31 APKs in `dist/`.
+
+**Not checked:** TalkBack (only the names of the controls), a real phone, Android 10 and 17, voice input, car, widget, the build scripts of the packs, a complete `release` run,
+Google's rules on the page of Q7 (not read again).
 
 ### Q7, 2026-12-29, on top of Q6 (part 1 only, no version number)
 

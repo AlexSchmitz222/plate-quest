@@ -192,6 +192,8 @@ object SpokenResolver {
                     if (!isWhole && letters == words.last() && parsers.values.any { it.matchesFormat(segment.text) }) continue
                     val text = (if (isWhole) words else rest).joinToString(" ")
                     if (!hasRegions(code)) {
+                        // "L 1234" is a plate of Luxembourg with or without its letter, but L is Leipzig too: that is asked.
+                        if (parser.matchesFormat(segment.text) && parsers.values.any { it.isCodeWithNumber(segment.text) }) continue
                         if (parser.matchesFormat(text)) return Hit(Attempt(sentence.heard, Spoken(code, text), code, null, wholeCountry = true), SURE)
                         continue
                     }

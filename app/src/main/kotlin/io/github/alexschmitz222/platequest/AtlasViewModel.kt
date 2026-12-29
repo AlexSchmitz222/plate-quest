@@ -381,7 +381,8 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
     fun namedCountries(text: String): List<Country> =
         aliases.byName(io.github.alexschmitz222.platequest.core.SpokenInput.fold(text)).let { codes -> countries.filter { it.code in codes } }
 
-    private fun fitsWholePlate(country: Country, text: String): Boolean = FormatSearch.mayRead(country, text, countries)
+    private fun fitsWholePlate(country: Country, text: String): Boolean =
+        FormatSearch.mayRead(country, text, countries) || parsers.getValue(country.code).isCodeWithNumber(text)
 
     /**
      * Takes a country of [formatCountries]: one without regions is counted as a find at once (the selected country

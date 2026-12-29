@@ -64,7 +64,10 @@ sealed interface Elsewhere {
     /** A code, or a choice of them, of the only other country that knows it. */
     data class Known(val country: Country, val result: ParseResult) : Elsewhere
 
-    /** Not known for sure: written the way these write their plates ("1-ABC-123": Belgium), or a code of several. */
+    /**
+     * Not known for sure: written the way these write their plates ("1-ABC-123": Belgium), or a code of several, or a
+     * code of one with a number in the form of another ("SAB 12": Germany or Finland).
+     */
     data class Written(val countries: List<Country>) : Elsewhere {
         /** The country if there is only one and it has no regions: then nothing is left to ask. */
         val wholeCountry: Country? get() = countries.singleOrNull()?.takeIf { !it.hasRegions }
@@ -97,16 +100,26 @@ object FormatSearch {
         (results.firstOrNull { it is ParseResult.Match } ?: results.firstOrNull { it is ParseResult.Ambiguous })?.let { c to it }
     }
 
+    /**
+     * The countries that have the code in front of a mere number ("SAB 12", "B 1234"), though their whole plates look
+     * different: [mayRead] leaves them out where another country writes its plates like that, but they may be meant.
+     */
+    fun knowingCode(text: String, countries: List<Country>, selected: String?, home: String?, parserOf: (Country) -> PlateParser): List<Country> =
+        countries.filter { it.hasRegions && parserOf(it).isCodeWithNumber(text) }.sortedWith(order(selected, home))
+
     /** Where the plate in one of its [readings] is from if the [selected] country does not know it; null if no country fits. */
     fun elsewhere(
         readings: List<String>, countries: List<Country>, selected: String, home: String?, spoken: Boolean, parserOf: (Country) -> PlateParser,
     ): Elsewhere? {
         val written = readings.flatMap { countries(it, countries, selected, home) }.distinct()
+        val knowing = readings.flatMap { knowingCode(it, countries, selected, home, parserOf) }.distinct()
         // The selected country has no code to know it by, but the plate is written like its own.
-        if (written.any { it.code == selected && readings.any(parserOf(it)::mayBeWithoutCode) }) return Elsewhere.Written(written)
+        written.firstOrNull { it.code == selected && readings.any(parserOf(it)::mayBeWithoutCode) }?.let { own ->
+            return Elsewhere.Written(if (written.size == 1) written else (listOf(own) + knowing + written).distinct())
+        }
         val others = others(readings, countries, selected, spoken, parserOf)
         others.singleOrNull()?.let { (country, result) -> if (written.none { it != country } || !isNumber(result)) return Elsewhere.Known(country, result) }
-        return (others.map { it.first } + written).distinct().takeIf { it.isNotEmpty() }?.let { Elsewhere.Written(it) }
+        return (others.map { it.first } + knowing + written).distinct().takeIf { it.isNotEmpty() }?.let { Elsewhere.Written(it) }
     }
 
     /** Nearly every number is a French code ("93-TC-69" is Dutch or Portuguese as well), so it does not tell the country. */
@@ -118,7 +131,9 @@ object FormatSearch {
      */
     fun countries(text: String, countries: List<Country>, selected: String?, home: String?, except: Set<String> = emptySet()): List<Country> {
         if (text.isBlank()) return emptyList()
-        return countries.filter { it.code !in except && it.matchesFormat(text) }
-            .sortedWith(compareBy({ if (it.code == selected) 0 else 1 }, { if (it.code == home || it.partOf == home) 0 else 1 }, { it.name }))
+        return countries.filter { it.code !in except && it.matchesFormat(text) }.sortedWith(order(selected, home))
     }
+
+    private fun order(selected: String?, home: String?): Comparator<Country> =
+        compareBy({ if (it.code == selected) 0 else 1 }, { if (it.code == home || it.partOf == home) 0 else 1 }, { it.name })
 }

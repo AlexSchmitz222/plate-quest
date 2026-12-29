@@ -26,6 +26,7 @@ case "${1:-test}" in
                  [ ! -e "$file" ] || { echo "$file exists already" >&2; exit 1; }
              done
              grep -q "^## \[$version\]" CHANGELOG.md || { echo "CHANGELOG.md has no section for $version" >&2; exit 1; }
+             python3 tools/check_ui.py
              ./gradlew test :app:lintDebug :app:assembleRelease --console=plain
              mkdir -p dist
              # The mapping first: without it no APK gets into dist/.

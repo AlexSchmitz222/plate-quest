@@ -149,6 +149,15 @@ class PlateParser(
     /** Whether [word] is a code. */
     fun hasCode(word: String): Boolean = word.uppercase(Locale.ROOT) in byCode
 
+    /**
+     * Whether [text] is one of the codes with nothing but a number behind it ("SAB 12"): no whole plate where series
+     * letters belong to it, but too much of one to be another country's without asking.
+     */
+    fun isCodeWithNumber(text: String): Boolean {
+        val code = CODE_WITH_NUMBER.matchEntire(PlateFormat.normalise(text))?.groupValues?.get(1) ?: return false
+        return layout == PlateLayout.START && (hasCode(code) || withUmlaut(code) != null)
+    }
+
     /** Whether [text] is written like a whole plate of the country, whatever its code. */
     fun matchesFormat(text: String): Boolean = formats.any { it.matches(text) }
 
@@ -593,6 +602,7 @@ class PlateParser(
 
         private val UMLAUTS = listOf("ae" to "ä", "oe" to "ö", "ue" to "ü")
         val TOKEN_SPLIT = Regex("[^\\p{L}\\p{N}]+")
+        private val CODE_WITH_NUMBER = Regex("(\\p{L}+) ?[0-9]+")
         private val RUNS = Regex("\\p{N}+|\\p{L}+")
 
         /** The E or H at the end of a German plate, said as a word of its own. */

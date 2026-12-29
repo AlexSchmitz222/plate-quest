@@ -32,6 +32,7 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 
 ### Behoben
 
+- Ein Kürzel mit einer Zahl dahinter wird nicht mehr für ein anderes Land gespeichert: War zum Beispiel Niederlande gewählt, zählte „SAB 12“ als Finnland und „B 1234“ als Luxemburg. Jetzt fragt die App nach dem Land und bietet Deutschland mit an.
 - „Italien“ oder „Belgien“ speichern nicht mehr das deutsche Diplomatenkennzeichen des Landes. Für ein Diplomatenkennzeichen muss immer „Diplomat“ dabeistehen („Diplomat Italien“, „Diplomat Angola“) oder das Kürzel („0-65“).
 - Orte werden so gefunden, wie man sie schreibt, auch in der Suche der Sammlung: „Rostock“, „Frankfurt am Main“, „Sankt Wendel“. „toel ab 12“ ist TÖL.
 - Ist der Speicher voll, stürzt die App nicht mehr ab. Sie sagt, dass nichts gespeichert wurde, und die bisherigen Funde bleiben erhalten.

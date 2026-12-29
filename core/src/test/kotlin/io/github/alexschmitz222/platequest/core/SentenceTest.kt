@@ -44,7 +44,7 @@ class SentenceTest {
     @Test fun `a part of a plate is never taken for one`() {
         check("Kennzeichen CJ 12 ABC" to "RO CJ", "Da vorne steht CJ 12 ABC" to "RO CJ", "Kennzeichen W 1234 AB gesehen" to "AT W")
         check("Da vorne steht SAW AB 12" to "DE SAW", "Kennzeichen IS AB 12 gesehen" to "DE IS", selected = "AT")
-        check("Kennzeichen VW Golf" to "-", "MB 12" to "? FI CH", "Kennzeichen Qqqqqq 12" to "-", "Kennzeichen 75" to "FR 75", selected = "FR")
+        check("Kennzeichen VW Golf" to "-", "MB 12" to "? DE SI FI CH", "Kennzeichen Qqqqqq 12" to "-", "Kennzeichen 75" to "FR 75", selected = "FR")
     }
 
     @Test fun `where the car is, is not where its plate is from`() {

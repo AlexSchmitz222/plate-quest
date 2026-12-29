@@ -88,7 +88,7 @@ with Google is prepared in `docs/developer-console.md`; only the owner enters it
   container that grows. No loose `tween(...)`/`spring(...)` numbers outside `Motion.kt`, except the deliberate celebrations
   (sticker pop, confetti, vehicle ride). Everything is skipped when `rememberMotion()` is false (system "remove animations").
 - Fixed `dp` values and colours belong in `Theme.kt` (`Spacing`, the colour scheme). `tools/check_ui.py` (run by
-  `tools/build.sh test`) counts them per file against `tools/check_ui_baseline.json`; the number may only go down
+  `tools/build.sh test` and `release`) counts them per file against `tools/check_ui_baseline.json`; the number may only go down
   (`--update` after cleaning up). It also fails if a text pair of the colour schemes in `Theme.kt` has less than
   4.5 : 1.
 - Lists: every list of codes or finds is a `FindRow` (badge with check, name, optional second line, optional small map);
@@ -192,6 +192,10 @@ with Google is prepared in `docs/developer-console.md`; only the owner enters it
   which keeps the doubt of the sentence (`Attempt.isUnsure`: "Which plate has Ulm" is only offered). An answer in the car never asks for a country
   that was said (`PlateEntry`: `NoCode`, `Missing`). Known limit: "GS-516-KF" is Güssing where Germany is selected, though it may be French. A plate
   of the selected country in no listed format is known by its code (`codeOfUnlisted`), offered if another country knows it too.
+- A code with a mere number behind it ("SAB 12", "B 1234", `PlateParser.isCodeWithNumber`) is no whole German plate, but it is never stored as a country
+  that only writes its plates like that (Finland, Luxembourg): the app asks, and the countries that have the code come first (`FormatSearch.knowingCode`).
+  It counts at once only where that country is selected itself and no other writes its plates so. Czechia and Ireland have their codes inside the plate and
+  are not asked. "L 12345" stays Luxembourg by its country letter.
 - `PlateDataTest` makes its sentences from the packs (every code with its place, every format with every country selected, roads, borders), so a new
   pack is tested by itself; do not replace it by thought-up sentences. `ShippedReading.read` (tests) reads a text as the capture field does.
 - A question ("Wie funktionieren Kennzeichen in Österreich?", `SpokenInput.plateQuestion`) gives `Resolution.question` and no attempts; one that
@@ -216,7 +220,7 @@ with Google is prepared in `docs/developer-console.md`; only the owner enters it
   `adb shell cmd app_function` on an emulator with Android 17 (`pq_test37`; the Android 16 image has
   the service but not the shell command).
 - `tools/build.sh release` stops before it builds if the APK or mapping of this version is in `dist/` or `CHANGELOG.md` has no
-  section `## [<version>]`, and runs lint. Finished APKs stay in `dist/` (ignored), not in `releases/`: an APK has 18 MB and
+  section `## [<version>]` or `tools/check_ui.py` fails, and runs lint. Finished APKs stay in `dist/` (ignored), not in `releases/`: an APK has 18 MB and
   GitHub's releases hold every version (decided 2026-12-29, a deliberate exception to the global rule).
 - Release APK: `tools/build.sh release` signs with `keystore.properties` (not in git; key in
   `~/.android/platequest-release.jks`, back it up), R8 on, arm64 only (about 17 MB); the emulator (x86_64) runs

@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A code with only a number behind it is no longer stored as a country that merely writes its plates like that: with the Netherlands selected “SAB 12” was counted as Finland and “B 1234” as Luxembourg. The app asks now, and Germany is among the choices; the live search lists the code too.
 - “Italien”, “Belgien” or “Netherlands” no longer store the German diplomatic plate of that country. A diplomatic plate now always needs a word for it (“Diplomat Italien”, “Diplomat Angola”) or its code (“0-65”).
 - Places are found as people write them, also in the search of the collection: “Rostock”, “Frankfurt am Main”, “Sankt Wendel”; and codes with ae, oe, ue: “toel ab 12” is TÖL.
 - A full storage no longer crashes the app. It says that nothing was saved, the finds saved so far stay, a note being written stays in its field, and Undo is offered again. The car and the assistant say so too.

@@ -164,4 +164,37 @@ class PlateDataTest {
         val said = all.flatMap { p -> listOf(p.country, "DE", "AT", "FR", "NL").distinct().flatMap { s -> val alone = read(p.text, s); listOf("Da vorne steht das Kennzeichen %p", "Auf der Autobahn fuhr %p vor mir").map { Case(it.replace("%p", p.text), s, alone) } } }
         check(said) { it.found == it.expected || !isStored(it.found) }
     }
+
+    /**
+     * "SAB 12" is written like a Finnish plate and "B 1234" like one of Luxembourg, but both begin with a code of Germany.
+     * Only where that country is selected itself it may count at once.
+     */
+    @Test fun `a code with a number is never stored as a country that only writes its plates like that`() {
+        class Said(val country: String, val case: Case)
+        // Czechia and Ireland have their codes inside the plate, so "T 1234" is none of theirs.
+        val coded = regional.filter { it.code !in setOf("CZ", "IE") }.flatMap { p -> p.regions.filter { r -> r.code.all { it.isLetter() } }.map { p to it } }
+        val forms = listOf("%c 12", "%c 1234")
+        val typed = coded.flatMap { (p, r) -> forms.map { p.code to it.replace("%c", r.code) } }
+        val sentences = coded.filter { (p, r) -> p == germany && !r.bonus }.flatMap { (p, r) -> listOf("%c 123", "Da vorne steht das Kennzeichen %c 12").map { p.code to it.replace("%c", r.code) } }
+        val cases = (typed + sentences).flatMap { (country, text) -> selectable.map { Said(country, Case(text, it.code, "$country or a question")) } }
+        assertTrue(cases.size > 100_000)
+        val wrong = cases.parallelStream().filter { s ->
+            val found = s.case.found
+            val isCode = ' ' in found && '?' !in found
+            // The letter of Luxembourg itself, and a plate of the selected country, need no question.
+            !(isCode || found == s.case.selected || found.startsWith(s.case.selected + "?") || '?' in found && s.country in found.split(' ', '?'))
+        }.toList()
+        assertEquals(emptyList(), wrong.take(20).map { it.case }, "${wrong.size} of ${cases.size}")
+    }
+
+    @Test fun `a code with a number asks for the country, letters that are no code do not`() {
+        for (spoken in listOf(true, false)) {
+            assertEquals("? DE FI", read("SAB 12", "NL", spoken))
+            assertEquals("? DE FI CH", read("WUE 12", "NL", spoken), "WÜ without its umlaut")
+            assertTrue(read("L 1234", "NL", spoken).let { it.startsWith("? ") && "DE" in it && "LU" in it }, "Leipzig, Linz or Luxembourg")
+            assertEquals("FI", read("SAB 12", "FI", spoken))
+            assertEquals("LU", read("B 1234", "LU", spoken))
+            assertEquals("FI", read("XQX 12", "NL", spoken))
+        }
+    }
 }
