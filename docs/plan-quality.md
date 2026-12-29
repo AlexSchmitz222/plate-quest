@@ -21,10 +21,10 @@ work in this repository. The owner accepts the packages from a separate control 
 |---|---|---|---|---|
 | Q1 | Moving to a new device, privacy, stored finds | Opus, high | – (D1 decided) | accepted |
 | Q2 | First start: the right country | Sonnet, medium | – | accepted |
-| Q3 | Understanding more sentences | Opus, high | – (D2 decided) | ready |
+| Q3 | Understanding more sentences | Opus, high | – (D2 decided) | accepted |
 | Q4 | Controls, colours, numbers | Sonnet, medium | – | accepted |
 | Q5 | Faster start | Opus, high | – | accepted |
-| Q6 | Build script and age of the data | Sonnet, medium | – (D3 decided) | ready |
+| Q6 | Build script and age of the data | Sonnet, medium | – (D3 decided) | accepted |
 | Q7 | Distribution | Opus, xhigh | – (D4 decided: part 1 only) | accepted |
 
 Status: `open`, `in work`, `ready`, `accepted`, `sent back` (then the reason stands under "Report").
@@ -219,6 +219,19 @@ State of the rules on 2026-12-29; read them again before you start.
 ## Report
 
 Newest first: package, date, version, what was run with numbers, what was not checked, open questions.
+
+### Control session, 2026-12-29: Q3 and Q6 accepted
+
+Checked at `ca120c6` in a copy: 349 tests, 0 failed; lint 0 errors; `check_ui.py` 109.
+
+- **Q3:** every German code of letters in six forms with 11 countries selected: 3,602 stored as Finland before, 0 now. The control session's own list is unchanged (106 right, 0 wrong,
+  everyday 0 stored). Release build, Android 14, fresh install, Netherlands selected: "SAB 12" asks Germany or Finland, "MB 12" offers Germany first, "XQX 12" is Finland; no crash.
+- **Q6:** in a copy `release` stops before Gradle with one `dp` too many and with a contrast of 1.83 : 1, both times without `dist/`.
+
+**Not checked:** the car and the assistant on a device, real voice input, a complete `release` run.
+
+**Known limit, no fault of this package:** a German code that is a canton too ("TG 12", Torgau or Thurgau) is stored as the Swiss one where a third country is selected, because it is a whole
+plate only there. 0.15.5 does the same.
 
 ### Q3 and Q6 again, 2026-12-29, on top of Q7 (no version number yet)
 
