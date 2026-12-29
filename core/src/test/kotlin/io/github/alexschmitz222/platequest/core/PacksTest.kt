@@ -230,6 +230,14 @@ class PacksTest {
         }
     }
 
+    @Test fun `every source of every pack says how old it is`() {
+        for (pack in ShippedAssets.packs.values) {
+            for (source in pack.toCountry("en").sources) {
+                assertTrue(SourceVersion.parse(source.version.orEmpty()) != null, "${pack.code} ${source.id}: ${source.version}")
+            }
+        }
+    }
+
     @Test fun `what a source is used for is translated for every source in german and kept in english`() {
         for (pack in ShippedAssets.packs.values) {
             val german = pack.toCountry("de", ShippedAssets.texts).sources

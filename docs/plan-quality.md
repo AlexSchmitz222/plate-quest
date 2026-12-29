@@ -24,7 +24,7 @@ work in this repository. The owner accepts the packages from a separate control 
 | Q3 | Understanding more sentences | Opus, high | – (D2 decided) | ready |
 | Q4 | Controls, colours, numbers | Sonnet, medium | – | ready |
 | Q5 | Faster start | Opus, high | – | ready |
-| Q6 | Build script and age of the data | Sonnet, medium | – (D3 decided) | open |
+| Q6 | Build script and age of the data | Sonnet, medium | – (D3 decided) | ready |
 | Q7 | Distribution | Opus, xhigh | – (D4 decided: part 1 only) | open |
 
 Status: `open`, `in work`, `ready`, `accepted`, `sent back` (then the reason stands under "Report").
@@ -219,6 +219,34 @@ State of the rules on 2026-12-29; read them again before you start.
 ## Report
 
 Newest first: package, date, version, what was run with numbers, what was not checked, open questions.
+
+### Q6, 2026-12-29, on top of Q5 (no version number yet)
+
+**Reproduced:** 25 of 25 packs with a source without `version`; `release` did not look at the changelog and had no lint; no `lint` mode. Refusing to overwrite a
+file in `dist/` and copying `mapping.prt` were already in the working tree of `tools/build.sh`; both were kept.
+
+**Done:** points 1 to 5. Every `version` is one of five English phrases (`core/SourceVersion.kt`), which the app says in its language; the twelve German
+repetitions in `texts/de.json` are gone, so a refreshed pack needs no translation.
+
+| `version` | sources | proven by |
+|---|---|---|
+| `retrieved 2026-12-14` / `2026-12-25` | 9 / 2 | the script fetches the source; the note on the run of 2026-12-14, the commit of Poland |
+| `checked 2026-12-17` | 23 (plate formats) | the comment in `common.py` of that release |
+| `status ...`, `revision ...` | the source's own edition or revision | `Stand ...` and `2017` rewritten in that form, FR from the title of its list |
+| `date not recorded` | 27: all 24 plate kinds, formats of PL and SI, Åland | nothing |
+
+**Run:** `tools/build.sh test`: 347 tests, 0 failed (344 before); `lint` 0 errors, 5 warnings; `check_ui.py` 109 of 109. `dump_pack` over all 25 packs changes nothing.
+
+- `release` in the repository (0.15.5 in `dist/`): stops, `dist/` unchanged.
+- In a copy with version 0.99.0: stops without a changelog section; with it, APK and `mapping.prt` are written; the second run stops, both files unchanged.
+
+**Emulator** `pq_test` (Android 14, read-only, debug build): update over 0.15.1, finds file byte for byte the same; "Licences" in German (all sources) and the sources of one
+find; fresh install in English, "Licences". No crash.
+
+**Not checked:** the build scripts were not run against their sources (only read by Python); the release build on a device; 200 % font size; TalkBack; Android 10.
+
+**Open:** `release` does not run `check_ui.py` (only `test` does) and does not look for a section in `CHANGELOG.de.md`. The evidence for `retrieved` is the
+history, not a date the scripts stored back then; from now on they write it themselves.
 
 ### Q5, 2026-12-29, on top of Q4 (no version number yet)
 

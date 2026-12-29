@@ -82,6 +82,11 @@
     <string name="import_export">Import &amp; Export</string>
     <string name="no_external_data">Keine externen Daten: Kennzeichen dieses Landes tragen keine Region.</string>
     <string name="source_covers">Verwendet für: %1$s</string>
+    <string name="source_retrieved">abgerufen am %1$s</string>
+    <string name="source_checked">geprüft am %1$s</string>
+    <string name="source_status">Stand %1$s</string>
+    <string name="source_revision">Version %1$s</string>
+    <string name="source_no_date">Datum nicht festgehalten</string>
     <string name="origin_letters">%1$s, die Buchstaben des Kürzels sind %2$s</string>
     <string name="licences">Lizenzen</string>
     <string name="version">Version %1$s</string>

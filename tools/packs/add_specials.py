@@ -52,13 +52,13 @@ NATIONWIDE = {"de": "Bundesweit", "at": "Bundesweit", "ch": "Schweizweit", "fr":
 # Where the descriptions of plate varieties (assets/texts, "plateKinds") come from; they are texts, not regions.
 PLATE_TYPE_SOURCES = {
     "de": dict(id="plate-types", name="Wikipedia: Vehicle registration plates of Germany (plate varieties)", license="CC BY-SA 4.0",
-               covers="Electric, historic, seasonal, green, red and short-term plates", url="https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Germany"),
+               covers="Electric, historic, seasonal, green, red and short-term plates", url="https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Germany", version=common.NOT_RECORDED),
     "at": dict(id="plate-types", name="oesterreich.gv.at: Kennzeichen", license="Official work, free of copyright (§ 7 UrhG)",
-               covers="Electric, personalised and interchangeable plates", url="https://www.oesterreich.gv.at/themen/mobilitaet/kfz/5/Seite.060600.html"),
+               covers="Electric, personalised and interchangeable plates", url="https://www.oesterreich.gv.at/themen/mobilitaet/kfz/5/Seite.060600.html", version=common.NOT_RECORDED),
     "ch": dict(id="plate-types", name="Wikipedia: Vehicle registration plates of Switzerland (plate colours)", license="CC BY-SA 4.0",
-               covers="Colours of the standard, moped and farm plates", url="https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland"),
+               covers="Colours of the standard, moped and farm plates", url="https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland", version=common.NOT_RECORDED),
     "fr": dict(id="plate-types", name="service-public.gouv.fr and Wikipedia: Vehicle registration plates of France", license="Licence Ouverte 2.0 (Etalab), CC BY-SA 4.0",
-               covers="Temporary and garage plates (pink since 2026), collection and diplomatic plates", url="https://www.service-public.gouv.fr/particuliers/vosdroits/F20319?lang=en"),
+               covers="Temporary and garage plates (pink since 2026), collection and diplomatic plates", url="https://www.service-public.gouv.fr/particuliers/vosdroits/F20319?lang=en", version=common.NOT_RECORDED),
 }
 
 SPECIALS = {
@@ -271,7 +271,11 @@ def main() -> int:
         for state in {s for r in pack["regions"] if r.get("special") for s in (r.get("states") or [r.get("state")]) if s}:
             if state not in en.get("states", {}):
                 problems.append(f"{country}: no English name for the state key {state} in assets/texts/en.json")
-        common.set_source(pack, **spec["source"])
+        source = dict(spec["source"])
+        if "version" not in source:  # a page that is read when the check runs
+            old = next((s for s in pack.get("sources", []) if s["id"] == source["id"]), {})
+            source["version"] = old.get("version", common.NOT_RECORDED) if args.offline else common.retrieved()
+        common.set_source(pack, **source)
         if country in PLATE_TYPE_SOURCES:
             common.set_source(pack, **PLATE_TYPE_SOURCES[country])
         if country == "de":

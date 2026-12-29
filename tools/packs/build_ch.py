@@ -45,7 +45,7 @@ def main() -> int:
     common.set_source(
         pack, "bfs", "Bundesamt für Statistik (BFS): Amtliches Gemeindeverzeichnis der Schweiz",
         "Open government data, attribution required", "Canton names; the canton abbreviations are the plate codes",
-        "https://www.agvchapp.bfs.admin.ch", f"Stand {args.date}", default=True)
+        "https://www.agvchapp.bfs.admin.ch", f"status {'-'.join(reversed(args.date.split('-')))}", default=True)
     return common.write_pack(args.out, pack, problems)
 
 

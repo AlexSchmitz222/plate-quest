@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Numbers from 1,000 are grouped as the app language writes them (“1,409”), in the app, the widget, the shared picture and the car.
 - A button that switches something on (search, filter, online map) shows it by its shape too, not only by its colour.
 - The app starts faster, above all with many finds. The small maps of the latest finds follow a moment after the page.
+- Under “Licences” every source says how old its data is (retrieved, checked, the source's own status or a revision), in the app's language; where nothing proves a date, it says so.
 
 ### Fixed
 

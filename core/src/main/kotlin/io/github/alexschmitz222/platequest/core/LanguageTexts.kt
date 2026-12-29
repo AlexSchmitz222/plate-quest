@@ -6,7 +6,7 @@ package io.github.alexschmitz222.platequest.core
  * `{"language":"en","countries":{"DE":{"name":"Germany","description":"...",
  *   "names":{"BD":"Federal bodies"},"states":{"nationwide":"Nationwide"},
  *   "plateKinds":{"diplomatic":{"title":"Diplomatic","text":"..."}},
- *   "sources":{"kba":"What this source is used for"} or {"kba":{"covers","name","license","version"}},
+ *   "sources":{"kba":"What this source is used for"} or {"kba":{"covers","name","license"}},
  *   "outline":"Where the shapes come from"}}}`.
  * Every entry is optional; what is missing falls back to English and then to the pack's own text
  * (see [CountryPack.toCountry]). A new language is one new file, no pack changes.
@@ -34,7 +34,7 @@ data class LanguageTexts(val language: String, val countries: Map<String, Countr
                     (map["sources"] as? Map<*, *>).orEmpty().entries.associate { (id, t) ->
                         id as String to when (t) {
                             is String -> SourceText(covers = t)
-                            is Map<*, *> -> SourceText(t["covers"] as? String, t["name"] as? String, t["license"] as? String, t["version"] as? String)
+                            is Map<*, *> -> SourceText(t["covers"] as? String, t["name"] as? String, t["license"] as? String)
                             else -> throw JsonException("invalid source text")
                         }
                     },
@@ -62,7 +62,7 @@ data class CountryTexts(
 )
 
 /** The parts of a [Source] that are words, in one language; a missing part keeps the pack's text. */
-data class SourceText(val covers: String? = null, val name: String? = null, val license: String? = null, val version: String? = null)
+data class SourceText(val covers: String? = null, val name: String? = null, val license: String? = null)
 
 /** The name and the explanation of one [PlateKind] in one language. */
 data class KindText(val title: String, val text: String)

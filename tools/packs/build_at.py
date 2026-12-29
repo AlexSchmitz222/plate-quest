@@ -83,7 +83,7 @@ def main() -> int:
     common.set_source(
         pack, "oesterreich", "oesterreich.gv.at: Abkürzungen auf österreichischen Kennzeichentafeln (Bundeskanzleramt)",
         "CC BY 4.0", "Plate codes and district names (one page per state)", PAGE.format(next(iter(STATES))),
-        default=True)
+        common.retrieved(), default=True)
     return common.write_pack(args.out, pack, problems)
 
 

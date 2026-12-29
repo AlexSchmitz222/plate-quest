@@ -10,14 +10,15 @@
    "license": "KBA permits reproduction and distribution with attribution",
    "covers": "Plate codes, district names and retired codes",
    "url": "https://www.kba.de/SharedDocs/Downloads/DE/Presse/kfz_kennzeichenliste_faltblatt.pdf?__blob=publicationFile",
-   "version": "Stand 2026-04-16"
+   "version": "status 2026-04-16"
   },
   {
    "id": "bkg",
    "name": "BKG: Verwaltungsgebiete 1:250 000 mit Einwohnerzahlen (VG250-EW)",
    "license": "dl-de/by-2-0",
    "covers": "States of the districts and the municipalities that origin towns are taken from",
-   "url": "https://sgx.geodatenzentrum.de/wfs_vg250-ew"
+   "url": "https://sgx.geodatenzentrum.de/wfs_vg250-ew",
+   "version": "retrieved 2026-12-14"
   },
   {
    "id": "bmvi",
@@ -25,21 +26,23 @@
    "license": "Facts only, checked against the open data above; no text copied",
    "covers": "Origin of the codes (which town a code was first issued for)",
    "url": "https://www.bmv.de/blaetterkatalog/catalogs/122810/pdf/complete.pdf",
-   "version": "2017"
+   "version": "status 2017"
   },
   {
    "id": "wikidata",
    "name": "Wikidata: seats of dissolved districts (property P395, licence plate code)",
    "license": "CC0 1.0",
    "covers": "Origin towns that the BMVI leaflet does not cover",
-   "url": "https://www.wikidata.org"
+   "url": "https://www.wikidata.org",
+   "version": "retrieved 2026-12-14"
   },
   {
    "id": "fzv",
    "name": "Fahrzeug-Zulassungsverordnung (FZV), Anlage 2 (BGBl. 2023 I Nr. 199)",
    "license": "Official work, no copyright (§ 5 UrhG)",
    "covers": "Special plates (federal bodies, police, army, NATO, THW, state governments)",
-   "url": "https://www.gesetze-im-internet.de/fzv_2023/anlage_2.html"
+   "url": "https://www.gesetze-im-internet.de/fzv_2023/anlage_2.html",
+   "version": "retrieved 2026-12-14"
   },
   {
    "id": "berlin-diplomats",
@@ -78,14 +81,16 @@
    "name": "Wikipedia: Vehicle registration plates of Germany (plate varieties)",
    "license": "CC BY-SA 4.0",
    "covers": "Electric, historic, seasonal, green, red and short-term plates",
-   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Germany"
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Germany",
+   "version": "date not recorded"
   },
   {
    "id": "plate-formats",
    "name": "Wikipedia: Vehicle registration plates of Germany (plate formats)",
    "license": "CC BY-SA 4.0",
    "covers": "How a whole plate is written, for the search by format",
-   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Germany"
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Germany",
+   "version": "checked 2026-12-17"
   }
  ],
  "defaultSources": [

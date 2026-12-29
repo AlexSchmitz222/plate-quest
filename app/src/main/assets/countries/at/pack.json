@@ -9,28 +9,32 @@
    "name": "oesterreich.gv.at: Abkürzungen auf österreichischen Kennzeichentafeln (Bundeskanzleramt)",
    "license": "CC BY 4.0",
    "covers": "Plate codes and district names (one page per state)",
-   "url": "https://www.oesterreich.gv.at/themen/mobilitaet/kfz/5/1/Seite.061411.html"
+   "url": "https://www.oesterreich.gv.at/themen/mobilitaet/kfz/5/1/Seite.061411.html",
+   "version": "retrieved 2026-12-14"
   },
   {
    "id": "oesterreich-special",
    "name": "oesterreich.gv.at: Sonderkennzeichen (§ 26 KDV)",
    "license": "CC BY 4.0",
    "covers": "Special plates (federal bodies, army, police, diplomats)",
-   "url": "https://www.oesterreich.gv.at/de/themen/mobilitaet/kfz/5/1/Seite.061411"
+   "url": "https://www.oesterreich.gv.at/de/themen/mobilitaet/kfz/5/1/Seite.061411",
+   "version": "retrieved 2026-12-14"
   },
   {
    "id": "plate-types",
    "name": "oesterreich.gv.at: Kennzeichen",
    "license": "Official work, free of copyright (§ 7 UrhG)",
    "covers": "Electric, personalised and interchangeable plates",
-   "url": "https://www.oesterreich.gv.at/themen/mobilitaet/kfz/5/Seite.060600.html"
+   "url": "https://www.oesterreich.gv.at/themen/mobilitaet/kfz/5/Seite.060600.html",
+   "version": "date not recorded"
   },
   {
    "id": "plate-formats",
    "name": "Wikipedia: Vehicle registration plates of Austria (plate formats)",
    "license": "CC BY-SA 4.0",
    "covers": "How a whole plate is written, for the search by format",
-   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Austria"
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Austria",
+   "version": "checked 2026-12-17"
   }
  ],
  "plate": {

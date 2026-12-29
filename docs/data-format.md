@@ -22,6 +22,22 @@ Texts in the country's own language. Main keys: `code`, `language`, `name`, `par
 The sample plate `plate` has `background`, `ink`, `eu` (the letters of the blue strip; absent for Switzerland), `stars` (`false` for a strip
 without the circle of stars, Norway) and `parts`.
 
+### sources
+
+A list of `{"id", "name", "license", "covers", "url", "version"}`; `url` is optional, the rest is required (a test fails for a
+source without a `version`). `version` says how old the data is, in one of these phrases, which the app shows in its own
+language (`core/SourceVersion.kt`):
+
+| phrase | meaning |
+|---|---|
+| `retrieved 2026-12-14` | a script fetched the data from the source on that day |
+| `checked 2026-12-17` | somebody compared the data with the source on that day |
+| `status 2026-04-16`, `status 2012` | the edition the source states itself |
+| `revision 1389347934` | a revision of a Wikipedia article |
+| `date not recorded` | nothing proves when; never guess a date |
+
+The build scripts write it (`common.retrieved()`, `common.NOT_RECORDED`, `common.FORMATS_CHECKED`).
+
 ### formats
 
 `{"patterns": ["#-@@@-###", "@@@-###"], "src": ["plate-formats"]}`: how a whole plate of the country is written, for
@@ -56,3 +72,47 @@ pack's `covers` is English, so `en.json` has none, and every other language has 
 
 Format `GeoPack`: districts as delta-encoded polygons, `codes` (plate code → districts) and `points` (origin
 markers). Written by `tools/packs/geo.py`.
+
+## Refreshing the data
+
+Twice a year, for example in January (after the yearly editions of the registers) and in July. Status as of the shipped
+packs; after a refresh, change it here too.
+
+| source (`id`) | countries | status | changes | where to look | script |
+|---|---|---|---|---|---|
+| KBA leaflet of codes (`kba`) | DE | 2026-04-16 | irregularly, when codes are added or withdrawn | [kba.de](https://www.kba.de/SharedDocs/Downloads/DE/Presse/kfz_kennzeichenliste_faltblatt.pdf?__blob=publicationFile), the date is printed on it | `build_de.py` |
+| Areas and municipalities (`bkg`) | DE | retrieved 2026-12-14 | yearly edition | [VG250-EW](https://sgx.geodatenzentrum.de/wfs_vg250-ew) | `enrich_de.py`, `build_geo_de.py` |
+| BMVI leaflet (`bmvi`) | DE | 2017 | not updated | a check for origin towns only | `enrich_de.py` |
+| Origin towns (`wikidata`, `wikipedia-origins`) | DE | retrieved 2026-12-14; a revision | any time | Wikidata, German Wikipedia | `add_origins_wikidata.py`, `add_origins_wikipedia.py` |
+| Special plates (`fzv`) | DE | retrieved 2026-12-14 | with each change of the FZV | [FZV, Anlage 2](https://www.gesetze-im-internet.de/fzv_2023/anlage_2.html) | `add_specials.py` |
+| Diplomats (`berlin-diplomats`) | DE | 2012 | not updated; newer codes come from Wikipedia | Berlin open data | `add_specials.py` |
+| Diplomats, BD and state plates (`wikipedia-diplomats`, `wikipedia-kfz`) | DE | a revision | any time | German Wikipedia | `add_specials.py` |
+| Codes and districts (`oesterreich`, `oesterreich-special`) | AT | retrieved 2026-12-14 | when districts change | oesterreich.gv.at | `build_at.py`, `add_specials.py` |
+| Commune register (`bfs`) | CH | 2026-01-01 | yearly (the cantons rarely) | [BFS](https://www.agvchapp.bfs.admin.ch) | `build_ch.py --date` |
+| Department list (`insee`) | FR | 2026-01-01 | yearly | [Code officiel géographique](https://www.data.gouv.fr/api/1/datasets/58c984b088ee386cdb1261f3/) | `build_fr.py --year` |
+| Special series (`wikipedia-ch`, `wikipedia-fr`) | CH, FR | a revision | any time | German Wikipedia; the revision is a constant in `add_specials.py` | `add_specials.py` |
+| Codes of the regions (`wikipedia`) | BG, CZ, IE, PL, RO, SI | a revision | any time | English Wikipedia | `build_ne.py`, `build_pl.py`, `build_si.py` |
+| Region names and boundaries (`wikidata`, `prg`) | BG, CZ, IE, PL, RO | retrieved (see the pack) | any time | Wikidata, GUGiK | `build_ne.py`, `build_pl.py` |
+| Åland (`wikipedia`) | AX | not recorded | rarely | English Wikipedia | hand-written in `build_whole.py` |
+| Plate formats (`plate-formats`) | all | checked 2026-12-17; PL, SI not recorded | when a country starts a new series | the article named in the pack | `PLATE_FORMATS` and `FORMATS_CHECKED` in `common.py` |
+| Plate kinds (`plate-types`) | all but AX | not recorded | rarely | the page named in the pack | `plateKinds` in the pack, by hand |
+
+The map shapes have their own credit in `shapes.json` (`attribution`), from the `build_geo*.py`, `build_ne.py`,
+`build_pl.py` and `build_si.py` scripts.
+
+Also worth a look: in March 2026 the Bundesrat asked for more freedom with district codes, so new German codes may follow.
+
+### Order of steps
+
+Run from the repository root; every script states its options at the top.
+
+1. Germany: `build_de.py`, `enrich_de.py`, `add_origins_wikidata.py`, `add_origins_wikipedia.py`, `add_specials.py`, `build_geo_de.py`.
+2. Austria, Switzerland, France: `build_at.py`, `build_ch.py --date`, `build_fr.py --year`, then `add_specials.py` (it covers all of
+   DE, AT, CH, FR), then `build_geo.py at`, `ch`, `fr`.
+3. Czechia, Romania, Bulgaria, Ireland: `build_ne.py`. Poland: `build_pl.py`. Slovenia: `build_si.py`.
+4. Countries without regions: `build_whole.py`.
+5. By hand: compare the formats and plate kinds with their pages; where you did, set the day (`checked <day>`).
+6. `tools/build.sh test`, then read the diff of the packs: every removed code needs a reason (withdrawn codes stay as
+   `retired`, finds refer to them). New German codes may be everyday words (`OrdinaryWords`).
+7. Add the change to both changelogs and update the table above.
+

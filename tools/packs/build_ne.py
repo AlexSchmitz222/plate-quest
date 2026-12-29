@@ -178,7 +178,7 @@ def build(country: str, spec: dict, features: list[dict], epsilon: float) -> lis
         f"https://en.wikipedia.org/wiki/{spec['article']}", f"revision {revision}", default=True)
     common.set_source(pack, "wikidata", "Wikidata: labels of the ISO 3166-2 subdivisions", "CC0 1.0",
                       "Region names in the country's language, English and German", "https://www.wikidata.org",
-                      default=True)
+                      common.retrieved(), default=True)
     for r in regions:
         if r.get("retired"):
             common.tag(r, "wikipedia")  # the names of the former councils come from the article

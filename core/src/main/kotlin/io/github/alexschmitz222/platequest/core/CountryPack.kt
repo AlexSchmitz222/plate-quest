@@ -66,7 +66,7 @@ data class CountryPack(
             fun part(get: (SourceText) -> String?) = chain.firstNotNullOfOrNull { t -> t.sources[s.id]?.let(get) }
             s.copy(
                 covers = part { it.covers } ?: s.covers, name = part { it.name } ?: s.name,
-                license = part { it.license } ?: s.license, version = part { it.version } ?: s.version,
+                license = part { it.license } ?: s.license,
             )
         }
         return Country(code, first { it.name } ?: name, translated, first { it.description }, plate, shown, plateTypes(chain), partOf, first { it.outline }, formats)

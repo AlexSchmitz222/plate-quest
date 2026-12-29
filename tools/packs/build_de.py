@@ -53,10 +53,10 @@ def words(pdf: Path):
             yield number, float(m[1]), float(m[2]), unescape(m[3])
 
 
-def issued(pdf: Path) -> str:
+def issued(pdf: Path) -> str | None:
     text = subprocess.run(["pdftotext", str(pdf), "-"], check=True, capture_output=True, text=True).stdout
     m = re.search(r"Stand:\s*(\d\d)\.(\d\d)\.(\d{4})", text)
-    return f"{m[3]}-{m[2]}-{m[1]}" if m else "unknown"
+    return f"{m[3]}-{m[2]}-{m[1]}" if m else None
 
 
 def parse_table(pdf: Path) -> list[tuple[str, str, list[str]]]:
@@ -195,7 +195,7 @@ def main() -> int:
     common.set_source(
         pack, "kba", "Kraftfahrt-Bundesamt: Kfz-Kennzeichen und auslaufende Kennzeichen in Deutschland (Verkehrsblatt)",
         "KBA permits reproduction and distribution with attribution", "Plate codes, district names and retired codes",
-        KBA_URL, f"Stand {stand}", default=True)
+        KBA_URL, f"status {stand}" if stand else common.NOT_RECORDED, default=True)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     common.dump_pack(args.out, pack)
     print(f"written {args.out}", file=sys.stderr)

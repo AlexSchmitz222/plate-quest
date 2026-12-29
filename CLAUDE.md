@@ -21,7 +21,9 @@ translated on purpose, unlike the extensions). Application ID
   diplomats, origin towns from another source, geometry notes stay in `shapes.json`'s
   `attribution`). Build scripts use `common.set_source` and `common.tag`; `dump_pack` drops a `src`
   that equals the defaults. The app shows the list under Settings, Licences and a region's sources
-  in its detail sheet. Never add data without recording where it comes from; facts that cannot be
+  in its detail sheet. Every source has a `version` in one of the phrases of `core/SourceVersion` (`retrieved`, `checked`,
+  `status`, `revision`, or `date not recorded`; never an invented date), which the app translates; how to refresh the data is in
+  `docs/data-format.md`. Never add data without recording where it comes from; facts that cannot be
   verified are recorded as such (a source with that wording, as `maintainer` was for 0-1 to 0-4
   until Wikipedia confirmed them).
 - Offline by default, no analytics, no cloud backup. Android's direct transfer to a new device takes the finds and settings
@@ -212,6 +214,9 @@ translated on purpose, unlike the extensions). Application ID
   "enter a plate outside the screens" logic of the car reply and the AppFunction. Test with
   `adb shell cmd app_function` on an emulator with Android 17 (`pq_test37`; the Android 16 image has
   the service but not the shell command).
+- `tools/build.sh release` stops before it builds if the APK or mapping of this version is in `dist/` or `CHANGELOG.md` has no
+  section `## [<version>]`, and runs lint. Finished APKs stay in `dist/` (ignored), not in `releases/`: an APK has 18 MB and
+  GitHub's releases hold every version (decided 2026-12-29, a deliberate exception to the global rule).
 - Release APK: `tools/build.sh release` signs with `keystore.properties` (not in git; key in
   `~/.android/platequest-release.jks`, back it up), R8 on, arm64 only (about 17 MB); the emulator (x86_64) runs
   the debug build. Uninstall one build before installing the other (signatures differ).

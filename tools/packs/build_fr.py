@@ -57,7 +57,7 @@ def main() -> int:
     }
     common.set_source(
         pack, "insee", f"INSEE: Code officiel géographique, {title}", "Licence Ouverte 2.0 (Etalab)",
-        "Département codes (the plate codes) and names", DATASET, default=True)
+        "Département codes (the plate codes) and names", DATASET, f"status {args.year}-01-01", default=True)
     return common.write_pack(args.out, pack, problems)
 
 

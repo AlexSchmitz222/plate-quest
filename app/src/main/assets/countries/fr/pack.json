@@ -9,7 +9,8 @@
    "name": "INSEE: Code officiel géographique, Millésime 2026 : Liste des départements au 01/01/2026",
    "license": "Licence Ouverte 2.0 (Etalab)",
    "covers": "Département codes (the plate codes) and names",
-   "url": "https://www.data.gouv.fr/api/1/datasets/58c984b088ee386cdb1261f3/"
+   "url": "https://www.data.gouv.fr/api/1/datasets/58c984b088ee386cdb1261f3/",
+   "version": "status 2026-01-01"
   },
   {
    "id": "wikipedia-fr",
@@ -24,14 +25,16 @@
    "name": "service-public.gouv.fr and Wikipedia: Vehicle registration plates of France",
    "license": "Licence Ouverte 2.0 (Etalab), CC BY-SA 4.0",
    "covers": "Temporary and garage plates (pink since 2026), collection and diplomatic plates",
-   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F20319?lang=en"
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F20319?lang=en",
+   "version": "date not recorded"
   },
   {
    "id": "plate-formats",
    "name": "Wikipedia: Vehicle registration plates of France (plate formats)",
    "license": "CC BY-SA 4.0",
    "covers": "How a whole plate is written, for the search by format",
-   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_France"
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_France",
+   "version": "checked 2026-12-17"
   }
  ],
  "plate": {

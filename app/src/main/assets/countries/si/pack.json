@@ -17,14 +17,16 @@
    "name": "Wikipedia: Vehicle registration plates of Slovenia (plate varieties)",
    "license": "CC BY-SA 4.0",
    "covers": "Descriptions of special plate kinds (colours, prefixes)",
-   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Slovenia"
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Slovenia",
+   "version": "date not recorded"
   },
   {
    "id": "plate-formats",
    "name": "Wikipedia: Vehicle registration plates of Slovenia (plate formats)",
    "license": "CC BY-SA 4.0",
    "covers": "How a whole plate is written, for the search by format",
-   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Slovenia"
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Slovenia",
+   "version": "date not recorded"
   }
  ],
  "plate": {

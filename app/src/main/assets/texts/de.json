@@ -111,8 +111,7 @@
    },
    "sources": {
     "wikipedia": {
-     "covers": "Kürzel und die Regionen, für die sie stehen (kyrillische Buchstaben als ihre lateinischen Doppelgänger gespeichert)",
-     "version": "Version 1389347934"
+     "covers": "Kürzel und die Regionen, für die sie stehen (kyrillische Buchstaben als ihre lateinischen Doppelgänger gespeichert)"
     },
     "wikidata": {
      "covers": "Regionsnamen in der Landessprache, auf Englisch und auf Deutsch",
@@ -152,8 +151,7 @@
      "license": "Offene Behördendaten, Quellenangabe erforderlich"
     },
     "wikipedia-ch": {
-     "covers": "Besondere Kennzeichenarten (Militär, Diplomaten, Konsulate, Händler); der Artikel nennt die Verordnung VFBF",
-     "version": "Version 272764271"
+     "covers": "Besondere Kennzeichenarten (Militär, Diplomaten, Konsulate, Händler); der Artikel nennt die Verordnung VFBF"
     },
     "plate-types": {
      "covers": "Farben der Standard-, Mofa- und Landwirtschaftskennzeichen",
@@ -181,8 +179,7 @@
    },
    "sources": {
     "wikipedia": {
-     "covers": "Kürzel und die Regionen, für die sie stehen",
-     "version": "Version 1372467542"
+     "covers": "Kürzel und die Regionen, für die sie stehen"
     },
     "wikidata": {
      "covers": "Regionsnamen in der Landessprache, auf Englisch und auf Deutsch",
@@ -247,20 +244,16 @@
      "license": "Amtliches Werk, urheberrechtsfrei (§ 5 UrhG)"
     },
     "berlin-diplomats": {
-     "covers": "Diplomatenkürzel 0-<Kürzel> und die Länder, für die sie stehen",
-     "version": "Stand 2012"
+     "covers": "Diplomatenkürzel 0-<Kürzel> und die Länder, für die sie stehen"
     },
     "wikipedia-diplomats": {
-     "covers": "Diplomatenkürzel, die der Berliner Liste fehlen (Kosovo, Montenegro, neuere Staaten, internationale Organisationen 170 bis 199 und ab 300); der Artikel nennt das Bundesverkehrsministerium",
-     "version": "Version 272786195"
+     "covers": "Diplomatenkürzel, die der Berliner Liste fehlen (Kosovo, Montenegro, neuere Staaten, internationale Organisationen 170 bis 199 und ab 300); der Artikel nennt das Bundesverkehrsministerium"
     },
     "wikipedia-origins": {
-     "covers": "Herkunftsorte, die die BKG-Daten und das BMVI-Merkblatt nicht nennen",
-     "version": "Version 273002130"
+     "covers": "Herkunftsorte, die die BKG-Daten und das BMVI-Merkblatt nicht nennen"
     },
     "wikipedia-kfz": {
-     "covers": "Nummerierte BD-Kennzeichen der Bundesbehörden; bestätigt 0-1 bis 0-4 (Staatsspitze); Ministeriumsnamen wie im Artikel; die Ziffer nach einem Landeskürzel (NRW 5, BWL 4, …): die Regel für NRW, die Polizeimuster einiger Länder, für die übrigen die empfohlene, nicht verbindliche Zuordnung",
-     "version": "Version 270991598"
+     "covers": "Nummerierte BD-Kennzeichen der Bundesbehörden; bestätigt 0-1 bis 0-4 (Staatsspitze); Ministeriumsnamen wie im Artikel; die Ziffer nach einem Landeskürzel (NRW 5, BWL 4, …): die Regel für NRW, die Polizeimuster einiger Länder, für die übrigen die empfohlene, nicht verbindliche Zuordnung"
     },
     "plate-types": {
      "covers": "Elektro-, Oldtimer-, Saison-, grüne, rote und Kurzzeitkennzeichen",
@@ -412,8 +405,7 @@
    "sources": {
     "insee": "Départementnummern (die Kürzel) und -namen",
     "wikipedia-fr": {
-     "covers": "Besondere Kennzeichenserien (Händler, vorläufige, Diplomaten und Konsulate)",
-     "version": "Version 273007176"
+     "covers": "Besondere Kennzeichenserien (Händler, vorläufige, Diplomaten und Konsulate)"
     },
     "plate-types": "Vorläufige und Händlerkennzeichen (seit 2026 rosa), Oldtimer- und Diplomatenkennzeichen",
     "plate-formats": {
@@ -470,8 +462,7 @@
    },
    "sources": {
     "wikipedia": {
-     "covers": "Kürzel und die Regionen, für die sie stehen",
-     "version": "Version 1378565489"
+     "covers": "Kürzel und die Regionen, für die sie stehen"
     },
     "wikidata": {
      "covers": "Regionsnamen in der Landessprache, auf Englisch und auf Deutsch",
@@ -646,8 +637,7 @@
    },
    "sources": {
     "wikipedia": {
-     "covers": "Kürzel und die Regionen, für die sie stehen",
-     "version": "Version 1389384527"
+     "covers": "Kürzel und die Regionen, für die sie stehen"
     },
     "wikidata": {
      "covers": "Regionsnamen in der Landessprache, auf Englisch und auf Deutsch",
@@ -1209,8 +1199,7 @@
    },
    "sources": {
     "wikipedia": {
-     "covers": "Kürzel und die Powiats, für die sie stehen",
-     "version": "Version 1390442833"
+     "covers": "Kürzel und die Powiats, für die sie stehen"
     },
     "wikidata": {
      "name": "Wikidata: TERYT-Codes der Powiats (P1653)",
@@ -1251,8 +1240,7 @@
    },
    "sources": {
     "wikipedia": {
-     "covers": "Kürzel, ihre Gebiete und die Verwaltungseinheiten, aus denen jedes Gebiet besteht",
-     "version": "Version 1349122519"
+     "covers": "Kürzel, ihre Gebiete und die Verwaltungseinheiten, aus denen jedes Gebiet besteht"
     },
     "plate-types": {
      "covers": "Beschreibungen der besonderen Kennzeichenarten (Farben, Präfixe)",

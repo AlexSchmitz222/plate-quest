@@ -49,7 +49,8 @@ def main() -> int:
             added.append(f'{region["code"]}={region["origin"]}')
     common.set_source(
         pack, "wikidata", "Wikidata: seats of dissolved districts (property P395, licence plate code)", "CC0 1.0",
-        "Origin towns that the BMVI leaflet does not cover", "https://www.wikidata.org")
+        "Origin towns that the BMVI leaflet does not cover", "https://www.wikidata.org",
+        common.NOT_RECORDED if args.results else common.retrieved())
     print(f"{len(added)} origins added: " + "; ".join(added), file=sys.stderr)
     common.dump_pack(args.pack, pack)
     return 0

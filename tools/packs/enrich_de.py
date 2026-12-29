@@ -222,11 +222,11 @@ def main() -> int:
     common.set_source(
         pack, "bkg", "BKG: Verwaltungsgebiete 1:250 000 mit Einwohnerzahlen (VG250-EW)", "dl-de/by-2-0",
         "States of the districts and the municipalities that origin towns are taken from",
-        "https://sgx.geodatenzentrum.de/wfs_vg250-ew", default=True)
+        "https://sgx.geodatenzentrum.de/wfs_vg250-ew", common.retrieved(), default=True)
     common.set_source(
         pack, "bmvi", "Bundesministerium für Verkehr (BMVI): Kleines Verkehrs-ABC (2017)",
         "Facts only, checked against the open data above; no text copied",
-        "Origin of the codes (which town a code was first issued for)", LEAFLET, "2017")
+        "Origin of the codes (which town a code was first issued for)", LEAFLET, "status 2017")
     for r in pack["regions"]:
         if r.get("originId") and not r.get("special") and not r.get("retired"):
             common.tag(r, *pack["defaultSources"], "bmvi")

@@ -17,21 +17,24 @@
    "name": "Wikidata: labels of the ISO 3166-2 subdivisions",
    "license": "CC0 1.0",
    "covers": "Region names in the country's language, English and German",
-   "url": "https://www.wikidata.org"
+   "url": "https://www.wikidata.org",
+   "version": "retrieved 2026-12-14"
   },
   {
    "id": "plate-types",
    "name": "Wikipedia: Vehicle registration plates of Ireland (plate varieties)",
    "license": "CC BY-SA 4.0",
    "covers": "Descriptions of special plate kinds (colours, prefixes) (ZV and ZZ examples from the Revenue page on ZZ registrations and ZV plates)",
-   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ireland"
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ireland",
+   "version": "date not recorded"
   },
   {
    "id": "plate-formats",
    "name": "Wikipedia: Vehicle registration plates of the Republic of Ireland (plate formats)",
    "license": "CC BY-SA 4.0",
    "covers": "How a whole plate is written, for the search by format",
-   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Republic_of_Ireland"
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Republic_of_Ireland",
+   "version": "checked 2026-12-17"
   }
  ],
  "defaultSources": [

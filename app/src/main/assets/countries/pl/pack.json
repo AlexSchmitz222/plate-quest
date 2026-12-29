@@ -17,28 +17,32 @@
    "name": "Wikidata: TERYT codes of the powiats (P1653)",
    "license": "CC0 1.0",
    "covers": "Which boundary a Wikipedia article's powiat is",
-   "url": "https://www.wikidata.org"
+   "url": "https://www.wikidata.org",
+   "version": "retrieved 2026-12-25"
   },
   {
    "id": "prg",
    "name": "GUGiK: Państwowy Rejestr Granic (names of the powiats)",
    "license": "free of charge and for any use (GUGiK)",
    "covers": "Names of the powiats, in Polish",
-   "url": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/"
+   "url": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+   "version": "retrieved 2026-12-25"
   },
   {
    "id": "plate-types",
    "name": "Wikipedia: Vehicle registration plates of Poland (plate varieties)",
    "license": "CC BY-SA 4.0",
    "covers": "Descriptions of special plate kinds (colours, prefixes)",
-   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Poland"
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Poland",
+   "version": "date not recorded"
   },
   {
    "id": "plate-formats",
    "name": "Wikipedia: Vehicle registration plates of Poland (plate formats)",
    "license": "CC BY-SA 4.0",
    "covers": "How a whole plate is written, for the search by format",
-   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Poland"
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Poland",
+   "version": "date not recorded"
   }
  ],
  "defaultSources": [

@@ -10,7 +10,7 @@
    "license": "Open government data, attribution required",
    "covers": "Canton names; the canton abbreviations are the plate codes",
    "url": "https://www.agvchapp.bfs.admin.ch",
-   "version": "Stand 01-01-2026"
+   "version": "status 2026-01-01"
   },
   {
    "id": "wikipedia-ch",
@@ -25,14 +25,16 @@
    "name": "Wikipedia: Vehicle registration plates of Switzerland (plate colours)",
    "license": "CC BY-SA 4.0",
    "covers": "Colours of the standard, moped and farm plates",
-   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland"
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland",
+   "version": "date not recorded"
   },
   {
    "id": "plate-formats",
    "name": "Wikipedia: Vehicle registration plates of Switzerland (plate formats)",
    "license": "CC BY-SA 4.0",
    "covers": "How a whole plate is written, for the search by format",
-   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland"
+   "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland",
+   "version": "checked 2026-12-17"
   }
  ],
  "plate": {

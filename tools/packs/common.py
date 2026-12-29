@@ -4,6 +4,7 @@ import json
 import re
 import sys
 import unicodedata
+import datetime
 import time
 import urllib.error
 import urllib.parse
@@ -13,6 +14,16 @@ from pathlib import Path
 UA = {"User-Agent": "plate-data-check/0.1"}
 COUNTRIES = Path("app/src/main/assets/countries")
 TEXTS = Path("app/src/main/assets/texts")
+
+
+# How old a source's data is, in one of the phrases core/SourceVersion.kt reads: "retrieved <day>" (fetched by a script),
+# "checked <day>" (compared by hand), "status <day or year>" (the source's own edition), "revision <n>" (Wikipedia).
+NOT_RECORDED = "date not recorded"
+
+
+def retrieved() -> str:
+    """For data this run has fetched from the source itself; never for a saved file."""
+    return f"retrieved {datetime.date.today().isoformat()}"
 
 
 def pack_path(code: str) -> Path:
@@ -115,7 +126,7 @@ def state_names(pack: dict, region: dict) -> list[str]:
 
 
 def set_source(pack: dict, id: str, name: str, license: str, covers: str, url: str | None = None,
-               version: str | None = None, default: bool = False) -> None:
+               version: str = NOT_RECORDED, default: bool = False) -> None:
     """Adds a source to the pack's list, or replaces the one with the same id.
 
     Every datum has to be traceable: regions without a "src" list come from the "default" sources,
@@ -143,18 +154,20 @@ def tag(region: dict, *ids: str) -> None:
 
 def wiki_types(country: str, article: str, checked: str = "") -> dict:
     return dict(id="plate-types", name=f"Wikipedia: Vehicle registration plates of {country} (plate varieties)", license="CC BY-SA 4.0",
-                covers="Descriptions of special plate kinds (colours, prefixes)" + checked, url=f"https://en.wikipedia.org/wiki/{article}")
+                covers="Descriptions of special plate kinds (colours, prefixes)" + checked, url=f"https://en.wikipedia.org/wiki/{article}",
+                version=NOT_RECORDED)
 
 
-def wiki_formats(article: str, title: str) -> dict:
+def wiki_formats(article: str, title: str, version: str) -> dict:
     return dict(id="plate-formats", name=f"Wikipedia: {title} (plate formats)", license="CC BY-SA 4.0",
-                covers="How a whole plate is written, for the search by format", url=f"https://en.wikipedia.org/wiki/{article}")
+                covers="How a whole plate is written, for the search by format", url=f"https://en.wikipedia.org/wiki/{article}",
+                version=version)
 
 
 EUROPE_FORMATS = ("European_vehicle_registration_plate", "European vehicle registration plate")
 
 # How whole plates are written (see core/PlateFormat.kt: @ letter, # digit, {m,n} repeats, separators are loose).
-# Checked on 2026-12-17 against the article named in each source; current formats plus older ones still on the road.
+# Current formats plus older ones still on the road, from the article named in each source.
 PLATE_FORMATS = {
     "de": (["@{1,3} @{1,2} #{1,4}", "@{1,3} @{1,2} #{1,4}@"], ("Vehicle_registration_plates_of_Germany", "Vehicle registration plates of Germany")),
     "at": (["@{1,2} #{1,5} @{1,3}", "@{1,2} @{1,5} #{1,5}"], ("Vehicle_registration_plates_of_Austria", "Vehicle registration plates of Austria")),
@@ -187,6 +200,9 @@ PLATE_FORMATS = {
            ("Vehicle_registration_plates_of_Poland", "Vehicle registration plates of Poland")),
 }
 
+# When the formats of a country were last compared with its article; change it when you do so again.
+FORMATS_CHECKED = {code: "checked 2026-12-17" for code in PLATE_FORMATS if code not in ("pl", "si")}
+
 
 def set_formats(pack: dict) -> None:
     """Writes the pack's plate formats and their source (see PLATE_FORMATS)."""
@@ -194,7 +210,7 @@ def set_formats(pack: dict) -> None:
     if entry is None:
         return
     patterns, (article, title) = entry
-    set_source(pack, **wiki_formats(article, title))
+    set_source(pack, **wiki_formats(article, title, FORMATS_CHECKED.get(pack["code"].lower(), NOT_RECORDED)))
     pack["formats"] = {"patterns": patterns, "src": ["plate-formats"]}
 
 

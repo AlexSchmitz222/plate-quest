@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# Usage: tools/build.sh [test|debug|release]
+# Usage: tools/build.sh [test|lint|debug|release]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -13,14 +13,24 @@ fi
 case "${1:-test}" in
     test) python3 tools/check_ui.py
           ./gradlew test --console=plain ;;
+    lint) ./gradlew :app:lintDebug --console=plain ;;
     debug) ./gradlew test :app:assembleDebug --console=plain
            echo "APK: app/build/outputs/apk/debug/app-debug.apk" ;;
-    release) ./gradlew test :app:assembleRelease --console=plain
+    release) version=$(sed -n 's/.*versionName = "\(.*\)"/\1/p' app/build.gradle.kts)
+             apk="dist/plate-quest-$version.apk"
+             # Needed to read the line numbers of crash reports of exactly this build:
+             # retrace --partition-map FILE report.txt (Android SDK, cmdline-tools).
+             mapping="dist/plate-quest-$version.mapping.prt"
+             # Releases up to 0.15.5 have their mapping as .mapping.txt.
+             for file in "$apk" "$mapping" "dist/plate-quest-$version.mapping.txt"; do
+                 [ ! -e "$file" ] || { echo "$file exists already" >&2; exit 1; }
+             done
+             grep -q "^## \[$version\]" CHANGELOG.md || { echo "CHANGELOG.md has no section for $version" >&2; exit 1; }
+             ./gradlew test :app:lintDebug :app:assembleRelease --console=plain
              mkdir -p dist
-             version=$(sed -n 's/.*versionName = "\(.*\)"/\1/p' app/build.gradle.kts)
-             cp app/build/outputs/apk/release/app-release.apk "dist/plate-quest-$version.apk"
-             # Needed to read the line numbers of crash reports of exactly this build.
-             cp app/build/outputs/mapping/release/mapping.txt "dist/plate-quest-$version.mapping.txt"
-             echo "APK: dist/plate-quest-$version.apk" ;;
-    *) echo "Unknown mode: $1" >&2; exit 2 ;;
+             # The mapping first: without it no APK gets into dist/.
+             cp app/build/outputs/mapping/release/mapping.prt "$mapping"
+             cp app/build/outputs/apk/release/app-release.apk "$apk"
+             echo "APK: $apk" ;;
+    *) echo "Usage: tools/build.sh [test|lint|debug|release]" >&2; exit 2 ;;
 esac

@@ -234,6 +234,7 @@ def build(args: argparse.Namespace) -> list[str]:
     gml = args.prg.read_bytes() if args.prg else common.fetch(PRG_URL, timeout=600)
     powiats = read_prg(gml)
     print(f"{len(entries)} table entries, {len(powiats)} powiats in the PRG", file=sys.stderr)
+    cached = bool(args.cache and args.cache.exists())  # lookups of an earlier run have no known date
     looked_up = resolve(sorted({e["title"] for e in entries}), args.cache)
 
     # Which powiat does every entry stand for.
@@ -292,10 +293,11 @@ def build(args: argparse.Namespace) -> list[str]:
         default=True)
     common.set_source(
         pack, "wikidata", "Wikidata: TERYT codes of the powiats (P1653)", "CC0 1.0",
-        "Which boundary a Wikipedia article's powiat is", "https://www.wikidata.org", default=True)
+        "Which boundary a Wikipedia article's powiat is", "https://www.wikidata.org",
+        common.NOT_RECORDED if cached else common.retrieved(), default=True)
     common.set_source(
         pack, "prg", "GUGiK: Państwowy Rejestr Granic (names of the powiats)", "free of charge and for any use (GUGiK)",
-        "Names of the powiats, in Polish", PRG_PAGE, default=True)
+        "Names of the powiats, in Polish", PRG_PAGE, common.NOT_RECORDED if args.prg else common.retrieved(), default=True)
     for r in regions:
         if r.get("retired"):
             common.tag(r, "wikipedia")
