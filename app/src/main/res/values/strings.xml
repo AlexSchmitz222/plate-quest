@@ -392,12 +392,13 @@
     <string name="ranks_title">Ranks</string>
     <string name="ranks_hint">Your road from learner driver to plate legend.</string>
     <string name="ranks_hint_f">Your road from learner driver to plate legend.</string>
+    <string name="ranks_tap_hint">Tap the circle of a rank you have already reached: the vehicle drives back there and turns into the one from then.</string>
     <plurals name="rank_from">
         <item quantity="one">From %1$,d find</item>
         <item quantity="other">From %1$,d finds</item>
     </plurals>
     <string name="rank_here">You are here</string>
-    <string name="rank_ride">Watch the animation: %1$s</string>
+    <string name="rank_ride">Drive back to the rank %1$s</string>
     <string name="rank_missing">%1$,d more to the next stop</string>
     <string name="badges_all">Open the sticker book</string>
     <string name="stickers_milestones">Milestones</string>

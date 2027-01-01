@@ -7,7 +7,7 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 
 ### Neu
 
-- Ränge: Bei jedem erreichten Rang spielt ein Knopf seine Animation noch einmal ab.
+- Ränge: Tippst du auf den Kreis eines Rangs, den du schon erreicht hast, fährt das Fahrzeug dorthin zurück. Die Straße öffnet sich an dieser Station, unterwegs verwandelt sich das Fahrzeug in das jedes Rangs, am Ziel hörst du sein Geräusch, und nach einer Weile fährt es von selbst wieder zurück.
 - „Im Auto erscheint nichts?“ in den Einstellungen unter „Spracheingabe“ erklärt Schritt für Schritt, was Android Auto und das Handy brauchen, und öffnet die Einstellungen von Android Auto.
 - Die App erkennt, warum die Nachricht im Auto nicht erscheint, und öffnet die passende Einstellung: Die Nachricht wird am Handy nicht eingeblendet, oder „Bitte nicht stören“ ist an (viele Handys schalten es beim Fahren ein).
 

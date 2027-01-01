@@ -392,12 +392,13 @@
     <string name="ranks_title">Ränge</string>
     <string name="ranks_hint">Dein Weg vom Fahranfänger zur Kennzeichen-Legende.</string>
     <string name="ranks_hint_f">Dein Weg von der Fahranfängerin zur Kennzeichen-Legende.</string>
+    <string name="ranks_tap_hint">Tippe auf den Kreis eines Rangs, den du schon erreicht hast: Das Fahrzeug fährt dorthin zurück und wird wieder zu dem von damals.</string>
     <plurals name="rank_from">
         <item quantity="one">Ab %1$,d Fund</item>
         <item quantity="other">Ab %1$,d Funden</item>
     </plurals>
     <string name="rank_here">Du bist hier</string>
-    <string name="rank_ride">Animation ansehen: %1$s</string>
+    <string name="rank_ride">Zurück zum Rang %1$s fahren</string>
     <string name="rank_missing">Noch %1$,d bis zur nächsten Station</string>
     <string name="badges_all">Plakettenheft öffnen</string>
     <string name="stickers_milestones">Meilensteine</string>

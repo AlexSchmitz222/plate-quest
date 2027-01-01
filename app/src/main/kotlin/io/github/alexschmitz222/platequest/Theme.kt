@@ -134,6 +134,27 @@ val BadgeRoom = 64.dp
 /** The small symbol inside a button or chip (next to its text). */
 val SmallIcon = 18.dp
 
+/** The road of the rank page ([RankRoad]): the height of a stop and what is drawn there, measured from the top of its row. */
+internal object RankSizes {
+    val road = 64.dp
+    /** A stop without the vehicle, the one it stands at, and the goal, where the road ends. */
+    val stop = 72.dp
+    val stage = 176.dp
+    val goal = 116.dp
+    val dotAt = 17.dp
+    val vehicleAt = 67.dp
+    val finishAt = 43.dp
+    /** Radius of a stop that was reached (it can be tapped) and of one that was not. */
+    val reached = 12.dp
+    val open = 9.dp
+    val line = 4.dp
+    val band = 34.dp
+    val stripe = 3.dp
+    val stripes = 36.dp
+    val fade = 40.dp
+    val finishCell = 8.dp
+}
+
 object Spacing {
     val tiny = 4.dp
     val small = 8.dp

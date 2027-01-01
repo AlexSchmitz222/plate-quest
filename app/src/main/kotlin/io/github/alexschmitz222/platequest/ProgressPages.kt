@@ -11,11 +11,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -32,8 +32,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.luminance
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -62,7 +60,6 @@ import io.github.alexschmitz222.platequest.core.AchievementKind
 import io.github.alexschmitz222.platequest.core.Achievements
 import io.github.alexschmitz222.platequest.core.GoalKind
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import io.github.alexschmitz222.platequest.core.Badge
 import io.github.alexschmitz222.platequest.core.CollectionGoal
 import io.github.alexschmitz222.platequest.core.CollectionGoals
@@ -354,132 +351,45 @@ private fun StickerTile(s: Sticker, reachedMillis: Long?, onClick: () -> Unit) {
     }
 }
 
-/** The ranks as a road: the stops reached are filled, the current one is highlighted with a car on it. */
+/** The ranks as a road: the stops reached are filled, and the vehicle of the current one stands on it; tapping an earlier stop sends it there. */
 @Composable
 fun RanksPage(vm: AtlasViewModel, onBack: () -> Unit) {
     val found = vm.mainCountries.sumOf { c -> vm.atlas.progress(c).found }
     val current = Ranks.of(found)
-    val motion = rememberMotion()
-    // Now and then the car is a police car and the lorry an ambulance.
-    val surprise = remember { kotlin.random.Random.nextInt(4) == 0 }
-    // The sound of the current rank's vehicle once when the page opens, and again whenever it is tapped.
-    val context = androidx.compose.ui.platform.LocalContext.current
-    // The sounds stop when the page is left (or when the vehicle is tapped again).
-    val playing = remember { mutableListOf<android.media.AudioTrack>() }
-    fun stopSounds() { playing.forEach { runCatching { it.stop(); it.release() } }; playing.clear() }
-    fun sound(v: Vehicle) { stopSounds(); playVehicleSound(context, v)?.let { playing.add(it) } }
-    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { stopSounds() } }
-    val infinite = androidx.compose.animation.core.rememberInfiniteTransition(label = "road")
-    val drive = infinite.animateFloat(0f, 1f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(900, easing = androidx.compose.animation.core.LinearEasing)), label = "road")
-    val blink = infinite.animateFloat(0f, 10f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(10000, easing = androidx.compose.animation.core.LinearEasing)), label = "blink")
-    val shift = remember { object : androidx.compose.runtime.State<Float> { override val value: Float get() = if (motion) drive.value else 0f } }
-    val roadColour = MaterialTheme.colorScheme.onSurface.copy(alpha = if (MaterialTheme.colorScheme.background.luminance() < 0.5f) 0.26f else 0.16f)
-    val rankHint = stringResource(formRes(R.string.ranks_hint, R.string.ranks_hint_f)) + if (vm.rankIcon) "\n\n" + stringResource(R.string.ranks_icon_hint) else ""
-    Page(ProgressPage.RANKS.title, onBack, info = { InfoButton(stringResource(ProgressPage.RANKS.title), rankHint) }) { padding ->
-        LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(Spacing.medium)) {
-            items(Ranks.thresholds.indices.toList(), key = { it }) { i ->
-                val reached = i <= current
-                val here = i == current
-                val last = i == Ranks.thresholds.lastIndex
-                Row(Modifier.fillMaxWidth()) {
-                    // The road: a dot for every stop; only the current rank shows its vehicle, and under it the road moves.
-                    // The road runs from the dot before to the dot after. It is drawn in up to three pieces (one in each of the
-                    // rows it crosses, so nothing is cut off at a row's edge) that share one stripe pattern and one fade.
-                    val height = if (here) (if (last) 116.dp else 176.dp) else 72.dp
-                    Box(Modifier.width(64.dp).height(height)) {
-                        val done = MaterialTheme.colorScheme.primary
-                        val open = MaterialTheme.colorScheme.outlineVariant
-                        val lead = if (current > 0) 46.dp else 0.dp              // from just under the dot before to the end of its row
-                        val tail = if (current < Ranks.thresholds.lastIndex) 8.dp else 0.dp // from the top of the row after to just above its dot
-                        val arrived = current == Ranks.thresholds.lastIndex
-                        val hereH = if (arrived) 116.dp else 176.dp
-                        val total = lead + hereH + tail
-                        if (i == current - 1) RoadPiece(26.dp, 72.dp, 0.dp, total, shift, done, roadColour, fadeEnd = !arrived)
-                        if (here) RoadPiece(0.dp, if (arrived) 43.dp else hereH, lead, total, shift, done, roadColour, fadeEnd = !arrived, moving = !arrived, finish = arrived)
-                        if (i == current + 1) RoadPiece(0.dp, tail, lead + hereH, total, shift, done, roadColour)
-                        if (here) {
-                            val vehicleName = stringResource(rankRes(i))
-                            VehicleIcon(
-                                rankVehicle(i, surprise), if (motion && !arrived) blink.value else 0f,
-                                Modifier.align(Alignment.TopCenter).offset(y = 28.dp).size(44.dp, 78.dp)
-                                    .semantics { contentDescription = vehicleName }
-                                    // No ripple: it is a little extra, not a button to look at.
-                                    .clickable(
-                                        interactionSource = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null,
-                                        role = androidx.compose.ui.semantics.Role.Button, onClickLabel = stringResource(R.string.vehicle_sound),
-                                    ) {
-                                        if (vm.vehicleSound) sound(rankVehicle(i, surprise))
-                                    },
-                            )
-                        } else {
-                            // One line through the dot: up to the stop before, down to the next one (the road replaces it next to the current rank).
-                            if (i > 0 && i - 1 != current) Box(Modifier.align(Alignment.TopCenter).width(4.dp).height(18.dp).background(if (i <= current) done else open))
-                            if (!last && i + 1 != current) Box(Modifier.align(Alignment.TopCenter).padding(top = 17.dp).width(4.dp).fillMaxHeight().background(if (i < current) done else open))
-                            Box(Modifier.align(Alignment.TopCenter).padding(top = Spacing.small).size(18.dp).background(if (reached) done else open, CircleShape))
-                        }
-                    }
-                    Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}.padding(start = Spacing.small, bottom = Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.tiny)) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.small)) {
-                            // The colour the app icon has at this rank (when the rank icon is on).
-                            if (vm.rankIcon) Box(Modifier.size(12.dp).background(androidx.compose.ui.res.colorResource(rankIconColour(i)), CircleShape))
-                            Text(
-                                stringResource(rankRes(i)),
-                                style = if (here) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium,
-                                color = if (reached) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Text(
-                            androidx.compose.ui.res.pluralStringResource(R.plurals.rank_from, Ranks.thresholds[i], Ranks.thresholds[i]) + if (here) " · " + stringResource(R.string.rank_here) else "",
-                            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        if (here) Ranks.missing(found)?.let { missing ->
-                            val span = Ranks.thresholds[i + 1] - Ranks.thresholds[i]
-                            ProgressBar((span - missing).toFloat() / span, Modifier.fillMaxWidth().padding(top = Spacing.tiny))
-                            Text(stringResource(R.string.rank_missing, missing), style = MaterialTheme.typography.labelMedium)
-                        }
-                    }
-                    // The ride that was seen when the rank was reached, for every rank up to now. Without animations there is none to see.
-                    if (reached && motion) ToolButton(R.drawable.ic_play_circle_outline, stringResource(R.string.rank_ride, stringResource(rankRes(i))), {
-                        stopSounds()
-                        vm.startRide(rankVehicle(i, surprise).ordinal)
-                    })
-                }
-            }
+    val hint = listOfNotNull(
+        stringResource(formRes(R.string.ranks_hint, R.string.ranks_hint_f)),
+        if (current > 0) stringResource(R.string.ranks_tap_hint) else null,
+        if (vm.rankIcon) stringResource(R.string.ranks_icon_hint) else null,
+    ).joinToString("\n\n")
+    Page(ProgressPage.RANKS.title, onBack, info = { InfoButton(stringResource(ProgressPage.RANKS.title), hint) }) { padding ->
+        Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(Spacing.medium)) {
+            RankRoad(current, vm.vehicleSound) { rank -> RankText(rank, current, found, vm.rankIcon) }
         }
     }
 }
 
-/**
- * One piece of the road of the rank page, from [from] to [to] (dp from the top of its row). [startS] is how far along the whole
- * road ([total] long) the piece starts, so that stripes and fade of the pieces fit together.
- */
+/** Name of [rank] and how many finds it takes, at the current one also how many are missing for the next. */
 @Composable
-private fun RoadPiece(from: androidx.compose.ui.unit.Dp, to: androidx.compose.ui.unit.Dp, startS: androidx.compose.ui.unit.Dp, total: androidx.compose.ui.unit.Dp, shift: androidx.compose.runtime.State<Float>, stripes: androidx.compose.ui.graphics.Color, band: androidx.compose.ui.graphics.Color,
-    fadeEnd: Boolean = true, moving: Boolean = true, finish: Boolean = false,
-) {
-    androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
-        val x = size.width / 2f
-        val f = from.toPx(); val t = to.toPx(); val whole = total.toPx()
-        val origin = f - startS.toPx()
-        val edge = 40.dp.toPx() / whole
-        fun fading(colour: androidx.compose.ui.graphics.Color) = androidx.compose.ui.graphics.Brush.verticalGradient(
-            0f to colour.copy(alpha = 0f), edge to colour, 1f - edge to colour, 1f to colour.copy(alpha = if (fadeEnd) 0f else 1f), startY = origin, endY = origin + whole,
+private fun RankText(rank: Int, current: Int, found: Int, showIconColour: Boolean) {
+    val here = rank == current
+    Column(Modifier.semantics(mergeDescendants = true) {}.padding(start = Spacing.small, bottom = Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.tiny)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.small)) {
+            // The colour the app icon has at this rank (when the rank icon is on).
+            if (showIconColour) Box(Modifier.size(12.dp).background(androidx.compose.ui.res.colorResource(rankIconColour(rank)), CircleShape))
+            Text(
+                stringResource(rankRes(rank)),
+                style = if (here) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium,
+                color = if (rank <= current) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Text(
+            androidx.compose.ui.res.pluralStringResource(R.plurals.rank_from, Ranks.thresholds[rank], Ranks.thresholds[rank]) + if (here) " · " + stringResource(R.string.rank_here) else "",
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        drawLine(fading(band), Offset(x, f), Offset(x, t), 34.dp.toPx())
-        val period = 36.dp.toPx()
-        drawLine(
-            fading(stripes), Offset(x, f), Offset(x, t), 3.dp.toPx(),
-            pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(period * 0.5f, period * 0.5f), (if (moving) shift.value * period else 0f) + startS.toPx()),
-        )
-        if (finish) {
-            // The goal: a chequered square that the vehicle stands on.
-            val cell = 8.dp.toPx()
-            for (row in 0..5) for (col in 0..7) {
-                drawRect(
-                    (if ((row + col) % 2 == 0) androidx.compose.ui.graphics.Color.Black else androidx.compose.ui.graphics.Color.White).copy(alpha = 0.85f),
-                    Offset(x - 4 * cell + col * cell, t + row * cell), androidx.compose.ui.geometry.Size(cell, cell),
-                )
-            }
+        if (here) Ranks.missing(found)?.let { missing ->
+            val span = Ranks.thresholds[rank + 1] - Ranks.thresholds[rank]
+            ProgressBar((span - missing).toFloat() / span, Modifier.fillMaxWidth().padding(top = Spacing.tiny))
+            Text(stringResource(R.string.rank_missing, missing), style = MaterialTheme.typography.labelMedium)
         }
     }
 }

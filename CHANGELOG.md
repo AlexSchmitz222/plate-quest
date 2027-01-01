@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Ranks: every rank you have reached has a button that plays its animation again.
+- Ranks: tap the circle of a rank you have already reached and the vehicle drives back there. The road opens at that stop, the vehicle turns into the one of every rank on its way, makes the sound of the one it arrives as and comes back by itself after a while.
 - Settings, Voice input: “Nothing appears in the car?” lists step by step what Android Auto and the phone need, with a button to Android Auto's settings.
 - The app notices what keeps the message from appearing in the car, says so next to the button and opens the right setting: its notification does not pop up on the phone, or “Do Not Disturb” is on (many phones turn it on while driving).
 

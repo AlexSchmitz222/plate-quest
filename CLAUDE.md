@@ -87,6 +87,9 @@ with Google is prepared in `docs/developer-console.md`; only the owner enters it
   away, `slideTransition` for a swap of screens, `Crossfade` with `Motion.FADE_IN` for a swap in place, `softSize()` for a
   container that grows. No loose `tween(...)`/`spring(...)` numbers outside `Motion.kt`, except the deliberate celebrations
   (sticker pop, confetti, vehicle ride). Everything is skipped when `rememberMotion()` is false (system "remove animations").
+- Rank page (since 0.16.0): no play buttons (refused by the owner). A tap on the circle of a reached rank sends the vehicle there and it comes
+  back by itself. `core/RankDrive` says where it is, `core/VehicleParts` what it looks like (`morph` between two vehicles: a new vehicle is a list of
+  parts, nothing else), `RankRoad.kt` draws it and reads the moving values only while measuring and drawing; its sizes are `RankSizes` in `Theme.kt`.
 - Fixed `dp` values and colours belong in `Theme.kt` (`Spacing`, the colour scheme). `tools/check_ui.py` (run by
   `tools/build.sh test` and `release`) counts them per file against `tools/check_ui_baseline.json`; the number may only go down
   (`--update` after cleaning up). It also fails if a text pair of the colour schemes in `Theme.kt` has less than
