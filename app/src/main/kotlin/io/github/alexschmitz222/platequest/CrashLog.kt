@@ -22,6 +22,7 @@ class PlateQuestApplication : Application() {
         CrashLog.install(this)
         // MapLibre logs every tile it cannot load with its place, which would tell where the map was looked at.
         MapLogging.logger = null
+        CarVoice.watchConnection(this)
     }
 }
 

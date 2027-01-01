@@ -13,6 +13,9 @@ import androidx.core.net.toUri
 /** Opens [url] in the browser, or says that nothing on the device can. */
 fun Context.openLink(url: String) = startOrSay(R.string.no_app_for_link) { startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) }
 
+/** Opens another app's screen or a page of the system's settings, or says that the device has none. */
+fun Context.openScreen(intent: Intent) = startOrSay(R.string.no_app_for_action) { startActivity(intent) }
+
 /** [ActivityResultLauncher.launch] for another app's screen (a file picker, the speech recogniser). */
 fun <I> ActivityResultLauncher<I>.launchSafely(context: Context, input: I) = context.startOrSay(R.string.no_app_for_action) { launch(input) }
 

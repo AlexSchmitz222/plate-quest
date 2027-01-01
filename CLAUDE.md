@@ -281,10 +281,19 @@ the extension `build.sh`) does not apply here.
   code in every state. `name` of a shared code is still one joined text ("Börde / Rems-Murr-Kreis /
   ..."), nothing needs the single districts.
 - Data must be right: every pack states its source, cross-checked where a second source exists.
-- Android Auto: voice reply notification plus read-only car screens are built. The message is posted when the car app
-  session starts (`CarVoice.carOpened`) and by the "Say plate" action of the car home screen, and removed when the session
-  ends: Android Auto offers only messages that arrive during the drive, and its `CAR_CONNECTION_UPDATED` broadcast never
-  reaches a manifest receiver (implicit broadcast), so do not rely on it. All car screens
+- Android Auto: voice reply notification plus read-only car screens are built. Android Auto offers only messages that arrive during
+  the drive, so the message is posted anew for every drive and removed after it (`AtlasStore.carAutoShown`). Three ways lead there:
+  `CarConnectionReceiver` (manifest, `ACL_CONNECTED`/`ACL_DISCONNECTED`: Android's Bluetooth service may wake a closed app, needs
+  `BLUETOOTH_CONNECT`), `CarVoice.watchConnection` (Android Auto's own `CAR_CONNECTION_UPDATED`, which reaches only a running app, never a
+  manifest receiver), both through `CarWatchJob`, which asks for the real state (`projectionActive`) and waits until the car's screen
+  is up; and the car app session (`CarVoice.carOpened`, "Say plate"), which a real car opens only for an app from the Play Store
+  ("Unknown sources" covers messages, not the Car App Library): never make anything depend on the car screens alone.
+- The message pops up in the car only if it may pop up on the phone: channel importance HIGH and no "Do Not Disturb" (or the channel
+  overrides it); else the car shows a counter or nothing (`CarObstacle`, checked with the DHU on 2027-01-01). The head unit is more lenient
+  than a car: it shows messages with "Unknown sources" off too. To test the Bluetooth way without a car: `adb root`, then
+  `am broadcast --receiver-include-background --receiver-permission android.permission.BLUETOOTH_CONNECT -a android.bluetooth.device.action.ACL_CONNECTED`
+  (Android 10 and 11: `android.permission.BLUETOOTH`), and a provider `androidx.car.app.connection` that answers 2.
+- All car screens
   (home, latest finds, country, state, paging) were checked with the Desktop Head Unit (DHU)
   against Android Auto 18.3 on the `pq_test` emulator (Developer settings: Unknown sources on,
   head unit server, `adb forward tcp:5277 tcp:5277`; the DHU needs `LD_LIBRARY_PATH` with a

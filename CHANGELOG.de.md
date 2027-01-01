@@ -5,6 +5,22 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 
 ## [Unreleased]
 
+### Neu
+
+- Ränge: Bei jedem erreichten Rang spielt ein Knopf seine Animation noch einmal ab.
+- „Im Auto erscheint nichts?“ in den Einstellungen unter „Spracheingabe“ erklärt Schritt für Schritt, was Android Auto und das Handy brauchen, und öffnet die Einstellungen von Android Auto.
+- Die App erkennt, warum die Nachricht im Auto nicht erscheint, und öffnet die passende Einstellung: Die Nachricht wird am Handy nicht eingeblendet, oder „Bitte nicht stören“ ist an (viele Handys schalten es beim Fahren ein).
+
+### Geändert
+
+- Die Android-Auto-Nachricht erscheint kurz nach dem Verbinden von selbst, auch wenn die App geschlossen ist, und verschwindet nach der Fahrt. Dafür fragt die App nach der Berechtigung „Geräte in der Nähe“ (ab Android 12): So erfährt sie über Bluetooth vom Auto. Sie sucht nicht nach Geräten und merkt sich keine. Geprüft mit Googles Auto-Simulator, im echten Auto noch nicht.
+- Auch eine Nachricht, die du während der Fahrt mit dem Knopf anzeigst, verschwindet danach.
+- „Zuletzt gehört“ zeigt jetzt auch, wann die Nachricht angezeigt, vorgelesen oder entfernt wurde und was sie zurückgehalten hat.
+
+### Behoben
+
+- Im echten Auto kam die Nachricht nie von selbst: Sie wartete auf den Auto-Bildschirm der App, und den öffnet Android Auto nur bei Apps aus dem Play Store.
+
 ## [0.15.6] - 2026-12-29
 
 ### Neu

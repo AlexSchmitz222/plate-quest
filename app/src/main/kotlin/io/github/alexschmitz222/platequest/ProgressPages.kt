@@ -438,6 +438,11 @@ fun RanksPage(vm: AtlasViewModel, onBack: () -> Unit) {
                             Text(stringResource(R.string.rank_missing, missing), style = MaterialTheme.typography.labelMedium)
                         }
                     }
+                    // The ride that was seen when the rank was reached, for every rank up to now. Without animations there is none to see.
+                    if (reached && motion) ToolButton(R.drawable.ic_play_circle_outline, stringResource(R.string.rank_ride, stringResource(rankRes(i))), {
+                        stopSounds()
+                        vm.startRide(rankVehicle(i, surprise).ordinal)
+                    })
                 }
             }
         }

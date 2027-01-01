@@ -243,7 +243,8 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onCountries: () -> Unit
                 SettingsGroup.CAR -> {
                     item { VoiceCheckRow(onVoice) }
                     item { CarVoiceToggle(vm) }
-                    item { ShowCarMessageButton(vm, Modifier.padding(vertical = Spacing.small), always = true) }
+                    item { CarMessage(vm, always = true) }
+                    item { CarHelpRow() }
                 }
                 SettingsGroup.ABOUT -> {
             item { LinkRow(R.drawable.ic_file_arrow_up_down_outline, R.string.import_export, onBackup) }
@@ -703,53 +704,6 @@ internal fun UpdateNow(vm: AtlasViewModel, modifier: Modifier = Modifier) {
 @Composable
 internal fun UpdateCheckToggle(vm: AtlasViewModel, compact: Boolean = false) =
     SettingToggle(R.drawable.ic_update, R.string.update_check, vm.updateCheck, { vm.chooseUpdateCheck(it) }, R.string.update_check_short, R.string.update_check_hint, compact = compact)
-
-/** True while Android Auto projects to a car; asked again every few seconds while the page is shown. */
-@Composable
-private fun rememberCarConnected(): Boolean {
-    val context = LocalContext.current
-    val connected = androidx.compose.runtime.produceState(CarVoice.projectionActive(context)) {
-        while (true) { value = CarVoice.projectionActive(context); kotlinx.coroutines.delay(3000) }
-    }
-    return connected.value
-}
-
-/**
- * A big button that puts the Android Auto voice message on screen right now; only there while the feature is on.
- * On the capture page ([always] false) it only shows while a car is connected; in the settings it is always there,
- * with a note when no car is connected.
- */
-@Composable
-internal fun ShowCarMessageButton(vm: AtlasViewModel, modifier: Modifier = Modifier, always: Boolean = false) {
-    val connected = rememberCarConnected()
-    // Turning it on again posts the message, and asks for the notification permission if Android took it away.
-    val show = rememberCarVoiceSwitch(vm)
-    Reveal(vm.carVoice && (always || connected), modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            PillButton(stringResource(R.string.car_show_now), { show(true) }, Modifier.weight(1f), icon = R.drawable.ic_message_text_outline)
-            if (!connected) InfoButton(stringResource(R.string.car_show_now), stringResource(R.string.car_show_now_hint))
-        }
-    }
-}
-
-/** The switch logic shared by the toggle and the buttons: turning on asks for the notification permission when it is missing. */
-@Composable
-internal fun rememberCarVoiceSwitch(vm: AtlasViewModel): (Boolean) -> Unit {
-    val context = LocalContext.current
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> vm.chooseCarVoice(granted) }
-    return { on: Boolean ->
-        if (!on) vm.chooseCarVoice(false)
-        else if (CarVoice.canNotify(context)) vm.chooseCarVoice(true)
-        else permission.launch(Manifest.permission.POST_NOTIFICATIONS)
-    }
-}
-
-/** Turning it on asks for the notification permission first (Android 13 and newer). */
-@Composable
-internal fun CarVoiceToggle(vm: AtlasViewModel, compact: Boolean = false) {
-    val onCarVoice = rememberCarVoiceSwitch(vm)
-    SettingToggle(R.drawable.ic_message_text_outline, R.string.car_voice, vm.carVoice, onCarVoice, R.string.car_voice_short, R.string.car_voice_hint, compact = compact)
-}
 
 /** The text of a [Notice], in the app language. */
 @Composable

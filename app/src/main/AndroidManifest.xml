@@ -7,9 +7,14 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <!-- Only for the optional voice reply notification (Android Auto), asked for when it is turned on. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Only for the voice message in the car: tells the app, also while it is closed, that the phone was connected to a car.
+         Asked for when the message is turned on; no device is searched for and none is remembered. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
     <!-- Only used for the optional online maps and the check for a newer release on GitHub at every start (on by default, can be turned off); nothing else goes online. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
 
     <queries>
         <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH" /></intent>
@@ -143,6 +148,15 @@
                 <action android:name="io.github.alexschmitz222.platequest.CAR_READ" />
             </intent-filter>
         </receiver>
+
+        <!-- Exported, because Android's Bluetooth service is not the system itself; only it may send these two broadcasts. -->
+        <receiver android:name=".CarConnectionReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
+                <action android:name="android.bluetooth.device.action.ACL_DISCONNECTED" />
+            </intent-filter>
+        </receiver>
+        <service android:name=".CarWatchJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <receiver android:name=".PlateWidget" android:exported="false">
             <intent-filter>

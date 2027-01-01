@@ -22,8 +22,11 @@ features are an optional map (off until you turn it on) and an update notice (on
 - Confetti shot up from three horns with a short party-horn sound (switchable) and a dialog that says what it is for.
 - Optional online maps (VersaTiles, based on OpenStreetMap, off by default): the district on a base map; a saved place is only drawn when asked for.
 - Optional places: remember roughly where a plate was spotted (off by default, see Data and privacy).
-- Android Auto: optional voice input through a notification that the car reads out, plus read-only
-  screens for progress, missing codes and the latest finds.
+- Android Auto: optional voice input through a notification that the car reads out; it appears by itself when the
+  phone is connected to the car. Outside the Play Store this needs “Unknown sources” in Android Auto's developer
+  settings (the app explains it under Settings, Voice input, *Nothing appears in the car?*). Read-only screens for
+  progress, missing codes and the latest finds are built too, but Android Auto only opens them for an app that was
+  installed from the Play Store.
 - Assistants: an app shortcut “Say a plate”, text shared to the app fills the capture field, and on
   Android 16 and later an AppFunction `collectPlate` that an assistant such as Gemini may call (Gemini
   only offers it to apps in Google's Connected Apps programme, which needs a Play release).
@@ -108,7 +111,11 @@ permissions stay behind). The backup file under *Import & export* is the other w
 internet permission for two optional features only. *Online maps* (Settings, off by default) shows
 a VersaTiles base map (OpenStreetMap data) under the district shapes. While it is on, the tile server sees which
 area is shown and the device's IP address. *Check for new versions* (Settings, on by default, but off if you skip the introduction before it shows this choice; the first request comes only after the introduction) asks GitHub's public release API at every start whether a newer release exists (or on the button *Check for updates now*, which works with the switch off) and shows a card with a link; GitHub sees the IP address, and nothing is downloaded or installed. With both off, the app makes no network request. *Report a problem or suggest something* (Settings) only opens the project's GitHub issue page in the browser with the app and Android version filled in; the app sends nothing itself. After a crash the app keeps a report on the device (version, device model, Android version, the last screens and switches, the stack trace; when it is reported, shared or copied the messages of the errors are left out, so that it holds no finds, notes or places) and on the next start offers to open it as a GitHub issue, to share or to copy it. The last five are under Settings, *Crash reports*.
-The only optional sensitive feature is *Remember where I spot plates* (Settings, off by default):
+*Android Auto voice input* (Settings, off by default) asks for two permissions: notifications, to show the message, and
+nearby devices (Android 12 and newer). With the second one Android tells the app that a Bluetooth device was connected,
+so that it can look whether Android Auto is running, even while the app is closed. The app searches for no devices, and it stores
+nothing about the connected ones. Without this permission the message is shown with a button.
+The other optional sensitive feature is *Remember where I spot plates* (Settings, off by default):
 once turned on, the app asks for the approximate location permission and stores, with a new find,
 the last position the system already knows, rounded to about 1 km. It never starts location
 tracking itself. The AppFunction (Android 16+) can only be called by system assistants that Android

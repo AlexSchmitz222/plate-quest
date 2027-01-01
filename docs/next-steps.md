@@ -3,6 +3,17 @@
 
 State on 2026-12-29: release 0.13.1 is on GitHub (signed, arm64 only), 0.15.0 is on GitHub (with what 0.14.0 brought: spelling, questions about plates, all finds by day, plus crash reports; 0.14.0 was never released there), then 0.15.1 (import files written by hand or by an AI, `docs/import-format.md`), 0.15.2 and 0.15.3 (fixes from code and security reviews), 0.15.4 (what counts as a plate in a sentence, rebuilt: `Sentence`, `Segment`, `SpokenResolver`) 0.15.5 (fixes from its review, tests made from the packs: `PlateDataTest`) and 0.15.6 (the quality packages Q1 to Q7, `docs/plan-quality.md`). English names of cities (Munich, Cologne, Vienna) are not known to the search. Open: a crash during the introduction on another phone with 0.14.0 could not be reproduced (read it with dist/plate-quest-0.14.0.mapping.txt). Sections 0 to 4 below are older notes; what is done is marked DONE.
 
+## Android Auto message (2027-01-01, not released yet)
+
+- DONE: the message comes by itself without the car app (Bluetooth connection or Android Auto's broadcast, then `CarWatchJob`), the app names
+  what holds it back (`CarObstacle`), and the voice log records every step. Cause: in a real car the car app of a sideloaded APK is never
+  opened, and everything hung on it. Checked: with the DHU on Android 14 (running app, silent channel, "Do Not Disturb"), and with a
+  stand-in for Android Auto's connection provider and the app killed on Android 10 and 17.
+- Not checked: a real car; a real Bluetooth device class; reading aloud and the spoken reply (the head unit does not read aloud without a Google
+  account). After the next drive, read "Last heard": no line "car connected" means the Bluetooth way failed, a line "does not pop up" or "held
+  back" names the setting, and "message shown" without "read aloud" points to Android Auto's own settings.
+- Idea: an internal test track on Google Play would make the car screens work in the real car.
+
 ## 0.14.0 work (2026-12-26)
 
 - DONE: spelling with first names and spelling variants, spelling after a keyword, "Land", questions about plates, clear button, five recent finds, "All finds by day".

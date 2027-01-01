@@ -160,8 +160,9 @@ fun InfoChip(label: String, title: String, text: String, modifier: Modifier = Mo
     if (open) InfoSheet(title, text) { open = false }
 }
 
+/** [action] is a button under the text, for an explanation that ends in something to do. */
 @Composable
-private fun InfoSheet(title: String, text: String, onDismiss: () -> Unit) {
+internal fun InfoSheet(title: String, text: String, action: (@Composable () -> Unit)? = null, onDismiss: () -> Unit) {
     // Opens fully like the details; with a stop halfway "back" would only lower it after the phone was turned.
     ModalBottomSheet(onDismiss, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(
@@ -170,6 +171,7 @@ private fun InfoSheet(title: String, text: String, onDismiss: () -> Unit) {
         ) {
             Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             Text(text, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            action?.invoke()
             PillButton(stringResource(R.string.close), onDismiss)
         }
     }

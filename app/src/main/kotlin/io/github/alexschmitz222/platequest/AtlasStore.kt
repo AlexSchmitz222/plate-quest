@@ -128,7 +128,7 @@ class AtlasStore(private val context: Context) {
         get() = preferences.getBoolean("country_names", true)
         set(value) = preferences.edit { putBoolean("country_names", value) }
 
-    /** True while the voice message on screen was put there by the Android Auto connection (not by hand). */
+    /** True while the voice message on screen belongs to a drive (put there by the connection, or by hand in the car) and goes away with it. */
     var carAutoShown: Boolean
         get() = preferences.getBoolean("car_auto_shown", false)
         set(value) = preferences.edit { putBoolean("car_auto_shown", value) }

@@ -73,7 +73,8 @@ private enum class Step(@DrawableRes val icon: Int, @StringRes val title: Int, v
     PLACES(R.drawable.ic_map_marker_outline, R.string.onboarding_places_title),
     MAPS(R.drawable.ic_map, R.string.onboarding_maps_title),
     UPDATES(R.drawable.ic_update, R.string.onboarding_updates_title),
-    CAR(R.drawable.ic_car, R.string.onboarding_car_title),
+    /** Since 0.16.0 the message appears by itself, for which a permission is missing where it was turned on before. */
+    CAR(R.drawable.ic_car, R.string.onboarding_car_title, since = "0.16.0"),
     LOOK(R.drawable.ic_palette, R.string.onboarding_look_title),
     PLAY(R.drawable.ic_gamepad_variant_outline, R.string.onboarding_play_title, since = "0.7.0"),
     /**
@@ -220,6 +221,7 @@ private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, onJump: (Ste
                 Body(R.string.onboarding_car_text)
                 Details(stepTitle, R.string.onboarding_car_details)
                 AppCard(Modifier.fillMaxWidth()) { CarVoiceToggle(vm, compact = true) }
+                CarSetup(vm)
             }
             Step.LOOK -> {
                 Body(R.string.onboarding_look_text)

@@ -6,6 +6,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Ranks: every rank you have reached has a button that plays its animation again.
+- Settings, Voice input: “Nothing appears in the car?” lists step by step what Android Auto and the phone need, with a button to Android Auto's settings.
+- The app notices what keeps the message from appearing in the car, says so next to the button and opens the right setting: its notification does not pop up on the phone, or “Do Not Disturb” is on (many phones turn it on while driving).
+
+### Changed
+
+- The Android Auto voice message appears by itself shortly after the phone is connected to the car, also while the app is closed, and goes away after the drive. For that the app asks for the permission “Nearby devices” (Android 12 and newer): it learns of the connection to the car over Bluetooth, searches for no devices and remembers none. After the update the introduction shows this step once. Checked with Google's car simulator, not yet in a real car.
+- The message shown with the button while the car is connected goes away after the drive too.
+- “Last heard” also records when the message was shown with the button or by itself, what held it back, when it was read aloud and when it was removed.
+
+### Fixed
+
+- The Android Auto voice message never appeared by itself in a real car: it waited for the car screen of the app, which Android Auto only opens for apps installed from the Play Store.
+
 ## [0.15.6] - 2026-12-29
 
 ### Added

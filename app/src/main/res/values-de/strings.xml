@@ -162,6 +162,15 @@
     <string name="shortcut_say_long">Ein Kennzeichen sagen und einsammeln</string>
     <string name="car_show_now_hint">Nur nötig, solange das Handy mit Android Auto verbunden ist; gerade ist kein Auto verbunden.</string>
     <string name="car_show_now">Nachricht jetzt anzeigen</string>
+    <string name="car_silent">Die Nachricht wird nicht eingeblendet</string>
+    <string name="car_silent_short">Erlaube Ton und Einblenden, sonst erscheint sie im Auto nicht</string>
+    <string name="car_quiet">„Bitte nicht stören“ ist an</string>
+    <string name="car_quiet_short">Lass die Nachricht trotzdem zu, sonst erscheint sie im Auto nicht</string>
+    <string name="car_undetected">Das Auto wird nicht von selbst erkannt</string>
+    <string name="car_undetected_short">Erlaube dafür „Geräte in der Nähe“</string>
+    <string name="car_help">Im Auto erscheint nichts?</string>
+    <string name="car_help_text">Ob eine Nachricht im Auto erscheint, hängt auch von Android Auto und vom Handy ab. Prüfe das der Reihe nach:\n\n1. Android Auto muss Apps erlauben, die nicht aus dem Play Store kommen. Tippe in seinen Einstellungen ganz unten auf „Version“ und dann zehnmal auf „Versions- und Berechtigungsinformationen“. Oben rechts unter ⋮ gibt es jetzt „Entwicklereinstellungen“; schalte dort „Unbekannte Quellen“ ein.\n\n2. In den Einstellungen von Android Auto muss unter „Messaging“ der Schalter „Benachrichtigungen für Nachrichten anzeigen“ an sein.\n\n3. Am Handy darf die Benachrichtigung „Spracheingabe“ des Kennzeichenatlas nicht lautlos sein und muss auf dem Bildschirm eingeblendet werden. Viele Handys schalten beim Fahren „Bitte nicht stören“ ein; erlaube dieser Benachrichtigung, es zu überschreiben.\n\n4. Verbinde das Handy danach neu mit dem Auto.\n\nWie weit es kam, steht in „Was du sagen kannst“ unter „Zuletzt gehört“. Steht dort „vorgelesen“, ist die Nachricht im Auto angekommen.\n\nDie Auto-Bildschirme mit deinem Fortschritt zeigt Android Auto nur, wenn die App aus dem Play Store installiert wurde.</string>
+    <string name="car_help_open">Android-Auto-Einstellungen</string>
     <string name="country_names">Ländernamen</string>
     <string name="country_names_hint">Zeigt Namen (Deutschland); ausgeschaltet nur die Kürzel (DE).</string>
     <string name="sum_change">Ändern</string>
@@ -188,7 +197,7 @@
     <string name="changelog_note">Was sich in jeder Version geändert hat. Eine Kurzfassung auf Deutsch; die vollständige Liste gibt es auf Englisch.</string>
     <string name="car_tile">Spracheingabe im Auto</string>
     <string name="car_voice">Android-Auto-Spracheingabe</string>
-    <string name="car_voice_hint">Zeigt eine Nachricht, die du per Sprache beantworten kannst, im Auto oder am Handy: Kennzeichen sagen, um es zu sammeln. Im Auto erscheint sie, wenn du dort den Kennzeichenatlas öffnest, und „Kennzeichen sagen“ auf seinem Bildschirm zeigt sie erneut; der Knopf darunter und eine Kachel in den Schnellen Einstellungen zeigen sie sofort.</string>
+    <string name="car_voice_hint">Zeigt eine Nachricht, die du per Sprache beantworten kannst, im Auto oder am Handy: Kennzeichen sagen, um es zu sammeln.\n\nIm Auto erscheint sie kurz nach dem Verbinden von selbst und verschwindet nach der Fahrt wieder. Dafür braucht die App die Berechtigung „Geräte in der Nähe“: So erfährt sie über Bluetooth vom Auto, auch wenn sie geschlossen ist. Sie sucht nicht nach Geräten und merkt sich keine.\n\nDer Knopf darunter und eine Kachel in den Schnellen Einstellungen zeigen die Nachricht jederzeit.</string>
     <string name="car_notifications_off">Benachrichtigungen für den Kennzeichenatlas sind am Handy aus. Schalte sie in der App ein.</string>
     <string name="car_channel">Spracheingabe</string>
     <string name="car_you">Du</string>
@@ -242,8 +251,8 @@
     <string name="onboarding_maps_text">Ohne sie arbeitet der Kennzeichenatlas ganz offline und zeichnet die Gebiete auf eigenen, schlichten Karten. Mit ihnen liegt unter den Gebieten und bei gespeicherten Orten eine genaue Karte mit Straßen, Flüssen und Orten.</string>
     <string name="onboarding_maps_details">Die Karte kommt von VersaTiles, mit Daten von OpenStreetMap. Deren Server sieht dann deine IP-Adresse und welche Gegend du ansiehst.</string>
     <string name="onboarding_car_title">Beim Fahren sammeln?</string>
-    <string name="onboarding_car_text">Mit Android Auto liest das Auto eine Nachricht vom Kennzeichenatlas vor. Antworte per Sprache, zum Beispiel „M“ oder „München“, und das Kennzeichen ist gesammelt; die App sagt dir dann, was es war.</string>
-    <string name="onboarding_car_details">Dafür braucht die App die Berechtigung für Benachrichtigungen; Android fragt beim Einschalten danach. Im Auto erscheint die Nachricht, wenn du dort den Kennzeichenatlas öffnest. Sie funktioniert auch am Handy. Apps von außerhalb des Play Store zeigt Android Auto nur, wenn in seinen Entwicklereinstellungen „Unbekannte Quellen“ an ist. Die Auto-Bildschirme mit deinem Fortschritt gibt es auch ohne diesen Schalter.</string>
+    <string name="onboarding_car_text">Mit Android Auto liest das Auto eine Nachricht vom Kennzeichenatlas vor. Sie erscheint von selbst, kurz nachdem dein Handy mit dem Auto verbunden ist. Antworte per Sprache, zum Beispiel „M“ oder „München“, und das Kennzeichen ist gesammelt; die App sagt dir dann, was es war.</string>
+    <string name="onboarding_car_details">Android fragt beim Einschalten nach zwei Berechtigungen: Mit „Benachrichtigungen“ zeigt die App die Nachricht, mit „Geräte in der Nähe“ erfährt sie über Bluetooth, dass das Handy mit dem Auto verbunden ist, auch wenn sie geschlossen ist. Sie sucht nicht nach Geräten und merkt sich keine. Ohne die zweite zeigst du die Nachricht mit einem Knopf; sie funktioniert auch am Handy.\n\nVon Apps, die nicht aus dem Play Store kommen, zeigt Android Auto Nachrichten nur, wenn in seinen Entwicklereinstellungen „Unbekannte Quellen“ an ist. Wie das geht, steht in den Einstellungen unter „Spracheingabe“. Die Auto-Bildschirme mit deinem Fortschritt gibt es nur, wenn die App aus dem Play Store installiert wurde.</string>
     <string name="onboarding_look_title">Aussehen</string>
     <string name="onboarding_look_text">Hell, dunkel oder wie das System, und auf Wunsch mit den Farben deines Hintergrundbilds (ab Android 12).</string>
     <string name="onboarding_done_title">Alles bereit</string>
@@ -388,6 +397,7 @@
         <item quantity="other">Ab %1$,d Funden</item>
     </plurals>
     <string name="rank_here">Du bist hier</string>
+    <string name="rank_ride">Animation ansehen: %1$s</string>
     <string name="rank_missing">Noch %1$,d bis zur nächsten Station</string>
     <string name="badges_all">Plakettenheft öffnen</string>
     <string name="stickers_milestones">Meilensteine</string>
@@ -521,6 +531,15 @@
     <string name="car_event_opened_off">Auto-App geöffnet, Spracheingabe im Auto ist aus</string>
     <string name="car_event_opened_blocked">Auto-App geöffnet, aber Benachrichtigungen sind nicht erlaubt</string>
     <string name="car_event_closed">Auto-App geschlossen, Nachricht entfernt</string>
+    <string name="car_event_detected">Auto verbunden, Nachricht angezeigt</string>
+    <string name="car_event_detected_blocked">Auto verbunden, aber Benachrichtigungen sind nicht erlaubt</string>
+    <string name="car_event_no_android_auto">Auto über Bluetooth gefunden, aber Android Auto läuft nicht</string>
+    <string name="car_event_left">Auto getrennt, Nachricht entfernt</string>
+    <string name="car_event_by_hand">Nachricht selbst angezeigt, Auto verbunden</string>
+    <string name="car_event_by_hand_no_car">Nachricht selbst angezeigt, kein Auto verbunden</string>
+    <string name="car_event_silent">Die Nachricht wird am Handy nicht eingeblendet und erscheint so auch im Auto nicht</string>
+    <string name="car_event_do_not_disturb">„Bitte nicht stören“ hält die Nachricht zurück</string>
+    <string name="car_event_read">Nachricht vorgelesen oder als fertig markiert</string>
     <string name="recovery_title">Die Datei mit deinen Funden war beschädigt</string>
     <string name="recovery_backup">Deine Sammlung ist wieder so, wie sie vor der letzten Änderung war. Der neueste Fund kann fehlen.</string>
     <string name="recovery_empty">Auch ein früherer Stand war nicht lesbar, deshalb beginnt die Sammlung leer. Falls du ein Backup hast, importiere es unter Einstellungen, Daten und Info, Import &amp; Export.</string>

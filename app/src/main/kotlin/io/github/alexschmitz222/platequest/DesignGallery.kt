@@ -49,6 +49,7 @@ internal fun DesignGallery(onBack: () -> Unit) {
                 LinkRow(R.drawable.ic_scale_balance, R.string.licences) {}
                 var on by remember { mutableStateOf(true) }
                 SettingToggle(R.drawable.ic_vibrate, R.string.haptics, on, { on = it }, short = R.string.haptics_short, more = R.string.haptics_hint)
+                ProblemRow(R.drawable.ic_bell_off_outline, R.string.car_silent, R.string.car_silent_short) {}
                 StateTile("Bayern", io.github.alexschmitz222.platequest.core.Progress(8, 151), 151) {}
                 StateTile("Bremen", io.github.alexschmitz222.platequest.core.Progress(2, 2), 2) {}
             }
