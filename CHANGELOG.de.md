@@ -5,6 +5,8 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 
 ## [Unreleased]
 
+## [0.16.0] - 2027-01-01
+
 ### Neu
 
 - Ränge: Tippst du auf den Kreis eines Rangs, den du schon erreicht hast, fährt das Fahrzeug dorthin zurück. Die Straße öffnet sich an dieser Station, unterwegs verwandelt sich das Fahrzeug in das jedes Rangs, am Ziel hörst du sein Geräusch, und nach einer Weile fährt es von selbst wieder zurück.
