@@ -128,6 +128,8 @@ with Google is prepared in `docs/developer-console.md`; only the owner enters it
   | level | Rang | rank |
   | collected places overview | Sammlung | collection |
   | the entry page | Erfassen | capture |
+  | setting the app up at the first start | Einführung | introduction |
+  | the animated guide to the app | Anleitung („So benutzt du die App“) | guide (“How to use the app”) |
   | a text on a find | Notiz | note |
   | saved spot of a find | Ort | place |
   | the device's GPS (permission, settings) | Standort | location |
@@ -327,4 +329,14 @@ the extension `build.sh`) does not apply here.
   Internal intents must target `AppActivity`, never the alias (it may be disabled). Android closes an activity whose alias is
   switched off, so `LauncherIcon` waits with the switch until the app is left.
 - The introduction (`Onboarding.kt`): a step with `since = "x.y.z"` is shown to updating users once; new installs see
-  every step. Add a step with the version that ships it.
+  every step. Add a step with the version that ships it. Its frame (`StepPager` in `Steps.kt`) is shared with the guide below.
+- New settings: every setting is an entry of `core/Setting` with its key and the version that brings it. After an update the step
+  `NEW_SETTINGS` shows all that are newer than the version before, each with its real control (`SettingControl`; the compiler asks for a
+  branch) and one short line. A new setting is preset to how the app behaved before, and new installs find it in a step of the introduction
+  too. Only what needs more than a switch (a permission, a changed default) gets a step of its own with `since`.
+- Guide "How to use the app" (`HowTo.kt`): once after the first introduction (`AtlasStore.howToPending`, kept until it was seen or skipped), later
+  under Settings, Help. One thing to do per step, plain words, no technical terms. Its pictures are a small app made of the real building
+  blocks (`PlateField`, `CountryChip`, `TabBar`, `FindRow`, `StateTile`), so they follow the app's look; when what has to be tapped changes, change the step
+  (`HowToStep`), its text and its description for screen readers in the same change. Its example is `core/GuideExample` (HH, Hamburg): it must be collected at once
+  whatever country is selected, typed and spoken (`GuideExampleTest`). The picture is made smaller until it is seen whole, and stands beside the text in a
+  window much wider than high (`HowToPage`). Check it with animations removed and with the phone sideways too.

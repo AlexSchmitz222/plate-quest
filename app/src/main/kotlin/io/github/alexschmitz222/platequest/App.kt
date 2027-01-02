@@ -6,6 +6,7 @@ package io.github.alexschmitz222.platequest
 import androidx.annotation.DrawableRes
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.offset
@@ -15,6 +16,7 @@ import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -33,13 +35,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 
-private enum class Tab(@DrawableRes val icon: Int, @StringRes val label: Int) {
+/** The three main screens. */
+internal enum class Tab(@DrawableRes val icon: Int, @StringRes val label: Int) {
     CAPTURE(R.drawable.ic_plus_circle, R.string.nav_capture),
     COLLECTION(R.drawable.ic_book_open_page_variant, R.string.nav_collection),
     PROGRESS(R.drawable.ic_trophy, R.string.nav_progress),
 }
 
-private enum class Page { SETTINGS, COUNTRY_SWITCH, BACKUP, LICENCES, CHANGELOG, VOICE, GUIDE, COUNTRIES, BADGES, RANKS, PASSPORT, GALLERY, STATE, SOURCES, DAYS, CRASHES }
+private enum class Page { SETTINGS, COUNTRY_SWITCH, BACKUP, LICENCES, CHANGELOG, VOICE, GUIDE, COUNTRIES, BADGES, RANKS, PASSPORT, GALLERY, STATE, SOURCES, DAYS, CRASHES, HOW_TO }
 
 /** The open pages are saved by name, so a stack survives rotation and process death. */
 private val stackSaver = listSaver<androidx.compose.runtime.MutableState<List<Page>>, String>(
@@ -56,6 +59,24 @@ private fun ProgressPage.page(): Page = when (this) {
     ProgressPage.RANKS -> Page.RANKS
     ProgressPage.PASSPORT -> Page.PASSPORT
 }
+
+/** The bar with the main screens; the guide [HowTo] shows the same one. [mark] is added to each of its buttons. */
+@Composable
+internal fun TabBar(
+    selected: Tab, onSelect: (Tab) -> Unit, modifier: Modifier = Modifier,
+    windowInsets: WindowInsets = NavigationBarDefaults.windowInsets, mark: (Tab) -> Modifier = { Modifier },
+) = NavigationBar(modifier, windowInsets = windowInsets) {
+    Tab.entries.forEach { t ->
+        NavigationBarItem(selected == t, { onSelect(t) }, { SymbolIcon(t.icon, null) }, mark(t), label = { TabLabel(t) })
+    }
+}
+
+/** One line always: with a large font the label shrinks a little instead of splitting a word ("Collec-tion"). */
+@Composable
+private fun TabLabel(tab: Tab) = Text(
+    stringResource(tab.label), maxLines = 1, softWrap = false,
+    autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = MaterialTheme.typography.labelSmall.fontSize, maxFontSize = MaterialTheme.typography.labelMedium.fontSize),
+)
 
 /** Three main screens behind a bottom bar; settings and its sub-pages replace them. */
 @Composable
@@ -87,6 +108,7 @@ fun PlateQuestApp(vm: AtlasViewModel) {
     // Decided once at the start: an import inside the introduction fills the collection, which must not end it.
     val freshStart = androidx.compose.runtime.remember { !vm.onboarded && vm.atlas.all.isEmpty() }
     if (vm.onboardingOpen || vm.tourSince != null || (!vm.onboarded && freshStart)) { Onboarding(vm); StorageDialog(vm); return }
+    if (vm.howToOpen) { HowTo(vm, R.string.welcome_start, closesOnBack = true, vm::finishHowTo); return }
     val paradeHaptic = androidx.compose.ui.platform.LocalHapticFeedback.current
     androidx.compose.runtime.CompositionLocalProvider(LocalOpenSources provides { c, r -> sourcesKey = c.code + "|" + r.code; open(Page.SOURCES) }) {
     androidx.compose.foundation.layout.Box(Modifier.swipeCode { if (vm.haptics) paradeHaptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress); vm.parade() }) {
@@ -146,13 +168,14 @@ fun PlateQuestApp(vm: AtlasViewModel) {
     }, transitionSpec = slideTransition(motion) { s: List<Page> -> s.size }, label = "page") { shown ->
     pageStates.SaveableStateProvider(stateKey(shown)) {
     when (shown.lastOrNull()) {
-        Page.SETTINGS -> SettingsPage(vm, ::back, { open(Page.COUNTRY_SWITCH) }, { open(Page.BACKUP) }, { open(Page.LICENCES) }, { open(Page.CHANGELOG) }, { open(Page.VOICE) }, { open(Page.CRASHES) }, if (BuildConfig.DEBUG) { { open(Page.GALLERY) } } else null)
+        Page.SETTINGS -> SettingsPage(vm, ::back, { open(Page.COUNTRY_SWITCH) }, { open(Page.BACKUP) }, { open(Page.LICENCES) }, { open(Page.CHANGELOG) }, { open(Page.VOICE) }, { open(Page.CRASHES) }, { open(Page.HOW_TO) }, if (BuildConfig.DEBUG) { { open(Page.GALLERY) } } else null)
         Page.COUNTRY_SWITCH -> CountriesPage(vm, ::back)
         Page.BACKUP -> BackupPage(vm, ::back)
         Page.LICENCES -> LicencesPage(vm, ::back)
         Page.CHANGELOG -> ChangelogPage(::back)
         Page.VOICE -> VoiceCheck(vm, ::back)
-        Page.GALLERY -> DesignGallery(::back)
+        Page.GALLERY -> DesignGallery(vm, ::back)
+        Page.HOW_TO -> HowTo(vm, R.string.close, closesOnBack = false, ::back)
         Page.CRASHES -> CrashReportsPage(::back)
         Page.GUIDE -> (vm.countries.firstOrNull { it.code == guideCode } ?: vm.selected)?.let { PlateGuide(it, ::back) }
         Page.COUNTRIES -> AllCountriesPage(vm, { vm.select(it); tab = Tab.COLLECTION; home() }, ::back)
@@ -189,22 +212,7 @@ fun PlateQuestApp(vm: AtlasViewModel) {
                 ) }
             },
             bottomBar = {
-                Reveal(!wide && !typing) { NavigationBar(Modifier.onSizeChanged { barPx = it.height }) {
-                    Tab.entries.forEach { t ->
-                        NavigationBarItem(
-                            selected = tab == t,
-                            onClick = { tab = t },
-                            icon = { SymbolIcon(t.icon, null) },
-                            // One line always: with a large font the label shrinks a little instead of splitting a word ("Collec-tion").
-                            label = {
-                                Text(
-                                    stringResource(t.label), maxLines = 1, softWrap = false,
-                                    autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = MaterialTheme.typography.labelSmall.fontSize, maxFontSize = MaterialTheme.typography.labelMedium.fontSize),
-                                )
-                            },
-                        )
-                    }
-                } }
+                Reveal(!wide && !typing) { TabBar(tab, { tab = it }, Modifier.onSizeChanged { barPx = it.height }) }
             },
         ) { padding ->
             val screen: @Composable (Modifier) -> Unit = { modifier ->
@@ -226,13 +234,7 @@ fun PlateQuestApp(vm: AtlasViewModel) {
                             selected = tab == t,
                             onClick = { tab = t },
                             icon = { SymbolIcon(t.icon, null) },
-                            // One line always: with a large font the label shrinks a little instead of splitting a word ("Collec-tion").
-                            label = {
-                                Text(
-                                    stringResource(t.label), maxLines = 1, softWrap = false,
-                                    autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = MaterialTheme.typography.labelSmall.fontSize, maxFontSize = MaterialTheme.typography.labelMedium.fontSize),
-                                )
-                            },
+                            label = { TabLabel(t) },
                         )
                     }
                 }

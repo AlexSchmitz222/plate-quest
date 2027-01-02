@@ -5,6 +5,17 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 
 ## [Unreleased]
 
+### Neu
+
+- „So benutzt du die App“: eine kurze animierte Anleitung mit einem Handgriff pro Seite: eintippen, mit dem Haken sammeln, sagen, einen Fund ansehen oder entfernen, ein anderes Land wählen, die Sammlung öffnen. Nach einer Neuinstallation kommt sie einmal nach der Einführung und lässt sich jederzeit überspringen. Du findest sie immer in den Einstellungen unter „Hilfe“.
+- Nach einem Update zeigt die App alle Einstellungen, die seit deiner letzten Version dazugekommen sind, auf einer Seite mit den echten Schaltern.
+- Die Einführung hat eine Seite für Töne und Effekte und einen Schalter für die weiblichen Formen.
+
+### Geändert
+
+- Die Einstellungen haben einen Abschnitt „Hilfe“ mit der Anleitung und der Einführung.
+- Einführung: Hältst du das Handy quer, stehen „Überspringen“ und die Punkte neben den anderen Knöpfen, so ist mehr von der Seite zu sehen.
+
 ## [0.16.0] - 2027-01-01
 
 ### Neu

@@ -127,6 +127,16 @@ fun CountryChipLabel(c: Country, names: Boolean, peek: Boolean) {
     Text(flag(c.code) + "  " + if (names != peek) c.name else c.code, silent)
 }
 
+/** One country of the row, with its name or its code ([names]). */
+@Composable
+internal fun CountryChip(country: Country, names: Boolean, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    var peek by remember { mutableStateOf(false) }
+    FilterChip(
+        selected, onClick, { CountryChipLabel(country, names, peek) },
+        modifier.peekOnLongPress { peek = it }.semantics { contentDescription = country.name; role = Role.RadioButton },
+    )
+}
+
 /** The countries as a row of chips; the selection is shared by all three main screens. */
 @Composable
 fun CountryRow(vm: AtlasViewModel, modifier: Modifier = Modifier) {
@@ -142,13 +152,7 @@ fun CountryRow(vm: AtlasViewModel, modifier: Modifier = Modifier) {
     LaunchedEffect(selectedIndex, sorted) { if (selectedIndex >= 0) state.animateScrollToItem(selectedIndex) }
     LazyRow(modifier, state = state, horizontalArrangement = Arrangement.spacedBy(Spacing.small), contentPadding = PaddingValues(horizontal = Spacing.medium)) {
         items(sorted, key = { it.code }) { c ->
-            var peek by remember { mutableStateOf(false) }
-            FilterChip(
-                selected = c.code == vm.selected?.code,
-                onClick = { vm.select(c) },
-                label = { CountryChipLabel(c, vm.countryNames, peek) },
-                modifier = Modifier.peekOnLongPress { peek = it }.semantics { contentDescription = c.name; role = Role.RadioButton },
-            )
+            CountryChip(c, vm.countryNames, c.code == vm.selected?.code, { vm.select(c) })
         }
     }
 }

@@ -6,6 +6,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- “How to use the app”: a short animated guide with one thing to do on each page: type a plate, collect it with the check mark, say it, look at a find or remove it, choose another country, open the collection. It comes once after the introduction of a new install, can be skipped at any time, and is always there under Settings, Help. It works with a screen reader and stands still when animations are removed.
+- After an update the app shows all settings that came since your last version on one page with their real switches, not only as text. This also covers settings from earlier updates that were never shown this way, if you update from an older version.
+- The introduction has a page for sounds and effects (confetti, sounds, vibration), and in German one switch more for the feminine forms.
+
+### Changed
+
+- Settings: a section “Help” with the guide and the introduction.
+- Introduction: with the phone held sideways “Skip” and the dots stand beside the other buttons, so that more of the page is seen.
+
 ## [0.16.0] - 2027-01-01
 
 ### Added

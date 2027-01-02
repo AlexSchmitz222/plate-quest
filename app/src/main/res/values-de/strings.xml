@@ -23,6 +23,7 @@
     <string name="close">Schließen</string>
     <string name="start_country">Heimatland</string>
     <string name="countries_to_collect">Zu sammelnde Länder</string>
+    <string name="countries_to_collect_short">Länder ausschalten, die du nicht sammelst</string>
     <string name="countries_to_collect_info">Schalte die Länder aus, die du nicht sammeln möchtest. Sie verschwinden von den Länder-Chips, aus der Sammlung, dem Fortschritt, dem Widget und dem Auto. Ihre Funde bleiben gespeichert und sind wieder da, sobald du das Land wieder einschaltest.</string>
     <string name="country_stays_on">Mindestens ein Land bleibt an</string>
     <string name="language_label">Sprache</string>
@@ -78,7 +79,6 @@
     <string name="settings_online">Standort, Karten und Updates</string>
     <string name="settings_car">Spracheingabe</string>
     <string name="settings_about">Daten und Info</string>
-    <string name="introduction">Einführung</string>
     <string name="import_export">Import &amp; Export</string>
     <string name="no_external_data">Keine externen Daten: Kennzeichen dieses Landes tragen keine Region.</string>
     <string name="source_covers">Verwendet für: %1$s</string>
@@ -580,4 +580,31 @@
     <string name="not_read_title">Deine Funde lassen sich gerade nicht lesen</string>
     <string name="not_read">Das Gerät hat die Datei mit deinen Funden nicht herausgegeben oder hat keinen Platz, sie zu reparieren. Es wurde nichts verändert. Schaffe Platz, falls der Speicher voll ist, und öffne die App dann neu.</string>
     <string name="no_app_for_action">Keine App auf diesem Gerät kann das.</string>
+    <string name="howto_title">So benutzt du die App</string>
+    <string name="howto_type_title">Ein Kennzeichen eintippen</string>
+    <string name="howto_type_text">Tippe auf das Feld und schreib die ersten Buchstaben vom Kennzeichen, zum Beispiel %1$s für %2$s.</string>
+    <string name="howto_type_picture">Ein Finger tippt auf das Feld „%1$s“. Darin steht dann %2$s, und darunter erscheint %3$s.</string>
+    <string name="howto_save_title">Mit dem Haken sammeln</string>
+    <string name="howto_save_text">Tippe auf den Haken neben dem Feld. Schon ist das Kennzeichen in deiner Sammlung.</string>
+    <string name="howto_save_picture">Ein Finger tippt auf den Haken rechts neben dem Feld, „%1$s“. %2$s steht dann unter „%3$s“.</string>
+    <string name="howto_speak_title">Oder einfach sagen</string>
+    <string name="howto_speak_text">Tippe auf das Mikrofon im Feld und sag, was du siehst: die Buchstaben oder den Ort.</string>
+    <string name="howto_speak_picture">Ein Finger tippt auf das Mikrofon im Feld, „%1$s“. Jemand sagt %2$s, und %3$s steht dann unter „%4$s“.</string>
+    <string name="howto_find_title">Einen Fund ansehen oder entfernen</string>
+    <string name="howto_find_text">Tippe auf einen Fund. Du siehst mehr dazu und kannst ihn wieder entfernen, falls er falsch war.</string>
+    <string name="howto_find_picture">Ein Finger tippt auf %1$s in der Liste. Es öffnet sich eine Ansicht mit dem Knopf „%2$s“.</string>
+    <string name="howto_country_title">Ein anderes Land wählen</string>
+    <string name="howto_country_text">Kommt das Fahrzeug aus einem anderen Land? Dann tippe zuerst oben auf dieses Land.</string>
+    <string name="howto_country_picture">Ein Finger tippt oben auf %1$s. Das Land ist dann ausgewählt.</string>
+    <string name="howto_collection_title">Deine Sammlung ansehen</string>
+    <string name="howto_collection_text">Tippe auf „%1$s“. Dort siehst du, was du schon gefunden hast und was noch fehlt.</string>
+    <string name="howto_collection_picture">Ein Finger tippt auf „%1$s“. Es erscheint eine Liste der Bundesländer, und bei jedem steht, wie viel du schon gefunden hast.</string>
+    <string name="howto_heard">„%1$s“</string>
+    <string name="help_section">Hilfe</string>
+    <string name="onboarding_done_guide">Als Nächstes zeigt dir eine kurze Anleitung, wie das geht. Du kannst sie überspringen.</string>
+    <string name="onboarding_settings_title">Neue Einstellungen</string>
+    <string name="onboarding_settings_text">Das kannst du jetzt einstellen. Lass alles, wie es ist, oder ändere es gleich hier. Später geht das in den Einstellungen.</string>
+    <string name="onboarding_effects_text">Beim Sammeln meldet sich die App mit kleinen Effekten. Schalte aus, was dich stört.</string>
+    <string name="sum_effects">Töne und Effekte: «%1$,d von %2$,d» sind an.</string>
+    <string name="sum_feminine_on">Ränge und Plaketten stehen in der «weiblichen Form».</string>
 </resources>

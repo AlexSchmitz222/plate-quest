@@ -919,9 +919,14 @@ class AtlasViewModel(private val app: Application) : AndroidViewModel(app) {
         availableUpdate = pendingUpdate()
     }
 
+    /** The guide "How to use the app" is open on its own: once, after the first introduction. Later it is a page of the settings. */
+    var howToOpen by mutableStateOf(store.howToPending); private set
+    fun finishHowTo() { howToOpen = false; store.howToPending = false }
+
     /** Ends the introduction; with [celebrate] ("Let's go!") the confetti plays on the first screen. */
     fun finishOnboarding(celebrate: Boolean = false) {
         settleUpdateCheck()
+        if (!store.onboarded) { howToOpen = true; store.howToPending = true }
         onboarded = true; store.onboarded = true; onboardingOpen = false; tourSince = null; whatsNew = emptyList()
         // The home country may be switched off; then the selection, which always is a country that is on, stays.
         if (countries.any { it.code == defaultCode }) selectedCode = defaultCode

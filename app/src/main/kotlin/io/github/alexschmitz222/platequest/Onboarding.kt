@@ -15,22 +15,17 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
@@ -39,16 +34,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -56,18 +43,18 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.remember
+import io.github.alexschmitz222.platequest.core.Setting
+import io.github.alexschmitz222.platequest.core.Versions
 import kotlinx.coroutines.launch
 
 /** The steps of the first start: one decision on each page, with what it means. */
 private enum class Step(@DrawableRes val icon: Int, @StringRes val title: Int, val since: String? = null) {
     /** After an update: greets in the new version and lists what changed; never part of the first start. */
     UPDATED(R.drawable.ic_launcher_foreground, R.string.onboarding_update_title),
+    /** After an update: the settings that came with it, each with its real control; left out if there are none. */
+    NEW_SETTINGS(R.drawable.ic_cog, R.string.onboarding_settings_title),
     WELCOME(R.drawable.ic_launcher_foreground, R.string.welcome_title),
     COUNTRY(R.drawable.ic_home_outline, R.string.onboarding_country_title),
     PLACES(R.drawable.ic_map_marker_outline, R.string.onboarding_places_title),
@@ -76,7 +63,8 @@ private enum class Step(@DrawableRes val icon: Int, @StringRes val title: Int, v
     /** Since 0.16.0 the message appears by itself, for which a permission is missing where it was turned on before. */
     CAR(R.drawable.ic_car, R.string.onboarding_car_title, since = "0.16.0"),
     LOOK(R.drawable.ic_palette, R.string.onboarding_look_title),
-    PLAY(R.drawable.ic_gamepad_variant_outline, R.string.onboarding_play_title, since = "0.7.0"),
+    PLAY(R.drawable.ic_gamepad_variant_outline, R.string.onboarding_play_title),
+    EFFECTS(R.drawable.ic_bell_outline, R.string.settings_effects),
     /**
      * After an update to 0.10.0 or later: the update check is now on by default; why, and the switch to turn it off.
      * Never part of the first start (UPDATES asks there). Shown to every updater; the switch shows their own choice.
@@ -88,9 +76,6 @@ private enum class Step(@DrawableRes val icon: Int, @StringRes val title: Int, v
     DONE(R.drawable.ic_check_circle, R.string.onboarding_done_title),
 }
 
-/** True when a version newer than [last] brought steps of its own: after an update only these are shown. */
-fun hasNewSteps(last: String): Boolean = Step.entries.any { it.since != null && io.github.alexschmitz222.platequest.core.Versions.isNewer(it.since, last) }
-
 /**
  * Shown after the installation and again from the settings. Every optional feature stays off until it
  * is chosen here, except the update check: it is on, but only for who has seen its step. Swiping and the buttons both move
@@ -100,11 +85,18 @@ fun hasNewSteps(last: String): Boolean = Step.entries.any { it.since != null && 
 fun Onboarding(vm: AtlasViewModel) {
     // After an update (tourSince is the version that was installed before) only the steps that came later.
     val tour = vm.tourSince
+    // The update check is left out: UPDATES_ON shows it, with the reason.
+    val newSettings = remember { tour?.let { Setting.newSince(it) - Setting.UPDATE_CHECK }.orEmpty() }
+    val german = isGerman()
     val steps = remember {
-        val update = vm.whatsNew.isNotEmpty()
-        if (tour == null) Step.entries.filter { (it != Step.UPDATED || update) && it != Step.UPDATES_ON && (it != Step.IMPORT || vm.atlas.all.isEmpty()) }
-        else Step.entries.filter {
-            it == Step.UPDATED || (it.since != null && io.github.alexschmitz222.platequest.core.Versions.isNewer(it.since, tour))
+        Step.entries.filter {
+            when (it) {
+                Step.UPDATED -> tour != null || vm.whatsNew.isNotEmpty()
+                Step.NEW_SETTINGS -> newSettings.any { s -> isOffered(s, vm.gamification, german) }
+                Step.UPDATES_ON -> tour != null && Versions.isNewer(it.since!!, tour)
+                Step.IMPORT -> tour == null && vm.atlas.all.isEmpty()
+                else -> tour == null || it.since != null && Versions.isNewer(it.since, tour)
+            }
         }
     }
     val pager = rememberPagerState { steps.size }
@@ -113,40 +105,21 @@ fun Onboarding(vm: AtlasViewModel) {
     androidx.compose.runtime.LaunchedEffect(page) { CrashLog.mark("introduction " + steps[page].name)
         if (steps[page] == Step.UPDATES || steps[page] == Step.UPDATES_ON) vm.updateChoiceShown()
     }
-    val last = page == steps.lastIndex
-    val go = { to: Int -> scope.launch { pager.animateScrollToPage(to) }; Unit }
-    BackHandler(page > 0 || vm.onboarded || vm.onboardingOpen) { if (page > 0) go(page - 1) else vm.finishOnboarding() }
-    Surface(Modifier.fillMaxSize()) {
-        Column(Modifier.safeDrawingPadding()) {
-            Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = Spacing.small), verticalAlignment = Alignment.CenterVertically) {
-                Spacer(Modifier.weight(1f))
-                if (!last) PillButton(stringResource(R.string.onboarding_skip), { vm.finishOnboarding() }, Modifier)
-            }
-            HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth(), verticalAlignment = Alignment.Top) { i ->
-                StepPage(vm, steps[i], tour != null) { target -> steps.indexOf(target).takeIf { it >= 0 }?.let { go(it) } }
-            }
-            StepDots(
-                { page + pager.currentPageOffsetFraction }, steps.size, page,
-                stringResource(
-                    R.string.onboarding_step, page + 1, steps.size,
-                    if (steps[page] == Step.UPDATED) stringResource(R.string.onboarding_update_title, vm.version) else stringResource(steps[page].title),
-                ),
-                Modifier.align(Alignment.CenterHorizontally).padding(top = Spacing.medium),
-            )
-            Row(Modifier.fillMaxWidth().padding(Spacing.medium), verticalAlignment = Alignment.CenterVertically) {
-                if (page > 0) PillButton(stringResource(R.string.back), { go(page - 1) }, Modifier)
-                Spacer(Modifier.weight(1f))
-                PillButton(
-                    stringResource(if (last) R.string.welcome_start else R.string.onboarding_next),
-                    { if (last) vm.finishOnboarding(celebrate = true) else go(page + 1) }, Modifier, PillKind.Primary,
-                )
-            }
-        }
+    var countries by rememberSaveable { mutableStateOf(false) }
+    if (countries) { BackHandler { countries = false }; CountriesPage(vm) { countries = false }; return }
+    StepPager(
+        pager, { if (steps[it] == Step.UPDATED) stringResource(R.string.onboarding_update_title, vm.version) else stringResource(steps[it].title) },
+        R.string.welcome_start, closesOnBack = vm.onboarded || vm.onboardingOpen, vm::finishOnboarding,
+    ) { i ->
+        StepPage(
+            vm, steps[i], tour != null, newSettings, onCountries = { countries = true },
+            onJump = { target -> steps.indexOf(target).takeIf { it >= 0 }?.let { scope.launch { pager.animateScrollToPage(it) } } },
+        )
     }
 }
 
 @Composable
-private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, onJump: (Step) -> Unit) {
+private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, newSettings: List<Setting>, onCountries: () -> Unit, onJump: (Step) -> Unit) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.medium, vertical = Spacing.small),
         verticalArrangement = Arrangement.spacedBy(Spacing.medium),
@@ -166,6 +139,10 @@ private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, onJump: (Ste
                         section.items.forEach { Text("•  $it", style = MaterialTheme.typography.bodyMedium) }
                     }
                 }
+            }
+            Step.NEW_SETTINGS -> {
+                Body(R.string.onboarding_settings_text)
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) { newSettings.forEach { SettingControl(vm, it, onCountries) } }
             }
             Step.IMPORT -> {
                 Body(R.string.onboarding_import_text)
@@ -235,8 +212,13 @@ private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, onJump: (Ste
                     if (vm.gamification) ChillModeToggle(vm)
                     TripModeToggle(vm)
                     RankIconToggle(vm)
+                    SettingControl(vm, Setting.FEMININE, onCountries)
                 }
                 Details(stepTitle, R.string.onboarding_play_details)
+            }
+            Step.EFFECTS -> {
+                Body(R.string.onboarding_effects_text)
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) { EFFECTS.forEach { SettingControl(vm, it, onCountries) } }
             }
             Step.TIPS -> {
                 Tip(R.drawable.ic_microphone, stringResource(R.string.tip_shortcut, stringResource(R.string.shortcut_say_short)))
@@ -246,11 +228,56 @@ private fun StepPage(vm: AtlasViewModel, step: Step, tour: Boolean, onJump: (Ste
             }
             Step.DONE -> {
                 Body(R.string.onboarding_done_text)
+                // Only the first time: the guide comes next (AtlasViewModel.finishOnboarding).
+                if (!vm.onboarded) Body(R.string.onboarding_done_guide)
                 Summary(vm, onJump)
             }
         }
     }
 }
+
+private val EFFECTS = listOf(Setting.CONFETTI, Setting.CELEBRATION_SOUND, Setting.HAPTICS, Setting.VEHICLE_SOUND)
+
+/**
+ * The control of [setting], the same as on its settings page, or nothing where it is not [isOffered]. Every setting has a
+ * branch here (the compiler asks for it), so that none can be new without being shown after the update.
+ */
+@Composable
+private fun SettingControl(vm: AtlasViewModel, setting: Setting, onCountries: () -> Unit) {
+    if (!isOffered(setting, vm.gamification, isGerman())) return
+    when (setting) {
+        Setting.LANGUAGE -> LanguageChoice(vm)
+        Setting.HOME_COUNTRY -> CountryChoice(vm)
+        Setting.THEME -> ThemeChoice(vm)
+        Setting.DYNAMIC_COLOURS -> DynamicColorsToggle(vm)
+        Setting.PLACES -> LocationToggle(vm)
+        Setting.ONLINE_MAPS -> OnlineMapsToggle(vm)
+        Setting.CAR_VOICE -> CarVoiceToggle(vm)
+        Setting.COUNTRY_NAMES -> CountryNamesToggle(vm)
+        Setting.UPDATE_CHECK -> UpdateCheckToggle(vm)
+        Setting.COUNTRIES -> CountriesRow(onCountries)
+        Setting.TRIP_MODE -> TripModeToggle(vm)
+        Setting.GAMIFICATION -> GamificationToggle(vm)
+        Setting.DAY_STREAK -> ChillModeToggle(vm)
+        Setting.RANK_ICON -> RankIconToggle(vm)
+        Setting.FEMININE -> FeminineToggle(vm)
+        Setting.CONFETTI -> ConfettiToggle(vm)
+        Setting.CELEBRATION_SOUND -> CelebrationSoundToggle(vm)
+        Setting.HAPTICS -> HapticsToggle(vm)
+        Setting.VEHICLE_SOUND -> VehicleSoundToggle(vm)
+    }
+}
+
+/** Without the game its settings have nothing to change, and only German has feminine forms. */
+private fun isOffered(setting: Setting, game: Boolean, german: Boolean): Boolean = when (setting) {
+    Setting.DAY_STREAK, Setting.RANK_ICON, Setting.CONFETTI, Setting.CELEBRATION_SOUND, Setting.VEHICLE_SOUND -> game
+    Setting.FEMININE -> game && german
+    else -> true
+}
+
+/** The app is shown in German, the only language with feminine forms. */
+@Composable
+private fun isGerman(): Boolean = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language == "de"
 
 /** What was chosen in the steps, told in plain sentences, so it can be checked once more before starting. */
 @Composable
@@ -258,7 +285,8 @@ private fun Summary(vm: AtlasViewModel, jump: (Step) -> Unit) {
     val home = vm.countries.firstOrNull { it.code == vm.defaultCode }
     val look = stringResource(when (vm.themeMode) { ThemeMode.LIGHT -> R.string.sum_look_light; ThemeMode.DARK -> R.string.sum_look_dark; else -> R.string.sum_look_system }) +
         if (vm.dynamicColors) " " + stringResource(R.string.sum_dynamic_on) else ""
-    val rows = listOf(
+    val effects = if (vm.gamification) listOf(vm.confetti, vm.celebrationSound, vm.haptics, vm.vehicleSound) else listOf(vm.haptics)
+    val rows = listOfNotNull(
         Triple(R.drawable.ic_translate, Step.WELCOME, stringResource(when (vm.language) { "de" -> R.string.sum_lang_de; "en" -> R.string.sum_lang_en; else -> R.string.sum_lang_system })),
         Triple(R.drawable.ic_home_outline, Step.COUNTRY, if (home != null) stringResource(R.string.sum_home_set, flag(home.code) + " " + home.name) else stringResource(R.string.sum_home_none)),
         Triple(R.drawable.ic_format_letter_case, Step.COUNTRY, stringResource(if (vm.countryNames) R.string.sum_names_on else R.string.sum_names_off)),
@@ -270,6 +298,8 @@ private fun Summary(vm: AtlasViewModel, jump: (Step) -> Unit) {
         Triple(R.drawable.ic_gamepad_variant_outline, Step.PLAY, stringResource(if (!vm.gamification) R.string.sum_game_off else if (vm.chillMode) R.string.sum_chill_on else R.string.sum_chill_off)),
         Triple(R.drawable.ic_bag_suitcase_outline, Step.PLAY, stringResource(if (vm.tripMode) R.string.sum_trip_on else R.string.sum_trip_off)),
         Triple(R.drawable.ic_medal_outline, Step.PLAY, stringResource(if (vm.rankIcon) R.string.sum_rankicon_on else R.string.sum_rankicon_off)),
+        Triple(R.drawable.ic_gender_female, Step.PLAY, stringResource(R.string.sum_feminine_on)).takeIf { vm.gamification && vm.feminine && isGerman() },
+        Triple(R.drawable.ic_bell_outline, Step.EFFECTS, effects.let { on -> stringResource(R.string.sum_effects, on.count { it }, on.size) }),
     )
     Text(stringResource(R.string.summary_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
     // Each row leads back to its step, to change the choice.
@@ -321,22 +351,4 @@ private fun Details(title: String, @StringRes text: Int) = InfoLink(title, strin
 private fun Tip(@DrawableRes icon: Int, text: String) = Row(horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
     SymbolIcon(icon, null, tint = MaterialTheme.colorScheme.primary)
     Text(text, style = MaterialTheme.typography.bodyMedium)
-}
-
-/** Where in the steps we are: dots for the eye, "Step 2 of 7: ..." for screen readers, read out on each change. */
-@Composable
-private fun StepDots(position: () -> Float, count: Int, page: Int, label: String, modifier: Modifier) {
-    Row(
-        modifier.clearAndSetSemantics { contentDescription = label; liveRegion = LiveRegionMode.Polite },
-        horizontalArrangement = Arrangement.spacedBy(Spacing.small),
-    ) {
-        repeat(count) { i ->
-            // The dot grows and shrinks with the swipe itself (position is the page plus how far it is dragged), not on its own timer.
-            val near = (1f - kotlin.math.abs(i - position())).coerceIn(0f, 1f)
-            Box(
-                Modifier.height(8.dp).width((8f + 16f * near).dp)
-                    .background(androidx.compose.ui.graphics.lerp(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.colorScheme.primary, near), CircleShape),
-            )
-        }
-    }
 }

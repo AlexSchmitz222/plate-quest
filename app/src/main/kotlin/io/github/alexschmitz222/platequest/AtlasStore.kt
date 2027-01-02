@@ -9,6 +9,7 @@ import io.github.alexschmitz222.platequest.core.CountryPack
 import io.github.alexschmitz222.platequest.core.enabled
 import io.github.alexschmitz222.platequest.core.LanguageTexts
 import io.github.alexschmitz222.platequest.core.GeoPack
+import io.github.alexschmitz222.platequest.core.Setting
 import kotlinx.coroutines.flow.MutableStateFlow
 import java.io.DataInputStream
 import java.io.IOException
@@ -178,9 +179,7 @@ class AtlasStore(private val context: Context) {
 
     /** Back to the defaults for everything under Settings; finds, stickers and statistics stay. */
     fun resetSettings() = synchronized(lock) {
-        val keys = listOf("language", "default_country", "theme", "dynamic", "remember_location", "car_voice", "country_names",
-            "online_maps", "celebration_sound", "confetti", "haptics", "gamification", "voice_log", "feminine", "update_check", "rank_icon", "chill_mode", "vehicle_sound",
-            "trip_mode", "trip_start", "disabled_countries")
+        val keys = Setting.entries.map { it.key } + listOf("voice_log", "trip_start")
         preferences.edit(commit = true) { keys.forEach { remove(it) } }
     }
 
@@ -266,6 +265,11 @@ class AtlasStore(private val context: Context) {
     var reachedLog: List<String>?
         get() = preferences.getString("reached_log", null)?.split('\n')?.filter { it.isNotEmpty() }
         set(value) = preferences.edit { putString("reached_log", value?.joinToString("\n")) }
+
+    /** The guide "How to use the app" is still to be shown after the first introduction (kept, in case the app is closed in between). */
+    var howToPending: Boolean
+        get() = preferences.getBoolean("how_to_pending", false)
+        set(value) = preferences.edit { putBoolean("how_to_pending", value) }
 
     /** The first-start screen was shown. */
     var onboarded: Boolean

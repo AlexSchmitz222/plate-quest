@@ -28,7 +28,7 @@ import androidx.compose.ui.semantics.semantics
  * any build opens it by typing "#galerie" or "#gallery" into the capture field. Not translated on purpose.
  */
 @Composable
-internal fun DesignGallery(onBack: () -> Unit) {
+internal fun DesignGallery(vm: AtlasViewModel, onBack: () -> Unit) {
     Page(R.string.design_gallery, onBack) { padding ->
         Column(
             Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(Spacing.medium),
@@ -91,6 +91,10 @@ internal fun DesignGallery(onBack: () -> Unit) {
                         "java.lang.IllegalStateException: example",
                     ),
                 )
+            }
+            Section("Pictures of the guide") {
+                val sample = rememberHowToSample(vm)
+                HowToStep.entries.forEach { HowToPicture(sample, it, playing = true) }
             }
             Section("Progress") {
                 ProgressBar(0f); ProgressBar(0.35f); ProgressBar(1f)

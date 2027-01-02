@@ -115,10 +115,15 @@ private fun SectionTitle(@StringRes text: Int) =
     )
 
 @Composable
-internal fun LinkRow(@DrawableRes icon: Int, @StringRes title: Int, onClick: () -> Unit) = FilledRow(Modifier.clickable(role = Role.Button, onClick = onClick)) { m ->
+internal fun LinkRow(@DrawableRes icon: Int, @StringRes title: Int, onClick: () -> Unit) = LinkRow(icon, title, null, onClick)
+
+/** The same with one [short] line under the title. */
+@Composable
+internal fun LinkRow(@DrawableRes icon: Int, @StringRes title: Int, @StringRes short: Int?, onClick: () -> Unit) = FilledRow(Modifier.clickable(role = Role.Button, onClick = onClick)) { m ->
     ListItem(
         modifier = m,
         headlineContent = { Text(stringResource(title)) },
+        supportingContent = short?.let { { Text(stringResource(it)) } },
         leadingContent = { SymbolIcon(icon, null) },
         trailingContent = { SymbolIcon(R.drawable.ic_chevron_right, null) },
         colors = rowColors(),
@@ -156,7 +161,7 @@ private enum class SettingsGroup(@StringRes val title: Int, @DrawableRes val ico
 
 /** "Einstellungen": a short list of groups; each group opens its own page, so none of them is long. */
 @Composable
-fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onCountries: () -> Unit, onBackup: () -> Unit, onLicences: () -> Unit, onChangelog: () -> Unit, onVoice: () -> Unit, onCrashes: () -> Unit, onGallery: (() -> Unit)? = null) {
+fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onCountries: () -> Unit, onBackup: () -> Unit, onLicences: () -> Unit, onChangelog: () -> Unit, onVoice: () -> Unit, onCrashes: () -> Unit, onHowTo: () -> Unit, onGallery: (() -> Unit)? = null) {
     val language = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language
     var group by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<SettingsGroup?>(null) }
     BackHandler(group != null) { group = null }
@@ -168,11 +173,12 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onCountries: () -> Unit
             when (shown) {
                 null -> {
                     SettingsGroup.entries.forEach { g -> item { LinkRow(g.icon, g.title) { group = g } } }
+                    item { SectionTitle(R.string.help_section) }
+                    item { LinkRow(R.drawable.ic_gesture_tap, R.string.howto_title, onHowTo) }
+                    item { PillButton(stringResource(R.string.repeat_welcome), { vm.repeatOnboarding() }, Modifier.fillMaxWidth().padding(vertical = Spacing.small), icon = R.drawable.ic_play_circle_outline) }
                     item { SectionTitle(R.string.feedback_section) }
                     item { ReportProblemRow() }
                     item { LinkRow(R.drawable.ic_bug_outline, R.string.crash_reports, onCrashes) }
-                    item { SectionTitle(R.string.introduction) }
-            item { PillButton(stringResource(R.string.repeat_welcome), { vm.repeatOnboarding() }, Modifier.fillMaxWidth().padding(vertical = Spacing.small), icon = R.drawable.ic_play_circle_outline) }
             item { SectionTitle(R.string.reset_section) }
             item {
                 val activity = androidx.activity.compose.LocalActivity.current
@@ -218,7 +224,7 @@ fun SettingsPage(vm: AtlasViewModel, onBack: () -> Unit, onCountries: () -> Unit
                     if (vm.gamification && language == "de") item { FeminineToggle(vm) }
                 }
                 SettingsGroup.COLLECTING -> {
-                    item { LinkRow(R.drawable.ic_earth, R.string.countries_to_collect, onCountries) }
+                    item { CountriesRow(onCountries) }
                     item { SectionTitle(R.string.start_country) }
                     item { CountryChoice(vm, Modifier.padding(vertical = Spacing.small)) }
                     item { CountryNamesToggle(vm) }
@@ -596,6 +602,10 @@ fun CountriesPage(vm: AtlasViewModel, onBack: () -> Unit) {
         }
     }
 }
+
+/** The way to [CountriesPage]. */
+@Composable
+internal fun CountriesRow(onOpen: () -> Unit) = LinkRow(R.drawable.ic_earth, R.string.countries_to_collect, R.string.countries_to_collect_short, onOpen)
 
 /** Country names (Germany) or codes (DE) on the chips. */
 @Composable

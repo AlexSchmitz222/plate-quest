@@ -3,6 +3,7 @@ package io.github.alexschmitz222.platequest
 
 import androidx.compose.animation.togetherWith
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -88,14 +89,8 @@ fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, onDays: () -> Unit, m
                 val spoken = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
                 if (result.resultCode == Activity.RESULT_OK && !spoken.isNullOrEmpty()) vm.enterSpoken(spoken)
             }
-            val speechIntent = remember {
-                Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-                    putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                    putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
-                    putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
-                }
-            }
-            val canSpeak = remember { speechIntent.resolveActivity(context.packageManager) != null }
+            val speechIntent = remember { speechIntent() }
+            val canSpeak = remember { context.canSpeak() }
             LaunchedEffect(vm.voiceRequested) {
                 if (vm.voiceRequested) {
                     vm.voiceHandled()
@@ -106,34 +101,14 @@ fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, onDays: () -> Unit, m
                 }
             }
             LaunchedEffect(vm.sharedText) { vm.sharedText?.let { text = it; vm.sharedTextHandled() } }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.small)) {
-                OutlinedTextField(
-                    text, { text = it; if (it.isNotEmpty()) vm.dismissOutcome() }, Modifier.weight(1f).onFocusChanged { typing = it.isFocused },
-                    placeholder = { Text(stringResource(R.string.plate_hint)) },
-                    leadingIcon = {
-                        if (typing) IconButton({ focusManager.clearFocus() }) { SymbolIcon(R.drawable.ic_arrow_left, stringResource(R.string.back)) }
-                        else SymbolIcon(R.drawable.ic_magnify, null)
-                    },
-                    // One symbol at the end: it empties the field while something is typed, else it listens.
-                    trailingIcon = if (text.isNotEmpty()) {
-                        { IconButton({ text = "" }) { SymbolIcon(R.drawable.ic_close, stringResource(R.string.clear)) } }
-                    } else if (canSpeak) {
-                        {
-                            IconButton({
-                                speechIntent.putExtra(RecognizerIntent.EXTRA_PROMPT, speakPrompt)
-                                speech.launchSafely(context, speechIntent)
-                            }) { SymbolIcon(R.drawable.ic_microphone, stringResource(R.string.speak)) }
-                        }
-                    } else null,
-                    singleLine = true,
-                    shape = MaterialTheme.shapes.extraLarge,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { if (text.isNotBlank()) submit() }),
-                )
-                FilledIconButton(submit, enabled = text.isNotBlank()) {
-                    SymbolIcon(R.drawable.ic_check, stringResource(R.string.add))
-                }
-            }
+            PlateField(
+                text, { text = it; if (it.isNotEmpty()) vm.dismissOutcome() }, { submit() },
+                onSpeak = if (canSpeak) { {
+                    speechIntent.putExtra(RecognizerIntent.EXTRA_PROMPT, speakPrompt)
+                    speech.launchSafely(context, speechIntent)
+                } } else null,
+                typing = typing, onTyping = { typing = it }, onLeave = { focusManager.clearFocus() },
+            )
             // What may appear under the field (preview, joke, result) has its gap inside, so hidden parts leave none.
             Column(Modifier.fillMaxWidth()) {
             Reveal(text.isNotBlank() && vm.outcome == null) { Box(Modifier.padding(top = Spacing.small)) { LivePreview(vm, text, { vm.chooseHit(it); clearIfStored() }) { vm.chooseFormatCountry(it); clearIfStored() } } }
@@ -193,6 +168,51 @@ fun CaptureScreen(vm: AtlasViewModel, onGuide: () -> Unit, onDays: () -> Unit, m
         }
     }
     RegionSheet(vm, sheet)
+}
+
+private fun speechIntent() = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+    putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+    putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+    putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
+}
+
+/** Whether the phone can listen; without speech recognition there is no microphone in the field. */
+internal fun Context.canSpeak(): Boolean = speechIntent().resolveActivity(packageManager) != null
+
+/** The parts of a [PlateField] that are tapped. */
+internal enum class FieldPart { FIELD, SPEAK, SAVE }
+
+/**
+ * The field for a plate, with the microphone in it ([onSpeak], null without speech recognition) and the check mark that saves
+ * beside it; the guide [HowTo] shows the same one. [typing] is true while it has the focus, which [onLeave] gives up. [mark] is
+ * added to each part.
+ */
+@Composable
+internal fun PlateField(
+    text: String, onText: (String) -> Unit, onSubmit: () -> Unit, onSpeak: (() -> Unit)?,
+    typing: Boolean = false, onTyping: (Boolean) -> Unit = {}, onLeave: () -> Unit = {}, mark: (FieldPart) -> Modifier = { Modifier },
+) = Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.small)) {
+    OutlinedTextField(
+        text, onText, mark(FieldPart.FIELD).weight(1f).onFocusChanged { onTyping(it.isFocused) },
+        placeholder = { Text(stringResource(R.string.plate_hint)) },
+        leadingIcon = {
+            if (typing) IconButton(onLeave) { SymbolIcon(R.drawable.ic_arrow_left, stringResource(R.string.back)) }
+            else SymbolIcon(R.drawable.ic_magnify, null)
+        },
+        // One symbol at the end: it empties the field while something is typed, else it listens.
+        trailingIcon = if (text.isNotEmpty()) {
+            { IconButton({ onText("") }) { SymbolIcon(R.drawable.ic_close, stringResource(R.string.clear)) } }
+        } else if (onSpeak != null) {
+            { IconButton(onSpeak, mark(FieldPart.SPEAK)) { SymbolIcon(R.drawable.ic_microphone, stringResource(R.string.speak)) } }
+        } else null,
+        singleLine = true,
+        shape = MaterialTheme.shapes.extraLarge,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+        keyboardActions = KeyboardActions(onDone = { if (text.isNotBlank()) onSubmit() }),
+    )
+    FilledIconButton(onSubmit, mark(FieldPart.SAVE), enabled = text.isNotBlank()) {
+        SymbolIcon(R.drawable.ic_check, stringResource(R.string.add))
+    }
 }
 
 /** What the text typed so far would add, with the district map; nothing is stored until it is confirmed. */

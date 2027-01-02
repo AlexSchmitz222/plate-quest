@@ -54,6 +54,11 @@ object Motion {
     /** The delay of a content swap (tab, page, settings group), a little longer so the old content has left. */
     const val SWAP_DELAY = 70
     const val SLIDE_OUT = 200
+    /** The guide [HowTo]: time to look, the way of the finger, its tap, and how long the result stays. Slow enough to follow. */
+    const val GUIDE_LOOK = 900L
+    const val GUIDE_REACH = 900
+    const val GUIDE_TAP = 200
+    const val GUIDE_HOLD = 1_600L
     fun <T> spatial() = spring<T>(stiffness = Spring.StiffnessMediumLow)
     fun <T> spatialFast() = spring<T>(stiffness = Spring.StiffnessMedium)
     /** Something appears (unfolds) or goes away (folds): bars, search field, results. */

@@ -155,6 +155,28 @@ internal object RankSizes {
     val finishCell = 8.dp
 }
 
+/** The picture in the guide [HowTo]: a small app with a hand in it. */
+internal object HowToSizes {
+    val width = 400.dp
+    val height = 400.dp
+    /** How far the picture is made smaller to be seen whole; below that the page scrolls instead. */
+    const val SMALLEST = 0.6f
+    val border = 2.dp
+    val hand = 56.dp
+    /** How much larger the hand behind the hand is on each side, and the ring around a tap. */
+    val outline = 3.dp
+    val ring = 28.dp
+}
+
+/** A window lower than this (a phone held sideways) has no room for a header, dots and buttons below each other. */
+internal val LowWindow = 480.dp
+
+/** The dots of the steps: [now] is how wide the one of the current step is. */
+internal object StepDotSizes {
+    val dot = 8.dp
+    val now = 24.dp
+}
+
 object Spacing {
     val tiny = 4.dp
     val small = 8.dp

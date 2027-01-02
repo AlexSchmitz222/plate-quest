@@ -32,7 +32,8 @@ features are an optional map (off until you turn it on) and an update notice (on
   only offers it to apps in Google's Connected Apps programme, which needs a Play release).
 - Import of collections from the apps “License Plate Collection” (JSON), “Kennzeichen” (JSON or CSV) and “Kennzeichenrallye” (CSV), next to the app's own backup.
 - A short introduction on the first start: one decision per page (home country, places, online maps,
-  Android Auto voice input, appearance), each with what it means; everything optional stays off until chosen.
+  Android Auto voice input, appearance), each with what it means; everything optional stays off until chosen. A short
+  animated guide, *How to use the app*, follows; it is also under Settings, Help.
 - Light, dark and dynamic colours; German and English; JSON backup that merges when imported; you can also [write such a file yourself](docs/import-format.md), for example with an AI assistant.
 
 Screenshots (sample collection; German versions in `docs/screenshots/de/`):
