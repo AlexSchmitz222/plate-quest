@@ -3,11 +3,11 @@
 
 State on 2027-01-01: release 0.13.1 is on GitHub (signed, arm64 only), 0.15.0 is on GitHub (with what 0.14.0 brought: spelling, questions about plates, all finds by day, plus crash reports; 0.14.0 was never released there), then 0.15.1 (import files written by hand or by an AI, `docs/import-format.md`), 0.15.2 and 0.15.3 (fixes from code and security reviews), 0.15.4 (what counts as a plate in a sentence, rebuilt: `Sentence`, `Segment`, `SpokenResolver`) 0.15.5 (fixes from its review, tests made from the packs: `PlateDataTest`), 0.15.6 (the quality packages Q1 to Q7, `docs/plan-quality.md`) and 0.16.0 (the Android Auto message by itself, the vehicle drives back to ranks reached earlier). English names of cities (Munich, Cologne, Vienna) are not known to the search. Open: a crash during the introduction on another phone with 0.14.0 could not be reproduced (read it with dist/plate-quest-0.14.0.mapping.txt). Sections 0 to 4 below are older notes; what is done is marked DONE.
 
-## Guide and new settings (2027-01-01, not released yet)
+## Guide and new settings (0.17.0, 2027-01-02)
 
 - DONE: "How to use the app" (`HowTo.kt`) and the page "New settings" after an update (`core/Setting`), as the global rules for apps ask.
   Checked on Android 14: fresh install, updates from 0.5.0, 0.9.1 and 0.15.1, existing install, sideways, small phone, tablet size, large text, no animations.
-- Not checked: TalkBack by ear (only the texts it gets), the release build (R8), a real phone.
+- Not checked: TalkBack by ear (only the texts it gets), a real phone.
 
 ## Android Auto message (0.16.0, 2027-01-01)
 

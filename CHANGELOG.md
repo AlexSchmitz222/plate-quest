@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0] - 2027-01-02
+
 ### Added
 
 - “How to use the app”: a short animated guide with one thing to do on each page: type a plate, collect it with the check mark, say it, look at a find or remove it, choose another country, open the collection. It comes once after the introduction of a new install, can be skipped at any time, and is always there under Settings, Help. It works with a screen reader and stands still when animations are removed.

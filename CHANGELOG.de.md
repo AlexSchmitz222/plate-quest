@@ -5,6 +5,8 @@ Die vollständige, englische Liste steht in `CHANGELOG.md`. Hier steht pro Versi
 
 ## [Unreleased]
 
+## [0.17.0] - 2027-01-02
+
 ### Neu
 
 - „So benutzt du die App“: eine kurze animierte Anleitung mit einem Handgriff pro Seite: eintippen, mit dem Haken sammeln, sagen, einen Fund ansehen oder entfernen, ein anderes Land wählen, die Sammlung öffnen. Nach einer Neuinstallation kommt sie einmal nach der Einführung und lässt sich jederzeit überspringen. Du findest sie immer in den Einstellungen unter „Hilfe“.
